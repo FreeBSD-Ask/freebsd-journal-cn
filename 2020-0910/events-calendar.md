@@ -1,6 +1,7 @@
 # 活动日历
 
 截至 2020 年 11 月的 BSD 活动
+
 - 作者：**ANNE DICKISON**
 
 ## OpenFEST 2020

@@ -1,6 +1,7 @@
 # 活动日历
 
 截至 2021 年 3 月的 BSD 活动
+
 - 作者：**ANNE DICKISON**
 
 如未在此处列出的 FreeBSD 相关活动或对 FreeBSD 用户有意义的活动，请将详情发送至 <freebsd-doc@FreeBSD.org>。
