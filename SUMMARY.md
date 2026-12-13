@@ -147,6 +147,7 @@
 
 ## 2024-0304 开发工作流与集成
 
+* [EuroBSDCon 2023](2024-0304/eurobsdcon-2023.md)
 * [基金会来信](2024-0304/letter-from-the-foundation.md)
 * [活动日历](2024-0304/march-april-2024-events-calendar.md)
 * [FreeBSD 内核开发工作流程](2024-0304/freebsd-kernel-development-workflow.md)
