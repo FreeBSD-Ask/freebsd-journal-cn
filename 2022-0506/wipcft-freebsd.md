@@ -15,9 +15,9 @@ TSLOG 框架跟踪通过 TSLOG 选项编译到内核中的事件。事件通过�
 
 在每个火焰图中，水平时间表示启动过程中在每个区域花费的时间，垂直方向则按子系统进行划分。
 
-![2017 年 FreeBSD 启动火焰图](../png/2022-0506/freebsd-01.png)
+![2017 年 FreeBSD 启动火焰图](../png/2022-0506/wipcft-freebsd-01.png)
 
-![近 5 年 FreeBSD 启动时间改进火焰图](../png/2022-0506/freebsd-02.png)
+![近 5 年 FreeBSD 启动时间改进火焰图](../png/2022-0506/wipcft-freebsd-02.png)
 
 图 1 和图 2 显示了 Colin 和其他人如何使用 TSLOG 来找到启动过程中慢的时间段。图 1 显示了大约 2017 年我们的起点，图 2 显示了过去 5 年他们从启动过程中去除的时间，大部分工作近期才完成。
 
@@ -47,13 +47,13 @@ TSLOG 带来了 FreeBSD 启动过程的显著改进。自 Colin 在 2017 年开�
 
 从 FreeBSD 14-CURRENT 开始，NetApp 的 BootTrace 框架已经集成到 FreeBSD 内核中。BootTrace 是内核的一部分，但默认是禁用的。BootTrace 允许跟踪启动、运行时和关机事件，并将它们存储在三个独立的日志中。在 2022 年 3 月的 FreeBSD 14-CURRENT 系统中，你可以通过在 **/boot/loader.conf** 中设置 sysctl `kern.boottrace.enabled` 为 `1` 来启用跟踪。启用后，系统会通过 sysctl `kern.bootrace.log` 输出启动和运行时日志。
 
-![BootTrace 启用后输出日志示例](../png/2022-0506/freebsd-03.png)
+![BootTrace 启用后输出日志示例](../png/2022-0506/wipcft-freebsd-03.png)
 
 通过将 sysctl `kern.bootrace.shutdown_trace` 设置为 `1` 并关闭系统，可以进行关机跟踪。关机跟踪是一个相当困难的问题。关机过程结束时，系统已经关闭，你无法再从中获取启动性能跟踪的信息。为了解决这个问题，BootTrace 会将关机日志记录到系统的控制台。要恢复该日志，你需要一个能够记录发送到它的消息的控制台（例如串口）。
 
 我测试系统的日志如下所示：
 
-![测试系统 BootTrace 日志](../png/2022-0506/freebsd-04.png)
+![测试系统 BootTrace 日志](../png/2022-0506/wipcft-freebsd-04.png)
 
 BootTrace 提供了三个仅写的 sysctl：`boottrace`、`runtrace` 和 `shuttrace`。写入时，事件记录为 `${procname}: name`。这些 sysctl 让你能够轻松地将 BootTrace 日志添加到自己的应用程序中。
 

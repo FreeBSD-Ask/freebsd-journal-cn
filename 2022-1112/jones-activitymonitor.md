@@ -15,7 +15,7 @@
 
 top 可能是我们在想知道系统上发生了什么时，首先使用的工具。尽管它用途广泛，top 其实是个非常简单的程序，它能够在屏幕上漂亮地显示信息，并且在机器层面做了一些抽象，使得代码更具可移植性。CPU 利用率接口由 FreeBSD 提供，以两个 sysctl 节点的形式呈现：
 
-![FreeBSD CPU 利用率 sysctl 节点示意图](../png/2022-1112/act-01.png)
+![FreeBSD CPU 利用率 sysctl 节点示意图](../png/2022-1112/jones-activitymonitor-01.png)
 
 ```sh
 $ sysctl hw.ncpu

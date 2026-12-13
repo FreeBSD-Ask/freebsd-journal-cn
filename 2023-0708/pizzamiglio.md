@@ -78,7 +78,7 @@ Nomad 有插件架构，允许扩展以支持新的容器技术。Esteban Barrio
 
 图片：**架构概述和不同服务的角色。**
 
-![架构概述和不同服务的角色](../png/2023-0708/jail-orchestration-with-pot-and-nomad-1.png)
+![架构概述和不同服务的角色](../png/2023-0708/pizzamiglio-1.png)
 
 ### Minipot
 

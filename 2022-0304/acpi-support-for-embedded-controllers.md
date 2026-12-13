@@ -23,7 +23,7 @@ ARM64 是广泛应用于各种产品的单一架构——它既可用于最小�
 
 平台信息存储在所谓的“表”（table）中，这些表本质上是系统内存地址空间中的一组层次化结构。ACPI 的起点是根系统描述指针（RSDP），它由固件配置，并指向扩展系统描述表（XSDT），后者进一步链接到次级表。首个次级表始终是固定 ACPI 描述表（FADT），其中包含描述硬件固定 ACPI 特性的各种固定长度条目。
 
-![ACPI RSDP 和表结构示意图](../png/2022-0304/acpi-01.png)
+![ACPI RSDP 和表结构示意图](../png/2022-0304/acpi-support-for-embedded-controllers-01.png)
 
 **图 1. 根系统描述指针（RSDP）和表**
 
@@ -57,7 +57,7 @@ PCIe 控制器的描述更为复杂，必须包含在 MCFG 和 DSDT/SSDT 表中�
 
 第二种方式是 **ACPI** 支持非服务器级 ARM64 SoC 的关键，并且 **FreeBSD** 内核已实现该方案。
 
-![ACPI 与设备树总线层次结构对比图](../png/2022-0304/acpi-02.png)
+![ACPI 与设备树总线层次结构对比图](../png/2022-0304/acpi-support-for-embedded-controllers-02.png)
 
 **图 2. ACPI 和设备树世界中 FreeBSD 总线层次结构示例的高层比较。**
 

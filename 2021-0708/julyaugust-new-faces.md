@@ -7,7 +7,7 @@
 
 在这一期中，我们聚焦的对象是 Charlie Li，他在四月获得了 Ports 权限。
 
-![Charlie Li 照片](../png/2021-0708/new-01.png)
+![Charlie Li 照片](../png/2021-0708/julyaugust-new-faces-01.png)
 
 **请告诉我们一些关于你自己、你的背景和兴趣的事情。**
 
