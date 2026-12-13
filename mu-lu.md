@@ -20,25 +20,25 @@
 
 ## 2026-040506 改进软件质量
 
-* [基金会来信](2026-456/letter-from-the-foundation.md)
-* [活动日历](2026-456/events-calendar.md)
-* [使用 CHERI 调试](2026-456/debugging-with-cheri.md)
+* [基金会来信](2026-456/foundation-letter-6.md)
+* [活动日历](2026-456/2026-events-calendar-3.md)
+* [使用 CHERI 调试](2026-456/debugging-with-cheri-2.md)
 * [FreeBSD 上的现代 Java](2026-456/modern-java-on-freebsd.md)
 * [来吧，友好的 SBOM](2026-456/come-friendly-sboms.md)
-* [FreeBSD WiFi 开发第三部分：调试](2026-456/wifi-development-part-3.md)
-* [打包、CloudInit，以及重温“好的、坏的和丑陋的”](2026-456/packaging-cloudinit.md)
-* [读者来信](2026-456/we-get-letters.md)
+* [FreeBSD WiFi 开发第三部分：调试](2026-456/getting-started-with-wifi-development-part-3-debugging.md)
+* [打包、CloudInit，以及重温“好的、坏的和丑陋的”](2026-456/packaging-cloudinit-and-revisiting-the-good-the-bad-and-the-ugly.md)
+* [读者来信](2026-456/we-get-letters-8.md)
 
 ## 2026-010203 笔记本与桌面
 
-* [基金会来信](2026-010203/letter-from-the-foundation.md)
-* [活动日历](2026-010203/events-calendar.md)
+* [基金会来信](2026-010203/letter-from-the-foundation-5.md)
+* [活动日历](2026-010203/2026-events-calendar-2.md)
 * [内核黑客的慰藉](2026-010203/consolations-for-kernel-hackers.md)
 * [让休眠的 CPU 安睡 — S0ix](2026-010203/let-sleeping-cpus-lie-s0ix.md)
 * [基金会的笔记本电脑支持与可用性项目是如何形成的](2026-010203/how-the-foundations-laptop-support-usability-project-came-together.md)
 * [TCP/IP 历险记：改进 TCP 对重排序的响应](2026-010203/adventures-in-tcp-ip-improving-tcps-responses-to-reordering.md)
 * [复制你的系统：使用 duplicity 备份你的 FreeBSD 桌面](2026-010203/duplicating-your-system.md)
-* [读者来信](2026-010203/we-get-letters.md)
+* [读者来信](2026-010203/we-get-letters-7.md)
 
 ## 2025-101112 FreeBSD 15.0
 
@@ -69,29 +69,29 @@
 
 ## 2025-040506 网络
 
-* [基金会来信](2025-456/letter-from-the-foundation.md)
-* [活动日历](2025-456/events-calendar.md)
-* [采访 Kajetan Staszkiewicz](2025-456/Staszkiewicz.md)
-* [使安装程序易于使用](2025-456/Usability.md)
-* [Overlord：让部署 Jail 像编程一样快](2025-456/Code.md)
-* [Netgraph 大众教程](2025-456/Us.md)
-* [FreeBSD WiFi 开发第一部分——尝试 WiFi](2025-456/Development.md)
-* [嵌入式 FreeBSD：自定义硬件](2025-456/Hardware.md)
-* [TCP/IP 探险记：静态 Pacing](2025-456/Pacing.md)
-* [读者来信](2025-456/we-get-letters.md)
+* [基金会来信](2025-456/foundation-letter-4.md)
+* [活动日历](2025-456/2025-events-calendar-3.md)
+* [采访 Kajetan Staszkiewicz](2025-456/starting-freebsd-development.md)
+* [使安装程序易于使用](2025-456/installer-usability.md)
+* [Overlord：让部署 Jail 像编程一样快](2025-456/overlord-deploy-jails-as-fast-as-you-code.md)
+* [Netgraph 大众教程](2025-456/netgraph-for-the-rest-of-us.md)
+* [FreeBSD WiFi 开发第一部分——尝试 WiFi](2025-456/freebsd-wifi-development.md)
+* [嵌入式 FreeBSD：自定义硬件](2025-456/embedded-freebsd-custom-hardware.md)
+* [TCP/IP 探险记：静态 Pacing](2025-456/adventures-in-tcp-ip-static-pacing.md)
+* [读者来信](2025-456/we-get-letters-4.md)
 
 ## 2025-010203 下游项目
 
-* [活动日历](2025-123/events-calendar.md)
-* [FreeBSD 发布工程：新主管上任](2025-123/release.md)
-* [GhostBSD：从易用到挣扎与重生](2025-123/ghostbsd.md)
-* [BSD Now 与将来](2025-123/now.md)
-* [字符设备驱动教程（第三部分）](2025-123/device.md)
-* [学会走路——连接 GPIO 系统](2025-123/gpio.md)  
-* [FreeBSD 中对 SYN 段的处理](2025-123/syn.md)
-* [FreeBSD 2024 年秋季峰会](2025-123/fall.md)
+* [活动日历](2025-123/2025-events-calendar-2.md)
+* [FreeBSD 发布工程：新主管上任](2025-123/freebsd-release-engineering-a-new-sheriff-is-in-town.md)
+* [GhostBSD：从易用到挣扎与重生](2025-123/ghostbsd-from-usability-to-struggle-and-renewal.md)
+* [BSD Now 与将来](2025-123/bsd-now-and-then.md)
+* [字符设备驱动教程（第三部分）](2025-123/character-device-driver-tutorial-part-3.md)
+* [学会走路——连接 GPIO 系统](2025-123/learning-to-walk-interfacing-to-the-gpio-system.md)  
+* [FreeBSD 中对 SYN 段的处理](2025-123/the-handling-of-syn-segments-in-freebsd.md)
+* [FreeBSD 2024 年秋季峰会](2025-123/fall-2024-freebsd-summit.md)
 * [会议报告：FOSDEM 2025](2025-123/conference-report-fosdem-2025.md)
-* [读者来信](2025-123/we-get-letters.md)
+* [读者来信](2025-123/we-get-letters-3.md)
   
 ## 2024-1112 虚拟化
 
@@ -107,54 +107,54 @@
 
 ## 2024-0910 内核开发
 
-* [基金会来信](2024-0910/letter-from-the-foundation.md)
-* [活动日历](2024-0910/events-calendar.md)
-* [字符设备驱动程序教程](2024-0910/Character.md)
-* [VPP 移植到了 FreeBSD：基础用法](2024-0910/vpp.md)
-* [利用 Kyua 的 Jail 功能提升 FreeBSD 测试套件的并行效率](2024-0910/Enhancing.md)
-* [FreeBSD 上的 Valgrind](2024-0910/Valgrind.md)
-* [嵌入式 FreeBSD：探索 bhyve](2024-0910/Embedded.md)
-* [TCP/IP 历险记：FreeBSD TCP 协议栈中的 Pacing](2024-0910/TCP.md)
-* [实用软件：实现无纸化（Paperless）](2024-0910/Go.md)
-* [读者来信](2024-0910/we-get-letters.md)
+* [基金会来信](2024-0910/foundation-letter-3.md)
+* [活动日历](2024-0910/september-october-2024-events-calendar.md)
+* [字符设备驱动程序教程](2024-0910/character-device-driver-tutorial.md)
+* [VPP 移植到了 FreeBSD：基础用法](2024-0910/porting-vpp-to-freebsd-basic-usage.md)
+* [利用 Kyua 的 Jail 功能提升 FreeBSD 测试套件的并行效率](2024-0910/enhancing-freebsd-test-suite-parallelism-with-kyuas-jail-feature.md)
+* [FreeBSD 上的 Valgrind](2024-0910/valgrind-on-freebsd.md)
+* [嵌入式 FreeBSD：探索 bhyve](2024-0910/embedded-freebsd-digression-into-bhyve.md)
+* [TCP/IP 历险记：FreeBSD TCP 协议栈中的 Pacing](2024-0910/adventures-in-tcp-ip-pacing-in-the-freebsd-tcp-stack.md)
+* [实用软件：实现无纸化（Paperless）](2024-0910/practical-ports-go-paperless.md)
+* [读者来信](2024-0910/september-october-2024-we-get-letters.md)
 
 ## 2024-0708 存储与文件系统
 
-* [基金会来信](2024-0708/letter-from-the-foundation.md)
-* [活动日历](2024-0708/events-calendar.md)
-* [FreeBSD 中的 NVMe-oF](2024-0708/NVMe-oF.md)
-* [FreeBSD iSCSI 入门](2024-0708/iscsi.md)
-* [使用 ZFS 原生加密保护数据](2024-0708/zfs.md)
-* [嵌入式 FreeBSD：打造自己的镜像](2024-0708/freebsd.md)
-* [TCP LRO 简介](2024-0708/tcp.md)
-* [基于 Samba 的时间机器备份](2024-0708/samba.md)
+* [基金会来信](2024-0708/july-august-2024-letter-from-the-foundation.md)
+* [活动日历](2024-0708/july-august-2024-events-calendar.md)
+* [FreeBSD 中的 NVMe-oF](2024-0708/nvme-over-fabrics-in-freebsd-2.md)
+* [FreeBSD iSCSI 入门](2024-0708/freebsd-iscsi-primer.md)
+* [使用 ZFS 原生加密保护数据](2024-0708/protecting-data-with-zfs-native-encryption.md)
+* [嵌入式 FreeBSD：打造自己的镜像](2024-0708/embedded-freebsd-rolling-your-own-images.md)
+* [TCP LRO 简介](2024-0708/introduction-to-tcp-large-receive-offload.md)
+* [基于 Samba 的时间机器备份](2024-0708/samba-based-time-machine-backups.md)
 * [会议报告：BSDCan 2024](2024-0708/conference-report-bsdcan-2024.md)
-* [读者来信](2024-0708/we-get-letters.md)
+* [读者来信](2024-0708/july-august-2024-we-get-letters.md)
 
 ## 2024-0506 配置管理对决
 
-* [基金会来信](2024-0506/letter-from-the-foundation.md)
-* [活动日历](2024-0506/events-calendar.md)
-* [基本系统中的 mfsBSD](2024-0506/ji-ben-xi-tong-zhong-de-mfsbsd.md)
+* [基金会来信](2024-0506/letter-from-the-foundation-2.md)
+* [活动日历](2024-0506/may-june-2024-events-calendar.md)
+* [基本系统中的 mfsBSD](2024-0506/mfsbsd-in-base.md)
 * [rdist](2024-0506/rdist.md)
-* [Hashicorp Vault](2024-0506/hashicorp-vault-bao-xian-ku.md)
-* [在 GitHub 上向 FreeBSD 提交 PR](2024-0506/zai-github-shang-xiang-freebsd-ti-jiao-pr.md)
-* [悼念 Mike Karels](2024-0506/dao-nian-mike-karels.md)
-* [2024 年 5-6 月来信](2024-0506/2024-nian-5-yue-6-yue-lai-xin.md)
-* [嵌入式 FreeBSD 面包板](2024-0506/qian-ru-shi-freebsdbreadcrumbs.md)
-* [TCP/IP 历险记：TCP BBLog](2024-0506/tcpip-li-xian-ji-tcp-bblog.md)
-* [实用软件：开发定制 Ansible 模块](2024-0506/shi-yong-ruan-jian-kai-fa-ding-zhi-ansible-mo-kuai.md)
+* [Hashicorp Vault](2024-0506/hashicorp-vault.md)
+* [在 GitHub 上向 FreeBSD 提交 PR](2024-0506/submitting-github-pull-requests-to-freebsd.md)
+* [悼念 Mike Karels](2024-0506/in-memory-of-mike-karels.md)
+* [2024 年 5-6 月来信](2024-0506/we-get-letters-may-june.md)
+* [嵌入式 FreeBSD 面包板](2024-0506/embedded-freebsd-breadcrumbs.md)
+* [TCP/IP 历险记：TCP BBLog](2024-0506/adventures-in-tcp-ip-tcp-black-box-logging.md)
+* [实用软件：开发定制 Ansible 模块](2024-0506/practical-ports-developing-custom-ansible-modules.md)
 
 ## 2024-0304 开发工作流与集成
 
 * [基金会来信](2024-0304/letter-from-the-foundation.md)
-* [活动日历](2024-0304/events-calendar.md)
-* [FreeBSD 内核开发工作流程](2024-0304/freebsd-nei-he-kai-fa-gong-zuo-liu.md)
-* [FreeBSD 与 KDE 持续集成（CI）](2024-0304/kde-chi-xu-ji-cheng-ci-he-freebsd.md)
-* [更现代的内核调试工具](2024-0304/geng-xian-dai-de-nei-he-tiao-shi-gong-ju.md)
-* [从零开始的 ZFS 镜像及 makefs -t zfs](2024-0304/cong-ling-kai-shi-de-zfs-jing-xiang-ji-makefstzfs.md)
-* [提升 Git 使用体验](2024-0304/ti-sheng-git-shi-yong-ti-yan.md)
-* [读者来信](2024-0304/we-get-letters.md)
+* [活动日历](2024-0304/march-april-2024-events-calendar.md)
+* [FreeBSD 内核开发工作流程](2024-0304/freebsd-kernel-development-workflow.md)
+* [FreeBSD 与 KDE 持续集成（CI）](2024-0304/kde-ci-and-freebsd.md)
+* [更现代的内核调试工具](2024-0304/more-modern-kernel-debugging-tools.md)
+* [从零开始的 ZFS 镜像及 makefs -t zfs](2024-0304/zfs-images-from-scratch-or-makefs-t-zfs.md)
+* [提升 Git 使用体验](2024-0304/enhance-your-git-experience.md)
+* [读者来信](2024-0304/march-april-2024-we-get-letters.md)
 
 ## 2024-0102 网络（十周年）
 
@@ -181,14 +181,14 @@
 
 ## 2023-0910 Port 与软件包
 
-* [基金会来信](2023-0910/letter-from-the-foundation.md)
-* [活动日历](2023-0910/events-calendar.md)
+* [基金会来信](2023-0910/foundation-letter-2.md)
+* [活动日历](2023-0910/events-calendar-2.md)
 * [回忆录：与 Warner Losh（@imp）的访谈](2023-0910/recollections-an-interview-with-warner-losh-imp.md)
 * [在你自己的仓库中定制 Poudriere 源](2023-0910/custom-poudriere-packages-in-your-own-repository.md)
 * [Wazuh 和 MITRE Caldera 在 FreeBSD Jail 中的使用](2023-0910/wazuh-and-mitre-caldera-using-freebsd-jails.md)
-* [PEP 517](2023-0910/pep-517.md)
+* [PEP 517](2023-0910/pep-517-python-packagings-new-world-order.md)
 * [CCCamp 2023 旅行报告](2023-0910/cccamp-2023-trip-report.md)
-* [读者来信](2023-0910/we-get-letters.md)
+* [读者来信](2023-0910/we-get-letters-2.md)
 
 ## 2023-0708 容器与云
 
@@ -399,29 +399,29 @@
 
 ## 2020-0910 贡献与入门
 
-* [基金会来信](2020-0910/letter-from-the-foundation.md)
+* [基金会来信](2020-0910/foundation-letter.md)
 * [活动日历](2020-0910/events-calendar.md)
-* [采访：Warner Losh，第 2 部分](2020-0910/Warner.md)
-* [代码审查](2020-0910/Code.md)
-* [撰写良好的提交消息](2020-0910/Commit.md)
-* [如何在不是程序员的情况下做出贡献——成为 FreeBSD 译者](2020-0910/Programmer.md)
-* [如何成为文档提交者](2020-0910/Committer.md)
-* [谷歌编程之夏](2020-0910/Google.md)
-* [为 FreeBSD 期刊撰写文章](2020-0910/Journal.md)
-* [你为什么使用 FreeBSD](2020-0910/Why.md)
-* [FreeBSD 的新面孔](2020-0910/Faces.md)
+* [采访：Warner Losh，第 2 部分](2020-0910/warner-losh.md)
+* [代码审查](2020-0910/code-review.md)
+* [撰写良好的提交消息](2020-0910/writing-commit-messages.md)
+* [如何在不是程序员的情况下做出贡献——成为 FreeBSD 译者](2020-0910/freebsd-translator.md)
+* [如何成为文档提交者](2020-0910/doc-committer.md)
+* [谷歌编程之夏](2020-0910/summer-of-code.md)
+* [为 FreeBSD 期刊撰写文章](2020-0910/articles-for-freebsd-journal.md)
+* [你为什么使用 FreeBSD](2020-0910/why-do-you-use-freebsd.md)
+* [FreeBSD 的新面孔](2020-0910/new-faces.md)
 * [读者来信](2020-0910/we-get-letters.md)
 
 ## 2020-0708 基准测试/调优
 
-* [基金会来信](2020-0708/letter-from-the-foundation.md)
+* [基金会来信](2020-0708/foundation-letter.md)
 * [活动日历](2020-0708/events-calendar.md)
-* [FreeBSD Friday](2020-0708/Friday.md)
-* [采访：Warner Losh，第 1 部分](2020-0708/Losh.md)
-* [构建和运行开源社区](2020-0708/Community.md)
-* [在 FreeBSD 上轻松搭建我的世界（Minecraft）服务器](2020-0708/Minecraft.md)
-* [FreeBSD 的新面孔](2020-0708/Faces.md)
-* [读者来信](2020-0708/we-get-letters.md)
+* [FreeBSD Friday](2020-0708/freebsd-friday.md)
+* [采访：Warner Losh，第 1 部分](2020-0708/warner-losh.md)
+* [构建和运行开源社区](2020-0708/building-and-running.md)
+* [在 FreeBSD 上轻松搭建我的世界（Minecraft）服务器](2020-0708/minecraft-server.md)
+* [FreeBSD 的新面孔](2020-0708/new-faces.md)
+* [读者来信](2020-0708/we-got-letters.md)
 
 ## 2020-0506 网络性能
 
@@ -534,7 +534,7 @@
 * [会议报告](2018-1112/conference-report.md)
 * [调试 FreeBSD 内核](2018-1112/debugging-the-freebsd-kernel.md)
 * [活动日历](2018-1112/events-calendar.md)
-* [基金会来信](2018-1112/foundation-letter.md)
+* [基金会来信](2018-1112/letter-from-the-foundation.md)
 * [FreeBSD 12.0 工具链更新](2018-1112/freebsd-12-0-toolchain-update.md)
 * [FreeBSD 新面孔](2018-1112/new-faces-of-freebsd.md)
 * [SVN 动态](2018-1112/svn-update.md)
@@ -558,11 +558,11 @@
 ## 2018-0708 大数据
 
 * [活动日历](2018-0708/events-calendar.md)
-* [基金会来信](2018-0708/foundation-letter.md)
+* [基金会来信](2018-0708/letter-from-the-foundation.md)
 * [FreeBSD 在科学计算中的应用](2018-0708/freebsd-in-scientific-computing.md)
-* [在 FreeBSD 上使用 ZFS 部署 Hadoop 教程](2018-0708/hadoop-on-freebsd-with-zfs-tutorial.md)
-* [高性能计算与 FreeBSD](2018-0708/high-performance-computing-and-freebsd.md)
-* [NVM Express 与 FreeBSD](2018-0708/nvm-express-and-freebsd.md)
+* [在 FreeBSD 上使用 ZFS 部署 Hadoop 教程](2018-0708/hadoop-of-freebsd-with-zfs.md)
+* [高性能计算与 FreeBSD](2018-0708/high-performance-computing-freebsd.md)
+* [NVM Express 与 FreeBSD](2018-0708/freebsd-and-nvm-express.md)
 * [pNFS](2018-0708/pnfs.md)
 * [SVN 动态](2018-0708/svn-update.md)
 * [读者来信](2018-0708/we-get-letters.md)
@@ -594,9 +594,9 @@
 
 * [存储多路径综述](2018-0102/a-review-of-storage-multipathing.md)
 * [书评：*FreeBSD Mastery: Specialty Filesystems*](2018-0102/book-review.md)
-* [会议报告：BSDTW 2017](2018-0102/conference-report.md)
+* [会议报告：BSDTW 2017](2018-0102/conference-reports.md)
 * [活动日历](2018-0102/events-calendar.md)
-* [基金会来信](2018-0102/foundation-letter.md)
+* [基金会来信](2018-0102/letter-from-the-foundation.md)
 * [SVN 动态](2018-0102/svn-update.md)
 * [磁带未死](2018-0102/tapes-not-dead.md)
 * [从用户空间到设备驱动追踪 ifconfig 命令](2018-0102/tracing-ifconfig-commands-from-userspace-to-device-driver.md)
