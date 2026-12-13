@@ -590,6 +590,7 @@
 * [活动日历](2018-0304/events-calendar.md)
 * [基金会来信](2018-0304/foundation-letter.md)
 * [FreeBSD 笔记本评测](2018-0304/freebsd-laptop-shootout.md)
+* [阐明桌面范式](2018-0304/illuminating-the-desktop-paradigm.md)
 * [唤醒之路上的痛与苦](2018-0304/pain-and-suffering-on-the-road-to-resume.md)
 * [SVN 动态](2018-0304/svn-update.md)
 * [ZFS 2018 及展望](2018-0304/zfs-2018-and-onward.md)
