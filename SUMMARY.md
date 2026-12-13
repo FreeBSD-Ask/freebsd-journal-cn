@@ -740,6 +740,7 @@
 
 ## 2016-0304 教学
 
+* [用 FreeBSD 教授操作系统：跟踪、分析与实验](2016-0304/teaching-operating-systems-with-freebsd-through-tracing-analysis-experimentation.md)
 * [FreeBSD 本月动态：访谈 Gleb Smirnoff](2016-0304/this-month-in-freebsd.md)
 * [SVN 动态](2016-0304/svn-update.md)
 * [Ports 报告](2016-0304/ports-report.md)
