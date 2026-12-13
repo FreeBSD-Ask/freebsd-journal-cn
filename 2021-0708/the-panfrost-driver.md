@@ -37,7 +37,7 @@ ARM 为这些 GPU 编写了自家的专有软件驱动程序。这些是针对 L
 
 ### Lima 驱动
 
-![Lima 驱动示意图](../png/2021-0708/Panfrost-01.png)
+![Lima 驱动示意图](../png/2021-0708/the-panfrost-driver-01.png)
 
 你可能听说过 Lima——一款开源的、逆向工程的 Mali 驱动。它是为 Utgard 微架构设计的，支持 OpenGL ES 2.0（嵌入式）以及 OpenGL 2.1（桌面）。由于 Utgard 硬件的限制，它无法支持更新的 API，如 OpenGL ES 3.2 或 OpenCL/Vulkan。最初由 Luc Verhaegen 在 2012 年初开发，这项工作由 Codethink 赞助。该项目在 2013 年被放弃，并停滞了一段时间，直到 2017 年 6 月，由 AMD 的软件工程师 Qiang Yi 重新启动。
 
@@ -156,7 +156,7 @@ FreeBSD Panfrost 内核驱动程序是为 Morello 开发的——这是 ARM 与�
 
 Morello 开发板目前正在进入制造的最后阶段，预计今年晚些时候会发布。在此板尚未发布时，我们选择了 Rockchip RK3399 作为 Panfrost 内核驱动程序开发的目标平台。RK3399 是一个成熟且得到良好支持的 FreeBSD 平台，市场上有许多低成本的单板计算机。它包含一个 Mali Midgard GPU、支持全高清和 4K 的 HDMI 控制器，甚至还有一个 PCI-e 控制器。它是一个有趣的平台，因为它可以完全使用自由软件运行，包括 GPU 驱动程序。
 
-![用于 Panfrost 内核驱动开发的 rk3399 开发板](../png/2021-0708/Panfrost-02.png)
+![用于 Panfrost 内核驱动开发的 rk3399 开发板](../png/2021-0708/the-panfrost-driver-02.png)
 
 ## 结果
 

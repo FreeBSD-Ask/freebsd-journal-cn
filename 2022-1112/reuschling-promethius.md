@@ -90,11 +90,11 @@ Prometheus 提供基于 Web 的界面，用于查询和显示由系统（在 Pro
 
 首先，让我们检查 node_exporter 是否正在提取一些指标。我们可以在浏览器中访问运行 node_exporter 服务的主机（在我的情况下是 mistwood），并在 URL 末尾添加端口 9100 和 /metrics，形成以下链接：<http://mistwood:9100/metrics>
 
-![node_exporter 指标页面](../png/2022-1112/prometheus-01.png)
+![node_exporter 指标页面](../png/2022-1112/reuschling-promethius-01.png)
 
 你会看到一系列以下划线分隔的已导出指标。每 10 秒刷新此页面，你会看到 node_exporter 收集的最新数据。既然已经在浏览器中，我们还可以检查 Prometheus 的状态。URL 形式类似，但端口号为 9090（末尾没有 /metrics），用于访问 Prometheus 的 Web 界面。进入 **Status** 下拉菜单，选择 **Targets**，即可查看 **prometheus.yml** 配置的所有主机。在本示例中，我提取了一些针对我们大数据集群（bdc）的配置片段。当然，你可以使用自己的标签替代“bdc”，而“mistwood”这台主机名称也可以替换为其他名称。
 
-![Prometheus Targets 页面](../png/2022-1112/prometheus-02.png)
+![Prometheus Targets 页面](../png/2022-1112/reuschling-promethius-02.png)
 
 Prometheus 会检查主机是否可达。我们在 **prometheus.yml** 文件中添加的 node_exporter（端口 9100）也会列在这里，并可以通过点击 URL 直接访问。Prometheus 还会检查主机的可用性，在 **State** 列中用 **UP** 来表示该端点处于正常状态。  
 
@@ -121,13 +121,13 @@ Prometheus 会检查主机是否可达。我们在 **prometheus.yml** 文件中�
 
 等待 **Grafana** 启动片刻（可以通过 **sockstat** 命令检查 **Grafana** 是否在默认端口 **3000** 上监听）。然后，在安装 **Grafana** 的主机上，使用端口 **3000** 访问 **Grafana** 的登录页面。
 
-![Grafana 登录页面](../png/2022-1112/prometheus-03.png)
+![Grafana 登录页面](../png/2022-1112/reuschling-promethius-03.png)
 
 在全新安装的 **Grafana** 中，默认用户为 **admin**，密码也是 **admin**，首次登录后需要立即更改为其他密码。你还可以添加更多具有不同权限的用户，以便仅查看特定的仪表板。  
 
 但目前，我们首先需要连接到 **Prometheus** 以获取指标。这可以通过左侧的 **齿轮图标** 进入 **Configuration -> Data Sources** 来完成。点击左侧蓝色的 **“Add data source”** 按钮即可添加数据源。
 
-![Grafana 添加数据源页面](../png/2022-1112/prometheus-04.png)
+![Grafana 添加数据源页面](../png/2022-1112/reuschling-promethius-04.png)
 
 我们为数据源指定一个具有描述性的名称，并提供之前用于访问 **Prometheus** Web UI 的 **URL**（端口 **9090**）。在页面底部，点击 **“Save & Test”** 按钮，检查 **Grafana** 是否能够访问数据源。  
 
@@ -160,7 +160,7 @@ Prometheus 会检查主机是否可达。我们在 **prometheus.yml** 文件中�
 
 你可以在左侧的 **Dashboards** 选项卡中找到已导入的仪表板，并通过点击名称进入查看。一些仪表板支持 **筛选功能**，可选择特定 **主机**，或指定 **网卡**、**存储设备** 等条件。
 
-![Grafana 仪表板示例](../png/2022-1112/prometheus-05.png)
+![Grafana 仪表板示例](../png/2022-1112/reuschling-promethius-05.png)
 
 有些仪表板可能会一次性显示大量数据，让人感到不知所措。我个人认为，先从一个概览仪表板开始，查看所有机器的整体情况是不错的起点。待发现异常情况，我会使用另一个更详细的仪表板深入分析特定的主机。特别是 **Prometheus** 提供的长期趋势数据，可以帮助我理解某些内存使用的峰值是否在预期范围内，或者是否属于正常现象。  
 

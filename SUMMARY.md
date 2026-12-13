@@ -58,7 +58,7 @@
 * [基金会来信](2025-789/letter-from-the-foundation.md)
 * [活动日历](2025-789/events-calendar.md)
 * [开启 FreeBSD 开发之路 —— 专访 Igor Ostapenko](2025-789/interview-with-igor-ostapenko.md)
-* [CHERIoT](2025-789/embedded.md)
+* [CHERIoT](2025-789/davis-cambridge.md)
 * [FreeBSD、Home Assistant 与 rtl_433](2025-789/freebsd-home-assistant-and-rtl_433.md)
 * [撰写有效的 Bug 报告](2025-789/writing-effective-bug-reports.md)
 * [实现量子安全网站](2025-789/implementing-a-quantum-safe-website.md)
@@ -194,128 +194,128 @@
 ## 2023-0708 容器与云
 
 * [基金会来信](2023-0708/letter-from-the-foundation.md)
-* [悼念：Hans Petter Selasky](2023-0708/in-memoriam-hans-petter-selasky.md)
+* [悼念：Hans Petter Selasky](2023-0708/gallatin-memoriam.md)
 * [活动日历](2023-0708/events-calendar.md)
-* [在 Firecracker 上的 FreeBSD](2023-0708/freebsd-on-firecracker.md)
+* [在 Firecracker 上的 FreeBSD](2023-0708/percival-firecracker.md)
 * [使用 pot 和 nomad 管理 Jail](2023-0708/jail-orchestration-with-pot-and-nomad.md)
 * [会议报告：C 与 BSD 正如拉丁语与我们——一位神学家的旅程](2023-0708/conference-report-c-is-to-bsd-what-latin-is-to-us.md)
 * [抒怀之旅：与 Doug Rabson 的访谈](2023-0708/recollections-an-interview-with-doug-rabson.md)
 * [基于 Jail 的广告拦截教程](2023-0708/practical-ports.md)
-* [我们收到的来信](2023-0708/we-get-letters.md)
+* [我们收到的来信](2023-0708/julyaugust23-letters.md)
 
 ## 2023-0506 FreeBSD 三十周年纪念特刊
 
 * [基金会来信](2023-0506/letter-from-the-foundation.md)
 * [CheriBSD 近十多年的历程](2023-0506/CheriBSD.md)
-* [AArch64：成为 FreeBSD 新的一级架构](2023-0506/AArch64.md)
+* [AArch64：成为 FreeBSD 新的一级架构](2023-0506/maste.md)
 * [岁月如梭：我个人的时间线](2023-0506/Timeline.md)
 * [安装 FreeBSD 1.0：回顾 30 年前](2023-0506/Installing.md)
 * [ZFS 是如何进入 FreeBSD 的呢？](2023-0506/ZFS.md)
 * [我不是来自约克郡的，我保证！](2023-0506/Promise.md)
 * [回忆录：采访 David Greenman Lawrence](2023-0506/Recollections.md)
 * [FreeBSD 和早期的 Unix 社区](2023-0506/Unix.md)
-* [早期的 FreeBSD 移植](2023-0506/Ports.md)
+* [早期的 FreeBSD 移植](2023-0506/rabson-early-ports.md)
 * [FreeBSD 30 周年：成功的秘诀](2023-0506/30.md)
-* [FreeBSD 在日本：回忆之旅与今日之实](2023-0506/Japan.md)
-* [读者来信](2023-0506/we-get-letters.md)
+* [FreeBSD 在日本：回忆之旅与今日之实](2023-0506/sato-japan.md)
+* [读者来信](2023-0506/lucas-letters.md)
 
 ## 2023-0304 嵌入式
 
 * [基金会来信](2023-0304/letter-from-the-foundation.md)
 * [活动日历](2023-0304/events-calendar.md)
-* [CheriBSD Port 和软件包](2023-0304/CheriBSD.md)
-* [让我们来试试 ChatGPT](2023-0304/GPT.md)
+* [CheriBSD Port 和软件包](2023-0304/cheribsd-ports.md)
+* [让我们来试试 ChatGPT](2023-0304/gpt-practical-ports.md)
 * [GPU 直通](2023-0304/GPU.md)
 * [会议报告：SCaLE20X](2023-0304/conference-report.md)
-* [读者来信](2023-0304/we-get-letters.md)
+* [读者来信](2023-0304/marapril-letters.md)
 
 ## 2023-0102 构建 FreEBSD Web 服务器
 
 * [活动日历](2023-0102/events-calendar.md)
-* [ZFS 的原子 I/O 与 PostgreSQL](2023-0102/zfs.md)
-* [虚拟实验室——BSD 编程研讨会](2023-0102/lab.md)
+* [ZFS 的原子 I/O 与 PostgreSQL](2023-0102/munro-zfs.md)
+* [虚拟实验室——BSD 编程研讨会](2023-0102/angel-virtuallab.md)
 * [ZFS 简介](2023-0102/zfs2.md)
 * [会议报告：落基山庆祝女性计算机科学家](2023-0102/women.md)
 * [进行中的工作/征求反馈：数据包批处理](2023-0102/batch.md)
 * [基金会与 FreeBSD 桌面](2023-0102/desktop.md)
-* [读者来信](2023-0102/we-get-letters.md)
+* [读者来信](2023-0102/janfeb-letters.md)
 
 ## 2022-1112 可观测性和衡量标准
 
 * [基金会来信](2022-1112/letter-from-the-foundation.md)
 * [活动日历](2022-1112/events-calendar.md)
 * [在 FreeBSD 的 DDB 内核调试器中编写自定义命令](2022-1112/ddb.md)
-* [DTrace：老式跟踪系统的新扩展](2022-1112/dtrace.md)
+* [DTrace：老式跟踪系统的新扩展](2022-1112/stolfa-dtrace.md)
 * [基于证书的 Icinga 监控](2022-1112/icinga.md)
 * [活动监控脚本（activitymonitor.sh）](2022-1112/act.md)
-* [实用 IPv6（第四部分）](2022-1112/ipv6.md)
-* [EuroBSDCon 会议报道](2022-1112/huiyi.md)
-* [实用 Port：Prometheus 的安装与配置](2022-1112/prometheus.md)
-* [书评：*Kill It with Fire: Manage Aging Computer Systems (and Future Proof Modern Ones)*](2022-1112/book.md)
-* [读者来信](2022-1112/we-get-letters.md)
+* [实用 IPv6（第四部分）](2022-1112/sato-ipv6-part4.md)
+* [EuroBSDCon 会议报道](2022-1112/evans-conference-report.md)
+* [实用 Port：Prometheus 的安装与配置](2022-1112/reuschling-promethius.md)
+* [书评：*Kill It with Fire: Manage Aging Computer Systems (and Future Proof Modern Ones)*](2022-1112/book-review.md)
+* [读者来信](2022-1112/letters.md)
 
 ## 2022-0910 安全性
 
-* [基金会来信](2022-0910/letter-from-the-foundation.md)
-* [活动日历](2022-0910/events-calendar.md)
+* [基金会来信](2022-0910/foundation-letter.md)
+* [活动日历](2022-0910/events.md)
 * [CARP 简介](2022-0910/carp.md)
-* [重构内核加密服务框架](2022-0910/kernel.md)
+* [重构内核加密服务框架](2022-0910/baldwin-refactoring.md)
 * [PAM 小窍门](2022-0910/pam.md)
-* [SSH 小窍门](2022-0910/ssh.md)
+* [SSH 小窍门](2022-0910/reuschling-practical-programmer.md)
 * [实用 IPv6（第三部分）](2022-0910/ipv6.md)
 * [书评：《深入理解软件性能——一种动态视角》—— Richard L. Sites 著](2022-0910/book.md)
 * [访谈：保障 FreeBSD 安全性](2022-0910/anquan.md)
-* [MCH 2022 会议报告](2022-0910/mch.md)
-* [读者来信](2022-0910/we-get-letters.md)
+* [MCH 2022 会议报告](2022-0910/ladan-trip-report.md)
+* [读者来信](2022-0910/letters.md)
 
 ## 2022-0708 科研、系统与 FreeBSD
 
-* [基金会来信](2022-0708/letter-from-the-foundation.md)
-* [活动日历](2022-0708/events-calendar.md)
+* [基金会来信](2022-0708/foundation-letter.md)
+* [活动日历](2022-0708/events.md)
 * [在 FreeBSD 上构建 Loom 框架](2022-0708/loom.md)
-* [教授本科生 Unix 课程](2022-0708/unix.md)
-* [FreeBSD 入门研讨会](2022-0708/bsd.md)
+* [教授本科生 Unix 课程](2022-0708/reuschling-teaching-unix.md)
+* [FreeBSD 入门研讨会](2022-0708/angel-workshop.md)
 * [实用 IPv6（第二部分）](2022-0708/ipv6.md)
 * [在 2022 年及以后推广 FreeBSD](2022-0708/2022.md)
 * [进行中的工作/征求反馈：Socket 缓冲区](2022-0708/socket.md)
 * [FreeBSD 开发者峰会报告](2022-0708/huiyi.md)
-* [支持 Electromagnetic Field 2022](2022-0708/ele.md)
-* [读者来信](2022-0708/we-get-letters.md)
+* [支持 Electromagnetic Field 2022](2022-0708/jones-trip-report.md)
+* [读者来信](2022-0708/letters.md)
 
 ## 2022-0506 灾难恢复
 
 * [基金会来信](2022-0506/letter-from-the-foundation.md)
 * [活动日历](2022-0506/events-calendar.md)
-* [使用 FreeBSD 构建高弹性的私有云](2022-0506/cloud.md)
+* [使用 FreeBSD 构建高弹性的私有云](2022-0506/bell-private-cloud.md)
 * [LLDB 14 —— FreeBSD 新调试器](2022-0506/lldb.md)
-* [实用 IPv6（第一部分）](2022-0506/ipv6.md)
-* [利用 **netdump(4)** 进行事后内核调试](2022-0506/netdump.md)
+* [实用 IPv6（第一部分）](2022-0506/hiroki-ipv6.md)
+* [利用 **netdump(4)** 进行事后内核调试](2022-0506/kernal-debugging.md)
 * [进行中的工作/征求反馈：FreeBSD 启动性能](2022-0506/freebsd.md)
-* [实用 Port：在 OpenZFS 上设置 NFSv4 文件服务器](2022-0506/port.md)
-* [读者来信](2022-0506/we-get-letters.md)
+* [实用 Port：在 OpenZFS 上设置 NFSv4 文件服务器](2022-0506/practicalports.md)
+* [读者来信](2022-0506/letters.md)
 
 ## 2022-0304 ARM64 是一级架构
 
 * [基金会来信](2022-0304/letter-from-the-foundation.md)
 * [活动日历](2022-0304/events-calendar.md)
 * [FreeBSD/ARM64 上的数据科学](2022-0304/datascience.md)
-* [Pinebook Pro 上的 FreeBSD](2022-0304/pinebook.md)
+* [Pinebook Pro 上的 FreeBSD](2022-0304/freebsd-on-the-pinebook-pro.md)
 * [嵌入式控制器的 ACPI 支持](2022-0304/acpi.md)
 * [进行中的工作/征求反馈：Lumina 桌面征集开发人员](2022-0304/mkjail.md)
-* [实用 Port：如何设置 Apple 时间机器](2022-0304/apple.md)
+* [实用 Port：如何设置 Apple 时间机器](2022-0304/practical-ports.md)
 * [读者来信](2022-0304/we-get-letters.md)
 
 ## 2022-0102 软件与系统管理
 
 * [基金会来信](2022-0102/letter-from-the-foundation.md)
 * [活动日历](2022-0102/events-calendar.md)
-* [为 FreeBSD Ports 做贡献](2022-0102/ports.md)
-* [使用 Git 贡献到 FreeBSD Ports](2022-0102/git.md)
-* [CBSD：第一部分——生产环境](2022-0102/cbsd.md)
+* [为 FreeBSD Ports 做贡献](2022-0102/contributing-to-the-freebsd-ports-collection.md)
+* [使用 Git 贡献到 FreeBSD Ports](2022-0102/mingrone-revised.md)
+* [CBSD：第一部分——生产环境](2022-0102/cbsd-part-1-production.md)
 * [将 OpenBSD 的 pf syncookie 代码移植到 FreeBSD 的 pf](2022-0102/pf.md)
 * [进行中的工作/征求反馈：mkjail](2022-0102/mkjail.md)
-* [书评：《编程智慧：编程鬼才的经验和思考》](2022-0102/book.md)
-* [会议报告：EuroBSDCon 2021 我的第一次 EuroBSDCon：一位新组织者的视角](2022-0102/huiyi.md)
+* [书评：《编程智慧：编程鬼才的经验和思考》](2022-0102/reuschling-practical-ports.md)
+* [会议报告：EuroBSDCon 2021 我的第一次 EuroBSDCon：一位新组织者的视角](2022-0102/conferencereports.md)
 * [读者来信](2022-0102/we-get-letters.md)
 
 ## 2021-1112 存储
@@ -326,40 +326,40 @@
 * [构建 FreeBSD 社区](2021-1112/shequ.md)
 * [与完美操作系统同行 27 年](2021-1112/27.md)
 * [进行中的工作/征求反馈：OccamBSD](2021-1112/bsd.md)
-* [通过 iSCSI 导入 ZFS ZIL——不要在工作中这样做——就像我做的那样](2021-1112/port.md)
+* [通过 iSCSI 导入 ZFS ZIL——不要在工作中这样做——就像我做的那样](2021-1112/importing-a-zfs-zil-via-iscsi.md)
 * [读者来信](2021-1112/we-get-letters.md)
 
 ## 2021-0910 FreeBSD 开发
 
 * [基金会来信](2021-0910/letter-from-the-foundation.md)
-* [活动日历](2021-0910/events-calendar.md)
+* [活动日历](2021-0910/septoct-events-calendar.md)
 * [FreeBSD 代码审查与 git-arc](2021-0910/git.md)
-* [如何为 FreeBSD 实现简单的 USB 驱动程序](2021-0910/usb.md)
+* [如何为 FreeBSD 实现简单的 USB 驱动程序](2021-0910/simple-usb-driver-for-freebsd.md)
 * [内核开发技巧](2021-0910/kernel.md)
-* [程序员编程杂谈](2021-0910/Programmers.md)
+* [程序员编程杂谈](2021-0910/programmers-programming-potpourri.md)
 * [读者来信](2021-0910/we-get-letters.md)
 
 ## 2021-0708 桌面/无线网
 
 * [基金会来信](2021-0708/letter-from-the-foundation.md)
 * [活动日历](2021-0708/events-calendar.md)
-* [通往 FreeBSD 桌面的直线路径](2021-0708/Desktop.md)
+* [通往 FreeBSD 桌面的直线路径](2021-0708/a-straight-path-to-the-freebsd-desktop.md)
 * [FreeBSD 13 中的人机接口设备 (HID) 支持](2021-0708/hid.md)
-* [Panfrost 驱动程序](2021-0708/Panfrost.md)
-* [用 Git 更新 FreeBSD](2021-0708/git.md)
+* [Panfrost 驱动程序](2021-0708/the-panfrost-driver.md)
+* [用 Git 更新 FreeBSD](2021-0708/updating-freebsd-from-git.md)
 * [FreeBSD 的新面孔](2021-0708/new.md)
-* [想给你的桌面加点佐料？](2021-0708/Desk.md)
+* [想给你的桌面加点佐料？](2021-0708/practical-ports.md)
 * [读者来信](2021-0708/we-get-letters.md)
 
 ## 2021-0506 安全
 
 * [基金会来信](2021-0506/letter-from-the-foundation.md)
 * [活动日历](2021-0506/events-calendar.md)
-* [七种提升新安装 FreeBSD 安全性的方法](2021-0506/Security.md)
+* [七种提升新安装 FreeBSD 安全性的方法](2021-0506/seven-ways-to-increase-security-in-a-new-freebsd-installation.md)
 * [copyinout 框架](2021-0506/the-copyinout-framework.md)
 * [使用 TLS 改善 NFS 安全性](2021-0506/using-tls-to-improve-nfs-security.md)
 * [Capsicum 案例研究：Got](2021-0506/capsicum-case-study-got.md)
-* [对 Jail 进行安全扫描](2021-0506/jail.md)
+* [对 Jail 进行安全扫描](2021-0506/security-scanning-a-jail.md)
 * [读者来信](2021-0506/we-get-letters.md)
 
 ## 2021-0304 FreeBSD 13.0
@@ -367,12 +367,12 @@
 * [基金会来信](2021-0304/letter-from-the-foundation.md)
 * [活动日历](2021-0304/events-calendar.md)
 * [展望未来](2021-0304/looking-to-the-future.md)
-* [FreeBSD 13.0 工具链](2021-0304/Toolchain.md)
+* [FreeBSD 13.0 工具链](2021-0304/freebsd-13-0-tool-chain.md)
 * [FreeBSD 13.0 中有新加载器吗？](2021-0304/is-there-a-new-loader-in-freebsd-13-0.md)
 * [TCP Cubic 准备起飞](2021-0304/tcp-cubic-is-ready-to-take-flight.md)
 * [OpenZFS 中的 Zstandard 压缩](2021-0304/zstandard-compression-in-openzfs.md)
 * [会议报告：FreeBSD 供应商峰会](2021-0304/freebsd-vendor-summit.md)
-* [Git 不够吗？](2021-0304/git.md)
+* [Git 不够吗？](2021-0304/practical-ports-cant-git-enough.md)
 * [读者来信](2021-0304/we-get-letters.md)
 
 ## 2021-0102 案例研究
@@ -384,18 +384,18 @@
 * [Netflix Open Connect](2021-0102/netflix-open.md)
 * [FreeBSD 的新面孔](2021-0102/new-faces.md)
 * [写作学者的 FreeBSD](2021-0102/freebsd-for-scholar.md)
-* [在世界之巅](2021-0102/Top.md)
+* [在世界之巅](2021-0102/practical-ports.md)
 * [读者来信](2021-0102/we-get-letters.md)
 
 ## 2020-1112 工作流/持续集成（CI）
 
 * [基金会来信](2020-1112/foundation-letter.md)
 * [活动日历](2020-1112/events-calendar.md)
-* [FreeBSD Git 快速入门](2020-1112/git.md)
+* [FreeBSD Git 快速入门](2020-1112/mini-git.md)
 * [使用 syzkaller 进行内核 Fuzzing](2020-1112/kernel-fuzzing.md)
 * [书评：《Mastering Vim Quickly》](2020-1112/book-review.md)
 * [线上会议实用技巧](2020-1112/online-conference.md)
-* [在控制台上进行网络监控](2020-1112/ports.md)
+* [在控制台上进行网络监控](2020-1112/practical-ports.md)
 * [读者来信](2020-1112/we-get-letters.md)
 
 ## 2020-0910 贡献与入门
@@ -432,7 +432,7 @@
 * [访谈：Michael W Lucas](2020-0506/an-interview-with-michael-w-lucas.md)
 * [FreeBSD 桌面发行版](2020-0506/freebsd-guides-freebsd-desktop-distrobutions.md)
 * [使用 Poudriere 进行 Ports 批量管理](2020-0506/freebsd-guides-bulk-ports-management-with-poudriere.md)
-* [FreeBSD 的新面孔](2020-0506/Faces.md)
+* [FreeBSD 的新面孔](2020-0506/new-faces-of-freebsd.md)
 * [读者来信](2020-0506/we-get-letters.md)
 
 ## 2020-0304 文件系统
@@ -714,7 +714,7 @@
 * [FreeBSD 新面孔](2016-0708/new-faces-of-freebsd.md)
 * [基金会致信](2016-0708/letter-from-the-foundation.md)
 * [与 FreeBSD 项目互动](2016-0708/foundation-spotlight.md)
-* [把活干完：init 系统辩论再起](2016-0708/getting-the-job-done-the-init-system-debate-relaunched.md)
+* [把活干完：init 系统辩论再起](2016-0708/getting-the-job-done.md)
 * [FreeBSD 与 RTEMS：实时操作系统中的 UNIX](2016-0708/freebsd-and-rtems-unix-in-a-real-time-operating-system.md)
 * [活动日历](2016-0708/events-calendar.md)
 * [会议报告](2016-0708/conference-report.md)

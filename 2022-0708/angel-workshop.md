@@ -9,7 +9,7 @@
 
 每次授课后，我都会对自己的 FreeBSD 配置方案有新的验证，同时也能得到学员们的反馈，持续改进研讨会内容。最近的一次授课是在 **SCaLE 19x**，前几年的研讨会则在 **SCaLE 17x 和 18x** 举行。
 
-![SCaLE 19x 研讨会现场](../png/2022-0708/bsd-01.png)
+![SCaLE 19x 研讨会现场](../png/2022-0708/angel-workshop-01.png)
 
 ## SCaLE 19x 研讨会回顾
 
@@ -34,7 +34,7 @@
 
 最近出现的一个问题是，新的 Apple 处理器上缺乏合适的 hypervisor，因为 VirtualBox 不支持这些处理器。我们还遇到了会场 WiFi 的一些小问题，涉及通过 DHCP 提供给虚拟机的 DNS 设置，最终修改了 **/etc/resolv.conf** 文件中的 `nameserver` 条目。
 
-![研讨会网络配置调试](../png/2022-0708/bsd-02.png)
+![研讨会网络配置调试](../png/2022-0708/angel-workshop-02.png)
 
 ## 服务器与桌面的界限
 
@@ -54,7 +54,7 @@
 
 ## FreeBSD Jail 与 iocage
 
-![FreeBSD Jail 与 iocage 示意图](../png/2022-0708/bsd-03.png)
+![FreeBSD Jail 与 iocage 示意图](../png/2022-0708/angel-workshop-03.png)
 
 我们还讨论了 **FreeBSD Jail**，让学员对它们有所体会，并看看使用 **iocage** 管理它们有多么容易。我们推荐 **MWL.io** 上的深入书籍，涉及 **FreeBSD Mastery** 系列，研讨会学员可以跟随 **Michael W Lucas** 深入探讨 FreeBSD Jail、Poudriere、安装 FreeBSD 等更多主题。
 

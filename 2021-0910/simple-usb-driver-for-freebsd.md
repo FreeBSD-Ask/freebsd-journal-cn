@@ -11,7 +11,7 @@
 
 **图 1. Razer Ornata V2**
 
-![Razer Ornata V2 键盘](../png/2021-0910/usb-01.png)
+![Razer Ornata V2 键盘](../png/2021-0910/simple-usb-driver-for-freebsd-01.png)
 
 ## 收集信息
 
@@ -83,19 +83,19 @@ Output file name (.pcap): t1.pcap
 
 **图 2. Razer Synapse 工具。该工具用于配置背光颜色。**
 
-![Razer Synapse 工具截图](../png/2021-0910/usb-02.png)
+![Razer Synapse 工具截图](../png/2021-0910/simple-usb-driver-for-freebsd-02.png)
 
 **表 1. 来自 USB 文档的设置数据格式，以及转储中的值**
 
-![USB 设置数据格式表](../png/2021-0910/usb-03.png)
+![USB 设置数据格式表](../png/2021-0910/simple-usb-driver-for-freebsd-03.png)
 
 在设置数据之后，我们有专门针对 Razer 驱动程序的数据。在图 4 中，我们将 pcap 数据与 openrazer 项目中的 razer_report 结构结合起来。接下来，我们可以轻松地看到一些关于参数的更多信息。首先，我们有 2 个字节设置为 0，我们可以假设它们是保留字段。接下来，我们有一个字节设置为 1。当我们查看 pcap 时，可以看到许多类似的数据包，在此位置，值的范围从 0 到 5。我们稍后可以验证这一点，但实际上，它似乎是键盘上的行号。然后，我们有一个值 0x15（21），它实际上是每行的键数。最后，有一个重复了 21 次的值 0xff0000，似乎指的是我们在 RGB 中设置的红色（R: 255, G: 0, B: 0）。
 
 **图 3. 使用 usbpcap 在 Wireshark 下生成的 pcap。设置数据包被高亮显示**
 
-![Wireshark 中的 pcap 数据包](../png/2021-0910/usb-04.png)
+![Wireshark 中的 pcap 数据包](../png/2021-0910/simple-usb-driver-for-freebsd-04.png)
 
-![openrazer 结构与设置数据结合](../png/2021-0910/usb-05.png)
+![openrazer 结构与设置数据结合](../png/2021-0910/simple-usb-driver-for-freebsd-05.png)
 
 **图 4. 使用 openrazer 获取的结构与设置数据结合**
 

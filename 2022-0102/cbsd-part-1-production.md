@@ -43,13 +43,13 @@ CBSD 不仅是面向最终用户的产品，也是参与构建复杂解决方案
 
 cbsd jconstruct
 
-![jconstruct 命令行对话格式截图](../png/2022-0102/cbsd-01.png)
+![jconstruct 命令行对话格式截图](../png/2022-0102/cbsd-part-1-production-01.png)
 
 **选项 2**：通过 TUI 的对话格式。这种方式也适合初学者，因为与第一种选项一样，不需要了解可能的参数和命令：
 
 cbsd jconstruct-tui
 
-![jconstruct-tui 对话格式截图](../png/2022-0102/cbsd-02.png)
+![jconstruct-tui 对话格式截图](../png/2022-0102/cbsd-part-1-production-02.png)
 
 这两种对话框的输出是生成文本配置文件，其中包含 jcreate 脚本的参数集合，你可以直接从 TUI 界面或命令行调用该脚本。
 
@@ -189,7 +189,7 @@ cbsd forms module=redis jname=jail1
 
 将出现熟悉的 TUI 界面，显示 Redis 模块的参数，你可以根据需要进行配置：
 
-![Redis 模块参数 TUI 界面](../png/2022-0102/cbsd-03.png)
+![Redis 模块参数 TUI 界面](../png/2022-0102/cbsd-part-1-production-03.png)
 
 保留默认参数，并通过 [COMMIT] 操作选择它们。脚本运行完成可能需要一段时间（取决于互联网连接速度，因为模块从官方仓库 pkg.FreeBSD.org 安装 Redis 服务器），因此你需要再次确认容器中的服务已安装并正在运行：
 
@@ -239,7 +239,7 @@ env H_PORT=9999 cbsd forms module=redis jname=jail1 inter=0
 
 请注意应用模板时输出的值：
 
-![CBSD 变量输出信息](../png/2022-0102/cbsd-04.png)
+![CBSD 变量输出信息](../png/2022-0102/cbsd-part-1-production-04.png)
 
 这是模板工作结果导出的 CBSD 变量的输出信息。参数化格式可以通过掩码设置，掩码由配置文件 `forms_export_vars.conf` 在目录 `~cbsd/etc` 中定义。
 
@@ -311,7 +311,7 @@ COMMIT;
 EOF
 ```
 
-![SQLite3 数据库表单截图](../png/2022-0102/cbsd-05.png)
+![SQLite3 数据库表单截图](../png/2022-0102/cbsd-part-1-production-05.png)
 
 下面详细说明这些行中的一些内容。其中最重要的表格列是：
 
@@ -331,27 +331,27 @@ cbsd forms formfile=/tmp/myforms.sqlite
 
 输出将是一个动态构建的表单，用于处理参数：
 
-![动态构建的参数表单](../png/2022-0102/cbsd-06.png)
+![动态构建的参数表单](../png/2022-0102/cbsd-part-1-production-06.png)
 
 Redis 服务的表单结构更为复杂，因为它包含布尔类型和下拉菜单类型的字段元素。下面看一下表格：
 
-![Redis 服务表单结构](../png/2022-0102/cbsd-07.png)
+![Redis 服务表单结构](../png/2022-0102/cbsd-part-1-production-07.png)
 
 以表格 [memory_policy_select](http://clonos.bsdstore.ru:81/phpliteadmin.php?database=%2Fusr%2Fjails%2Fvar%2Fdb%2Fredis.sqlite&table=memory_policy_select&fulltexts=0&numRows=30&action=row_view) 为例，这是 memory_policy 参数的选择类型变体表：
 
-![memory_policy 选择类型变体表](../png/2022-0102/cbsd-08.png)
+![memory_policy 选择类型变体表](../png/2022-0102/cbsd-part-1-production-08.png)
 
 在 WEB 界面中，自动生成的表单（截图来自 ClonOS）如下所示：
 
-![ClonOS WEB 界面表单截图](../png/2022-0102/cbsd-09.png)
+![ClonOS WEB 界面表单截图](../png/2022-0102/cbsd-part-1-production-09.png)
 
 其中，maxmemory 策略参数位于特定的下拉菜单元素中。
 
-![maxmemory 策略下拉菜单](../png/2022-0102/cbsd-10.png)
+![maxmemory 策略下拉菜单](../png/2022-0102/cbsd-part-1-production-10.png)
 
 TUI 界面提供了类似的选择：
 
-![TUI 界面选择截图](../png/2022-0102/cbsd-11.png)
+![TUI 界面选择截图](../png/2022-0102/cbsd-part-1-production-11.png)
 
 > **注意**
 >
@@ -365,7 +365,7 @@ TUI 界面提供了类似的选择：
 
 例如，以下是应用参数时 nullfs 挂载点的样子：
 
-![nullfs 挂载点截图](../png/2022-0102/cbsd-12.png)
+![nullfs 挂载点截图](../png/2022-0102/cbsd-part-1-production-12.png)
 
 服务配置完成后，临时 nullfs 文件系统会卸载，因为它们已经不再需要。因此，查看上述示例中 jail1 容器内已安装的软件，将不会看到 puppet7 包或它依赖的文件。
 
