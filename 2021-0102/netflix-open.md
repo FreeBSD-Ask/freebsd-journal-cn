@@ -31,7 +31,7 @@ Netflix 于 2011 年启动 Open Connect 项目，以应对 Netflix 流媒体规�
 
 **Netflix 播放过程**
 
-![Netflix 播放过程示意图](../png/2021-0102/Netflix-01.png)
+![Netflix 播放过程示意图](../png/2021-0102/netflix-open-01.png)
 
 ### 网络
 
@@ -56,7 +56,7 @@ Open Connect CDN 的主力是 Open Connect Appliances，简称 OCA。这些设�
 
 跟踪 head 分支帮助 Netflix 更快地添加功能。他们还发现，跟踪 head 分支让与开发社区中的其他人合作更加容易。
 
-![Open Connect Appliance 设备图](../png/2021-0102/Netflix-02.png)
+![Open Connect Appliance 设备图](../png/2021-0102/netflix-open-02.png)
 
 - 40Gb/s OCA 存储设备，具有 248TB 存储（2RU 机架形式）  
   - FreeBSD  
@@ -78,7 +78,7 @@ Open Connect CDN 的主力是 Open Connect Appliances，简称 OCA。这些设�
 
 新版 sendfile 是 NGINX 与 Netflix 开发合作的成果，在 2016 年 Netflix 服务扩展到近 200 个国家时同期发布。
 
-![Async 服务器架构图](../png/2021-0102/Netflix-03.png)
+![Async 服务器架构图](../png/2021-0102/netflix-open-03.png)
 
 **Async 服务器**
 
@@ -92,17 +92,17 @@ Open Connect CDN 的主力是 Open Connect Appliances，简称 OCA。这些设�
 
 答案是内核端 TLS，简称 kTLS，将 TLS 与新的 sendfile 模型结合。这种混合 TLS 方案（由 John Baldwin 在 vBSDCon 2019 大会上描述）将会话管理保留在应用程序空间，并将批量加密插入到内核中的 sendfile 数据管道。TLS 会话协商和密钥交换消息从 Nginx 传递到 TLS 库，会话状态存储在该库的应用程序空间。一旦 TLS 会话建立，生成适当的密钥并与客户端交换，这些密钥就与客户端的通信套接字关联，并共享到内核。
 
-![传统 TLS Web 服务架构图](../png/2021-0102/Netflix-04.png)
+![传统 TLS Web 服务架构图](../png/2021-0102/netflix-open-04.png)
 
 **传统 TLS Web 服务**
 
-![内核内 TLS Web 服务架构图](../png/2021-0102/Netflix-05.png)
+![内核内 TLS Web 服务架构图](../png/2021-0102/netflix-open-05.png)
 
 **内核内 TLS Web 服务**
 
 在 2019 年 EuroBSD 演讲中，Drew Gallatin 和 Slava Shwartsman 展示了 kTLS 如何将带宽性能提升 50 Gb/s，同时降低 CPU 占用率。TLS 性能提升的下一个前沿是所谓的 NIC TLS，加密操作由硬件完成。如下图所示，这有望显著降低 CPU 利用率。
 
-![内核 TLS 性能对比图](../png/2021-0102/Netflix-06.png)
+![内核 TLS 性能对比图](../png/2021-0102/netflix-open-06.png)
 
 内核 TLS 性能 90Gb/s，68% CPU（软件），35% CPU（T6 NIC kTLS）  
 
@@ -123,7 +123,7 @@ NUMA 使 CPU 访问本地资源（例如内存）成本更低，访问连接到�
 
 在测试中，这些增强将 Xeon 性能从 105Gb/s 提高到 191Gb/s，同时将 NUMA 互联利用率从 40% 降到 13%。对于 AMD EPYC，性能从 68Gb/s 提升到 194Gb/s。
 
-![四节点 AMD EPYC 配置图](../png/2021-0102/Netflix-07.png)
+![四节点 AMD EPYC 配置图](../png/2021-0102/netflix-open-07.png)
 
 **四节点配置在 AMD EPYC 上很常见**
 
