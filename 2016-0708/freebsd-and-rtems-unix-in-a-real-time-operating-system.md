@@ -221,20 +221,20 @@ FreeBSD 代码库很重要，有许多用户以原作者从未想到的方式复
 
 **Chris Johns**
 
-Chris Johns 是 RTEMS 开发者和实时软件工程师，对底层工具和调试器感兴趣。他与家人和两只狗居住在澳大利亚悉尼。chrisj@rtems.org
+Chris Johns 是 RTEMS 开发者和实时软件工程师，对底层工具和调试器感兴趣。他与家人和两只狗居住在澳大利亚悉尼。<chrisj@rtems.org>
 
 **Joel Sherrill**
 
-Joel Sherrill 是阿拉巴马州亨茨维尔 OAR 公司的研发总监，也是 RTEMS 最初的团队成员之一。joel@rtems.org
+Joel Sherrill 是阿拉巴马州亨茨维尔 OAR 公司的研发总监，也是 RTEMS 最初的团队成员之一。<joel@rtems.org>
 
 **Sebastian Huber**
 
-Sebastian Huber 是 RTEMS 开发者，目前专注于 SMP 支持。他居住在德国慕尼黑。sebh@rtems.org
+Sebastian Huber 是 RTEMS 开发者，目前专注于 SMP 支持。他居住在德国慕尼黑。<sebh@rtems.org>
 
 **Ben Gras**
 
-Ben Gras 是荷兰阿姆斯特丹 VU 大学的系统安全研究员，也是 RTEMS 贡献者。他居住在阿姆斯特丹。beng@rtems.org
+Ben Gras 是荷兰阿姆斯特丹 VU 大学的系统安全研究员，也是 RTEMS 贡献者。他居住在阿姆斯特丹。<beng@rtems.org>
 
 **Gedare Bloom**
 
-Gedare Bloom 是华盛顿特区霍华德大学计算机科学助理教授，也是 RTEMS 的维护者。gedare@rtems.org
+Gedare Bloom 是华盛顿特区霍华德大学计算机科学助理教授，也是 RTEMS 的维护者。<gedare@rtems.org>
