@@ -169,6 +169,8 @@
 * [BATMAN：更优的移动 Ad-hoc 网络方案](2024-0102/batman-the-better-approach-to-mobile-ad-hoc-networks.md)
 * [配置自己的 VPN——基于 FreeBSD、Wireguard、IPv6 和广告拦截](2024-0102/make-your-own-vpn-freebsd-wireguard-ipv6-and-ad-blocking-included.md)
 * [实用 Port：使用 Zabbix 监控主机](2024-0102/practical-ports-monitor-your-hosts-with-zabbix.md)
+* [期刊十年](2024-0102/10-years-of-the-freebsd-journal.md)
+* [FreeBSD 基金会 2023 年回顾](2024-0102/freebsd-foundation-2023-recap.md)
 
 ## 2023-1112 FreeBSD 14.0
 
@@ -176,6 +178,7 @@
 * [活动日历](2023-1112/events-calendar.md)
 * [LinuxBoot：从 Linux 启动 FreeBSD](2023-1112/linuxboot-booting-freebsd-from-linux.md)
 * [FreeBSD 容器镜像](2023-1112/freebsd-container-images.md)
+* [黑客松：十月的奥斯陆](2023-1112/hackathon-oslo-in-october.md)
 * [现在用 Webhook 触发我](2023-1112/kick-me-now-with-webhooks.md)
 * [新的 Ports 提交者：Joel Bodenmann (<jbo@freebsd.org>)](2023-1112/new-ports-committer-joel-bodenmann.md)
 * [读者来信](2023-1112/we-get-letters.md)
