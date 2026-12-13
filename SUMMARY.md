@@ -389,12 +389,12 @@
 
 ## 2020-1112 工作流/持续集成（CI）
 
-* [基金会来信](2020-1112/letter-from-the-foundation.md)
+* [基金会来信](2020-1112/foundation-letter.md)
 * [活动日历](2020-1112/events-calendar.md)
 * [FreeBSD Git 快速入门](2020-1112/git.md)
-* [使用 syzkaller 进行内核 Fuzzing](2020-1112/syzkaller.md)
-* [书评：《Mastering Vim Quickly》](2020-1112/book.md)
-* [线上会议实用技巧](2020-1112/Online.md)
+* [使用 syzkaller 进行内核 Fuzzing](2020-1112/kernel-fuzzing.md)
+* [书评：《Mastering Vim Quickly》](2020-1112/book-review.md)
+* [线上会议实用技巧](2020-1112/online-conference.md)
 * [在控制台上进行网络监控](2020-1112/ports.md)
 * [读者来信](2020-1112/we-get-letters.md)
 
@@ -428,10 +428,10 @@
 
 * [基金会来信](2020-0506/letter-from-the-foundation.md)
 * [活动日历](2020-0506/events-calendar.md)
-* [内核中的 TLS 卸载](2020-0506/TLS.md)
-* [访谈：Michael W Lucas](2020-0506/Lucas.md)
-* [FreeBSD 桌面发行版](2020-0506/Desktop.md)
-* [使用 Poudriere 进行 Ports 批量管理](2020-0506/Port.md)
+* [内核中的 TLS 卸载](2020-0506/tls-offload-in-the-kernel.md)
+* [访谈：Michael W Lucas](2020-0506/an-interview-with-michael-w-lucas.md)
+* [FreeBSD 桌面发行版](2020-0506/freebsd-guides-freebsd-desktop-distrobutions.md)
+* [使用 Poudriere 进行 Ports 批量管理](2020-0506/freebsd-guides-bulk-ports-management-with-poudriere.md)
 * [FreeBSD 的新面孔](2020-0506/Faces.md)
 * [读者来信](2020-0506/we-get-letters.md)
 
