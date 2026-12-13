@@ -1,4 +1,4 @@
-# 叠瓦式磁记录（SMR）
+# 叠瓦式磁记录（SMR）：这不是你父辈的硬盘
 
 - 原文：[Shingled Magnetic Recording](https://freebsdfoundation.org/wp-content/uploads/2024/10/Sgingles-Magnetic-Recording.pdf)
 - 作者：**Justin Gibbs**
