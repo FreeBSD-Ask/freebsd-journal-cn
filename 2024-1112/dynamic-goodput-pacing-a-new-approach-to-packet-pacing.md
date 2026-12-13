@@ -3,7 +3,7 @@
 - 原文链接：[Dynamic Goodput Pacing: A New Approach to Packet Pacing](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/dynamic-goodput-pacing-a-new-approach-to-packet-pacing/)
 - 作者：**Randall Stewart**
 
-![TCP/IP 历险记](../png/2024-1112/dgp-1.png)
+![TCP/IP 历险记](../png/2024-1112/dynamic-goodput-pacing-a-new-approach-to-packet-pacing-1.png)
 
 本系列的上一篇文章集中讨论了支持 TCP 堆栈的 FreeBSD 基础设施中的 pacing。本篇文章继续探讨 FreeBSD 中的 pacing，重点介绍目前在 FreeBSD 开发版本中的 RACK 堆栈中可用的 pacing 方法。这种 pacing 方法被称为动态有效吞吐量 pacing（Dynamic Goodput Pacing，DGP），它代表了一种新的 pacing 形式，可以提供良好的性能，同时仍然保证网络的公平性。为了理解 DGP，我们首先需要讨论拥塞控制，因为 DGP 是通过结合两种传统上没有一起使用的拥塞控制形式来工作的。因此，本篇文章将首先讨论拥塞控制是什么，以及 DGP 结合的两种拥塞控制方式，这两种方式共同构成一个无缝的 pacing 机制。
 
@@ -34,7 +34,7 @@ TCP 会首先设置一些基本变量，默认值如下：
 
 路由器通常与它们的链路关联有缓冲区。这样，如果一阵数据包到达（这种情况很常见），它们就不需要丢弃任何数据包，而是可以将数据包通过连接到下一个跳点的链路转发出去，尤其是当入站和出站链路速度不匹配时。看一下下面的图 1。
 
-![具有缓冲区的瓶颈路由器示意图](../png/2024-1112/dgp-2.png)
+![具有缓冲区的瓶颈路由器示意图](../png/2024-1112/dynamic-goodput-pacing-a-new-approach-to-packet-pacing-2.png)
 
 **图 1：一个具有缓冲区的瓶颈路由器**
 
@@ -94,7 +94,7 @@ DGP 还跟踪另一个带宽测量，称为 LTbw。LTbw 是所有被累计确认
 
 Timely 提供了一个乘数，一般在估算带宽的 50% 到 130% 之间。Timely 使用以下公式（来自论文）：
 
-![Timely 算法公式](../png/2024-1112/dgp-3.png)
+![Timely 算法公式](../png/2024-1112/dynamic-goodput-pacing-a-new-approach-to-packet-pacing-3.png)
 
 Timely 是为数据中心环境设计的，其中不同点的 RTT 和带宽是已知的。在 DGP 中使用时，情况并非如此，因此我们将上面公式中的 `new_rtt` 和 `prev_rtt` 分别替换为 `curGpRTT` 和 `prevGpRTT`。我们只在完成良好吞吐量估算后进行 Timely 计算。计算出的乘数将保持连接不变，直到下一个良好吞吐量估算完成，并且乘数会在良好吞吐量更新时再次更新。请注意，Timely 使用了一个 `minRTT`，即最小预期 RTT。与数据中心中的已知 RTT 不同，互联网上的 RTT 不是已知的，因此它是通过在过去 10 秒内观察到的最低 RTT 推导出来的，类似于 BBR。此外，就像 BBR 一样，为了定期重新建立最小 RTT，DGP 会进入“probeRTT”模式，将 cwnd 降至 4 个分段，以便找到一个“新的”低 RTT。请注意，添加类似 BBR 的 probe-RTT 阶段也有助于 DGP 更好地与它所竞争的 BBR 流兼容。
 

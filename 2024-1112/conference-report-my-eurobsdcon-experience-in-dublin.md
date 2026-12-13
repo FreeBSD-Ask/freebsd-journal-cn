@@ -3,9 +3,9 @@
 - 原文链接：[Conference Report: My EuroBSDCon Experience in Dublin](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/conference-report-my-eurobsdcon-experience-in-dublin/)
 - 作者：Stefano Marinelli
 
-![Conference Report](../png/2024-1112/conference-report-eurobsdcon-1.png)
+![Conference Report](../png/2024-1112/conference-report-my-eurobsdcon-experience-in-dublin-1.png)
 
-![都柏林插画](../png/2024-1112/conference-report-eurobsdcon-2.png)
+![都柏林插画](../png/2024-1112/conference-report-my-eurobsdcon-experience-in-dublin-2.png)
 
 ## 在会议前
 
@@ -15,7 +15,7 @@
 
 我还记得在去办公室的路上，我瞥了一眼智能手表上的通知：我的演讲被接受了。刹那间，我感到两种截然不同的强烈情绪：兴奋与恐惧。我不怕公开演讲，但在这样一个场合用英语演讲……事实上，这份恐惧是多余的，直到两个月后我才发现这一点。
 
-![都柏林酒店爱尔兰海景](../png/2024-1112/conference-report-eurobsdcon-3.jpg)
+![都柏林酒店爱尔兰海景](../png/2024-1112/conference-report-my-eurobsdcon-experience-in-dublin-3.jpg)
 
 随着活动临近，组织者提供了所有必要的信息。他们非常耐心，即使我问了一些看似琐碎的问题。这是我第一次参加 EuroBSDCon，而 “BSD” 作为名字的核心，本该让我意识到每个 BSD 用户都知道的事情：一切都被详尽地记录在案。FAQ 经常更新。这是一个公认的 **特性**：与 BSD 相关的文档总是无可挑剔的。
 
@@ -31,7 +31,7 @@
 
 ## 会场和初步印象
 
-![EuroBSDCon 讲者胸卡](../png/2024-1112/conference-report-eurobsdcon-4.jpg)
+![EuroBSDCon 讲者胸卡](../png/2024-1112/conference-report-my-eurobsdcon-experience-in-dublin-4.jpg)
 
 EuroBSDCon 在 [都柏林大学学院（UCD）的 O’Reilly Hall](https://www.ucd.ie/universityclub/conferenceandbanqueting/theoreillyhall/) 举办——我觉得这个场地非常合适、舒适。入口处有两个区域：右边是签到和注册（胸卡分三种颜色：橙色给组织者和工作人员，白色给参与者，绿色给讲者）；左边是 T 恤区，也有几位工作人员和朋友。抵达后，我一自我介绍，就得到了温暖友好的欢迎。Henning Brauer 把胸卡递给我们——看到那枚绿色胸卡，我满心自豪。和他在一起的还有 Katie McMillan，我之前从未与她有过互动，连网上也没有，但我看过她在 BSDCan 的演讲视频，所以见到她本人真是荣幸。另一张桌子旁有几位朋友，包括 Mischa Peters（他送我一件 [OpenBSD.Amsterdam](https://openbsd.amsterdam/) T 恤）、我的 “同事” Jeroen Janssen（网名 h3artbl33d，Mastodon 实例 [exquisite.social](https://exquisite.social) 的管理员之一）、Peter Hansteen、Paul de Weerd、René Ladan、Janne Johansson、Guido Van Rooij、Michael Reim、Benny Siegert 等人。都是我敬重多年的人，全都聚集在那里。我们聊了一个多小时，期间有人加入有人离开。我早就知道 BSD 社区氛围积极，但各小组之间如此融洽还是让我吃惊。我立即感到自在，那种身处熟悉之地、被挚友环绕的感觉。
 
@@ -43,7 +43,7 @@ EuroBSDCon 在 [都柏林大学学院（UCD）的 O’Reilly Hall](https://www.u
 
 周六早上 9:30：注册和参与者陆续到达。我有些紧张地积极打量着每个人的胸卡，读名字、辨认、记下！就在入口大厅，我开始认识人：Vanja、Toni 和 Natalino 走过来，我们自我介绍，聊了聊各自的角色。在嘈杂中我很高兴能讲几句意大利语。Alfonso Siciliano 也到了，我们聊了不少。Alfonso 为人亲切友好，又极具能力和认真——我在 Leonardo Taccari（NetBSD 团队）身上也看到同样的品质。
 
-![EuroBSDCon 2024 开幕式](../png/2024-1112/conference-report-eurobsdcon-5.jpg)
+![EuroBSDCon 2024 开幕式](../png/2024-1112/conference-report-my-eurobsdcon-experience-in-dublin-5.jpg)
 
 我四处走了走，看看一切怎么布置的。[共有三个会议室](https://2024.eurobsdcon.org/venue.html)（Foyer A、Foyer B 和 Stage End），还有一个俯瞰 UCD 湖的明亮宽敞的大厅。大厅供应茶、咖啡和水。有一张桌子，大家把贴纸和其他伴手礼留在那里——我带了很多 BSD Cafe 贴纸和杯垫，亲自分发了一些，也留在那张桌上，似乎颇受欢迎。还有赞助商展位，中央则是 [FreeBSD 基金会](https://freebsdfoundation.org/) 的专属展位。很高兴能当面见到 Deb Goodkin 和 Kim McMahon——和她们交谈真是乐事。从她们口中直接听到基金会的想法和项目，太棒了。
 
@@ -65,7 +65,7 @@ Tom 演讲时情绪饱满，满怀激情、能力与自豪。他的信息和内�
 
 午餐后，我选择听 Nicola Mingotti 的演讲：《An introduction to GPIO in RPi3B+ and NetBSD, building a wind-speed logger as an application》。会前我已经和 Nicola 聊过，而 NetBSD + 树莓派的组合也是我常用的。Nicola 展示了他的一个搭建、遇到的问题，以及这个方案如何有效地解决他的需求。
 
-![UCD 建筑内休息区沙发](../png/2024-1112/conference-report-eurobsdcon-6.jpg)
+![UCD 建筑内休息区沙发](../png/2024-1112/conference-report-my-eurobsdcon-experience-in-dublin-6.jpg)
 
 接下来的三场演讲都涵盖我极感兴趣的话题。无法抉择之下，我利用这个时段复习自己的演讲，钻进 UCD 楼里一片很舒适的休息区。柔软的沙发让我能专注。我最怕的是漏掉某个环节或忘了重要内容。在那里我遇见了 Dave Cottlehuber，我们聊了聊各种话题，包括邮件系统管理。见到 Dave 印证了我网上对他的印象：亲切友好，又极具学识。
 
@@ -87,7 +87,7 @@ Patrick McEvoy 一如既往地高效专业，帮我戴上麦克风，回到自�
 
 讲到那篇关于 [一台 NetBSD 服务器无人值守运行超过 10 年](https://it-notes.dragas.net/2023/08/27/that-old-netbsd-server-running-since-2010/) 的博客时，我看到前排一个小伙子睁大了眼睛：“真不敢相信！你就是那个人！” 绝妙时刻：他关注我的博客很久了，来听演讲时却没意识到我就是作者。演讲后我们聊了好一阵，他说了些非常善意的话。我深为感激。谢谢你，Raymundo Soto！
 
-![演讲结束后的致谢场景](../png/2024-1112/conference-report-eurobsdcon-7.jpg)
+![演讲结束后的致谢场景](../png/2024-1112/conference-report-my-eurobsdcon-experience-in-dublin-7.jpg)
 
 演讲结束时（我略微超时），Henning 把讲者围巾送给我，建议把问题留到社交活动上。不过仍有几位听众立刻走过来，我很乐意和他们聊天、回答问题。如果这些人愿意花一个小时听我讲，那我能做的至少是听听他们的想法、经历和意见。
 

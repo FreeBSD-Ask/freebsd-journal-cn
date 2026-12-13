@@ -95,15 +95,15 @@
   
 ## 2024-1112 虚拟化
 
-* [活动日历](2024-1112/events-calendar.md)
-* [字符设备驱动程序教程（第二部分）](2024-1112/zifu.md)
-* [面向 Linux 和 Windows 用户的 bhyve](2024-1112/bhyce.md)
-* [Xen 与 FreeBSD](2024-1112/xen.md)
-* [Wifibox：一种嵌入式虚拟化无线路由器](2024-1112/wifibox.md)
-* [嵌入式 FreeBSD：Fabric——起步阶段](2024-1112/qianrushi.md)
-* [DGP：一种新的数据包控制方法](2024-1112/dgp.md)
-* [会议报告：我在都柏林的 EuroBSDCon 体验](2024-1112/hui.md)
-* [读者来信](2024-1112/we-get-letters.md)
+* [活动日历](2024-1112/2025-events-calendar.md)
+* [字符设备驱动程序教程（第二部分）](2024-1112/character-device-driver-tutorial-part-2.md)
+* [面向 Linux 和 Windows 用户的 bhyve](2024-1112/bhyve-for-the-linux-and-windows-users.md)
+* [Xen 与 FreeBSD](2024-1112/xen-and-freebsd.md)
+* [Wifibox：一种嵌入式虚拟化无线路由器](2024-1112/wifibox-an-embedded-virtualized-wireless-router.md)
+* [嵌入式 FreeBSD：Fabric——起步阶段](2024-1112/embedded-freebsd-fabric-baby-steps.md)
+* [DGP：一种新的数据包控制方法](2024-1112/dynamic-goodput-pacing-a-new-approach-to-packet-pacing.md)
+* [会议报告：我在都柏林的 EuroBSDCon 体验](2024-1112/conference-report-my-eurobsdcon-experience-in-dublin.md)
+* [读者来信](2024-1112/we-get-letters-nov-dec-2024.md)
 
 ## 2024-0910 内核开发
 

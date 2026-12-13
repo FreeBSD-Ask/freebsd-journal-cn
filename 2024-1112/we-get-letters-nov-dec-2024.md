@@ -3,7 +3,7 @@
 - 原文链接：[We Get Letters](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/we-get-letters/)
 - 作者：Michael W Lucas
 
-![mailbox graphic](../png/2024-1112/we-get-letters-1.png)
+![mailbox graphic](../png/2024-1112/we-get-letters-nov-dec-2024-1.png)
 
 亲爱的 Letters 专栏主：
 
