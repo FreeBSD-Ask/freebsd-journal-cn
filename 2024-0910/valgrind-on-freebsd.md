@@ -11,7 +11,7 @@
 
 我一直对质量抱有信念。在大学时，我上过一门关于产品质量的短期课程，这让我坚定了这一信念。后来，我读了一些 [W. Edwards Deming](https://en.wikipedia.org/wiki/W._Edwards_Deming) 的著作。虽然他的文字有些粗糙，但他的思想非常明确有力。我学的是电子学，日本公司在 20 世纪后半期通过质量流程获得的好处是显而易见的。我最终在电子仿真领域作为软件开发人员工作。不出所料，我继续使用像 Valgrind 这样的工具。
 
-大约五年前，我决定是时候开始为开源社区做出一些贡献了。既然我已经是 Valgrind 的专家，并且已经稍微接触过它的源代码，这对我来说是合乎逻辑的项目。我犹豫了一下，是在 macOS 和 FreeBSD 的 Valgrind 移植之间做选择。两件事让我对 macOS 产生了抵触——频繁的操作系统和用户空间的重大更新，导致一切都无法工作，以及从 Apple 内部获得帮助的难度。虽然有 XNU 源代码和一些书籍，但除此之外，你就只能独自摸索了。最后，我选择了 FreeBSD。这也很适合我，因为我正在考虑摆脱 Solaris 的使用。Illumos 和 FreeBSD 之间有很多交叉合作，我认为这会让我更容易过渡。与此同时，macOS 仍然存在于 Valgrind 的官方代码库中，但自 2016 年 10.12 版本以来，它基本上无法使用了。
+大约五年前，我决定是时候为开源社区做点贡献了。既然我已经是 Valgrind 的专家，并且已经稍微接触过它的源代码，这对我来说是合乎逻辑的项目。我在 macOS 和 FreeBSD 的 Valgrind 移植之间犹豫了一下。两件事让我对 macOS 产生了抵触——频繁的操作系统和用户空间的重大更新，导致一切都无法工作，以及从 Apple 内部获得帮助的难度。虽然有 XNU 源代码和一些书籍，但除此之外，你就只能独自摸索了。最后，我选择了 FreeBSD。这也很适合我，因为我正在考虑摆脱 Solaris 的使用。Illumos 和 FreeBSD 之间有很多交叉合作，我认为这会让我更容易过渡。与此同时，macOS 仍然存在于 Valgrind 的官方代码库中，但自 2016 年 10.12 版本以来，它基本上无法使用了。
 
 ## Valgrind 的历史
 
@@ -34,7 +34,7 @@ Valgrind 的开发由少数几个人完成，大约有二十位做出了重要�
 
 ## Valgrind 在 FreeBSD 上的历史
 
-Valgrind 在 FreeBSD 上的历史相当长且充满波折。我不会提及每一个做出贡献的人（而且我甚至不确定是否有完整的名单，因为一些源代码仓库已经无法访问）。Doug Robson 在 2004 年做了大量的初期工作。接下来的接力者是 Stan Sedov，他在 2009 到 2011 年期间维护了这个 Port。在那时，曾有一段时间推动将 FreeBSD 的源代码提交到上游，但最终未能成功。上游的维护者对质量标准要求非常严格，FreeBSD 的 Port 虽然接近合格，但始终未能达到要求。其次，需要有人维护 Port，最好是 Valgrind 团队的成员。我不知道为什么一直没有。从 2021 年 4 月开始，我开始维护 [FreeBSD Port](https://github.com/paulfloyd/freebsd_valgrind)，并且已经有 4 年多时间拥有 Valgrind 的提交权限。现在，我是 Valgrind 的主要贡献者。
+Valgrind 在 FreeBSD 上的历史相当长且充满波折。我不会提及每一个做出贡献的人（而且我甚至不确定是否有完整的名单，因为一些源代码仓库已经无法访问）。Doug Robson 在 2004 年做了大量的初期工作。接下来的接力者是 Stan Sedov，他在 2009 到 2011 年期间维护了这个 Port。在那时，曾有一段时间推动将 FreeBSD 的源代码提交到上游，但最终未能成功。上游的维护者对质量标准要求非常严格，FreeBSD 的 Port 虽然接近合格，但始终未能达到要求。其次，需要有人维护 Port，最好是 Valgrind 团队的成员。我不知道为什么一直没人维护。从 2021 年 4 月开始，我开始维护 [FreeBSD Port](https://github.com/paulfloyd/freebsd_valgrind)，并且拥有 Valgrind 提交权限已有四年多。现在，我是 Valgrind 的主要贡献者。
 
 最近的一次重大变更是添加了对 aarch64 的支持。我在 2024 年 4 月为此 CPU 添加了 Port，及时赶上了 Valgrind 3.23 版本的发布。
 
@@ -52,7 +52,7 @@ Valgrind 在 FreeBSD 上的历史相当长且充满波折。我不会提及每�
 
 ### Callgrind 和 Cachegrind
 
-这两个工具用于 CPU 性能分析。Callgrind 用于分析函数调用。Cachegrind 历史上用于使用基本缓存和分支预测模型分析 CPU 指令。这些模型从来都不是很准确，现在甚至显得非常不现实。此外，Valgrind 并不执行任何预测执行。基于这些原因，当前版本的 Valgrind 默认不再使用 Cachegrind 进行缓存仿真。一些人喜欢指令计数的精确性，但就我个人而言，我通常更喜欢像谷歌的 [perftools](https://github.com/gperftools/gperftools)（[port devel/google-perftools](https://www.freshports.org/devel/google-perftools/)）、Linux 的 perf 和 [gprofng](https://www.sourceware.org/binutils/docs/gprofng.html) 这样的采样分析工具，尤其是在处理大型问题时（运行时间长达数小时甚至数天，内存使用量达到数百 GB）。
+这两个工具用于 CPU 性能分析。Callgrind 用于分析函数调用。Cachegrind 历史上用于使用基本缓存和分支预测模型分析 CPU 指令。这些模型从来都不是很准确，现在甚至显得非常不现实。此外，Valgrind 并不执行任何预测执行。基于这些原因，当前版本的 Valgrind 默认不再用 Cachegrind 仿真缓存。一些人喜欢指令计数的精确性，但就我个人而言，我通常更喜欢像谷歌的 [perftools](https://github.com/gperftools/gperftools)（[port devel/google-perftools](https://www.freshports.org/devel/google-perftools/)）、Linux 的 perf 和 [gprofng](https://www.sourceware.org/binutils/docs/gprofng.html) 这样的采样分析工具，尤其是在处理大型问题时（运行时间长达数小时甚至数天，内存使用量达到数百 GB）。
 
 ### Massif 和 DHAT
 
@@ -140,7 +140,7 @@ Valgrind 不能让客户代码执行。所以，它处理所有可能的信号�
 
 ### FreeBSD 问题
 
-我在 Valgrind 上做的工作还揭示了 FreeBSD 中的一些 bug。我在处理 i386 二进制文件在 amd64 上运行时，早期就调试过其中一个问题。我在 i386 与 i386、amd64 与 amd64 上没有问题，但 i386 在 amd64 上运行时，在客户启动的早期就崩溃了，发生在链接加载器（lib rtld）阶段。最终，我发现这是与页面大小检测有关的问题。正常的独立应用程序将这些信息存储在它们的辅助向量（auxv）中，包含 `AT_PAGESZ`（实际页面大小）和 `AT_PAGESIZES`（指向可能页面大小表的指针）。Valgrind 为客户合成了 auxv，但当时它忽略了 `AT_PAGESIZES`。没有问题，rtld 有回退机制，会使用 `HW_PAGESIZE` 的 `sysctl`。i386 有两种可能的页面大小，而 amd64 有三种可能的页面大小。不幸的是，发生的情况是，运行在 amd64 上的 rtld 期望 `PAGESIZES` 表有三项，但 i386 内核组件只提供了两项。结果，`sysctl` 返回了 [ENOMEM](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=246215)。
+我在 Valgrind 上做的工作还揭示了 FreeBSD 中的一些 bug。我在处理 i386 二进制文件在 amd64 上运行时，早期就调试过其中一个问题。我在 i386 与 i386、amd64 与 amd64 上没有问题，但 i386 在 amd64 上运行时，在客户启动的早期就崩溃了，发生在链接加载器（lib rtld）阶段。最终，我发现这是与页面大小检测有关的问题。正常的独立应用程序将这些信息存储在它们的辅助向量（auxv）中，包含 `AT_PAGESZ`（实际页面大小）和 `AT_PAGESIZES`（指向可能页面大小表的指针）。Valgrind 为客户合成了 auxv，但当时它忽略了 `AT_PAGESIZES`。没有问题，rtld 有回退机制，会使用 `HW_PAGESIZE` 的 `sysctl`。i386 有两种可能的页面大小，而 amd64 有三种可能的页面大小。不幸的是，运行在 amd64 上的 rtld 期望 `PAGESIZES` 表有三项，但 i386 内核组件只提供了两项。结果，`sysctl` 返回了 [ENOMEM](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=246215)。
 
 ## 房间里的大象——Sanitizers
 
@@ -165,7 +165,7 @@ FreeBSD 很幸运，工具链是基于 LLVM 的。这意味着 Memory Sanitizer 
 
 ## 未来工作
 
-不幸的是，Valgrind 是位腐烂得很快的工具。FreeBSD 的新版本不断发布，带来了新的和变化的系统调用。辅助向量中不断增加新的项。`_umtx_op` 命令也在增多。libc++ 不断找到使用 pthread 的更奇怪方式。编译器以看似不安全的方式优化代码。这意味着 Valgrind 的工作永远不会完成。
+不幸的是，Valgrind 是一个老化得很快的工具。FreeBSD 的新版本不断发布，带来了新的和变化的系统调用。辅助向量中不断增加新的项。`_umtx_op` 命令也在增多。libc++ 不断找到使用 pthread 的更奇怪方式。编译器以看似不安全的方式优化代码。这意味着 Valgrind 的工作永远不会完成。
 
 ### CPU 架构
 

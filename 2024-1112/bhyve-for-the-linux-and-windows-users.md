@@ -11,13 +11,13 @@ FreeBSD bhyve 虚拟化程序在 2011 年 5 月由 Neel Natu 和 Peter Grehan �
 
 首先是 Linux，然后有了一种方法来重新打包 Windows 8 或 Windows Server 2012 以使其安装。这对于普通用户来说管理起来过于复杂，直到 bhyve 引入 UEFI 启动特性，事情才真正起飞。
 
-UEFI 启动是 bhyve 所等待的杀手级特性。它使得可以在 FreeBSD bhyve 上安装并运行各种操作系统。当 FreeBSD 11 发布时，我们终于拥有了与其他操作系统相媲美的虚拟化组件。
+UEFI 启动是 bhyve 所等待的杀手级特性。有了它，就能在 FreeBSD bhyve 上安装并运行各种操作系统。当 FreeBSD 11 发布时，我们终于拥有了与其他操作系统相媲美的虚拟化组件。
 
 虽然 UEFI 启动是 bhyve 的杀手级特性，但 bhyve 的杀手级应用是 Windows Server 2016。这是一个转折点，企业能够在没有修改的情况下运行 bhyve 和 Windows，获得一个可靠的企业级虚拟化程序，以稳定的方式运行商业工作负载。
 
 突然间，企业能够广泛部署设备，使用一个具有 2-Clause BSD 许可证的解决方案，并能够通过硬件或软件调整虚拟化程序，以解决其问题。
 
-然而，问题仍然存在，因为 Windows 需要安装多个驱动程序，无论是在镜像中还是在安装后，以避免性能问题。在 2018 年 7 月，通过实现 PCI-NVMe 存储仿真，这个问题得到了部分解决，最终让 bhyve 在一般工作负载的存储性能上超越了 KVM。
+然而，问题仍然存在，因为 Windows 需要安装多个驱动程序，无论是在镜像中还是在安装后，以避免性能问题。在 2018 年 7 月，PCI-NVMe 存储仿真的实现部分解决了这个问题，最终让 bhyve 在一般工作负载的存储性能上超越了 KVM。
 
 如今，Windows 在 bhyve 上运行仍然至少需要 RedHat 提供的 VirtIO-net 驱动程序，以确保网络传输可靠且超过 1Gb/s。RedHat 提供的 Windows MSI 包中还有其他驱动程序，建议在生产环境实现前加载这些驱动程序。对于 Linux，大多数发行版都包括所有相关驱动程序，包括本文中使用的 AlmaLinux。对于 Linux 安装，推荐使用 NVMe 仿真存储作为后端，然而，如果你计划将 Linux 工作负载在 bhyve 和 KVM 之间迁移，建议将客户机设置为使用 VirtIO-blk 存储。
 
@@ -27,7 +27,7 @@ UEFI 启动是 bhyve 所等待的杀手级特性。它使得可以在 FreeBSD bh
 
 通常，过去十年的所有现代处理器都适合用于 bhyve 虚拟化。
 
-确保你的硬件配置启用了虚拟化技术，并且启用了 VT-d 支持。PCI 直通的使用超出了本文的范围，但建议启用 VT-d，以便在需要时可以使用。在你的计算机 BIOS/固件中配置好之后，你可以通过查看 CPU 的 Features2 中是否包含 POPCNT 来检查 FreeBSD 是否能够识别到。
+确保你的硬件配置启用了虚拟化技术，并且启用了 VT-d 支持。PCI 直通的使用超出了本文的范围，但建议启用 VT-d，以便在需要时可以使用。在你的计算机 BIOS/固件中配置好之后，你可以通过查看 CPU 的 Features2 中是否包含 POPCNT 来检查 FreeBSD 是否识别到了它。
 
 ```sh
 # dmesg | grep Features2
@@ -167,7 +167,7 @@ Windows 虚拟机在安装过程中需要稍作调整，以便在安装 VirtIO �
 # vm install linux-guest AlmaLinux-9.5-x86_64-dvd.iso
 ```
 
-待安装启动，bhyve 将进入等待状态。它将在与 VNC 控制台端口建立连接之前不会开始 ISO 启动过程。要确定哪个虚拟机控制台正在相应的 VNC 端口上运行，可以使用子命令 `list` ：
+安装一旦启动，bhyve 就会进入等待状态。在连接到 VNC 控制台端口之前，它不会开始 ISO 启动过程。要确定哪个虚拟机控制台正在相应的 VNC 端口上运行，可以使用子命令 `list` ：
 
 ```sh
 # vm list
@@ -176,7 +176,7 @@ linux-guest default uefi 2 1G [::]:5901 No Locked (host)
 windows-guest default uefi 2 8G [::]:5900 No Locked (host)
 ```
 
-使用像 TigerVNC 和 TightVNC 这样的 VNC 查看器，连接每个虚拟机的 IPv6 地址和端口以开始安装：
+使用像 TigerVNC 和 TightVNC 这样的 VNC 查看器，连接到每个虚拟机的 IPv6 地址和端口以开始安装：
 
 ```sh
 [2001:db8:1::a]:5900 # if the host is remote
@@ -191,7 +191,7 @@ windows-guest default uefi 2 8G [::]:5900 No Locked (host)
 
 安装完 Windows 后，使用 Edge 浏览器访问上述链接下载并安装这些驱动程序。安装完成后，关闭主机，将虚拟机配置文件中的网络接口切换回 virtio-net，系统即可正常启动。
 
-现在，我们已经安装了可用的客户端，但需要对其进行控制，以便根据需要启动和停止。以下命令将对你的客户端执行基本操作，如启动、停止或立即关闭：
+现在，我们已经安装了可用的客户端，但需要控制它们，以便根据需要启动和停止。以下命令将对你的客户端执行基本操作，如启动、停止或立即关闭：
 
 ```sh
 # vm start linux-guest

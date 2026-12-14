@@ -11,9 +11,9 @@
 
 所以，如果我们要构建镜像，我们需要创建分区，再把 U-Boot 和 FreeBSD 安装到 SD 卡上。
 
-构建 U-Boot 相对直接。虽然有许多 U-Boot 的移植版本用于各种板子，但 ARTYZ7 并没有现成的移植版本。我已经创建了一个移植版本，你能在 [这里](http://www.chrisbowman.com/crb/ArtyZ7/u-boot_ports/patches.html) 找到。虽然我还没有把它纳入 FreeBSD 的 Ports 中，但你可以直接将其放入最新的 Ports 目录 `/usr/ports/sysutils` 下。 [FreeBSD 手册第 4.5 章](https://docs.freebsd.org/en/books/handbook/ports/#ports-using) 提供了非常详细的安装和构建 Ports 的说明。你将该 Port 添加到你的 Ports 中后，在 `sysinstall/u-boot-artyz7` 目录下简单地运行 `make`，应该就能自动下载构建 U-Boot。运行 `make install` 后，文件 `boot.bin` 和 `U-boot.img` 应该会出现在目录 `/usr/local/share/U-boot/U-boot-artyz7` 下。注意：我以前可以使用较大的“`-j`”值来让 `make` 使用多个核心进行构建，但在最新的 Ports（2024Q3）中，似乎无法正常工作。
+构建 U-Boot 相对直接。虽然有许多 U-Boot 的移植版本用于各种板子，但 ARTYZ7 并没有现成的移植版本。我已经创建了一个移植版本，你能在 [这里](http://www.chrisbowman.com/crb/ArtyZ7/u-boot_ports/patches.html) 找到。虽然我还没有把它纳入 FreeBSD 的 Ports 中，但你可以直接将其放入最新的 Ports 目录 `/usr/ports/sysutils` 下。 [FreeBSD 手册第 4.5 章](https://docs.freebsd.org/en/books/handbook/ports/#ports-using) 提供了非常详细的安装和构建 Ports 的说明。你将该 Port 添加到你的 Ports 中后，在 `sysinstall/u-boot-artyz7` 目录下简单地运行 `make`，应该就能自动下载构建 U-Boot。运行 `make install` 后，文件 `boot.bin` 和 `U-boot.img` 应该会出现在目录 `/usr/local/share/U-boot/U-boot-artyz7` 下。注意：我以前可以使用较大的“`-j`”值来让 `make` 用多个核心构建，但在最新的 Ports（2024Q3）中，似乎无法正常工作。
 
-从源代码构建也在 FreeBSD 手册中有很好的文档。在 [第 26.6 章：从源代码更新 FreeBSD](https://docs.freebsd.org/en/books/handbook/cutting-edge/#makeworld) 中，你将找到有关下载 FreeBSD 源代码和从中构建的详细信息。如果你已经在 `/usr/src` 安装了 FreeBSD 源代码，你可以直接进入该目录并运行以下命令：
+FreeBSD 手册对从源代码构建也有详细说明。在 [第 26.6 章：从源代码更新 FreeBSD](https://docs.freebsd.org/en/books/handbook/cutting-edge/#makeworld) 中，你将找到有关下载 FreeBSD 源代码和从中构建的详细信息。如果你已经在 `/usr/src` 安装了 FreeBSD 源代码，你可以直接进入该目录并运行以下命令：
 
 ```sh
 # make buildworld
@@ -29,13 +29,13 @@
 
 这将从 AMD64 构建一个交叉编译器到 ARMv7，并使用这个编译器来构建所有内容。
 
-对于内核配置文件，我已将 `src/sys/arm/conf/ZEDBOARD` 中的 ZEDBOARD 配置文件复制到 `src/sys/arm/conf/ARTYZ7` 并在其中修改了名称以匹配。选项 `-j32` 使得编译过程可以使用最多 32 个进程来进行构建。在一台搭载高速固态硬盘的 AMD 5950x PC 上，构建世界大约需要 10 分钟，构建内核大约需要 60 秒。我无法想象在 ARTYZ7 上需要多少天来完成这个过程。
+对于内核配置文件，我已将 `src/sys/arm/conf/ZEDBOARD` 中的 ZEDBOARD 配置文件复制到 `src/sys/arm/conf/ARTYZ7` 并在其中修改了名称以匹配。选项 `-j32` 让编译过程最多使用 32 个进程来构建。在一台搭载高速固态硬盘的 AMD 5950x PC 上，构建 world 大约需要 10 分钟，构建内核大约需要 60 秒。我无法想象在 ARTYZ7 上需要多少天来完成这个过程。
 
 若你从源代码构建了所有内容，过程可能会有所不同，具体有以下几种方式：
 
 1. 你可以将 SD 卡挂载到主机开发系统，并直接从主机安装到 SD 卡上。
-2. 你可以使用 [`mdconfig`](https://man.freebsd.org/cgi/man.cgi?query=mdconfig&apropos=0&sektion=0&manpath=FreeBSD+13.2-RELEASE+and+Ports&arch=default&format=html) 命令创建一个基于文件的内存设备。这使你可以将一个文件当作块设备来处理。你可以使用所有标准的 FreeBSD 工具来分区设备，并将分区挂载到文件系统中。从那里，你可以像操作物理设备一样进行安装，最终得到适合使用 [`dd`](https://man.freebsd.org/cgi/man.cgi?query=dd&apropos=0&sektion=0&manpath=FreeBSD+13.2-RELEASE+and+Ports&arch=default&format=html) 复制到 SD 卡或提供给其他人的文件。
-3. 最后一种方法，也是我正在使用并将在这里讨论的方法，是先在主机 PC 上的某个目录中进行安装，然后使用 [`mkimg`](https://man.freebsd.org/cgi/man.cgi?query=mkimg&apropos=0&sektion=0&manpath=FreeBSD+13.2-RELEASE+and+Ports&arch=default&format=html) 和 [`makefs`](https://man.freebsd.org/cgi/man.cgi?query=makefs&apropos=0&sektion=0&manpath=FreeBSD+13.2-RELEASE+and+Ports&arch=default&format=html) 从主机目录构建一个镜像，该镜像同样适合使用 [`dd`](https://man.freebsd.org/cgi/man.cgi?query=dd&apropos=0&sektion=0&manpath=FreeBSD+13.2-RELEASE+and+Ports&arch=default&format=html) 复制到 SD 卡上。
+2. 你可以使用 [`mdconfig`](https://man.freebsd.org/cgi/man.cgi?query=mdconfig&apropos=0&sektion=0&manpath=FreeBSD+13.2-RELEASE+and+Ports&arch=default&format=html) 命令创建一个基于文件的内存设备。这使你可以将一个文件当作块设备来处理。你可以使用所有标准的 FreeBSD 工具来分区设备，并将分区挂载到文件系统中。从那里，你可以像操作物理设备一样进行安装，最终得到一个文件，既可以使用 [`dd`](https://man.freebsd.org/cgi/man.cgi?query=dd&apropos=0&sektion=0&manpath=FreeBSD+13.2-RELEASE+and+Ports&arch=default&format=html) 复制到 SD 卡，也可以提供给其他人。
+3. 最后一种方法，也是我正在使用并将在这里讨论的方法，是先把系统安装到主机 PC 的某个目录，然后使用 [`mkimg`](https://man.freebsd.org/cgi/man.cgi?query=mkimg&apropos=0&sektion=0&manpath=FreeBSD+13.2-RELEASE+and+Ports&arch=default&format=html) 和 [`makefs`](https://man.freebsd.org/cgi/man.cgi?query=makefs&apropos=0&sektion=0&manpath=FreeBSD+13.2-RELEASE+and+Ports&arch=default&format=html) 从主机目录构建一个镜像，该镜像同样适合使用 [`dd`](https://man.freebsd.org/cgi/man.cgi?query=dd&apropos=0&sektion=0&manpath=FreeBSD+13.2-RELEASE+and+Ports&arch=default&format=html) 复制到 SD 卡上。
 
 接下来，我们更详细地考察方法 3。我通常会创建 `msdos` 目录和 `ufs` 目录，来表示我需要在 SD 卡上的两个分区：
 
@@ -43,21 +43,21 @@
 # mkdir msdos ufs
 ```
 
-接下来，我在 `ufs` 目录上进行安装：
+接下来，我把系统安装到 `ufs` 目录：
 
 ```sh
 # make installworld installkernel TARGET=arm \
 TARGET_ARCH=armv7 -j32 DESTDIR=ufs
 ```
 
-你还需要运行分发目标，该目标会在 `/etc` 中创建所有默认的配置文件。当你对一个工作系统进行源代码升级时，通常不会运行这个命令，因为它会覆盖你的配置文件，但在从零开始构建系统时，你确实需要默认的配置文件：
+你还需要运行 `distribution` 目标，该目标会在 `/etc` 中创建所有默认的配置文件。当你升级一个运行中系统的源代码时，通常不会运行这个命令，因为它会覆盖你的配置文件，但在从零开始构建系统时，你确实需要默认的配置文件：
 
 ```sh
 # make distribution TARGET=arm \
 TARGET_ARCH=armv7 DESTDIR=ufs -j32
 ```
 
-此时，我已经在 `ufs` 目录下完成了完整的安装，并可以对镜像进行一些自定义。例如，我可以定制 `ufs/etc/rc.conf`，以便自动启动以太网接口 `cgem0` 上的 DHCP 获取 IP 地址。我可以将 `ssh` 密钥安装到 `ufs/etc/ssh` 中，这样系统每次启动时都会使用相同的 `ssh` 密钥，而非在首次启动时生成新的密钥。由于我使用主机系统来进行所有构建并托管我的文件，我还喜欢配置 `/etc/fstab` 以通过 NFS 挂载我的主目录。
+此时，我已经在 `ufs` 目录下完成了完整的安装，并可以对镜像进行一些自定义。例如，我可以定制 `ufs/etc/rc.conf`，以便自动启动以太网接口 `cgem0` 上的 DHCP 获取 IP 地址。我可以将 `ssh` 密钥安装到 `ufs/etc/ssh` 中，这样系统每次启动时都会使用相同的 `ssh` 密钥，而非在首次启动时生成新的密钥。由于我用主机系统完成所有构建并存放文件，我还喜欢配置 `/etc/fstab` 以通过 NFS 挂载我的主目录。
 
 我发现创建一个用户账户非常方便，这样我可以立即登录：
 

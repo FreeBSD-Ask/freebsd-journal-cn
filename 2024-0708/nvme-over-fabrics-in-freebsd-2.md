@@ -19,7 +19,7 @@ Fabrics 主机创建一个管理员队列对和一个或多个 I/O 队列对，�
 
 通过 NVMe 合格名称（NQN）标识 Fabrics 主机和控制器。NQN 是个 ASCII 字符串，应以“nqn.YYYY-MM.reverse-domain”开头，后跟可选后缀。名称的 reverse-domain 部分应该是一个有效的 DNS 名称的逆序，YYYY 和 MM 字段应该指定使用该前缀的组织拥有该 DNS 域名时的有效年份和月份。规范定义了一个固定的子系统 NQN 用于发现控制器，并且定义了从 UUID 构建 NQN 的方案。在建立关联时，必须指定主机和子系统（控制器）的 NQN。
 
-FreeBSD 15 支持通过主机内核驱动程序访问远程命名空间，以及支持将本地存储设备导出为命名空间到远程主机。Fabrics 的内核实现包括一个传输抽象层（由 `nvmf_transport.ko` 提供），用于对主机和控制器模块隐藏大部分传输特定的细节。这个模块会根据需要自动加载。独立的内核模块提供对各个传输的支持。这些模块必须显式加载才能启用传输。目前，FreeBSD 能通过 `nvmf_tcp.ko` 提供 TCP 传输的支持。可以在 [**nvmf_tcp(4)**](https://man.freebsd.org/nvmf_tcp/4) 中查看 TCP 相关的细节。
+FreeBSD 15 既支持通过主机内核驱动程序访问远程命名空间，也支持把本地存储设备作为命名空间导出给远程主机。Fabrics 的内核实现包括一个传输抽象层（由 `nvmf_transport.ko` 提供），用于对主机和控制器模块隐藏大部分传输特定的细节。这个模块会根据需要自动加载。独立的内核模块提供对各个传输的支持。这些模块必须显式加载才能启用传输。目前，FreeBSD 能通过 `nvmf_tcp.ko` 提供 TCP 传输的支持。可以在 [**nvmf_tcp(4)**](https://man.freebsd.org/nvmf_tcp/4) 中查看 TCP 相关的细节。
 
 ## 主机
 
@@ -27,7 +27,7 @@ FreeBSD 中的 Fabrics 主机内置了新的 [**nvmecontrol(8)**](https://man.fr
 
 ### 发现服务
 
-**nvmecontrol(8)** 的命令 `discover` 查询来自发现控制器的发现日志页面，并显示其内容。示例 1 显示了来自在 Linux 系统上运行的 Fabrics 控制器的日志页面。对于 TCP 传输，由服务标识符字段标识远程控制器的 TCP 端口。
+**nvmecontrol(8)** 的命令 `discover` 查询来自发现控制器的发现日志页面，并显示其内容。示例 1 显示了来自在 Linux 系统上运行的 Fabrics 控制器的日志页面。对于 TCP 传输，远程控制器的 TCP 端口由服务标识符字段标识。
 
 **示例 1：来自 Linux 控制器的发现日志页面**
 
@@ -75,7 +75,7 @@ nda0:  nvme version 1.3
 nda0:  1024MB (2097152 512 byte sectors)
 ```
 
-来自图 1 的 `nvme0` 设备能与其他 **nvmecontrol(8)** 命令一道使用，如 `identify`，类似于 PCIe 控制器。**示例 3** 展示了 **nvmecontrol(8)** 输出的部分控制器标识数据。能像任何其他 NVMe 磁盘设备一样使用磁盘设备 `nda0`。
+来自图 1 的 `nvme0` 设备能与其他 **nvmecontrol(8)** 命令一道使用，如 `identify`，类似于 PCIe 控制器。**示例 3** 展示了 **nvmecontrol(8)** 输出的部分控制器标识数据。磁盘设备 `nda0` 能像任何其他 NVMe 磁盘设备一样使用。
 
 **示例 3：标识远程 I/O 控制器**
 
@@ -124,7 +124,7 @@ Disconnect of I/O Queues:    Not Supported
 
 ## 控制器
 
-FreeBSD 上的 Fabrics 控制器将本地块设备作为 NVMe 命名空间暴露给远程主机。FreeBSD 上的控制器支持包括发现控制器的用户空间实现和内核中的 I/O 控制器。与 FreeBSD 中现有的 iSCSI 目标类似，内核中的 I/O 控制器使用 CAM 的目标层 ([**ctl(4)**](https://man.freebsd.org/ctl/4))。块设备是通过使用 [**ctladm(8)**](https://man.freebsd.org/ctladm/8) 添加 **ctl(4)** LUN 创建的。发现服务和 I/O 控制器连接的初步处理由守护进程 [**nvmfd(8)**](https://man.freebsd.org/nvmfd/8) 管理。内核中的 I/O 控制器由 [**nvmft(4)**](https://man.freebsd.org/nvmft/4) 模块提供。**示例 6** 将名为 `pool/lun0` 的 ZFS 卷作为 **ctl(4)** LUN 添加，再启动守护进程 **nvmfd(8)** 。远程主机可以将此 ZFS 卷作为 NVMe 命名空间进行访问。
+FreeBSD 上的 Fabrics 控制器将本地块设备作为 NVMe 命名空间暴露给远程主机。FreeBSD 上的控制器支持包括发现控制器的用户空间实现和内核中的 I/O 控制器。与 FreeBSD 中现有的 iSCSI 目标类似，内核中的 I/O 控制器使用 CAM 的目标层 ([**ctl(4)**](https://man.freebsd.org/ctl/4))。块设备用 [**ctladm(8)**](https://man.freebsd.org/ctladm/8) 添加 **ctl(4)** LUN 即可创建。发现服务和 I/O 控制器连接的初步处理由守护进程 [**nvmfd(8)**](https://man.freebsd.org/nvmfd/8) 管理。内核中的 I/O 控制器由 [**nvmft(4)**](https://man.freebsd.org/nvmft/4) 模块提供。**示例 6** 将名为 `pool/lun0` 的 ZFS 卷作为 **ctl(4)** LUN 添加，再启动守护进程 **nvmfd(8)** 。远程主机可以把此 ZFS 卷作为 NVMe 命名空间访问。
 
 **示例 6：导出本地 ZFS 卷**
 

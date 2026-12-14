@@ -9,7 +9,7 @@
 
 ## 在会议前
 
-最初想到参加 EuroBSDCon 是在 2023 年。当时 [Coimbra](https://2023.eurobsdcon.org/) 本会是一个非常适合多年后重返会议的好地点，但遗憾的是我未能成行。当 [都柏林的注册通知](https://2024.eurobsdcon.org/) 发布时，我断定这将是一个合适的时机。与此同时，[BSD Cafe](https://bsd.cafe/) 项目也已启动，其所获得的热烈反响给了我很大的动力。我认为我可以发起一场 [演讲](https://events.eurobsdcon.org/2024/talk/LNMLZX/)。我在工作日常中接触 BSD 系统，服务于各种客户，分享我如何（以及仍然如何）从 Linux 过渡到 BSD 系统的经验，可能会引起社区的兴趣。
+最初想到参加 EuroBSDCon 是在 2023 年。当时 [Coimbra](https://2023.eurobsdcon.org/) 本来会是一个非常适合多年后重返会议的好地点，但遗憾的是我未能成行。当 [都柏林的注册通知](https://2024.eurobsdcon.org/) 发布时，我断定这将是一个合适的时机。与此同时，[BSD Cafe](https://bsd.cafe/) 项目也已启动，它获得的热烈反响给了我很大的动力。我认为我可以提交一场 [演讲](https://events.eurobsdcon.org/2024/talk/LNMLZX/)。我在工作日常中接触 BSD 系统，服务于各种客户，分享我如何（以及仍然如何）从 Linux 过渡到 BSD 系统的经验，可能会引起社区的兴趣。
 
 我还记得 6 月点击 “提交” 的那一刻。我对妻子说：“无论是作为讲者还是参与者，9 月我们都会去都柏林。” 她和我一起工作，所以她也会参加这次会议。这是近年来我最好的一个决定。
 
@@ -25,7 +25,7 @@
 
 ## 演讲前一天
 
-周五早上我专注于复习笔记和幻灯片。每场演讲的时段为 45 分钟，包括提问，我几乎可以肯定我会稍微超时。在测试演练中，我成功地控制在 50 分钟以内，但没有在 45 分钟以内。最后一场演讲恰好在社交活动之前，这意味着小小的超时不会影响其他讲者，我也可以把问题 “推迟” 到社交活动上。无论怎样，我对结果感到满意。我还不知道观众会如何接纳我的演讲，但社区的热情和完美的组织已经让我感到自己是某个特别群体的一部分。
+周五早上我专注于复习笔记和幻灯片。每场演讲的时段为 45 分钟，包括提问，我几乎可以肯定我会稍微超时。在测试演练中，我控制在 50 分钟以内，但没有在 45 分钟以内。最后一场演讲恰好在社交活动之前，这意味着小小的超时不会影响其他讲者，我也可以把问题 “推迟” 到社交活动上。无论怎样，我对结果感到满意。我还不知道观众会如何接纳我的演讲，但社区的热情和完美的组织已经让我感到自己是某个特别群体的一部分。
 
 早上，我收到了 Philipp Buehler 的一封邮件，建议下午去会场测试投影仪。目的是避免在我的演讲前出现任何临时的技术问题，浪费宝贵时间。所以午饭后，我们愉快地漫步穿过都柏林，前往会议场地。
 
@@ -33,7 +33,7 @@
 
 ![EuroBSDCon 讲者胸卡](../png/2024-1112/conference-report-my-eurobsdcon-experience-in-dublin-4.jpg)
 
-EuroBSDCon 在 [都柏林大学学院（UCD）的 O’Reilly Hall](https://www.ucd.ie/universityclub/conferenceandbanqueting/theoreillyhall/) 举办——我觉得这个场地非常合适、舒适。入口处有两个区域：右边是签到和注册（胸卡分三种颜色：橙色给组织者和工作人员，白色给参与者，绿色给讲者）；左边是 T 恤区，也有几位工作人员和朋友。抵达后，我一自我介绍，就得到了温暖友好的欢迎。Henning Brauer 把胸卡递给我们——看到那枚绿色胸卡，我满心自豪。和他在一起的还有 Katie McMillan，我之前从未与她有过互动，连网上也没有，但我看过她在 BSDCan 的演讲视频，所以见到她本人真是荣幸。另一张桌子旁有几位朋友，包括 Mischa Peters（他送我一件 [OpenBSD.Amsterdam](https://openbsd.amsterdam/) T 恤）、我的 “同事” Jeroen Janssen（网名 h3artbl33d，Mastodon 实例 [exquisite.social](https://exquisite.social) 的管理员之一）、Peter Hansteen、Paul de Weerd、René Ladan、Janne Johansson、Guido Van Rooij、Michael Reim、Benny Siegert 等人。都是我敬重多年的人，全都聚集在那里。我们聊了一个多小时，期间有人加入有人离开。我早就知道 BSD 社区氛围积极，但各小组之间如此融洽还是让我吃惊。我立即感到自在，那种身处熟悉之地、被挚友环绕的感觉。
+EuroBSDCon 在 [都柏林大学学院（UCD）的 O’Reilly Hall](https://www.ucd.ie/universityclub/conferenceandbanqueting/theoreillyhall/) 举办——我觉得这个场地非常合适、舒适。入口处有两个区域：右边是签到和注册（胸卡分三种颜色：橙色给组织者和工作人员，白色给参与者，绿色给讲者）；左边是 T 恤区，也有几位工作人员和朋友。抵达后，我一自我介绍，就受到了温暖友好的欢迎。Henning Brauer 把胸卡递给我们——看到那枚绿色胸卡，我满心自豪。和他在一起的还有 Katie McMillan，我之前从未与她有过互动，连网上也没有，但我看过她在 BSDCan 的演讲视频，所以见到她本人真是荣幸。另一张桌子旁有几位朋友，包括 Mischa Peters（他送我一件 [OpenBSD.Amsterdam](https://openbsd.amsterdam/) T 恤）、我的 “同事” Jeroen Janssen（网名 h3artbl33d，Mastodon 实例 [exquisite.social](https://exquisite.social) 的管理员之一）、Peter Hansteen、Paul de Weerd、René Ladan、Janne Johansson、Guido Van Rooij、Michael Reim、Benny Siegert 等人。都是我敬重多年的人，全都聚集在那里。我们聊了一个多小时，期间有人加入有人离开。我早就知道 BSD 社区氛围积极，但各小组之间如此融洽还是让我吃惊。我立即感到自在，那种身处熟悉之地、被挚友环绕的感觉。
 
 某一刻，Franco Fichtner 来做同样的技术检查。[OPNSense](https://opnsense.org/) 是我为客户选择路由器/防火墙方案时的首选之一，能直接和他聊天真是幸事。
 
@@ -41,7 +41,7 @@ EuroBSDCon 在 [都柏林大学学院（UCD）的 O’Reilly Hall](https://www.u
 
 ## 周六：大会全面展开
 
-周六早上 9:30：注册和参与者陆续到达。我有些紧张地积极打量着每个人的胸卡，读名字、辨认、记下！就在入口大厅，我开始认识人：Vanja、Toni 和 Natalino 走过来，我们自我介绍，聊了聊各自的角色。在嘈杂中我很高兴能讲几句意大利语。Alfonso Siciliano 也到了，我们聊了不少。Alfonso 为人亲切友好，又极具能力和认真——我在 Leonardo Taccari（NetBSD 团队）身上也看到同样的品质。
+周六早上 9:30：注册和参与者陆续到达。我有些紧张地积极打量着每个人的胸卡，读名字、辨认、记下！就在入口大厅，我开始认识人：Vanja、Toni 和 Natalino 走过来，我们自我介绍，聊了聊各自的角色。在嘈杂中我很高兴能讲几句意大利语。Alfonso Siciliano 也到了，我们聊了不少。Alfonso 为人亲切友好，既能力出众又认真——我在 Leonardo Taccari（NetBSD 团队）身上也看到同样的品质。
 
 ![EuroBSDCon 2024 开幕式](../png/2024-1112/conference-report-my-eurobsdcon-experience-in-dublin-5.jpg)
 
@@ -57,13 +57,13 @@ Tom 演讲时情绪饱满，满怀激情、能力与自豪。他的信息和内�
 
 ## 结识同行，分享经验
 
-我有机会结识的人中，有一位我之前就通过社交互动和他 [BSD Now 播客](https://www.bsdnow.tv/) 中的角色认识——Jason Tubnor。Jason 友好乐观，他问我能否就这次大会、我自己、BSD Cafe 和我的演讲做 [一次简短采访](https://www.bsdnow.tv/579)。我欣然应允，我们在午休时进行了。楼上有间设备齐全的房间，专门为此而设。BSD 式组织——永远高效。
+我有机会结识的人中，有一位我之前就通过社交互动和他 [BSD Now 播客](https://www.bsdnow.tv/) 中的角色认识——Jason Tubnor。Jason 友好乐观，他问我能否就这次大会、我自己、BSD Cafe 和我的演讲做 [一次简短采访](https://www.bsdnow.tv/579)。我欣然应允，采访在午休时进行。楼上有间设备齐全的房间，专门为此而设。BSD 式组织——永远高效。
 
 午休时我还见到并与 Benedict Reuschling 聊了天。我非常感谢 Benedict（以及 Jason 和其他主播）的 BSD Now 播客，以及大约一年前他们把我介绍给 Jim Maurer，让我得以撰写 [我在 FreeBSD 期刊的第一篇文章](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-10th-anniversary/make-your-own-vpn-freebsd-wireguard-ipv6-and-ad-blocking-included/)。还在基金会的圈子里，我和 Ed Maste 进行了愉快的交谈。说实话，我有些害羞，总觉得主动靠近别人 “打扰” 了人家。比如，我没能和 Colin Percival、Allan Jude、Dan Langille 等人——包括伟大的 Jon “Maddog” Hall——说话。下次吧！
 
 午餐在大厅供应。有各种小份菜肴轮番送上。还有几张桌子摆着不同的甜点，都很好吃。休息期间可以和许多人见面、聊天——人多得无法一一列举。我担心漏掉谁，那就太遗憾了，因为与会者都与 IT、开源和 BSD 世界有某种关联——都是我恨不得聊上几个小时而非几分钟的人。
 
-午餐后，我选择听 Nicola Mingotti 的演讲：《An introduction to GPIO in RPi3B+ and NetBSD, building a wind-speed logger as an application》。会前我已经和 Nicola 聊过，而 NetBSD + 树莓派的组合也是我常用的。Nicola 展示了他的一个搭建、遇到的问题，以及这个方案如何有效地解决他的需求。
+午餐后，我选择听 Nicola Mingotti 的演讲：《An introduction to GPIO in RPi3B+ and NetBSD, building a wind-speed logger as an application》。会前我已经和 Nicola 聊过，而 NetBSD + 树莓派的组合也是我常用的。Nicola 展示了他的搭建方案、遇到的问题，以及这个方案如何有效地满足他的需求。
 
 ![UCD 建筑内休息区沙发](../png/2024-1112/conference-report-my-eurobsdcon-experience-in-dublin-6.jpg)
 
@@ -75,7 +75,7 @@ Tom 演讲时情绪饱满，满怀激情、能力与自豪。他的信息和内�
 
 ## 我的演讲
 
-上台走向讲者席的时刻到了。肾上腺素瞬间飙升——然后又退去。有人离场，有人进场。我忙着连接笔记本电脑，几乎没注意到周围发生什么，只除了——令我倍感荣幸与喜悦的——Marshall Kirk McKusick 教授留下来听我的演讲。他也是这次我 “没勇气” 上前搭话的人之一，但下次一定。
+上台走向讲者席的时刻到了。肾上腺素瞬间飙升——然后又退去。有人离场，有人进场。我忙着连接笔记本电脑，几乎没注意到周围发生了什么，唯一的例外是——令我倍感荣幸与喜悦的——Marshall Kirk McKusick 教授留下来听我的演讲。他也是这次我 “没勇气” 上前搭话的人之一，但下次一定。
 
 Patrick McEvoy 一如既往地高效专业，帮我戴上麦克风，回到自己的位置，点了点头。一切完美。
 
@@ -107,7 +107,7 @@ Patrick McEvoy 一如既往地高效专业，帮我戴上麦克风，回到自�
 
 周日早上，活动推迟半小时开始。醒来发现：我几乎失声了。这几天说太多话，加上都柏林的气候——与意大利差别很大——大概各占一半原因。这进一步妨碍我与许多本想结识的人交流。
 
-周日主题演讲由 Kent Inge Fagerland Simonsen 发表：《Is our software sustainable?》我对这个话题非常非常感兴趣，因为我对 IT 中的可持续性概念相当敏感。我坚信优化（硬件和软件两方面）至关重要，尤其是中长远期来看。让硬件更节能、更强大毫无意义，如果软件臃肿到抵消甚至恶化整体状况的话。
+周日主题演讲由 Kent Inge Fagerland Simonsen 发表：《Is our software sustainable?》我对这个话题非常非常感兴趣，因为我对 IT 中的可持续性概念相当敏感。我坚信优化（硬件和软件两方面）至关重要，尤其是中长远期来看。如果软件臃肿到抵消甚至恶化整体状况，让硬件更节能、更强大就毫无意义。
 
 可惜我没能听，因为系统管理员没有固定工作时间。那天夜里，两台物理服务器决定同时宕机。这些都是重要服务器，而周日还是大会日，我宁愿先修好再出门，到会场晚了一些。`zfs-send`、`zfs-receive` 加一次 DNS 更新就搞定了。我等数据传完，确认一切正常。用户毫无察觉，这让努力都值了。FreeBSD、bhyve 和 jail 再次帮助我把问题和停机时间降到最低。
 
