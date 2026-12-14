@@ -1,6 +1,6 @@
 # SVN 动态
 
-- 原文：[SVN Update](https://freebsdfoundation.org/our-work/journal/browser-based-edition/measure-twice-code-once/)
+- 原文：[svn Update](http://issue.freebsdfoundation.org/publication/?m=33057&i=263272&p=62)
 - 作者：**Glen Barber**
 
 本期 SVN 动态介绍若干虚拟化更新、**xz(1)** 压缩工具的一次令人瞩目的更新。

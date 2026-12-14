@@ -1,6 +1,6 @@
 # 在 FreeBSD 上轻松搭建我的世界（Minecraft）服务器
 
-- 原文链接：[Easy Minecraft Server on FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/09/Minecraft-Server.pdf)
+- 原文：[Easy Minecraft Server on FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/09/Minecraft-Server.pdf)
 - 作者：**DREW GURKOWSKI**
 
 ## 第一步：选择设备

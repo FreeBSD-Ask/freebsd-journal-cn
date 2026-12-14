@@ -1,6 +1,6 @@
 # 线上会议实用技巧
 
-- 原文链接：[Tips for Running an Online Conference](https://freebsdfoundation.org/wp-content/uploads/2021/01/Online-Conference.pdf)
+- 原文：[Tips for Running an Online Conference](https://freebsdfoundation.org/wp-content/uploads/2021/01/Online-Conference.pdf)
 - 作者：**DAN LANGILLE**
 
 我从 2002 年开始举办会议，当时我帮助组织了 2003 年的 Open Source Weekend。第二年，我开始了 BSDCan。三年后，PGCon 也开始了。我想我至少组织过 32 场会议，其中两场是线上会议：BSDCan 2020 和 PGCon 2020。

@@ -1,6 +1,6 @@
 # 活动日历
 
-- 原文链接：[Events Calendar](https://freebsdfoundation.org/our-work/journal/browser-based-edition/)
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2019/03/Events-Calendar.pdf)
 - 作者：**DRU LAVIGNE**
 
 以下是 2019 年 3 月至 4 月期间举行的 BSD 活动。

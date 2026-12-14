@@ -1,6 +1,6 @@
 # 活动日历
 
-- 原文：[Events Calendar](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-in-the-enterprise/)
+- 原文：[Events Calendar](http://issue.freebsdfoundation.org/publication/?m=33057&i=270887&p=42)
 
 未来两个月将举办以下 BSD 相关会议。关于这些活动和本地用户组会议的更多信息，请访问 <http://www.bsdevents.org>。
 

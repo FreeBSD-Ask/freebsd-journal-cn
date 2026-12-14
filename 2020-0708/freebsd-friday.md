@@ -1,6 +1,6 @@
 # FreeBSD Friday
 
-- 原文链接：[FreeBSD Friday](https://freebsdfoundation.org/wp-content/uploads/2020/09/FreeBSD-Friday.pdf)
+- 原文：[FreeBSD Friday](https://freebsdfoundation.org/wp-content/uploads/2020/09/FreeBSD-Friday.pdf)
 - 作者：**DEB GOODKIN**
 
 这是几场入门讲座和 101 课程中的第一场，旨在帮助你入门 FreeBSD。本系列由 Deb Goodkin 主讲的《FreeBSD 简介》拉开序幕。

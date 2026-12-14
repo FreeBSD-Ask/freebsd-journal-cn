@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文：[Foundation Letter](https://freebsdfoundation.org/our-work/journal/browser-based-edition/cloudabi/)
+- 原文：[Foundation Letter](http://issue.freebsdfoundation.org/publication/?m=33057&i=278309&p=4)
 
 **编委会来信**
 

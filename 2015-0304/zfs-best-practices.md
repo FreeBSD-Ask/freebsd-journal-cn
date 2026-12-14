@@ -1,6 +1,6 @@
 # ZFS 最佳实践
 
-- 原文：[ZFS Best Practices](https://freebsdfoundation.org/our-work/journal/browser-based-edition/zfs-best-practices/)
+- 原文：[ZFS Best Practices](https://freebsdfoundation.org/wp-content/uploads/2024/10/ZFS-Best-Practices-.pdf)
 - 作者：**Allan Jude**
 
 ZFS 以其可靠性和保护数据免受可怕的位腐烂（bitrot）而闻名。然而，相当多的用户遇到了麻烦，因为他们没有理解 ZFS 与此前用过的所有文件系统有多大不同。本文旨在为使用 ZFS 列出若干最佳实践，帮你避免这些常见误区。本文涵盖硬件、配置、调优、特性，还有其他一些技巧。

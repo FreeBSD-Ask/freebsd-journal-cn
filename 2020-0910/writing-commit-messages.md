@@ -1,6 +1,6 @@
 # 撰写良好的提交消息
 
-- 原文链接：[Writing Good Commit Messages](https://freebsdfoundation.org/wp-content/uploads/2020/11/Writing-Commit-Messages.pdf)
+- 原文：[Writing Good Commit Messages](https://freebsdfoundation.org/wp-content/uploads/2020/11/Writing-Commit-Messages.pdf)
 - 作者：**ED MASTE**
 
 ## 为何提交信息很重要？

@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文：[Foundation Letter](https://freebsdfoundation.org/our-work/journal/browser-based-edition/zfs-best-practices/)
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2024/10/Letter.pdf)
 - 作者：**FreeBSD 期刊编辑委员会**
 
 ## 来自董事会的信

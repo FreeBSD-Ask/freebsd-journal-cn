@@ -1,6 +1,6 @@
 # 基金会来信：FreeBSD 为最新 64 位架构做好了更充分的准备
 
-- 原文：[Foundation Letter: FreeBSD is Even Better ARMed for the Latest 64-bit Architecture](https://freebsdfoundation.org/wp-content/uploads/2016/06/Foundation-Letter.pdf)
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2016/06/Letter-From-the-Foundation.pdf)
 - 作者：**George Neville-Neil**
 
 本期有两篇文章介绍 ARMv8 架构的最新进展，ARM 公司正借此进军 64 位服务器计算领域。FreeBSD 是 ARMv8 架构的早期采用者，FreeBSD 基金会、ARM 公司和 Cavium 都投入了资金和工程资源，确保 FreeBSD 在这一新架构上得到良好支持。Andrew Wafaa 描述了让 FreeBSD 在 ARMv8 上成为 Tier 1 架构所付出的努力。Tier 1 架构是指能够自托管并拥有 FreeBSD Ports 中完整的第三方软件包的架构。达到 Tier 1 是任何运行 FreeBSD 的架构的重要里程碑，标志着长期的郑重承诺。

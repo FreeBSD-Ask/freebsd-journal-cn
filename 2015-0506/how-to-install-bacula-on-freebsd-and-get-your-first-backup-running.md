@@ -1,6 +1,6 @@
 # 如何在 FreeBSD 上安装 Bacula 并完成首次备份
 
-- 原文：[How to Install Bacula on FreeBSD and Get Your First Backup Running](https://freebsdfoundation.org/our-work/journal/browser-based-edition/measure-twice-code-once/)
+- 原文：[How to Install Bacula on FreeBSD and Get Your First Backup Running](http://issue.freebsdfoundation.org/publication/?m=33057&i=263272&p=28)
 - 作者：**Dan Langille**
 
 ## 关于本文

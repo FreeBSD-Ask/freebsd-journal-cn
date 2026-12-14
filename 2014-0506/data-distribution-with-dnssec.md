@@ -1,6 +1,6 @@
 # 用 DNSSEC 分发数据
 
-- 原文：[Data Distribution With DNSSEC](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking/data-distribution-with-dnssec/)
+- 原文：[Data Distribution with DNSSEC](https://freebsdfoundation.org/wp-content/uploads/2014/05/Data-Distribution-With-DNSSEC.pdf)
 - 作者：**Michael W. Lucas**
 
 在公共网络中，信任身份是棘手问题。你如何确认一台服务器确实如它所声称的那样？在组织内部你可以有多种解决方案，但在公共互联网上，要么信任各种外部实体来验证身份（证书授权机构），要么自己手工搭建一套身份识别网络（OpenPGP 的信任网络）。DNS 安全扩展（DNS Security Extensions，DNSSEC）正在改变这一现状。

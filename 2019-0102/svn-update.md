@@ -1,6 +1,6 @@
 # SVN 动态
 
-- 原文链接：[svn Update](https://freebsdfoundation.org/our-work/journal/browser-based-edition/)
+- 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2019/03/svn-Update.pdf)
 - 作者：**STEVEN KREUZER**
 
 希望你的新年开局美好，并在假期抽空把机器升级到了 FreeBSD 12。虽说 2018 年投入 FreeBSD 的时间与精力可以说非同凡响，但我强烈预感 2019 年会是开发上更加激动人心的一年。今年还没满一个月，我已经看到一些非常有趣的改动被提交到 HEAD。我热切期待未来会带来什么，希望你也怀有同感。

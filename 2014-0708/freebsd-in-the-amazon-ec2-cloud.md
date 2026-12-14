@@ -1,6 +1,6 @@
 # Amazon EC2 云与 FreeBSD
 
-- 原文：[FreeBSD in the Amazon EC2 Cloud](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization/freebsd-in-the-amazon-ec2-cloud/)
+- 原文：[FreeBSD in the Amazon EC2 Cloud](https://freebsdfoundation.org/wp-content/uploads/2014/07/FreeBSD-in-the-Amezon-EC2-Cloud.pdf)
 - 作者：**Colin Percival**
 
 亚马逊网络服务（AWS）是亚马逊提供的一组计算服务，其共同特征是：通过 HTTP(S) 隧道化的请求配置；通过相同方式或服务特定的标准协议访问；采用自助式、按用量付费的定价模型运营。

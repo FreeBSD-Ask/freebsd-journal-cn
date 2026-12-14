@@ -1,6 +1,6 @@
 # 书评：《FreeBSD 设备驱动程序开发》——写给无畏者的指南
 
-- 原文：[Book Review: FreeBSD Device Drivers — A Guide for the Intrepid](https://freebsdfoundation.org/our-work/journal/browser-based-edition/performance-tuning/)
+- 原文：[Book Review](https://freebsdfoundation.org/wp-content/uploads/2016/03/Book-Review-FreeBSD-Device-Drivers.pdf)
 - 作者：**Simon Gerraty**
 
 《FreeBSD 设备驱动程序开发》

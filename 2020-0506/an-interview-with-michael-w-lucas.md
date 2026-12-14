@@ -1,6 +1,6 @@
 # 访谈：Michael W Lucas
 
-- 原文链接：[Interview: Michael W Lucas](https://freebsdfoundation.org/wp-content/uploads/2020/07/An-Interview-With-Michael-W-Lucas.pdf)
+- 原文：[Interview: Michael W Lucas](https://freebsdfoundation.org/wp-content/uploads/2020/07/An-Interview-With-Michael-W-Lucas.pdf)
 - 作者：**Allan Jude & Benedict Reuschling**
 
 摘自 BSDNow，第 329 集，录制于 2019 年 12 月。Allan Jude 和 Benedict Reuschling 采访了 Michael W Lucas。

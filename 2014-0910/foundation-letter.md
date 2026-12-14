@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文标题：Foundation Letter — Letter from the Board
+- 原文：[Foundation Letter](http://issue.freebsdfoundation.org/publication/?m=33057&i=230897&p=4)
 - 作者：**FreeBSD 期刊编辑委员会**
 
 “畅所欲言！”

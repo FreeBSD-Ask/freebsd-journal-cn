@@ -1,6 +1,6 @@
 # 书评：《DNSSEC Mastery》
 
-- 原文：[Book Review](https://freebsdfoundation.org/our-work/journal/browser-based-edition/zfs-best-practices/)
+- 原文：[Book Review](https://freebsdfoundation.org/wp-content/uploads/2024/10/Book-Review.pdf)
 - 作者：**Joseph Kong**
 
 《DNSSEC Mastery》

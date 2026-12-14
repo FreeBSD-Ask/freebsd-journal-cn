@@ -1,6 +1,6 @@
 # SVN 动态
 
-- 原文：[svn update](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization/svn-update/)
+- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2014/07/svn-Update.pdf)
 - 作者：**Glen Barber**
 
 ## FreeBSD 9.3-RELEASE 发布周期

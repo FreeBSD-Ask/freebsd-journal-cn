@@ -1,6 +1,6 @@
 # 书评：《Mastering Vim Quickly》
 
-- 原文链接：[Book Review](https://freebsdfoundation.org/wp-content/uploads/2021/01/Book-Review.pdf)
+- 原文：[Book Review](https://freebsdfoundation.org/wp-content/uploads/2021/01/Book-Review.pdf)
 - 作者：**BENEDICT REUSCHLING**
 
 ![《Mastering Vim Quickly》封面](../png/2020-1112/book-review-01.png)

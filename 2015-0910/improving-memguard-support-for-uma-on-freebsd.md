@@ -1,6 +1,6 @@
 # 改进 FreeBSD 上 MemGuard 对 UMA 的支持
 
-- 原文：[Improving MemGuard Support for UMA on FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/cloudabi/)
+- 原文：[Improving MemGuard Support for UMA on FreeBSD](http://issue.freebsdfoundation.org/publication/?m=33057&i=278309&p=16)
 - 作者：**Luke Chang-Hsien Tsai**
 
 ## 1. 背景

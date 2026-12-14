@@ -1,6 +1,6 @@
 # 日志化软更新
 
-- 原文：[Journaled Soft Updates](https://freebsdfoundation.org/wp-content/uploads/2014/03/Journaled-Soft-Updates.pdf)
+- 原文：[Journaled Soft-updates](https://freebsdfoundation.org/wp-content/uploads/2014/03/Journaled-Soft-Updates.pdf)
 - 作者：**Marshall Kirk McKusick**、**Jeff Roberson**
 
 FreeBSD 于 1998 年采用了软更新依赖追踪系统，作为当时流行的日志文件系统技术之外的另一种选择。

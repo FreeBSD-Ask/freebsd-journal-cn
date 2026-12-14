@@ -1,6 +1,6 @@
 # BSD 路由器项目
 
-- 原文：[The BSD Router Project](https://freebsdfoundation.org/our-work/journal/browser-based-edition/migrating-jail-management-from-warden-to-iocage/)
+- 原文：[The BSD Router Project](https://freebsdfoundation.org/wp-content/uploads/2015/11/The-BSD-Router-Project.pdf)
 - 作者：**Olivier Cochard-Labbé**
 
 ## 我的 FreeNAS 经历

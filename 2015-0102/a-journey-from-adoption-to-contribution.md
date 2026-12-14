@@ -1,6 +1,6 @@
 # 从采用到贡献之旅
 
-- 原文：[A Journey from Adoption to Contribution](https://freebsdfoundation.org/our-work/journal/browser-based-edition/mips-and-arm64/)
+- 原文：[A Journey from Adoption to Contribution](http://issue.freebsdfoundation.org/publication/?m=33057&i=247576&p=30)
 - 作者：**Rick Miller、Julien Charbon**
 
 与 FreeBSD 项目互动

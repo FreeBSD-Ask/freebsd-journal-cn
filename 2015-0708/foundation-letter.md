@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文：[Foundation Letter](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-in-the-enterprise/)
+- 原文：[Foundation Letter](http://issue.freebsdfoundation.org/publication/?m=33057&i=270887&p=4)
 - 作者：**George Neville-Neil**
 
 FreeBSD 在企业中被广泛使用，这也是本期两篇专题文章的主题。Groupon 的 Sean Chittenden 和 Isilon 的 Benno Rice 详述了他们各自公司在使用 FreeBSD 时的独特经历。Isilon 和 Groupon 用 FreeBSD 构建的系统截然不同——前者是集群存储设备，后者是 web 服务——因此你将从这两篇文章中获得大量信息。

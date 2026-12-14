@@ -1,6 +1,6 @@
 # Xen
 
-- 原文：[Xen](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization/xen/)
+- 原文：[XEN](https://freebsdfoundation.org/wp-content/uploads/2014/07/Xen.pdf)
 - 作者：**Roger Pau Monné**
 
 Xen 管理程序于 20 世纪 90 年代末在剑桥大学计算机实验室启动，当时项目名为 Xenoservers。当时 Xenoservers 旨在提供“一种新的分布式计算范式，称为‘全球公共计算’，允许任何用户在任何地方运行任何代码。这类平台为计算资源定价，最终按用户消耗的资源收费”。鉴于这一目标，Xen 在云出现之前就已为云而设计，这一点显而易见。今天，Xen 技术驱动着生产环境中最大的企业云，包括 Amazon EC2、RackSpace 和 Verizon Terramark。

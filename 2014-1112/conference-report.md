@@ -1,6 +1,6 @@
 # 会议报告
 
-- 原文标题：Conference Report — Grace Hopper Celebration of Women in Computing
+- 原文：[Conference Report](http://issue.freebsdfoundation.org/publication/?m=33057&i=237975&p=38)
 - 作者：**Shteryana Shopova**
 
 ## Grace Hopper 女性计算大会

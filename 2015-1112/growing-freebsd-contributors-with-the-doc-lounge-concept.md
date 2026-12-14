@@ -1,6 +1,6 @@
 # 用 Doc Lounge 理念培养 FreeBSD 贡献者
 
-- 原文：[Growing FreeBSD Contributors with the Doc Lounge Concept](https://freebsdfoundation.org/our-work/journal/browser-based-edition/migrating-jail-management-from-warden-to-iocage/)
+- 原文：[Growing FreeBSD Contributors with the Doc Lounge Concept](https://freebsdfoundation.org/wp-content/uploads/2015/11/Growing-FreeBSD-Contributors-with-the-Doc-Lounge-Concept.pdf)
 - 作者：**Warren Block**
 
 许多 FreeBSD 会议和活动都设有“hacker lounge”——一个供大家协同开展项目的大房间。这类房间很受欢迎，全天任何时段都有大量参与者。但对初来乍到者而言，那里可能嘈杂且令人望而生畏。

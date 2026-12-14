@@ -1,6 +1,6 @@
 # 基金会来信：现在开课
 
-- 原文：[Foundation Letter: BSD Class Is Now in Session](https://freebsdfoundation.org/wp-content/uploads/2016/04/Letter-From-the-Foundation.pdf)
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2016/04/Letter-From-the-Foundation.pdf)
 - 作者：**George Neville-Neil**
 
 代表 FreeBSD 期刊编辑委员会

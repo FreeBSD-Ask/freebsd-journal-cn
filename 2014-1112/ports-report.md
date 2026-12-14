@@ -1,6 +1,6 @@
 # Ports 报告
 
-- 原文标题：Ports Report
+- 原文：[Ports Report](http://issue.freebsdfoundation.org/publication/?m=33057&i=237975&p=36)
 - 作者：**Frederic Culot**
 
 9 月和 10 月我们的 Ports 树相当活跃。但在介绍之前，我很高兴告诉大家，过去两个月里 Ports 树上有 4,694 次提交，关闭了 1,039 份问题报告。这再次表明我们的志愿者致力于让 Ports 树保持最新，并重视用户反馈。感谢所有人。下面进入正题！

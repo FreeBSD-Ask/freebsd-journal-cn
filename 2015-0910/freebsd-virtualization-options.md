@@ -1,6 +1,6 @@
 # FreeBSD 虚拟化方案
 
-- 原文：[FreeBSD Virtualization Options](https://freebsdfoundation.org/our-work/journal/browser-based-edition/cloudabi/)
+- 原文：[FreeBSD Virtualization Options](http://issue.freebsdfoundation.org/publication/?m=33057&i=278309&p=22)
 - 作者：**Michael Dexter**
 
 得益于 Docker 与“云”等技术引发的热潮，应用与操作系统的容器化正受到前所未有的关注。

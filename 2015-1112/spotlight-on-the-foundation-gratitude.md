@@ -1,6 +1,6 @@
 # 基金会聚焦：感恩
 
-- 原文：[Spotlight on the Foundation](https://freebsdfoundation.org/our-work/journal/browser-based-edition/migrating-jail-management-from-warden-to-iocage/)
+- 原文：[Spotlight on the Foundation](https://freebsdfoundation.org/wp-content/uploads/2015/11/Spotlight-on-the-Foundation-Gratitude.pdf)
 - 作者：**Deb Goodkin**
 
 岁末将至，我们中许多人会回顾过去这一年，思考自己心怀感恩之事。因为有你，我热爱我的工作。这个社区——来自世界各个角落——相互扶持、并肩协作、友善地质疑彼此的想法，并确保对项目的贡献达到 FreeBSD 社区所期望的高标准。虽然这是一个技术社区，但其成员凭借对 FreeBSD 的热情分享共同兴趣，同时也展现出对他人的关怀。我们整个基金会团队相信你，并将竭尽所能持续提供支持，让这一操作系统和社区不断成长、繁荣、兴旺。

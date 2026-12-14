@@ -1,6 +1,6 @@
 # 在控制台上进行网络监控
 
-- 原文链接：[Network Monitoring on the Console](https://freebsdfoundation.org/wp-content/uploads/2021/01/Practical-Ports.pdf)
+- 原文：[Practical Ports](https://freebsdfoundation.org/wp-content/uploads/2021/01/Practical-Ports.pdf)
 - 作者：**BENEDICT REUSCHLING**
 
 我最近在我们的大数据集群上做了很多网络布线工作。检查链路并确保 RX 和 TX 指示灯在闪烁只是其中的几个方面。待链路建立并记录好了，电缆整齐地放进机架，IP 地址分配完成等等，就该检查机器是否允许数据包朝正确的方向流动了。有数量惊人的工具可以帮助你完成这项工作。我通常会松一口气，因为基本的网络诊断工具仍然是 FreeBSD 基本系统的一部分。毕竟，如果人们必须先安装软件包才能诊断网络问题，而那时网络本身无法工作，怎么办呢？嘿，谁让小鸡跑进机房了？看，地上全是蛋！

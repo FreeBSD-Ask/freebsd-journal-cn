@@ -1,6 +1,6 @@
 # pfSense：三小时之旅
 
-- 原文标题：pfSense: A 3-Hour Tour
+- 原文：[pfSense: A 3-Hour Tour](http://issue.freebsdfoundation.org/publication/?m=33057&i=237975&p=24)
 - 作者：**Chris Buechler 和 Jim Thompson**
 
 FreeBSD 结合其各类 Ports，能打造出与商用产品相当、有时甚至更胜一筹的防火墙方案。但自行搭建的潜在缺点在于，手动配置底层各种组件需要跨越学习曲线。所需的知识基础让大多数人难以构建和维护这样的方案。还需要大量“胶水代码”把各组件粘合起来协同工作。十多年来 pfSense® 软件一直在填补这一空白。pfSense 软件让每位能管理典型商用级防火墙的 IT 专业人士都能用上 FreeBSD 防火墙。pfSense 软件的所有功能都通过易用的 Web 界面管理，类似 Cisco ASA、Watchguard、Sonicwall 等产品的 GUI。pfSense 项目之于网络安全和 FreeBSD，就像 FreeNAS 之于网络附属存储和 FreeBSD。过去十年，我们的已知活跃安装量增长到了 30 万。

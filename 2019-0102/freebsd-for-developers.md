@@ -1,6 +1,6 @@
 # 面向开发者的 FreeBSD
 
-- 原文链接：[FreeBSD for Developers](https://freebsdfoundation.org/our-work/journal/browser-based-edition/)
+- 原文：[FreeBSD for Developers](https://freebsdfoundation.org/wp-content/uploads/2019/03/FreeBSD-for-Developers.pdf)
 - 作者：**MARIUSZ ZABORSKI**
 
 提到 FreeBSD 时，你大概会想到服务器和 NAS。毫无疑问，FreeBSD 是这些用途的优秀操作系统。但坊间也存在一些误解，认为 FreeBSD 对开发者不友好，如果想在 FreeBSD 上或为 FreeBSD 做软件开发，就该去买一台 Mac。事实是，FreeBSD 是一款完整的操作系统，从系统管理员、软件开发者到会计，每个人都能用它完成日常工作。本文从软件开发者的视角审视 FreeBSD。

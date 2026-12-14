@@ -1,6 +1,6 @@
 # FreeBSD 入门指南：在虚拟机与真实硬件上安装
 
-- 原文链接：[A Guide to Getting Started with FreeBSD on Virtual and Real Hardware](https://freebsdfoundation.org/our-work/journal/browser-based-edition/)
+- 原文：[A Guide to Getting Started with FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2019/03/Download-A-Guide-to-Getting-Started-with-FreeBSD-on-Virtual-and-Real-Hardware.pdf)
 - 作者：**ROLLER ANGEL**
 
 FreeBSD 入门很容易，至于在哪里安装和运行 FreeBSD，有多种选择。本文聚焦两种常见场景：在虚拟机中安装，以及在真实硬件上安装——本例为一台 amd64 桌面电脑。

@@ -1,6 +1,6 @@
 # FreeBSD：Isilon 经验
 
-- 原文：[FreeBSD: The Isilon EXPERIENCE](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-in-the-enterprise/)
+- 原文：[FreeBSD: The Isilon Experience](http://issue.freebsdfoundation.org/publication/?m=33057&i=270887&p=16)
 - 作者：**Benno Rice**
 
 从前有一家叫 Isilon 的公司，由一些人创办，他们想找到一种方法构建存储阵列，不仅在 GB 容量上易于扩展，在 IOPS 上也易于扩展。

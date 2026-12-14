@@ -1,6 +1,6 @@
 # 谷歌编程之夏
 
-- 原文链接：[Google Summer of Code](https://freebsdfoundation.org/wp-content/uploads/2020/11/Summer-of-Code.pdf)
+- 原文：[Google Summer of Code](https://freebsdfoundation.org/wp-content/uploads/2020/11/Summer-of-Code.pdf)
 - 作者：**MARIUSZ ZABORSKI**
 
 谷歌编程之夏 2020 于九月结束。这个了不起的计划让年轻学生在为开源组织贡献的同时，获得大量经验。FreeBSD 项目自计划开始以来每年都参与其中。在这篇文章中，我们将从学生和导师的角度介绍这个项目。

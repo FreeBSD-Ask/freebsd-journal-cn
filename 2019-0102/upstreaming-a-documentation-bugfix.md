@@ -1,6 +1,6 @@
 # 向上游提交一处文档 bugfix
 
-- 原文链接：[Upstreaming: a Document Bugfix](https://freebsdfoundation.org/our-work/journal/browser-based-edition/)
+- 原文：[Upstreaming: a Document Bugfix](https://freebsdfoundation.org/wp-content/uploads/2019/03/Upstreaming-A-Documentation-Bugfix.pdf)
 - 作者：**BENEDICT REUSCHLING**
 
 FreeBSD 文档集由大量文档、手册页、网站组成。这些都是新人参与社区、为操作系统回馈贡献的好途径。已有现成补丁可供文档提交者审查时，变更通过 Phabricator 提交。其它报告 bug 的方式还有邮件列表（<freebsd-doc@freebsd.org>）和 Bugzilla。

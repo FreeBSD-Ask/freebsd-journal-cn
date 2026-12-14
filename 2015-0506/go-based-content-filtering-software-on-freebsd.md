@@ -1,6 +1,6 @@
 # FreeBSD 上基于 Go 的内容过滤软件
 
-- 原文：[Go-based Content Filtering Software on FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/measure-twice-code-once/)
+- 原文：[Go-based Content Filtering Software on FreeBSD](http://issue.freebsdfoundation.org/publication/?m=33057&i=263272&p=16)
 - 作者：**Ganbold Tsagaankhuu**、**Esbold Unurkhaan**、**Erdenebat Gantumur**
 
 Go 是一门较新的编程语言——与 C、C++、Java 等许多编程语言相比而言。它具备许多实用特性，在多数情况下比其中一些语言更具生产力。而 FreeBSD 历史悠久，已证明是当今最可靠、最强大的操作系统。本文将讨论在 FreeBSD 上用 Go 开发软件的问题、优势、劣势与常见陷阱。我们选择内容过滤软件作为目标，并将项目命名为 Shuultuur。Shuultuur 是一个蒙古语词汇，意思是“过滤器”。

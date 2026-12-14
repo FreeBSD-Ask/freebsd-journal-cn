@@ -1,6 +1,6 @@
 # CHERI：为安全可信计算基奠定基础
 
-- 原文：[CHERI: Building a Foundation for Secure, Trusted Computing Bases](https://freebsdfoundation.org/wp-content/uploads/2016/04/Cheri-Building-a-Foundation-for-Secure-Trusted-Computing-Bases.pdf)
+- 原文：[Cheri: Building a Foundation for Secure, Trusted Computing Bases](https://freebsdfoundation.org/wp-content/uploads/2016/04/Cheri-Building-a-Foundation-for-Secure-Trusted-Computing-Bases.pdf)
 - 作者：**Brooks Davis**
 
 BSD 操作系统自 20 世纪 80 年代就已存在，UNIX 的历史更可一路追溯至 1969 年。然而，尽管性能、存储和内存容量都增长了好几个数量级，我们使用的 CPU 在计算模型上仍与早期 UNIX 运行的 PDP-11 高度相似。我们拥有平坦的虚拟地址空间（现在为 64 位而非 16 位），基于 TLB 的进程内存虚拟化，以及页粒度的权限。

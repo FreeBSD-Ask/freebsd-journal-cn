@@ -1,6 +1,6 @@
 # Groupon 在 FreeBSD 上的实践
 
-- 原文：[GROUPON’s Deal on FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-in-the-enterprise/)
+- 原文：[Groupon’s Deal on FreeBSD](http://issue.freebsdfoundation.org/publication/?m=33057&i=270887&p=6)
 - 作者：**SEAN CHITTENDEN**
 
 熟悉的外观和手感，略有不同的装饰，效果却更佳。

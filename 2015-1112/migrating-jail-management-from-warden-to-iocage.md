@@ -1,6 +1,6 @@
 # 将 Jail 管理从 Warden 迁移到 iocage
 
-- 原文：[Migrating Jail Management from Warden to iocage](https://freebsdfoundation.org/our-work/journal/browser-based-edition/migrating-jail-management-from-warden-to-iocage/)
+- 原文：[Migrating Jail Management from Warden to iocage](https://freebsdfoundation.org/wp-content/uploads/2015/11/Migrating-Jail-Management-from-Warden-to-iocage.pdf)
 - 作者：**Kris Moore**、**Brandon Schneider**
 
 随着 PC-BSD/TrueOS 11.0 即将于 2016 年发布，我们已经开始迁移到一些随系统捆绑的新工具和实用程序。其中几个主要变化包括：回归 FreeBSD 自带的引导加载器（弃用 GRUB）、转向以 Lumina Desktop 作为主环境、从 Warden Jail 管理工具切换到 iocage。本文将深入剖析 iocage，对比它与 Warden 的差异，并解释迁移的原因。

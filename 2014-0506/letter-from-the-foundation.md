@@ -1,6 +1,6 @@
 # 基金会致信
 
-- 原文：[Letter From the Foundation](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking/letter-from-the-foundation/)
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2014/05/Letter-From-the-Foundation.pdf)
 - 作者：**FreeBSD 期刊编辑委员会**
 
 来自编辑委员会的信

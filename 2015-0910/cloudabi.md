@@ -1,6 +1,6 @@
 # CloudABI
 
-- 原文：[CloudABI: Pure capability-based security for UNIX](https://freebsdfoundation.org/our-work/journal/browser-based-edition/cloudabi/)
+- 原文：[CloudABI](http://issue.freebsdfoundation.org/publication/?m=33057&i=278309&p=6)
 - 作者：**Ed Schouten**
 
 去年年底，我业余时间在写一个分布式存储服务。它没有固定模式（不像数据库服务器用表格、文件系统用树状结构），而是让用户提供一段固件，由固件为存储于其中的数据赋予结构与意义。服务器本身能安全地分发、缓存、复制、垃圾回收与修复数据，但实际的事务处理依赖固件完成。

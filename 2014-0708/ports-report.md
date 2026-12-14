@@ -1,6 +1,6 @@
 # Ports 报告
 
-- 原文：[Ports Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization/ports-report/)
+- 原文：[Ports Report](https://freebsdfoundation.org/wp-content/uploads/2014/07/Ports-Report.pdf)
 - 作者：**Frederic Culot**
 
 过去两个月 Ports 树上的活动相当多！好消息也不少——新的提交者加入项目，还有令人兴奋的新工具来减轻我们在 Ports 上的工作量。

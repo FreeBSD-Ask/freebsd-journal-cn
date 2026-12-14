@@ -2,7 +2,7 @@
 
 ## 图形栈之战：视频驱动
 
-- 原文：[Video Drivers](https://freebsdfoundation.org/our-work/journal/browser-based-edition/video-drivers/)
+- 原文：[Video Drivers](http://issue.freebsdfoundation.org/publication/?m=33057&i=237975&p=6)
 - 作者：**Jean-Sébastien Pédron**
 
 图形栈是一组应用程序、库和驱动，让你能在工作站上显示桌面，或渲染出两小时前你正打算关掉的那款精美游戏——这是我们最容易想到的角色。

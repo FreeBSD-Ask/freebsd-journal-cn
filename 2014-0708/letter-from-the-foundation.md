@@ -1,6 +1,6 @@
 # 基金会致信
 
-- 原文：[Letter From the Foundation](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization/letter-from-the-foundation/)
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2014/07/Letter-From-the-Foundation.pdf)
 - 作者：**FreeBSD 期刊编辑委员会**
 
 我们已度过创刊第一年的中点，FreeBSD 期刊进展良好。订阅量快速增长，为此我们要感谢那些加入我们、共同打造一本世界级 FreeBSD 杂志的读者和作者。

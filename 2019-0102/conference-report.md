@@ -1,6 +1,6 @@
 # 会议报告：MeetBSD 2018 与 FreeBSD 开发者峰会
 
-- 原文链接：[Conference Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/)
+- 原文：[Conference Report](https://freebsdfoundation.org/wp-content/uploads/2019/03/Conference-Report.pdf)
 - 作者：**BENEDICT REUSCHLING**
 
 MeetBSD 2018 在加州圣克拉拉的 Intel 园区举办。我一直期待这次活动，原因有几个：第一，我是程序委员会成员，负责为大会挑选演讲议题；第二是 Intel 园区这个场地；第三，这是一次难得的机会，可以见到并和 BSD 社区里一些平时只在 BSDCan 一年见一次的人聊聊。

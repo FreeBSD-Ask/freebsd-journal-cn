@@ -1,6 +1,6 @@
 # 书评：《系统管理与网络管理技术实践》
 
-- 原文：[Book Review](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-in-the-enterprise/)
+- 原文：[Book Review](http://issue.freebsdfoundation.org/publication/?m=33057&i=270887&p=36)
 - 作者：**Greg Lehey**
 
 系统管理与网络管理技术实践（*The Practice of System and Network Administration*）

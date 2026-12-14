@@ -1,6 +1,6 @@
 # Ports 报告
 
-- 原文标题：Ports Report
+- 原文：[Ports Report](http://issue.freebsdfoundation.org/publication/?m=33057&i=230897&p=34)
 - 作者：**Frederic Culot**
 
 我们的月度仪表板显示，由于各位可敬的提交者享受了应得的暑假，夏季活动有所减少。不过，FreeBSD Ports 树上的活动从未停止。以下是过去几个月发生的重要事件。

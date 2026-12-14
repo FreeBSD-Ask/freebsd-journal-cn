@@ -1,6 +1,6 @@
 # TCP 连接速率扩展
 
-- 原文：[TCP Connection Rate Scaling](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking/tcp-connection-rate-scaling/)
+- 原文：[TCP Scaling](https://freebsdfoundation.org/wp-content/uploads/2014/05/TCP-Connection-Rate-Scaling.pdf)
 - 作者：**Michael Bentkofsky 与 Julien Charbon**
 
 当今的商品服务器，单块网卡（NIC）端口带宽达 10+ Gb、处理器核数达数十，其网络与处理能力足以在小型服务器上承载最严苛的网络服务。

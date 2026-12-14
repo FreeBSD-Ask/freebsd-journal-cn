@@ -1,6 +1,6 @@
 # FreeBSD 本月动态
 
-- 原文：[This Month in FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-in-the-enterprise/)
+- 原文：[This Month in FreeBSD](http://issue.freebsdfoundation.org/publication/?m=33057&i=270887&p=40)
 - 作者：**Dru Lavigne**
 
 7 月 24–26 日，我有机会参加在德国埃森 Linuxhotel 举办的 FreeBSD 黑客马拉松。这次活动是一次实验：把一群 FreeBSD 提交者聚在一起，在轻松的环境中度过一个周末的编码时光。之后，我采访了黑客马拉松的组织者之一 LARS ENGELS（lme@），了解他对这次活动的看法。

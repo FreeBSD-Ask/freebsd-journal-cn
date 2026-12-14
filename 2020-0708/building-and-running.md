@@ -1,6 +1,6 @@
 # 构建和运行开源社区
 
-- 原文链接：[Building and Running an Open-Source Community](https://freebsdfoundation.org/wp-content/uploads/2020/09/Building-and-Running.pdf)
+- 原文：[Building and Running an Open-Source Community](https://freebsdfoundation.org/wp-content/uploads/2020/09/Building-and-Running.pdf)
 - 作者：**MARSHALL KIRK MCKUSICK**
 
 伯克利软件发行版（BSD）最初是 Bill Joy 在加利福尼亚大学伯克利分校读研究生时的一项业余项目。当时他与四个其他学生共用一间办公室。今天，BSD 拥有成千上万的开发者，且被全球数不胜数的用户使用。这是我们如何走到今天的故事。

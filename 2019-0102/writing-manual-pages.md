@@ -1,6 +1,6 @@
 # 编写手册页
 
-- 原文链接：[Writing Manual Pages](https://freebsdfoundation.org/our-work/journal/browser-based-edition/)
+- 原文：[Writing Manual Pages](https://freebsdfoundation.org/wp-content/uploads/2019/03/Writing-Manual-Pages.pdf)
 - 作者：**AARON ST. JOHN**
 
 手册页（man pages）曾是 Unix 操作系统最早可用的文档形式之一。它们至今仍被用作快速参考，说明系统上已安装程序的使用方式。BSD 操作系统的源代码包含一套无可匹敌的手册页集合，与已安装程序配套。通常，手册页包含 EXAMPLES 章节——一个非常有用的工具——其中给出该命令或函数的常见用法。

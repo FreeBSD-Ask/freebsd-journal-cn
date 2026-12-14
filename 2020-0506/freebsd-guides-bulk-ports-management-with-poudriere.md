@@ -1,6 +1,6 @@
 # 使用 Poudriere 进行 Ports 批量管理
 
-- 原文链接：[Bulk Ports Management with Poudriere](https://freebsdfoundation.org/wp-content/uploads/2020/07/FreeBSD-Guides-Bulk-Ports-Management-with-Poudriere.pdf)
+- 原文：[Bulk Ports Management with Poudriere](https://freebsdfoundation.org/wp-content/uploads/2020/07/FreeBSD-Guides-Bulk-Ports-Management-with-Poudriere.pdf)
 - 作者：**DREW GURKOWSKI**
 
 ## 第一步：使用 Ports 安装 Poudriere

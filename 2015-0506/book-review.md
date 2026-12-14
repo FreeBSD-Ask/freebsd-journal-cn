@@ -1,6 +1,6 @@
 # 书评：*The Book of PF: A No-Nonsense Guide to the OpenBSD Firewall*
 
-- 原文：[Book Review](https://freebsdfoundation.org/our-work/journal/browser-based-edition/measure-twice-code-once/)
+- 原文：[Book Review](http://issue.freebsdfoundation.org/publication/?m=33057&i=263272&p=68)
 - 作者：**Steven Kreuzer**
 
 *The Book of PF: A No-Nonsense Guide to the OpenBSD Firewall*

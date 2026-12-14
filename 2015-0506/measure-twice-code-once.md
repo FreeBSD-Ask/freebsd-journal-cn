@@ -1,6 +1,6 @@
 # 测量两次，代码一次写好
 
-- 原文：[Measure Twice Code Once !](https://freebsdfoundation.org/our-work/journal/browser-based-edition/measure-twice-code-once/)
+- 原文：[Measure Twice, Code Once!](http://issue.freebsdfoundation.org/publication/?m=33057&i=263272&p=6)
 - 作者：**Jim Thompson**、**George V. Neville-Neil**
 
 ## FreeBSD 网络性能分析

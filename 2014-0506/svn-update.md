@@ -1,6 +1,6 @@
 # SVN 动态
 
-- 原文：[svn update](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking/svn-update/)
+- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2014/05/svn-Update.pdf)
 - 作者：**Glen Barber**
 
 又到了一年中的这个时候——FreeBSD 发布工程团队已开始 9.3-RELEASE 的发布周期。本期 svn 更新涵盖 9.3-RELEASE 中可期的内容，并介绍 FreeBSD 源代码树中其他活跃分支的亮点。

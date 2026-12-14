@@ -1,6 +1,6 @@
 # 会议报告
 
-- 原文：[Conference Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization/conference-report/)
+- 原文：[Conference Report](https://freebsdfoundation.org/wp-content/uploads/2014/07/Conference-Report.pdf)
 - 作者：**Michael Dexter**
 
 BSDCan 2014 与往年一样令人难忘，但今年的活动有一个主题比其他任何东西都更为突出：**协调**（COORDINATION）。在我参与社区的十几年里，从未见过各 BSD 项目之间有过如此活跃的对话。从互相赞赏到建设性的批评，来自各项目的开发者在会场和 BSDCan 极为宝贵的走廊交流中彼此深入互动。

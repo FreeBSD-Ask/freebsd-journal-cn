@@ -1,6 +1,6 @@
 # FreeBSD 项目资助申请提交
 
-- 原文：[FreeBSD Project Grant Proposal Submission](https://freebsdfoundation.org/our-work/journal/browser-based-edition/measure-twice-code-once/)
+- 原文：[FreeBSD Project Grant Proposal Submission](http://issue.freebsdfoundation.org/publication/?m=33057&i=263272&p=50)
 - 作者：**Ed Maste**
 
 FreeBSD 基金会是一家总部位于美国的非营利组织，致力于在全球范围内支持并推广 FreeBSD 项目与社区。基金会通过多种方式履行这一使命，包括赞助 FreeBSD 活动与差旅、提供法律支持、资助和管理开发项目。开发资助用于支持特定项目或操作系统特性的开发。

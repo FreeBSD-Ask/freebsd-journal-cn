@@ -1,6 +1,6 @@
 # 使用 bhyve 进行 FreeBSD 开发
 
-- 原文：[Using bhyve for FreeBSD Development](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization/using-bhyve-for-freebsd-development/)
+- 原文：[bhyve](https://freebsdfoundation.org/wp-content/uploads/2014/07/Using-bhyve-for-FreeBSD-Development.pdf)
 - 作者：**John Baldwin**
 
 FreeBSD 10.0 中令人兴奋的新特性之一是 bhyve 管理程序。管理程序与虚拟机广泛应用于多种场景。本文聚焦于如何将 bhyve 用作辅助开发 FreeBSD 本身的工具。其中涉及的细节并非全部特定于 FreeBSD 开发，许多内容对其他应用也有用。

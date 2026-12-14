@@ -1,6 +1,6 @@
 # SVN 动态
 
-- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2016/08/svn-update.pdf)
+- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2016/08/svn-Update.pdf)
 - 作者：**Steven Kreuzer**
 
 撰写本文时，11.0-RELEASE 已进入代码冻结前的缓冲期（code slush），待你读到此文时，head 将被冻结，为 9 月 2 日的目标发布日期做准备。即便我们快速接近那个日期，仍能看到大量开发，每天都有令人兴奋的新功能加入。以下是过去两个月部分改进的一小部分示例，但我鼓励你浏览 `svn log`，查看在高性能存储子系统、低延迟网络、安全性以及对 RISC-V、ARM 和 PowerPC 等非主流架构的改进支持方面的持续工作。

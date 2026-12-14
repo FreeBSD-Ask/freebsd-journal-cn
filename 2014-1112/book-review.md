@@ -1,6 +1,6 @@
 # 书评：《HTTPS 权威指南：在服务器和 Web 应用上部署 SSL-TLS 和 PKI》
 
-- 原文标题：Book Review — Bulletproof SSL and TLS
+- 原文：[Book Review](http://issue.freebsdfoundation.org/publication/?m=33057&i=237975&p=34)
 - 作者：**Steven Kreuzer**
 
 《HTTPS 权威指南：在服务器和 Web 应用上部署 SSL-TLS 和 PKI》Ivan Ristic 著

@@ -4,7 +4,7 @@
 >
 >本文译者敬告所有读者，**不要** 在没有充分沟通（无论是我们还是 FreeBSD 社区）的情况下翻译任何 FreeBSD 官方文档，避免浪费时间金钱与精力——我看到已经有不少人这样做，据我所知我见过三拨/三个人，他们都无功而返。
 
-- 原文链接：[How to Contribute Without Being a Programmer](https://freebsdfoundation.org/wp-content/uploads/2020/11/FreeBSD-Translator.pdf)
+- 原文：[How to Contribute Without Being a Programmer](https://freebsdfoundation.org/wp-content/uploads/2020/11/FreeBSD-Translator.pdf)
 - 作者：**DANILO G. BAIO**
 
 FreeBSD 项目正在采用 Weblate 作为其基于网页的持续本地化平台，这使得人们可以轻松成为译者。该平台于今年年初开始运营，到目前为止，已汇聚了 10 种语言和 89 名贡献者来帮助翻译 FreeBSD 文档。

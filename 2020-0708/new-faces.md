@@ -1,6 +1,6 @@
 # FreeBSD 的新面孔
 
-- 原文链接：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/09/New-Faces.pdf)
+- 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/09/New-Faces.pdf)
 - 作者：**DRU LAVIGNE**
 
 FreeBSD 项目核心团队的选举在今年早些时候举行，结果于 7 月 1 日公布。FreeBSD 核心团队构成了项目的董事会，因此负责决定项目的整体目标和方向，并管理 FreeBSD 项目范围内的具体领域。每两年，核心团队由项目中的活跃开发者选举产生。2020 年选举产生的是第十一届核心团队。

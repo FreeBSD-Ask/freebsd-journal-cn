@@ -1,6 +1,6 @@
 # 会议报告
 
-- 原文：[Conference Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-in-the-enterprise/)
+- 原文：[Conference Report](http://issue.freebsdfoundation.org/publication/?m=33057&i=270887&p=32)
 - 作者：**SHONALI BALAKRISHNA**
 
 BSDCan 2015（<www.BSDCan.org/2015/>）

@@ -1,6 +1,6 @@
 # 为 FreeBSD 期刊撰写文章
 
-- 原文链接：[Writing an Article for the FreeBSD Journal](https://freebsdfoundation.org/wp-content/uploads/2020/11/Articles-for-FreeBSD-Journal.pdf)
+- 原文：[Writing an Article for the FreeBSD Journal](https://freebsdfoundation.org/wp-content/uploads/2020/11/Articles-for-FreeBSD-Journal.pdf)
 - 作者：**ROLLER ANGEL**
 
 我敢肯定，这一路上你一定学到了很多关于 FreeBSD 的趣事，就像我一样。而其中一些东西，你可能希望自己早点知道，就像我一样。想想那些成千上万的用户，他们处于不同层次，也想了解更多关于 FreeBSD 的内容——包括阅读。这里有手册、指南和书籍，也有像我们在 FreeBSD 期刊中的文章。有人必须写这些文章，而我在这里告诉你，写作是一种有趣、好玩的方式，用来学习更多关于 FreeBSD 的东西。我在开始写作的过程中学到了比我想象的更多的东西。

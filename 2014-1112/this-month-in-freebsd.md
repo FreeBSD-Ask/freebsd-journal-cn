@@ -1,6 +1,6 @@
 # FreeBSD 本月动态
 
-- 原文标题：This Month in FreeBSD
+- 原文：[This Month in FreeBSD](http://issue.freebsdfoundation.org/publication/?m=33057&i=237975&p=42)
 - 作者：**Dru Lavigne**
 
 FreeBSD 今年迎来 21 周年——首个 RELEASE 公告于 1993 年 11 月 1 日发布。FreeBSD 1.0-RELEASE 的公告可在 <https://www.freebsd.org/releases/1.0/announce.html> 查阅。1.0 版本的发布工程师 Jordan Hubbard 在 21 周年当天的 MeetBSD 大会上做了题为“FreeBSD：接下来的 10 年”的演讲，大会在圣何塞举行。演讲录像可访问 <https://archive.org/download/bsdtalk247/bsdtalk247.ogg>。

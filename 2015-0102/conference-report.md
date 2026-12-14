@@ -1,6 +1,6 @@
 # 会议报告
 
-- 原文：[Conference Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/mips-and-arm64/)
+- 原文：[Conference Report](http://issue.freebsdfoundation.org/publication/?m=33057&i=247576&p=36)
 - 作者：**Wallace Barrow**
 
 ## meetBSD

@@ -1,6 +1,6 @@
 # Ports 报告
 
-- 原文：[Ports Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-in-the-enterprise/)
+- 原文：[Ports Report](http://issue.freebsdfoundation.org/publication/?m=33057&i=270887&p=34)
 - 作者：**Frederic Culot**
 
 5 月到 6 月期间，Ports 上的活动非常频繁，相比 3 月到 4 月期间，Ports 树的变更数增加了超过 20%！Ports 框架也做了许多改进，如下文所述。

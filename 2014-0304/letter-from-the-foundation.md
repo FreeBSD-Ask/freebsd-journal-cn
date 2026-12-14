@@ -1,6 +1,6 @@
 # 基金会致信
 
-- 原文：[Letter From The Foundation](https://freebsdfoundation.org/wp-content/uploads/2014/03/letter-from-the-foundation.pdf)
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2014/03/Letter-From-The-Foundation.pdf)
 - 作者：**编委会**
 
 ## 全球订阅者突破 1,000 人！

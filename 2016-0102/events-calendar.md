@@ -1,6 +1,6 @@
 # 活动日历
 
-- 原文：[Events Calendar](https://freebsdfoundation.org/our-work/journal/browser-based-edition/performance-tuning/)
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2016/03/Events-Calendar.pdf)
 - 作者：**Dru Lavigne**
 
 截至 2016 年 4 月。以下 BSD 相关会议将于 2016 年 3 月和 4 月举行。这些活动的更多信息，以及本地用户组会议，可在 <www.bsdevents.org> 查询。

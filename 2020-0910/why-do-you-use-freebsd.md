@@ -1,6 +1,6 @@
 # 你为什么使用 FreeBSD
 
-- 原文链接：[Why Do You Use FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/11/Why-Do-You-Use-FreeBSD.pdf)
+- 原文：[Why Do You Use FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/11/Why-Do-You-Use-FreeBSD.pdf)
 - 作者：**FreeBSD 社区**
 
 在 2020 年 6 月，FreeBSD 核心团队调查了 FreeBSD 社区。在许多问题中，其中一个对刚开始学习 FreeBSD 或刚加入社区的人来说很有兴趣的问题是：“你为什么使用 FreeBSD？”下面你将看到一些来自用户的直接回答。如果你曾经想知道为什么有人会选择 FreeBSD，不妨看一看。我们认为你会喜欢你所看到的。—— **Anne Dickison**

@@ -1,6 +1,6 @@
 # 点亮 MIPS
 
-- 原文：[Bringing Up MIPS](https://freebsdfoundation.org/our-work/journal/browser-based-edition/mips-and-arm64/)
+- 原文：[Bringing Up MIPS](http://issue.freebsdfoundation.org/publication/?m=33057&i=247576&p=6)
 - 作者：**Brooks Davis、Robert Norton、Jonathan Woodruff、Robert N. M. Watson**
 
 将 FreeBSD 移植到新 CPU，即便是在此前已支持的家族内，也是一项重要工程。

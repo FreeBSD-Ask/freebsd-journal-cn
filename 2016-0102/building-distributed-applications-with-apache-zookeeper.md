@@ -1,6 +1,6 @@
 # 使用 Apache Zookeeper 构建分布式应用
 
-- 原文：[Building Distributed Applications with Apache Zookeeper](https://freebsdfoundation.org/our-work/journal/browser-based-edition/performance-tuning/)
+- 原文：[Building Distributed Applications with Apache ZooKeeper](https://freebsdfoundation.org/wp-content/uploads/2016/03/Building-Distributed-Applications-with-Apache-Zookeeper.pdf)
 - 作者：**Steven Kreuzer**
 
 分布式系统是相当复杂的庞然大物。虽然每个系统都是为了解决某个独特问题而构建，但它们都有一个共同需求：所有节点之间必须能够以可靠、容错且可扩展的方式相互通信。表面上看，如何构建一套能实现可靠分布式通信与协调的系统似乎是个轻而易举的问题，你也能毫不费力地找到大量学术论文详尽描述这些算法。久而久之，你可能不禁想自己造一套轮子，但是问问任何有过此类经历的人，我敢保证你能听到许多令人胆寒的故事，足以迅速打消你这个念头。鉴于你的时间显然不该用来调试微妙的竞态条件和死锁，更有说服力的做法是部署一套已被各类大型开源项目、高校、各行各业的公司广泛采用的现成方案。Zookeeper 就是这样一个软件，它是 Apache 旗下的项目，专注于构建一套健壮的系统以实现分布式系统原语，让开发者编写分布式应用时能够直接上手使用。它最初由 Yahoo! 创建，如今是 Hadoop 生态中积极开发且至关重要的组成部分。虽然许多 Hadoop 相关项目大量使用 Zookeeper，但除了 Java 之外它没有外部依赖，这使得把它引入你的环境极其简单。

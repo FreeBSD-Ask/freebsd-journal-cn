@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文：[Foundation Letter](https://freebsdfoundation.org/our-work/journal/browser-based-edition/video-drivers/)
+- 原文：[Foundation Letter](http://issue.freebsdfoundation.org/publication/?m=33057&i=237975&p=4)
 - 作者：**FreeBSD 期刊编辑委员会**
 
 欢迎阅读 2014 年的最后一期。在继续之前，我们要感谢每一位订阅者——你在期刊创刊第一年加入我们，表达了对 FreeBSD 期刊使命的信任。希望 2015 年你能继续与我们同行，我们将持续发布 FreeBSD 世界中最优秀的内容。

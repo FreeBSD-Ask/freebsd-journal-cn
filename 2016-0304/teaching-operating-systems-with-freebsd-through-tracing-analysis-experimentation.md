@@ -1,6 +1,6 @@
 # 用 FreeBSD 教授操作系统：跟踪、分析与实验
 
-- 原文：[Teaching Operating Systems with FreeBSD Through Tracing, Analysis, & Experimentation](https://freebsdfoundation.org/our-work/journal/browser-based-edition/teaching-operating-systems/teaching-operating-systems-with-freebsd-through-tracing-analysis-experimentation/)
+- 原文：[Teaching Operating Systems with FreeBSD through Tracing, Analysis, and Experimentation](https://freebsdfoundation.org/wp-content/uploads/2016/04/Teaching-Operating-Systems-with-FreeBSD-Through-Tracing-Analysis-Experimentation.pdf)
 - 作者：**George V. Neville-Neil**、**Robert N. M. Watson**
 
 ![教学用的 BeagleBone Black 开发板](../png/2016-0304/teaching-operating-systems-with-freebsd-through-tracing-analysis-experimentation-01.png)

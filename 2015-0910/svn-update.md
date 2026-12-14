@@ -1,6 +1,6 @@
 # SVN 动态
 
-- 原文：[svn Update](https://freebsdfoundation.org/our-work/journal/browser-based-edition/cloudabi/)
+- 原文：[svn Update](http://issue.freebsdfoundation.org/publication/?m=33057&i=278309&p=28)
 - 作者：**Glen Barber**
 
 FreeBSD 10.2-RELEASE 虽刚发布，本期的 SVN 动态仍将聚焦即将到来的 FreeBSD 版本中一些令人期待的更新。敬请享用！

@@ -1,6 +1,6 @@
 # 如何构建 Port
 
-- 原文：[How to Build a Port](https://freebsdfoundation.org/our-work/journal/browser-based-edition/zfs-best-practices/)
+- 原文：[How to Build a Port](https://freebsdfoundation.org/wp-content/uploads/2024/10/Build-a-port.pdf)
 - 作者：**Erwin Lansing**
 
 与 FreeBSD 项目互动

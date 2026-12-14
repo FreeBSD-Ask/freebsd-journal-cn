@@ -1,6 +1,6 @@
 # 活动日历
 
-- 原文标题：Events Calendar — Through March
+- 原文：[Events Calendar](http://issue.freebsdfoundation.org/publication/?m=33057&i=237975&p=44)
 - 作者：**Dru Lavigne**
 
 以下是 2015 年第一季度计划召开的 BSD 相关会议。更多活动信息和本地用户组会议可访问 bsdevents.org。

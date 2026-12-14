@@ -1,6 +1,6 @@
 # SVN 动态
 
-- 原文：[svn update](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-in-the-enterprise/)
+- 原文：[svn Update](http://issue.freebsdfoundation.org/publication/?m=33057&i=270887&p=38)
 - 作者：**Glen Barber**
 
 本 SVN 更新专栏通常包含即将出现在某个 FreeBSD 版本中的特性信息。但本期与 10.2-RELEASE 周期的最后几周重合。

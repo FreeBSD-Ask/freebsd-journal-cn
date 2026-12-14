@@ -1,6 +1,6 @@
 # LLDB
 
-- 原文标题：LLDB in FreeBSD — The Search for a New Debugger
+- 原文：[LLDB](http://issue.freebsdfoundation.org/publication/?m=33057&i=230897&p=14)
 - 作者：**Ed Maste**
 
 FreeBSD 区别于其他开源操作系统的一个特征，是“基本系统”（base system）的概念——一个集成核心，作为一个整体开发、维护、测试并发布。基本系统的主要组件包括内核、用户态库、系统二进制文件和开发工具链——而工具链中的一个关键组件就是调试器。

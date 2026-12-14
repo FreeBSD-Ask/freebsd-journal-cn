@@ -1,6 +1,6 @@
 # FreeBSD 的新面孔
 
-- 原文链接：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/07/New-Faces-of-FreeBSD.pdf)
+- 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/07/New-Faces-of-FreeBSD.pdf)
 - 作者：**DRU LAVIGNE**
 
 本专栏旨在聚焦那些最近获得提交权限的贡献者，并将他们介绍给 FreeBSD 社区。在本期中，我们聚焦的是 Nick O’Brien，他在 3 月份获得了他的 src 权限；以及 Richard Scheffenegger，他在 4 月份获得了他的 src 权限。

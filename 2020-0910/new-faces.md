@@ -1,6 +1,6 @@
 # FreeBSD 的新面孔
 
-- 原文链接：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/11/New-Faces.pdf)
+- 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/11/New-Faces.pdf)
 - 作者：**DRU LAVIGNE**
 
 在本期聚焦的是 Rainer Hurling，他在 8 月获得了 Ports 提交权限；以及 Gordon Bergling，他在 6 月获得了文档提交权限。

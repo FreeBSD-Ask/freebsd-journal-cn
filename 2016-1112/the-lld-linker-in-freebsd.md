@@ -1,6 +1,6 @@
 # LLD 链接器
 
-- 原文：[The LLD Linker in FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2016/12/The-LLD-Linker-in-FreeBSD.pdf)
+- 原文：[The LLD Linker](https://freebsdfoundation.org/wp-content/uploads/2016/12/The-LLD-Linker-in-FreeBSD.pdf)
 - 作者：**Ed Maste**
 
 链接器是接收编译器或汇编器生成的一个或多个目标文件、并将其合并为一个可执行程序或库的程序。它是操作系统工具链的一部分——用于构建、调试、测试软件的一组程序。链接过程概括见图 1。

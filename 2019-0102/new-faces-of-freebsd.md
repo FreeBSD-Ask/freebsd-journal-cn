@@ -1,6 +1,6 @@
 # FreeBSD 的新面孔
 
-- 原文链接：[New Faces of FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/)
+- 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2019/03/New-Faces-of-FreeBSD.pdf)
 - 作者：**DRU LAVIGNE**
 
 本栏目旨在为近期获得提交权限的贡献者提供聚焦，并向 FreeBSD 社区介绍他们。本期聚焦的是 Thomas Munro，他于 10 月获得了 src 提交权限。

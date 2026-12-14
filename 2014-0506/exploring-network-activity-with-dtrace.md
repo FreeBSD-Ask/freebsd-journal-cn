@@ -1,6 +1,6 @@
 # 用 DTrace 探索网络活动
 
-- 原文：[Exploring Network Activity with DTrace](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking/exploring-network-activity-with-dtrace/)
+- 原文：[Exploring Network Activity with DTrace](https://freebsdfoundation.org/wp-content/uploads/2014/05/DTrace.pdf)
 - 作者：**Mark Johnston**
 
 FreeBSD 提供了大量工具和技巧，用于回答关于网络栈活动的问题。**systat(1)** 和 **netstat(1)** 这类工具能给出若干起点：例如它们可以按接口或按协议展示包速率和位速率。更高级的工具会利用伯克利包过滤器（Berkeley Packet Filter，BPF）来追踪进出系统的单个数据包；Ports 中的 `sysutils/iftop` 就用这种技术按四元组展示位速率。老牌的 **tcpdump(1)** 也通过 BPF 接口实时捕获并记录数据包，从而支持基于事后分析的提问。

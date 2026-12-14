@@ -1,6 +1,6 @@
 # FreeBSD 本月动态
 
-- 原文：[This Month in FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking/this-month-in-freebsd/)
+- 原文：[This Month in FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2014/05/This-Month-in-FreeBSD.pdf)
 - 作者：**Dru Lavigne**
 
 FreeBSD（以及其他 BSD）社区中的许多人会把 5 月标在日历上，作为每年一度远赴加拿大渥太华参加 BSDCan 的时刻。这场会议如今已步入第 11 个年头，多年来已扩展为两天教程、两天三轨演讲、开发者峰会、供应商峰会、文档冲刺、基金会会议，以及一次取得 BSD 认证的机会。

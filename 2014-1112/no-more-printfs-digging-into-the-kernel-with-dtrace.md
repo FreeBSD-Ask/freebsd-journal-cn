@@ -1,6 +1,6 @@
 # 告别 printf：用 DTrace 深入内核
 
-- 原文：[No More Printfs: Digging into the Kernel with DTrace](https://freebsdfoundation.org/our-work/journal/browser-based-edition/video-drivers/)
+- 原文：[No More Printfs: Digging into the Kernel with DTrace](http://issue.freebsdfoundation.org/publication/?m=33057&i=237975&p=14)
 - 作者：**Mark Johnston**
 
 DTrace 是一款通用性能分析与追踪工具，最初由 Sun Microsystems 为 Solaris 开发，后来移植到许多其他操作系统。FreeBSD 最近几个主要版本都包含了 DTrace 实现，从 FreeBSD 9.2 和 10.0 起，GENERIC 内核配置默认启用 DTrace 支持。

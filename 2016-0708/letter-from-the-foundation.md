@@ -1,6 +1,6 @@
 # 基金会致信
 
-- 原文：[Letter from the Foundation](https://freebsdfoundation.org/wp-content/uploads/2016/08/Letter-from-the-Foundation.pdf)
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2016/08/Letter-From-the-Foundation.pdf)
 - 作者：**George Neville-Neil**
 
 暑期阅读

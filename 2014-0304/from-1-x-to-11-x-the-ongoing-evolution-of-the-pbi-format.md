@@ -1,6 +1,6 @@
 # 从 1.x 到 11.x：PBI 格式的持续演进
 
-- 原文：[From 1.x to 11.x: The ongoing Evolution of the PBI Format](https://freebsdfoundation.org/wp-content/uploads/2014/03/From-1.x-to-11.x-The-ongoing-Evolution-of-the-PBI-Format.pdf)
+- 原文：[Evolution of the PBI Format](https://freebsdfoundation.org/wp-content/uploads/2014/03/From-1.x-to-11.x-The-ongoing-Evolution-of-the-PBI-Format.pdf)
 - 作者：**Kris Moore**
 
 PC-BSD 自早期起就采用了一种独特的软件包管理形式，称为 PBI，即 PUSH BUTTON INSTALLER（一键安装器）。

@@ -1,6 +1,6 @@
 # FreeBSD 本月动态
 
-- 原文：[This Month in FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization/this-month-in-freebsd/)
+- 原文：[This Month in FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2014/07/This-Month-in-FreeBSD.pdf)
 - 作者：**Dru Lavigne**
 
 在本期的 Ports Report 专栏中，Frederic Culot 指出 FreeBSD Ports 集合将在 2014 年 8 月 21 日迎来 20 周年纪念。为纪念这一周年，我近期采访了它的创建者 **JORDAN HUBBARD**。

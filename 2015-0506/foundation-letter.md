@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文：[Foundation Letter](https://freebsdfoundation.org/our-work/journal/browser-based-edition/measure-twice-code-once/)
+- 原文：[Foundation Letter](http://issue.freebsdfoundation.org/publication/?m=33057&i=263272&p=4)
 - 作者：**George Neville-Neil**
 
 ## 来自董事会的信

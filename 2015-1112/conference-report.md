@@ -1,6 +1,6 @@
 # 会议报道
 
-- 原文：[Conference Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/migrating-jail-management-from-warden-to-iocage/)
+- 原文：[Conference Report](https://freebsdfoundation.org/wp-content/uploads/2015/11/Conference-Report.pdf)
 - 作者：**Joe Maloney**
 
 vBSDcon 是由 Verisign 在其他厂商协助下组织的会议，每两年在美国东海岸举办一次。今年的会议于 2015 年 9 月 10 日至 13 日在弗吉尼亚州雷斯顿的 Westin 酒店举行。

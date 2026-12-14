@@ -1,6 +1,6 @@
 # 参与其中
 
-- 原文：[Getting Involved](https://freebsdfoundation.org/our-work/journal/browser-based-edition/mips-and-arm64/)
+- 原文：[Getting Involved](http://issue.freebsdfoundation.org/publication/?m=33057&i=247576&p=24)
 - 作者：**Dru Lavigne**
 
 作为开源项目，FreeBSD 依靠活跃社区源源不断的贡献和多元技能，才能打造并维护满足用户需求的软件。或许你曾想过为 FreeBSD 项目出力，却不知从何入手；又或许你已是贡献者，希望带动更多人加入。

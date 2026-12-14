@@ -4,7 +4,7 @@
 >
 >本文译者敬告读者，不要在没有耐心（你的提交经常会被忽略一年或更长时间）或准备的情况下参与任何 FreeBSD 文档工作。这也是《FreeBSD 从入门到跑路》的肇因。
 
-- 原文链接：[How to Become a Doc Committer](https://freebsdfoundation.org/wp-content/uploads/2020/11/Doc-Committer.pdf)
+- 原文：[How to Become a Doc Committer](https://freebsdfoundation.org/wp-content/uploads/2020/11/Doc-Committer.pdf)
 - 作者：**BENEDICT REUSCHLING**
 
 FreeBSD 文档集包含了面向用户和开发者的各种手册、常见问题解答、特定主题的文章、位于 src 仓库中的手册页以及主要的 FreeBSD.org 网站。这是新手向 FreeBSD 项目做出初次贡献的一个很好的途径，并且是许多目前仍活跃的开发者的起点。在阅读我们的文档时，人们经常会发现一些需要修正的地方：从缺少逗号，到单词中的拼写错误，再到整个段落过时需要重写。那些不会只是耸耸肩然后置之不理的人，通常会在我们的 Bugzilla 系统上报告这个问题 [https://bugs.freebsd.org/bugzilla/enter_bug.cgi?product=Documentation] 或者提出补丁来修复问题。虽然后者肯定不是必需的（尤其是对于临时报告和尚不熟悉我们文档工具链的人），但前者总比什么都不做要好。

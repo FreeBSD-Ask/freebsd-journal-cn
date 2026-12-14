@@ -1,6 +1,6 @@
 # 为什么要为 FreeBSD 系统设置 PF？
 
-- 原文标题：Why Set Up PF on Your FreeBSD Systems? — A Handful of Reasons... Read On...
+- 原文：[WHY Set Up PF on Your FreeBSD Systems?](http://issue.freebsdfoundation.org/publication/?m=33057&i=230897&p=30)
 - 作者：**Peter N. M. Hansteen**
 
 ## 还记得今夏窗口大小的麻烦吗？

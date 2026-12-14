@@ -1,6 +1,6 @@
 # 书评：《云系统管理：大规模分布式系统设计与运营》
 
-- 原文：[Book Review](https://freebsdfoundation.org/our-work/journal/browser-based-edition/cloudabi/)
+- 原文：[Book Review](http://issue.freebsdfoundation.org/publication/?m=33057&i=278309&p=30)
 - 作者：**Greg Lehey**
 
 《云系统管理实践》

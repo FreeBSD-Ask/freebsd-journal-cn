@@ -2,7 +2,7 @@
 
 基金会聚焦
 
-- 原文：[Interacting with the FreeBSD Project](https://freebsdfoundation.org/wp-content/uploads/2016/08/Interacting-with-the-FreeBSD-Project.pdf)
+- 原文：[Interacting with the FreeBSD Project](https://freebsdfoundation.org/wp-content/uploads/2016/08/Foundation-Spotlight.pdf)
 - 作者：**Deb Goodkin**
 
 我很喜欢住在科罗拉多州博尔德。这里位于落基山脉脚下，每天（好吧，几乎每天）都有很多机会去户外活动。我平常的工作日要花很多时间运营基金会、支持项目，但总会抽时间跑长跑或骑自行车。这是离开电脑、好好锻炼一番、在脑海里整理基金会工作的好机会。

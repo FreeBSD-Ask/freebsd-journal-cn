@@ -1,6 +1,6 @@
 # 阐明桌面范式
 
-- 原文：[Illuminating the Desktop Paradigm](https://freebsdfoundation.org/our-work/journal/browser-based-edition/desktop-laptop/illuminating-the-desktop-paradigm/)
+- 原文：[Illuminating the Desktop Paradigm](https://freebsdfoundation.org/wp-content/uploads/2018/04/Illuminating-the-Desktop-Paradigm.pdf)
 - 作者：**Ken Moore**
 
 什么是桌面？它只是 Windows 这类图形操作系统（OS）的最终形态吗？还是说，桌面是可以与操作系统搭配、提供应用管理与控制的一组图形子系统？桌面必须配键盘和鼠标吗，智能手机算不算桌面？我刚认识的人一旦发现我是桌面开发者，往往会抛出这类问题。不过在我看来，这些问题都可以归纳成一句：“桌面能否独立于底层操作系统？”

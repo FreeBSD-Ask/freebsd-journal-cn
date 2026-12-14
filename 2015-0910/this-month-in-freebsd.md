@@ -1,6 +1,6 @@
 # FreeBSD 本月动态
 
-- 原文：[This Month in FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/cloudabi/)
+- 原文：[This Month in FreeBSD](http://issue.freebsdfoundation.org/publication/?m=33057&i=278309&p=36)
 - 作者：**Dru Lavigne**
 
 FreeBSD 素以文档详尽著称。FreeBSD 项目提供了大量文档，包括 FreeBSD Handbook、Porter’s Handbook、Developer’s Handbook、Documentation Project Primer、内置与在线的 man 手册页、官方网站。维护并翻译如此庞大的文档自有其挑战。本月，我有机会采访 WARREN BLOCK。Warren 是资深的文档提交者，FreeBSD DocEng 团队成员，也是 igor（<http://www.wonkity.com/~wblock/igor/>）的作者。

@@ -1,6 +1,6 @@
 # 会议报道
 
-- 原文：[Conference Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/measure-twice-code-once/)
+- 原文：[Conference Report](http://issue.freebsdfoundation.org/publication/?m=33057&i=263272&p=58)
 - 作者：**David Maxwell**
 
 AsiaBSDCon 2015（<https://2015.asiabsdcon.org/>）

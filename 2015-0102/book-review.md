@@ -1,6 +1,6 @@
 # 书评：《FreeBSD 操作系统设计与实现第 2 版》
 
-- 原文：[Book Review](https://freebsdfoundation.org/our-work/journal/browser-based-edition/mips-and-arm64/)
+- 原文：[Book Review](http://issue.freebsdfoundation.org/publication/?m=33057&i=247576&p=34)
 - 作者：**Rik Farrow**
 
 《FreeBSD 操作系统设计与实现第 2 版》

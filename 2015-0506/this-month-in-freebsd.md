@@ -1,6 +1,6 @@
 # FreeBSD 本月动态
 
-- 原文：[This Month in FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/measure-twice-code-once/)
+- 原文：[This Month in FreeBSD](http://issue.freebsdfoundation.org/publication/?m=33057&i=263272&p=64)
 - 作者：**Dru Lavigne**
 
 上一期中，我们了解了 FreeBSD 项目参与谷歌 Summer of Code（GSoC）的情况。本月，我有机会采访了 Julio Merino——一位前编程之夏学生，如今在谷歌工作。他从一名参与开源的学生起步，其经历横跨多个 BSD 项目，颇为引人入胜。他对自动化测试与代码审查的关注，让他的职业生涯与他仍参与的项目双双受益。

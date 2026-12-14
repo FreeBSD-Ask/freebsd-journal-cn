@@ -1,6 +1,6 @@
 # SIGINFO：留在黑暗里
 
-- 原文：[SIGINFO: Stay in the Dark](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-vs-linux/siginfo-stay-in-the-dark/)
+- 原文：[SIGINFO](https://freebsdfoundation.org/wp-content/uploads/2017/10/SIGINFO-Stay-in-the-Dark.pdf)
 - 作者：**Benedict Reuschling**
 
 系统管理员的日常里，隔三岔五就会碰上一条命令迟迟不返回提示符。原因可能多种多样：也许某个进程在等另一个来源的输入，也许它正忙着处理什么，一时没有东西可打印到控制台。屏幕上越久没有输出，用户就越紧张，开始怀疑进程还活着吗，到底有没有进展。这种时候，登录 BSD 系统的用户就幸运了：SIGINFO 可用。按下 `CTRL+T`，许多工具会打印出平时隐藏的额外信息。

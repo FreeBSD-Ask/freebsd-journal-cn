@@ -1,6 +1,6 @@
 # ZFS 调优与 FreeBSD
 
-- 原文：[ZFS Tuning and FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2016/08/ZFS-Tuning-and-FreeBSD.pdf)
+- 原文：[ZFS Tuning and FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2016/08/Tuning-ZFS.pdf)
 - 作者：**Michael W. Lucas**
 
 系统管理员学习 ZFS 时，通常会对 ZFS 的空间使用感到困惑。把存储池、dataset、快照和克隆组合在一起，让 ZFS 的空间利用率变得非常复杂。当你开始调整 dataset 的 `recordsize` 属性时，空间使用会直接进入迷离境界。

@@ -1,6 +1,6 @@
 # 在 FreeBSD/GhostBSD 上开始 Java 开发
 
-- 原文链接：[Getting Started with Java Development in FreeBSD/GhostBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/)
+- 原文：[Getting Started with Java Development in FreeBSD/GhostBSD](https://freebsdfoundation.org/wp-content/uploads/2019/03/Getting-Started-With-Java-Development.pdf)
 - 作者：**ASHIK SALAHUDEEN**
 
 本文简要介绍如何在运行 FreeBSD 12.0 或基于其的桌面操作系统（如 GhostBSD 或 Trident 桌面）的电脑上搭建 Java 开发环境。

@@ -1,6 +1,6 @@
 # FreeBSD 本月动态
 
-- 原文：[This Month in FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/migrating-jail-management-from-warden-to-iocage/)
+- 原文：[This Month in FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2015/11/This-Month-in-FreeBSD.pdf)
 - 作者：**Dru Lavigne**
 
 在未来几个月里，我们将更深入地关注即将进入 2016 年版本的一些新特性及其背后的开发者。本月，我有机会采访了 EDWARD TOMASZ NAPIERALA，听他讲述自己从 FreeBSD 用户、到 Ports committer、到编程之夏学生、再到 src committer 的历程。他还谈到了 FreeBSD root 重挂载（root remount）特性的开发。你可以在他的 FreeBSD wiki 页面（<https://wiki.freebsd.org/EdwardTomaszNapierala>）上了解更多关于他过往项目的信息。

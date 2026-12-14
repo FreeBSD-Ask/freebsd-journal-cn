@@ -1,6 +1,6 @@
 # Ports 报告
 
-- 原文：[Ports Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/measure-twice-code-once/)
+- 原文：[Ports Report](http://issue.freebsdfoundation.org/publication/?m=33057&i=263272&p=56)
 - 作者：**Frederic Culot**
 
 3–4 月期间，Ports 方面的活动保持高水平，志愿者带来了重要变更，尤其是在软件包构建基础设施方面。我们也很高兴在此期间迎来了一位新开发者。

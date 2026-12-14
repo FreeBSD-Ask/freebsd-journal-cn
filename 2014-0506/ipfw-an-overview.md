@@ -1,6 +1,6 @@
 # IPFW 概述
 
-- 原文：[IPFW: An Overview](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking/ipfw-an-overview/)
+- 原文：[IPFW: An Overview](https://freebsdfoundation.org/wp-content/uploads/2014/05/IPFW-An-Overview.pdf)
 - 作者：**Allan Jude**
 
 纵观其历史，BSD 操作系统家族一直以出色的防火墙著称。IPFW 不如 PF 包过滤器那样广受关注，但功能完备且优势众多。IPFW 最早于 1994 年随 FreeBSD 2.0 引入，**dummynet(4)** 功能则于 2.2.8（1998 年）加入。

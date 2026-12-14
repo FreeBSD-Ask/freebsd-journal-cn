@@ -1,6 +1,6 @@
 # FreeBSD Git 快速入门
 
-- 原文链接：[FreeBSD mini-Git Primer](https://freebsdfoundation.org/wp-content/uploads/2021/01/Mini-Git.pdf)
+- 原文：[FreeBSD mini-Git Primer](https://freebsdfoundation.org/wp-content/uploads/2021/01/Mini-Git.pdf)
 - 作者：**WARNER LOSH**
 
 FreeBSD 项目已开始从 Subversion 迁移到 Git。这一举措筹划了一年多，是 FreeBSD 持续改进工作流程的下一步。项目希望 Git 更庞大的生态系统能帮助改进持续集成（CI）流程，让补丁提交更便捷，整体提高项目质量。

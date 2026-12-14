@@ -1,6 +1,6 @@
 # 会议报告
 
-- 原文：[Conference Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/cloudabi/)
+- 原文：[Conference Report](http://issue.freebsdfoundation.org/publication/?m=33057&i=278309&p=24)
 - 作者：**Dr. Robert N. M. Watson**
 
 <https://wiki.FreeBSD.org/201508DevSummit>

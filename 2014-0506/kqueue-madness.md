@@ -1,6 +1,6 @@
 # Kqueue 狂想
 
-- 原文：[Kqueue Madness](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking/kqueue-madness/)
+- 原文：[Kqueue Madness](https://freebsdfoundation.org/wp-content/uploads/2014/05/Kqueue-Madness.pdf)
 - 作者：**Randall Stewart**
 
 不久前我受邀参与一个 TCP 性能增强代理（Performance Enhancing Proxy，PEP）的开发。PEP 背后的理念是把一条 TCP 连接拆分为三条独立的连接。第一条连接（1）是从客户端到服务器的正常 TCP 连接（客户端通常并未察觉自己的连接并未直达最终服务器）。下一条连接（2）位于两台中转盒（M1 和 M2）之间，第一台中转盒（M1）冒充服务器终结客户端的连接，并用另一条连接与末端中转盒（M2）通信。这条中间连接为端到端连接提供“增强”服务。最后一条连接（3）位于末端中转盒（M2）与实际服务器之间。下图画出了这样一条连接。

@@ -1,6 +1,6 @@
 # 从微服务到单体
 
-- 原文：[From Microservices to Monoliths](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-vs-linux/from-microservices-to-monoliths/)
+- 原文：[From Microservices to Monoliths](https://freebsdfoundation.org/wp-content/uploads/2017/10/From-Microservices-to-Monoliths.pdf)
 - 作者：**Dave Cottlehuber**
 
 过去 18 个月，我们把平台重建了两次，希望大多数人根本没察觉。第一次大变动是为了省成本，换了主机提供商；第二次是升级到最新的 Debian 版本，随之而来的是大量补丁与变更——并非全都出于自愿。

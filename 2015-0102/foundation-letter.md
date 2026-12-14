@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文：[Foundation Letter](https://freebsdfoundation.org/our-work/journal/browser-based-edition/mips-and-arm64/)
+- 原文：[Foundation Letter](http://issue.freebsdfoundation.org/publication/?m=33057&i=247576&p=4)
 - 作者：**FreeBSD 期刊编辑委员会**
 
 ## 欢迎来到 2015 年的 FreeBSD 期刊！

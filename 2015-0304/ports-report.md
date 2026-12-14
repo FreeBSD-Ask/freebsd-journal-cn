@@ -1,6 +1,6 @@
 # Ports 报告
 
-- 原文：[Ports Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/zfs-best-practices/)
+- 原文：[Ports Report](https://freebsdfoundation.org/wp-content/uploads/2024/10/Ports-Report.pdf)
 - 作者：**Frederic Culot**
 
 新年伊始，PR 方面的活动持续活跃，2 月更是达到高峰，关闭了 600 多份问题报告！感谢所有为此出力的贡献者、开发者。就 Ports 树而言，1 月与 2 月两个月间共有 4000 多次提交。这成绩不算差，但按这个速度，去年超过 37,500 次提交的纪录依然未被打破，因此 2015 年欢迎任何有意参与 Ports 工作的志愿者加入我们的行列！
