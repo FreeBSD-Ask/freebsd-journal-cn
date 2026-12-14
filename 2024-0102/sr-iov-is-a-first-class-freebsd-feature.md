@@ -72,7 +72,7 @@ ixl0: SR-IOV ready ixl0: netmap queues/slots: TX 4/1024, RX 4/1024
 
 在第三行，我们看到了一些 SR-IOV 的信息。“PF-ID [0]”与 ixl0 相关，并且这个 PF 能支持 64 个 VF。而在第十行，我们可以看到明确确认：这个 PCIe 设备是“SR-IOV 就绪”（SR-IOV ready）。之所以名称是“ixl”，是因为这张网卡使用了 [**ixl(4)**](https://man.freebsd.org/cgi/man.cgi?query=ixl) Intel Ethernet 700 系列驱动。
 
-除了检查硬件状态外，无需其他配置。某些网卡（比如前面提到的 Mellanox）需要你配置网卡的固件，而其他网卡（比如前面提到的 Chelsio）则需要在 **/boot/loader.conf** 中进行驱动配置。但 X710-DA2 并不需要这些配置，尽管你可能需要检查并更新卡的固件版本（如有必要）。
+除了检查硬件状态外，无需其他配置。某些网卡（比如前面提到的 Mellanox）需要你配置网卡的固件，而其他网卡（比如前面提到的 Chelsio）则需要在 **/boot/loader.conf** 中配置驱动。但 X710-DA2 并不需要这些配置，尽管你可能需要检查并更新卡的固件版本（如有必要）。
 
 至此，我们可以从硬件设置转到 FreeBSD 配置的部分。
 
@@ -91,7 +91,7 @@ defaultrouter="10.0.1.1"
 
 ### 指示 PF 创建 VF
 
-在 FreeBSD 中，是通过 [**iovctl(8)**](https://man.freebsd.org/cgi/man.cgi?query=iovctl) 实现 PF 和 VF 的管理的，`iovctl` 随操作系统提供。要创建 VF，我们需要在 **/etc/iov/** 目录下创建一个文件，指定我们需要的配置。我们将采用一个简单的策略：创建一个 VF 分配给 Jail，另一个 VF 分配给 bhyve 虚拟机。可以参考手册页 [**iovctl.conf(5)**](https://man.freebsd.org/iovctl.conf) 了解最重要的参数。
+在 FreeBSD 中，PF 和 VF 的管理通过 [**iovctl(8)**](https://man.freebsd.org/cgi/man.cgi?query=iovctl) 完成，`iovctl` 随操作系统提供。要创建 VF，我们需要在 **/etc/iov/** 目录下创建一个文件，指定我们需要的配置。我们将采用一个简单的策略：创建一个 VF 分配给 Jail，另一个 VF 分配给 bhyve 虚拟机。可以参考手册页 [**iovctl.conf(5)**](https://man.freebsd.org/iovctl.conf) 了解最重要的参数。
 
 ```INI
 OPTIONS
@@ -301,7 +301,7 @@ iavf1@pci0:1:0:17:      class=0x020000 rev=0x01 hdr=0x00 vendor=0x8086 device=0x
 subvendor=0x8086 subdevice=0x0000
 ```
 
-看看未使用的 VF，`iavf1`。第一列可以理解为：“有一个使用 iavf 驱动的 PCI0 设备，ID 为 1，PCI 选择符为总线 1，插槽 0，功能 17”。虽然现在你还不需要它们，但最后这三个数字最终会告诉 bhyve 我们需要使用哪个设备。在此之前，我们需要确保在启动时加载 [**vmm(4)**](https://man.freebsd.org/vmm) 以启用 bhyve，再调整我们的第二个 VF 以便将其传给 bhyve。
+看看未使用的 VF，`iavf1`。第一列可以理解为：“有一个使用 iavf 驱动的 PCI0 设备，ID 为 1，PCI 选择符为总线 1，插槽 0，功能 17”。虽然现在你还不需要它们，但最后这三个数字会告诉 bhyve 我们需要使用哪个设备。在此之前，我们需要确保在启动时加载 [**vmm(4)**](https://man.freebsd.org/vmm) 以启用 bhyve，再调整我们的第二个 VF 以便将其传给 bhyve。
 
 ```sh
 ## 启动虚拟机监控程序（bhyve 的内核部分）
@@ -497,7 +497,7 @@ d3cold_allowed            iommu_group       msi_irqs          resource      srio
 
 在这个列出的目录中，我们看到 `sriov_drivers_autoprobe` 和 `sriov_numvfs`，这是我们在启动时需要设置的属性。其他属性的作用是什么？你可能需要通过搜索引擎来获取答案。
 
-通过 `udev`，我们已经完成了两大步骤中的第一步。它有效地“开启”了硬件的 SR-IOV 能力。接下来，我们需要为网络使用配置 SR-IOV，这是第二步。根据我们使用的网络管理方式，这个过程有极大的差异。例如，如果你使用的是 `systemd-networkd`，可以像这样进行配置：
+通过 `udev`，我们已经完成了两大步骤中的第一步。它有效地“开启”了硬件的 SR-IOV 能力。接下来，我们需要为网络使用配置 SR-IOV，这是第二步。根据我们使用的网络管理方式，这个过程差异极大。例如，如果你使用的是 `systemd-networkd`，可以像这样进行配置：
 
 ```sh
 #/etc/systemd/network/21-wired-sriov-p1.network
@@ -528,7 +528,7 @@ Trust=true
 unmanaged-devices=interface-name:enp5s0f1*,interface-name:phys*
 ```
 
-这只是一个例子。以为一切都配置好，结果几天后才发现系统在慢慢自我崩溃，并不是好的体验。一般来说，所有的烦恼都有一个根本原因：Linux 生态系统中并没有一个现成/正在兴起的标准配置 SR-IOV 的方式。虽然设置过程不够直观，但只要你克服了这些难题，Linux 中的 SR-IOV 网络配置就能正常工作。
+这只是一个例子。以为一切都配置好，结果几天后才发现系统在慢慢自我崩溃，并不是好的体验。一般来说，所有的烦恼都有一个根本原因：Linux 生态系统中还没有一个现成或正在形成的标准方式来配置 SR-IOV。虽然设置过程不够直观，但只要你克服了这些难题，Linux 中的 SR-IOV 网络配置就能正常工作。
 
 ## 结论
 

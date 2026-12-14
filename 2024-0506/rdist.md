@@ -16,19 +16,19 @@ Ralph Campbell 在加州大学伯克利分校（1983-1984 年间）编写了 rdi
 
 rdist 是同类软件中最早出现的（也早于 rsync）。rsync 是一款备份工具，用于备份和克隆目录树，而 rdist 通常用作网络文件的分发工具。它们都针对各自设计目的定制。
 
-有这么多可选，为什么还要用 rdist 呢？
+选择这么多，为什么还要用 rdist 呢？
 
 - rdist 比后续出现的配置分发应用程序（如 ansible 等）更轻量。
 - rdist 容易集成到 shell 脚本和 Makefile 中。
 - rsync 无法像 rdist 一样并行分发到多个主机。rsync 也不能使用配置文件来同步文件。但这些 rdist 都可以做到。rsync 和 rdist 被设计用于不同的目的，rsync 用于备份和文件克隆，而 rdist 更适合用作配置管理工具。
 
-另一方面，为什么会有人想用别的工具呢？与诸如 cfengine 和 ansible 之类的工具相比，rdist 更轻量化——其配置远程节点的能力仅限于分发文件和执行简单的分发后任务。而较重的工具可以用来执行分发前的任务：这个问题通过简单的 shell 脚本或 Makefile 就能解决。以我自己为例，我使用了一款名为 ipfmeta 的配置工具来管理我的 ipfilter 防火墙规则，该工具使用 Makefile 从规则文件和对象文件中生成防火墙配置文件。而 Makefile 使用 rdist 把生成的文件分发到 rdist 的 Distfile 中定义的远程防火墙中。Distfile 之于 rdist，类似于 Makefile 之于 make。与 rsync 不同，rdist 根据其 Distfile 中的规则来分发文件。
+另一方面，为什么会有人想用别的工具呢？与诸如 cfengine 和 ansible 之类的工具相比，rdist 更轻量化——其配置远程节点的能力仅限于分发文件和执行简单的分发后任务。而较重的工具可以在分发前执行任务：这一点用简单的 shell 脚本或 Makefile 就能解决。以我自己为例，我使用了一款名为 ipfmeta 的配置工具来管理我的 ipfilter 防火墙规则，该工具使用 Makefile 从规则文件和对象文件中生成防火墙配置文件。而 Makefile 使用 rdist 把生成的文件分发到 rdist 的 Distfile 中定义的远程防火墙中。Distfile 之于 rdist，类似于 Makefile 之于 make。与 rsync 不同，rdist 根据其 Distfile 中的规则来分发文件。
 
 ## rdist 是如何工作的？
 
 如同 **make(1)** 通过解析其 Makefile 来构建程序一样，rdist 解析其 Distfile——描述要分发的文件和目录以及要在分发后执行哪些任务。最初，rdist 使用不安全的 **rcmd(3)** 接口进行网络通信。rcmd() 会连接到远程 **rshd(8)**。当连接建立时，它会生成 **rdistd(8)** 远程文件分发服务器，在远程服务器上执行分发功能。这类似于 ssh 的 sftp-server：sftp-server 为 sftp 提供了远程功能。
 
-伯克利的“r”命令（如 rsh）是不安全的。如今的 rdist 传输可基于 ssh 实现，而不用 rsh。通过 ssh 可以使用 ssh 密钥或 GSSAPI（kerberos）进行身份验证。与 ansible 不同，在 ansible 中的连接是使用你自己的账户进行的，并通过“become”进行提权；而 rdist 必须直接登录到目标服务器的 root。为了便于实现这一点，可将 sshd_config 中的 PermitRootLogin 设置为 prohibit-password，从而强制使用 ssh 密钥或 Kerberos 凭据。
+伯克利的“r”命令（如 rsh）是不安全的。如今的 rdist 传输可基于 ssh 实现，而不用 rsh。通过 ssh 可以使用 ssh 密钥或 GSSAPI（kerberos）进行身份验证。与 ansible 不同（ansible 使用你自己的账户连接，并通过“become”提权），rdist 必须直接以 root 登录目标服务器。为了便于实现这一点，可将 sshd_config 中的 PermitRootLogin 设置为 prohibit-password，从而强制使用 ssh 密钥或 Kerberos 凭据。
 
 rdist 本身不进行身份验证。它依赖于传输机制进行身份验证。与 ansible 一样，它也依赖于 ssh 传输机制进行身份验证，并依赖于 **su(1)**、**sudo(1)** 或 **ksu(1)** 进行提权。
 
@@ -103,7 +103,7 @@ FILES = ( /bin /lib /usr/bin /usr/games )
 
 `<source list>` 是文件名或变量名。`<destination list>` 是文件将被复制到的主机列表。而 `<command list>` 是要应用于复制操作的 `rdist` 指令列表。
 
-可选的标签用于在命令行引用时识别语句以进行部分更新。
+可选的标签用于在命令行引用时识别语句，以便只更新一部分。
 
 例如，我的防火墙 Distfile：
 

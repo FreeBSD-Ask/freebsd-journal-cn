@@ -9,7 +9,7 @@
 
 4.2 BSD 发布于 1983 年，内置了 BSD 中第一款 TCP 实现。4.2 BSD 还添加了调试 TCP 实现的功能。内核部分由内核选项 `TCP_DEBUG`（默认禁用）控制，提供了一个包含 `TCP_NDEBUG`（默认 100）个元素的全局环形缓冲区，并在发送或接收 TCP 段、TCP 计时器到期或处理与 TCP 协议相关的用户请求时，将条目添加到环形缓冲区。仅当启用 `SOL_SOCKET` 级别套接字选项 `SO_DEBUG` 时，才会为套接字添加这些事件。4.2 BSD 还提供了命令行工具 `trpt`（transliterate protocol trace），可以从活动系统和核心文件中读取环形缓冲区并将其打印出来。它不仅打印发送和接收的 TCP 段的 TCP 头部，还在发送或接收 TCP 段、TCP 计时器到期或处理与 TCP 协议相关的用户请求时打印 TCP 端点的最重要参数。值得注意的是，系统崩溃时，环形缓冲区的内容可能提供充足的信息来分析系统进入错误状态的原因。然而，由于此功能不再符合当前 TCP 的使用需求，它在 FreeBSD 14 中被移除。在早期版本的 FreeBSD 中，构建非默认配置的内核是必需的。
 
-2010 年，内核模块 `siftr`（用于 TCP 研究的统计信息）添加到了 FreeBSD 中。无需对 FreeBSD 内核进行更改，只需加载该模块即可使用它。仅通过 `sysctl` 变量控制 `siftr`。启用时（由 `sysctl` 变量 `net.inet.siftr.enabled` 控制），`siftr` 将输出写入一个文件，文件路径由 `sysctl` 变量 `net.inet.siftr.logfile` 控制（默认 **/var/log/siftr.log**）。除第一个和最后一个条目外，所有条目对应于发送或接收的 TCP 段，并提供方向、IP 地址、TCP 端口号和内部 TCP 状态的信息。由于设想它与类似 `tcpdump` 的数据包捕获工具配合使用，因此不会存储有关 TCP 段的额外信息（例如 TCP 头部）。每个 TCP 连接中，每第 n 个 TCP 段会分别在发送和接收方向记录一次，n 由 `sysctl` 变量 `net.inet.siftr.ppl` 控制。可以通过 `sysctl` 变量 `net.inet.siftr.port_filter` 控制 TCP 端口过滤器，以关注特定的 TCP 连接。所有信息均以 ASCII 格式存储，因此无需额外的用户态工具即可访问这些信息。在默认配置中，仅支持 TCP/IPv4。添加对 TCP/IPv6 的支持需要重新编译内核模块 `siftr`。
+2010 年，内核模块 `siftr`（用于 TCP 研究的统计信息）添加到了 FreeBSD 中。无需更改 FreeBSD 内核，只需加载该模块即可使用它。仅通过 `sysctl` 变量控制 `siftr`。启用时（由 `sysctl` 变量 `net.inet.siftr.enabled` 控制），`siftr` 将输出写入一个文件，文件路径由 `sysctl` 变量 `net.inet.siftr.logfile` 控制（默认 **/var/log/siftr.log**）。除第一个和最后一个条目外，所有条目对应于发送或接收的 TCP 段，并提供方向、IP 地址、TCP 端口号和内部 TCP 状态的信息。由于设想它与类似 `tcpdump` 的数据包捕获工具配合使用，因此不会存储有关 TCP 段的额外信息（例如 TCP 头部）。每个 TCP 连接中，每第 n 个 TCP 段会分别在发送和接收方向记录一次，n 由 `sysctl` 变量 `net.inet.siftr.ppl` 控制。可以通过 `sysctl` 变量 `net.inet.siftr.port_filter` 控制 TCP 端口过滤器，以关注特定的 TCP 连接。所有信息均以 ASCII 格式存储，因此无需额外的用户态工具即可访问这些信息。在默认配置中，仅支持 TCP/IPv4。添加对 TCP/IPv6 的支持需要重新编译内核模块 `siftr`。
 
 2015 年，内核中添加了由内核选项 `TCP_PCAP`（默认禁用）控制的功能。若在非默认内核上启用，每个 TCP 端点将包含两个环形缓冲区：一个用于发送的 TCP 段，一个用于接收的 TCP 段。需注意的是，不会存储任何附加信息，甚至不会记录发送或接收 TCP 段的时间。每个环形缓冲区中 TCP 段的最大数量由 `IPPROTO_TCP` 级别的套接字选项 `TCP_PCAP_OUT` 和 `TCP_PCAP_IN` 控制。默认值由 `sysctl` 变量 `net.inet.tcp.tcp_pcap_packets` 控制。由于没有用户态工具来提取环形缓冲区的内容，此功能的使用仅限于分析核心文件。还需注意，TCP 负载也会被记录，因此由于隐私问题，共享包含此类信息的核心文件可能比较困难。此功能计划在即将发布的 FreeBSD 15 中移除。
 
@@ -30,7 +30,7 @@ BBLog 由内核选项 `TCP_BLACKBOX`（在所有 64 位平台上默认启用）�
 - `TCP_RTO`——在计时器到期时生成。
 - `TCP_LOG_PRU`——当 PRU 事件调用到栈时生成。
 
-TCP RACK 和 BBR 栈生成许多其他日志；`netinet/tcp_log_buf.h` 中目前定义了 72 种事件类型。这些日志记录了多种条件，且 TCP BBR 和 RACK 栈在调试时还支持详细模式。这些详细选项可通过特定栈的 `sysctl` 变量 `net.inet.tcp.rack.misc.verbose` 和 `net.inet.tcp.bbr.bb_verbose` 进行设置。
+TCP RACK 和 BBR 栈生成许多其他日志；`netinet/tcp_log_buf.h` 中目前定义了 72 种事件类型。这些日志记录了多种条件，且 TCP BBR 和 RACK 栈在调试时还支持详细模式。这些详细选项可通过特定栈的 `sysctl` 变量 `net.inet.tcp.rack.misc.verbose` 和 `net.inet.tcp.bbr.bb_verbose` 设置。
 
 每个 TCP 端点可以处于以下 BBLog 状态之一：
 
@@ -55,7 +55,7 @@ BBLog 状态可以在 TCP 连接建立时设置，也可以通过套接字 API �
 
 ## 配置 BBLog
 
-配置 BBLog 主要有两种方式：通用配置通过 `sysctl` 接口进行，针对特定 TCP 连接的配置通过套接字 API 进行。
+配置 BBLog 主要有两种方式：通用配置使用 `sysctl` 接口，针对特定 TCP 连接的配置使用套接字 API。
 
 ### 通过 `sysctl` 接口的通用配置
 
@@ -118,7 +118,7 @@ err = setsockopt(sd, IPPROTO_TCP, TCP_LOG, &log_state, sizeof(int));
 
 此代码也可用于前面提到的所有 BBLog 状态。
 
-若无法访问源代码，可以使用 root 权限进行设置。
+若无法访问源代码，可以以 root 权限设置。
 
 ```c
 tcpsso -i id TCP_LOG 4
@@ -201,4 +201,4 @@ my_output_file.txt -e Files:7 Processed 30964 records Saw
 
 **Randall Stewart**（[rrs@freebsd.org](mailto:rrs@freebsd.org)）是一位操作系统开发人员，已有 40 余年的经验，自 2006 年以来一直是 FreeBSD 开发者。他专注于传输协议，包括 TCP 和 SCTP，但也曾涉猎操作系统的其他领域。目前，他是一名独立顾问。
 
-**Michael Tüxen**（[tuexen@freebsd.org](mailto:tuexen@freebsd.org)）是明斯特应用技术大学的教授，同时为 Netflix 做兼职承包商，自 2009 年以来一直是 FreeBSD 源代码提交者。他的研究重点是传输协议，如 SCTP 和 TCP，它们在 IETF 的标准化及其在 FreeBSD 中的实现。
+**Michael Tüxen**（[tuexen@freebsd.org](mailto:tuexen@freebsd.org)）是明斯特应用技术大学的教授，同时为 Netflix 做兼职承包商，自 2009 年以来一直是 FreeBSD 源代码提交者。他的研究重点是传输协议，如 SCTP 和 TCP，包括它们在 IETF 的标准化以及在 FreeBSD 中的实现。

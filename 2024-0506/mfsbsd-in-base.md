@@ -45,7 +45,7 @@ mfsBSD 的作者是 Martin Matuška（`mm@FreeBSD.org`）。回顾 mfsBSD 存储
 
 自那时起，随着 mfsBSD 知名度不断增长，Matuška 维护着 <https://mfsbsd.vx.sk/> 用于分发 mfsBSD 的镜像。他已经在 GitHub④ 上维护了十七年的 mfsBSD 源代码，一路修复了无数 bug，并添加了对 zfsinstall、**/usr** tar 压缩包的支持等。
 
-2023 年 5 月（即此篇文章写作的前一年），谷歌 Summer of Code（GSoC）项目开始了将 mfsBSD 集成到基本系统的尝试。
+2023 年 5 月（即此篇文章写作的前一年），谷歌 Summer of Code（GSoC）项目开始尝试将 mfsBSD 集成到基本系统。
 
 ## 谷歌编程之夏
 
@@ -53,7 +53,7 @@ mfsBSD 的作者是 Martin Matuška（`mm@FreeBSD.org`）。回顾 mfsBSD 存储
 
 我立刻被吸引住了。关于 FreeBSD 最令我惊讶的是：macOS 衍生于 FreeBSD，而且 Netflix 也在其 CDN 中使用了 FreeBSD。谷歌编程之夏的申请流程包括提交项目提案。强烈建议申请者从各组织的项目创意列表中寻找项目主题（除非你有自己的打算）。我看了看列表，对我来说，mfsBSD 项目最有趣，因为其他项目创意似乎更接近内核开发，超出了我能接受的范围。
 
-在给我的导师们发了封电子邮件后，我收到了 Joseph Mingrone（`jrm@FreeBSD.org`）和 Juraj Lutter（`otis@FreeBSD.org`）的回复，并进行了简短的 Zoom 通话。几周后，我收到了谷歌编程之夏的录取通知。然后，我们进入了所谓的社区粘合期（community bonding period）。在这期间，所有的贡献者和导师相聚于虚拟会议，总共开了半个小时，所有人都进行了自我介绍。那天是 2023 年 5 月 12 日（星期五）。
+在给我的导师们发了封电子邮件后，我收到了 Joseph Mingrone（`jrm@FreeBSD.org`）和 Juraj Lutter（`otis@FreeBSD.org`）的回复，并进行了简短的 Zoom 通话。几周后，我收到了谷歌编程之夏的录取通知。然后，我们进入了所谓的社区粘合期（community bonding period）。在这期间，所有贡献者和导师相聚于虚拟会议，总共开了半个小时，所有人轮流自我介绍。那天是 2023 年 5 月 12 日（星期五）。
 
 ## 基本系统中的 mfsBSD
 
