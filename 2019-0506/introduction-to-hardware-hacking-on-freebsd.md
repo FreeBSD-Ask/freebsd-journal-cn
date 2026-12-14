@@ -95,7 +95,7 @@ gpio_22<OUT>, caps:<IN,OUT,PU,PD,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN>
 引脚 21 配置为输出。查看 BeagleBone Black System Reference Manual 第 6.5 节，可以看到 BeagleBone Black 有四个用户可控 LED，名为 USR0-USR3，分别连接到 GPIO1 21、GPIO2 22、GPIO2 23 和 GPIO2 24。LED USR0 可供我们使用，其余预留给其他任务。
 
 | GPIO SIGNAL | USR | Ball |
-| ----------- | --- | ---- |
+| :---------: | :-: | :--: |
 | GPIO1_21 | USR0 | V15 |
 | GPIO2_22 | USR1 | U15 |
 | GPIO2_23 | USR2 | T15 |
@@ -131,7 +131,7 @@ BeagleBone Black 有两组针脚排针，名为 P8 和 P9。以太网口在右�
 我们将 LED 连接到 P8 的第 14、16、18 脚。从 System Reference Manual 可以查到它们连接到的实际芯片 GPIO：
 
 | Ball | GPIO |
-| ---- | ---- |
+| :--: | :--: |
 | T11 | GPIO0_26 |
 | V13 | GPIO1_14 |
 | V12 | GPIO2_1 |

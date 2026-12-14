@@ -61,7 +61,7 @@ Breakpoint 1: where = ls`main + 33 at ls.c:163, address = 0x00000000004023f1
 部分 GDB 和 LLDB 命令对比：
 
 | 操作 | GDB | LLDB |
-| ---- | --- | ---- |
+| :--: | :-: | :--: |
 | 无参数启动进程 | `(gdb) run` `(gdb) r` | `(lldb) process launch` `(lldb) run` `(lldb) r` |
 | 带参数 args 启动进程 | `(gdb) run args` `(gdb) r args` | `(lldb) process launch -- args` `(lldb) r args` |
 | 在新终端窗口中启动进程 | 无 | `(lldb) process launch --tty -- args` |
