@@ -27,7 +27,7 @@
 
 ## 周四
 
-许多 FreeBSD 会议之前都有开发者峰会——利用难得的面对面机会进行规划和协调的会议。有一小群专注的文档人员，这群人在这次会议上基本到齐。Dru Lavigne、Benedict Reuschling、Brad Davis，当然还有 AsiaBSDCon 组织者 Hiroki Sato 都到场了。Allan Jude 也在，但他身兼数职，我们难得见到他。
+许多 FreeBSD 会议之前都有开发者峰会——借面对面机会做规划与协调的会议。有一小群专注的文档人员，这群人在这次会议上基本到齐。Dru Lavigne、Benedict Reuschling、Brad Davis，当然还有 AsiaBSDCon 组织者 Hiroki Sato 都到场了。Allan Jude 也在，但他身兼数职，我们难得见到他。
 
 通常会有更多源代码和 Ports 开发者，经常还有些 OpenBSD 开发者。如果幸运，NetBSD 和 DragonFly 的人也在场，而这次 AsiaBSDCon 他们都来了。这些目标各异的项目汇聚一堂，增添了多样性，常常促成项目间分享解决方案或技术的相互借鉴。
 
