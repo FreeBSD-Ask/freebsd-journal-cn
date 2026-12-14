@@ -9,7 +9,7 @@ FreeBSD 10.2-RELEASE 虽刚发布，本期的 SVN 动态仍将聚焦即将到来
 
 <http://svnweb.freebsd.org/changeset/base/285142>
 
-IPsec 是一组网络协议，用于在 Internet 上的主机之间进行安全的端到端通信，对每个 IP 数据包进行加密。其实现细节见 RFC4301。
+IPsec 是一组网络协议，用于在互联网主机之间提供安全的端到端通信，加密每个 IP 数据包。其实现细节见 RFC4301。
 
 在对底层加密代码和网络协议栈进行大量更新后，IPsec 已在 FreeBSD 所有 GENERIC 内核配置中默认启用。
 

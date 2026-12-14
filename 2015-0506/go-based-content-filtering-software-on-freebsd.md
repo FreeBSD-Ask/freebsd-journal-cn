@@ -41,7 +41,7 @@ Go 不需要额外的库来处理并发，因为它已是编程语言特性的�
 
 - profile 是 Go 的简单性能分析支持包（11）。
 
-- go-nude 用 Go 进行裸露检测（12）。
+- go-nude 用 Go 做裸露检测（12）。
 
 - xxhash-go 是 C xxhash 的 Go 封装——一种极快的哈希算法，速度接近内存极限（13）。
 
@@ -239,7 +239,7 @@ log.Fatal(http.ListenAndServe(":8080", proxy))
 
 ### 案例 1
 
-为比较我们实现与现有方案的性能，我们使用了 Dansguardian-2.12.0.3，并在同一环境下测试。我们知道 Dansguardian 通常与 squid 配合使用，因此测试中使用了 3.4.8_2 版本的 squid。我们的内容过滤软件 Shuultuur 用 Go 1.3.2 编写，运行在 FreeBSD/amd64 上。我们使用同一台服务器进行性能测试对比，互联网链路速度为 5Mbps。服务器的技术规格如下：
+为比较我们实现与现有方案的性能，我们使用了 Dansguardian-2.12.0.3，并在同一环境下测试。我们知道 Dansguardian 通常与 squid 配合使用，因此测试中使用了 3.4.8_2 版本的 squid。我们的内容过滤软件 Shuultuur 用 Go 1.3.2 编写，运行在 FreeBSD/amd64 上。我们在同一台服务器上对比性能，互联网链路速度为 5Mbps。服务器的技术规格如下：
 
 - CPU - Intel(R) Xeon(R) X5670 2.93GHz
 - 内存 - 8192MB

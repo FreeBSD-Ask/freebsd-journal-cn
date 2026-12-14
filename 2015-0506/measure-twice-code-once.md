@@ -43,7 +43,7 @@ FreeBSD 操作系统中，通过基础网络栈、各种防火墙转发数据包
 
 自 BSD 最早版本以来，该操作系统既能作为端系统，也能作为路由器转发数据包，常作为小型办公室路由器。FreeBSD 还包括两个著名的防火墙子系统。IPFW 最初由 Luigi Rizzo 为 FreeBSD 编写 [4]，在过去 20 年里得到增强与扩展。PF 防火墙由 OpenBSD 开发，后来移植到 FreeBSD。PF 并非为 SMP 内核编写，但由 Gleb Smirnoff 等人更新，使其在 FreeBSD 内核中无需 Giant lock 即可运行。IPFW 与 PF 的功能集不完全相同，但都实现了可在接口间放行或丢弃流量的防火墙。
 
-在对防火墙软件做任何测量之前，需要对所用系统建立基线。我们进行了若干实验，确定内核在不施加防火墙所需工作或内核自身工作的情况下能多快转发数据包。实验在 Sentex 测试实验室的三台系统上进行——lynx1、lynx3 与 rabbit3。Lynx1 充当流量源，经 rabbit3 向 lynx3 发送数据包。两台 lynx 机器都是双路，配备 10 核 E5-2680 Xeon 处理器，主频 2.8 GHz。Rabbit3 是单路四核 E5-2637 Xeon，主频 3 GHz。Lynx1 的第二个 10G 端口直接连到 rabbit3 的第一个 10G 端口，lynx3 的第二个 10G 端口直接连到 rabbit3 的第二个 10G 端口，如图 1 所示。
+在对防火墙软件做任何测量之前，需要对所用系统建立基线。我们做了若干实验，确定内核在不施加防火墙所需工作或内核自身工作的情况下能多快转发数据包。实验在 Sentex 测试实验室的三台系统上进行——lynx1、lynx3 与 rabbit3。Lynx1 充当流量源，经 rabbit3 向 lynx3 发送数据包。两台 lynx 机器都是双路，配备 10 核 E5-2680 Xeon 处理器，主频 2.8 GHz。Rabbit3 是单路四核 E5-2637 Xeon，主频 3 GHz。Lynx1 的第二个 10G 端口直接连到 rabbit3 的第一个 10G 端口，lynx3 的第二个 10G 端口直接连到 rabbit3 的第二个 10G 端口，如图 1 所示。
 
 最简单也最常见的网络测试之一是单流 TCP 数据包。我们用 `iperf3` 程序在测试实验室内为 TCP 建立了简单基线。每次测试持续 10 秒，带宽几乎无变化。图 2 所示输出是 `iperf` 的输出，每秒报告一次整个 10 秒运行的带宽。
 
@@ -75,7 +75,7 @@ FreeBSD 操作系统中，通过基础网络栈、各种防火墙转发数据包
 
 ## 防火墙测试
 
-为比较各种防火墙解决方案，我们进行了若干组测量。测试了四个软件栈：FreeBSD 11-CURRENT、pfSense 2.2（基于 FreeBSD 10.1）、OpenBSD 5.6 与 CentOS 7。FreeBSD（<http://www.freebsd.org>）、pfSense（<http://www.pfsense.org>）和 OpenBSD（<http://www.openbsd.org>）都使用 pf 数据包过滤器，CentOS 7 使用 Linux 的 `iptables`。所有测量都在与“内核数据包转发”一节不同的硬件上进行。这组测试选择了通常用于企业防火墙的硬件，以给出更切实际的示例，展示开源防火墙软件能达成什么。DUT 是 C2758，1U 系统，配备单颗 8 核 2.4 GHz Atom 处理器、8G 内存和一块基于 Intel 82599 的 10G 网络接口。源与汇系统是 Xeon HC 机箱 X5680 @ 3.33GHz，配备基于 Intel 82599 的 10G 网络接口，源运行 Linux 与 DPDK 的 `pktgen`，汇运行 FreeBSD 11-CURRENT（NODEBUG 内核）。DUT 故意选了较慢的机器，以确保源能超过它并在测试中给它足够压力。
+为比较各种防火墙解决方案，我们做了若干组测量。测试了四个软件栈：FreeBSD 11-CURRENT、pfSense 2.2（基于 FreeBSD 10.1）、OpenBSD 5.6 与 CentOS 7。FreeBSD（<http://www.freebsd.org>）、pfSense（<http://www.pfsense.org>）和 OpenBSD（<http://www.openbsd.org>）都使用 pf 数据包过滤器，CentOS 7 使用 Linux 的 `iptables`。所有测量都在与“内核数据包转发”一节不同的硬件上进行。这组测试选择了通常用于企业防火墙的硬件，以给出更切实际的示例，展示开源防火墙软件能达成什么。DUT 是 C2758，1U 系统，配备单颗 8 核 2.4 GHz Atom 处理器、8G 内存和一块基于 Intel 82599 的 10G 网络接口。源与汇系统是 Xeon HC 机箱 X5680 @ 3.33GHz，配备基于 Intel 82599 的 10G 网络接口，源运行 Linux 与 DPDK 的 `pktgen`，汇运行 FreeBSD 11-CURRENT（NODEBUG 内核）。DUT 故意选了较慢的机器，以确保源能超过它并在测试中给它足够压力。
 
 DUT 以背靠背方式置于源与汇之间，与图 1 中 lynx1、rabbit3、lynx3 的设置类似。所选操作系统内核不含昂贵的调试开销。特别是 FreeBSD 11——这是开发中的活跃主干——使用了 GENERIC-NODEBUG 内核，以便关闭那些有助于调试 SMP 系统的特性（如用于跟踪锁序反转的 WITNESS 系统）。随后通过每个 DUT 发送一系列数据包，并在汇主机处测量（图 8）。
 

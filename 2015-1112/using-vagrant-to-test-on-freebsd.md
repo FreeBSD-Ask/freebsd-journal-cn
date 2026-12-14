@@ -3,7 +3,7 @@
 - 原文：[Using Vagrant to Test on FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2015/11/Using-Vagrant-to-Test-on-FreeBSD.pdf)
 - 作者：**Brad Davis**
 
-随着持续集成在全球开发领域日益普及，让相关团队能够快速拉起一个操作系统（OS）容器、针对该容器进行测试、然后迅速回收这些资源，变得愈发必要。
+随着持续集成在全球开发领域日益普及，让相关团队能够快速拉起一个操作系统（OS）容器、在该容器里测试、然后迅速回收这些资源，变得愈发必要。
 
 这种做法广泛流行的一个常见场景，是为 SaltStack、Puppet 或 Ansible 等众多配置引擎（CFE）工具编写 recipe。这让现代运维开发（DevOps）团队能够快速评估对配置管理器的改动：拉起一台待测机器的对应版本，运行 recipe，必要时进行调试，直到其正常工作。测试成功后，测试机即可销毁。
 

@@ -49,7 +49,7 @@ Justin Gibbs 于今年秋季在科罗拉多州博尔德完成了首期面向中�
 
 我们要感谢 NYI、Sentex、Yahoo!、ISC、Yandex、Bytemark、LimeLight、RootBSD 和 APNIC 提供托管场地、带宽和硬件资源。这些支持是让 FreeBSD 项目获得成功所需资源的关键组成部分。
 
-此外，我们要感谢 NYI 慷慨托管了 FreeBSD 基金会购置的大部分硬件，感谢 Sentex 派人协助为 FreeBSD 开发者重新配置硬件以便进行测试与基准测试。
+此外，我们要感谢 NYI 慷慨托管了 FreeBSD 基金会购置的大部分硬件，感谢 Sentex 派人协助为 FreeBSD 开发者重新配置硬件以便测试和跑基准。
 
 我们的团队成员直接参与订购合适设备并将其发运至相应设施。基金会发布工程师 Glen Barber 从不惮于亲力亲为，会前往其中一些设施现场把系统搭建起来。
 
@@ -75,7 +75,7 @@ Justin Gibbs 于今年秋季在科罗拉多州博尔德完成了首期面向中�
 
 回顾今年的成就，我们要感谢你让这一切成为可能。我们下一年的宏大目标同样离不开你持续的支持。我们可以携手完成这项重要的工作。
 
-请访问 <www.freebsdfoundation.org> 进一步了解基金会，或订阅每月电子简报，随时了解我们如何使用你的资金，让 FreeBSD 保持其高性能、可靠且安全的操作系统本色。同时，也请考虑今天就访问 <https://www.freebsdfoundation.org/donate> 进行捐款！
+请访问 <www.freebsdfoundation.org> 进一步了解基金会，或订阅每月电子简报，随时了解我们如何使用你的资金，让 FreeBSD 保持其高性能、可靠且安全的操作系统本色。同时，也请考虑今天就访问 <https://www.freebsdfoundation.org/donate> 捐款！
 
 感谢你的支持——没有你，我们无法做到这一切！ •
 

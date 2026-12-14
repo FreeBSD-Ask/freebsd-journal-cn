@@ -57,7 +57,7 @@ BSDRP 镜像针对 i386 和 amd64 架构发布，nanobsd 脚本经过改进也�
 - `config`——允许保存/回滚/发送/接收系统配置；
 - `system`——允许升级系统并检查其完整性；
 - `tuning`——尝试采集系统数据（CPU 数量、网卡型号等），并推荐能获得最佳转发性能的调优值；
-- `equilibrium`——帮助对 VPN 配置（IPSec、OpenVPN 等）进行基准测试；
+- `equilibrium`——帮助对 VPN 配置（IPSec、OpenVPN 等）跑基准测试；
 - `quagga-bgp-netgen`——使用 quagga 的非常简单的 BGP 路由生成器；
 - 以及一些针对路由器的 tcsh 命令补全。
 

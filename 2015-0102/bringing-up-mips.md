@@ -17,11 +17,11 @@
 
 ## BERIpad 平台
 
-我们将 BERI 开发为可在硬件-软件接口上进行实验的平台，例如我们在 CHERI CPU 上围绕硬件支持的能力（capability）所开展的持续工作 [6]。我们的主要硬件目标是基于 Terasic DE4 FPGA 板、配 Terasic MTL 触摸屏和内置电池的平板。CPU 源码和平板设计已在 <http://beri-cpu.org> 开源。对 FreeBSD 支持的修改已合并入 FreeBSD。单处理器支持出现在 10.0 版本，多处理器支持将在未来版本中出现。该平板（图 1）和 BERI 的内部架构在《The BERIpad Tablet》[2] 中有详细描述。
+我们将 BERI 开发为可在硬件-软件接口上做实验的平台，例如我们在 CHERI CPU 上围绕硬件支持的能力（capability）所开展的持续工作 [6]。我们的主要硬件目标是基于 Terasic DE4 FPGA 板、配 Terasic MTL 触摸屏和内置电池的平板。CPU 源码和平板设计已在 <http://beri-cpu.org> 开源。对 FreeBSD 支持的修改已合并入 FreeBSD。单处理器支持出现在 10.0 版本，多处理器支持将在未来版本中出现。该平板（图 1）和 BERI 的内部架构在《The BERIpad Tablet》[2] 中有详细描述。
 
 ![图 1：带应用启动器的 BERIpad 平板](../png/2015-0102/bringing-up-mips-01.png)
 
-我们为三个 Altera IP 核开发了设备驱动：JTAG UART（altera_jtag_uart）、三速 MAC（atse）和 SD 卡（altera_sdcard），分别实现底层 console/tty、以太网接口和块存储类。此外，我们为 Avalon 挂接的设备实现了通用驱动（avgen），允许对不带中断源的任意总线挂接设备进行内存映射——例如 DE4 LED 块、BERI 配置 ROM 和 DE4 风扇与温度控制块。
+我们为三个 Altera IP 核开发了设备驱动：JTAG UART（altera_jtag_uart）、三速 MAC（atse）和 SD 卡（altera_sdcard），分别实现底层 console/tty、以太网接口和块存储类。此外，我们为 Avalon 挂接的设备实现了通用驱动（avgen），允许把不带中断源的任意总线设备映射进内存——例如 DE4 LED 块、BERI 配置 ROM 和 DE4 风扇与温度控制块。
 
 ## 扁平设备树
 
@@ -117,7 +117,7 @@ miniboot 进入内核前，会清零大多数寄存器，将 a0 设为 argc，a1
 
 ### loader
 
-第三个常见启动阶段是 **loader(8)**。加载器实际上是一个小型内核，其主要职责是为内核准备环境，然后从磁盘或网络加载内核和任何已配置的模块。加载器包含基于 FICL（<http://ficl.sourceforge.net>）的 Forth 解释器。该解释器用于提供图 4 所示的启动菜单；它解析 **/boot/loader.conf** 等配置文件，并实现 **nextboot(8)** 等功能。为此，加载器还包含访问平台特定设备的微驱动，以及具备只读和有限写支持的 UFS 和 ZFS 实现。在 x86 系统上意味着 BIOS 或 UEFI 磁盘访问，配合 pxeloader 通过 PXE 进行网络访问。在 BERI 上，目前包含一个用于访问 DE4 上 CFI 闪存的基础微驱动。
+第三个常见启动阶段是 **loader(8)**。加载器实际上是一个小型内核，其主要职责是为内核准备环境，然后从磁盘或网络加载内核和任何已配置的模块。加载器包含基于 FICL（<http://ficl.sourceforge.net>）的 Forth 解释器。该解释器用于提供图 4 所示的启动菜单；它解析 **/boot/loader.conf** 等配置文件，并实现 **nextboot(8)** 等功能。为此，加载器还包含访问平台特定设备的微驱动，以及具备只读和有限写支持的 UFS 和 ZFS 实现。在 x86 系统上意味着 BIOS 或 UEFI 磁盘访问，配合 pxeloader 通过 PXE 访问网络。在 BERI 上，目前包含一个用于访问 DE4 上 CFI 闪存的基础微驱动。
 
 ![图 4：FreeBSD 加载器启动菜单](../png/2015-0102/bringing-up-mips-04.png)
 
@@ -161,7 +161,7 @@ BERI 的 `mips_init` 相当典型。首先，配置与内存相关的参数，�
 
 所有移植在 `SI_SUB_CPU` 调用平台特定的 `cpu_startup` 函数，设置内核地址空间，并执行一些初始缓冲区设置。许多移植还执行主板、SoC 或 CPU 特定的设置，如初始化集成 USB 控制器。移植通常打印物理和虚拟内存详情，用 `vm_ksubmap_init` 初始化内核虚拟地址空间，用 `bufinit` 初始化 VFS 缓冲系统，用 `vm_pager_bufferinit` 初始化交换缓冲列表。在 MIPS 上，还会调用平台特定的 `cpu_init_interrupts` 初始化中断计数器。大多数平台有自己的 `sf_buf_init` 例程，用于分配 **sendfile(2)** 缓冲并初始化相关锁。这些实现大多相同。
 
-总线层级建立和设备探测在 `SI_SUB_CONFIGURE` 阶段（又称自动配置）进行。此阶段的平台特定部分包括：在 `SI_ORDER_FIRST` 调用的 `configure_first` 函数，将 nexus 总线附接到设备树根；在 `SI_ORDER_THIRD` 运行的 `configure`，调用 `root_bus_configure` 探测并附接所有设备；以及在 `SI_ORDER_ANY` 运行的 `configure_final`，用 `cninit_finish` 完成控制台设置并清除标志 `cold`。在 MIPS 和其他一些平台上，`configure` 还调用 `intr_enable` 启用中断。许多控制台驱动在 `SI_SUB_CONFIGURE` 通过显式 sysinit 完成设置，许多子系统（如 CAM 和 **acpi(4)**）在此进行初始化。
+总线层级建立和设备探测在 `SI_SUB_CONFIGURE` 阶段（又称自动配置）进行。此阶段的平台特定部分包括：在 `SI_ORDER_FIRST` 调用的 `configure_first` 函数，将 nexus 总线附接到设备树根；在 `SI_ORDER_THIRD` 运行的 `configure`，调用 `root_bus_configure` 探测并附接所有设备；以及在 `SI_ORDER_ANY` 运行的 `configure_final`，用 `cninit_finish` 完成控制台设置并清除标志 `cold`。在 MIPS 和其他一些平台上，`configure` 还调用 `intr_enable` 启用中断。许多控制台驱动在 `SI_SUB_CONFIGURE` 通过显式 sysinit 完成设置，许多子系统（如 CAM 和 **acpi(4)**）在此完成初始化。
 
 每个平台在 `SI_SUB_EXEC` 注册其支持的二进制类型。这主要包括注册预期的 ELF 头值。在单处理器 MIPS 上，这是最后一个平台特定的 sysinit。
 
