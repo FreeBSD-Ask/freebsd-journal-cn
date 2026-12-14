@@ -1,6 +1,6 @@
 # 会议报告：BSDCan 2024
 
-- 原文链接：[Conference Report: BSDCan 2024](https://freebsdfoundation.org/our-work/journal/browser-based-edition/storage-and-filesystems/conference-report-bsdcan-2024/)
+- 原文：[Conference Report: BSDCan 2024](https://freebsdfoundation.org/our-work/journal/browser-based-edition/storage-and-filesystems/conference-report-bsdcan-2024/)
 - 作者：**Aymeric Wibo**
 
 ![会议报告](../png/2024-0708/conference-report-bsdcan-2024-1.jpg)

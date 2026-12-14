@@ -1,5 +1,7 @@
 # 基金会来信
 
+- 原文：[Letter from the Foundation](https://freebsdfoundation.org/our-work/journal/browser-based-edition/laptop-desktop/letter-from-the-foundation-5)
+
 **亲爱的《FreeBSD 期刊》社区：**
 
 很高兴与大家分享最新一期《FreeBSD 期刊》，本期聚焦现代桌面与笔记本上的 FreeBSD，这是基金会持续推进的重点方向。

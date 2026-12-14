@@ -1,6 +1,6 @@
 # PAM 小窍门
 
-- 原文链接：[PAM Tricks and Tips](https://freebsdfoundation.org/wp-content/uploads/2022/11/lucas_pam.pdf)
+- 原文：[PAM Tricks and Tips](https://freebsdfoundation.org/wp-content/uploads/2022/11/lucas_pam.pdf)
 - 作者：**MICHAEL W LUCAS**
 
 可插拔身份验证模块（PAM）也许是 FreeBSD 中最不被理解、但部署最广泛的部分。每个 FreeBSD 系统都通过 OpenPAM 套件使用 PAM。大多数系统管理员都不会去修改它；如果他们不得不修改，只能照着网上那些看似还算合理的隐晦帖子操作。PAM 比看起来要简单，但正因为它简单，可能让你无意中搞出复杂问题。使用 PAM 的关键就在于避免这种情况发生。

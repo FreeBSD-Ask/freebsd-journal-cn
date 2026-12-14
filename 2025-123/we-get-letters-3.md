@@ -1,5 +1,7 @@
 # 读者来信
 
+- 原文：[We Get Letters](https://freebsdfoundation.org/our-work/journal/browser-based-edition/downstreams/we-get-letters-3)
+
 ![mailbox graphic](../png/2025-123/we-get-letters-3-01.png)
 
 回信先生：

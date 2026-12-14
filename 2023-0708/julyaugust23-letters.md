@@ -1,6 +1,6 @@
 # 我们收到的来信
 
-- 原文链接：<https://freebsdfoundation.org/wp-content/uploads/2023/08/JulyAugust23_letters.pdf>
+- 原文：<https://freebsdfoundation.org/wp-content/uploads/2023/08/JulyAugust23_letters.pdf>
 - 作者：**MICHAEL W LUCAS**
 - 译者：ykla & ChatGPT
 

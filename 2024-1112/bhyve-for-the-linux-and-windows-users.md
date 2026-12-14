@@ -1,6 +1,6 @@
 # 面向 Linux 和 Windows 用户的 bhyve
 
-- 原文链接：[bhyve for the Linux and Windows Users](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/bhyve-for-the-linux-and-windows-users/)
+- 原文：[bhyve for the Linux and Windows Users](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/bhyve-for-the-linux-and-windows-users/)
 - 作者：**Jason Tubnor**
 
 ![bhyve 文章配图](../png/2024-1112/bhyve-for-the-linux-and-windows-users-1.png)

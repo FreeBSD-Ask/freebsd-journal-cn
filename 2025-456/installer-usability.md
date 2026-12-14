@@ -1,6 +1,6 @@
 # 使安装程序易于使用
 
-- [Installer Usability](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-3/installer-usability/)
+- 原文：[Installer Usability](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-3/installer-usability/)
 - 作者：**Pierre Pronchery**
 
 亲爱的读者：

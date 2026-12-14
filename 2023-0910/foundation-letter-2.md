@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文链接：[Letter from the Foundation](https://freebsdfoundation.org/our-work/journal/browser-based-edition/13099/foundation-letter-2/)
+- 原文：[Letter from the Foundation](https://freebsdfoundation.org/our-work/journal/browser-based-edition/13099/foundation-letter-2/)
 - 作者：**John Baldwin**
 
 欢迎阅读 9/10 月刊。在我撰写本文时，FreeBSD 正在为下一个主版本 14.0 做最后的收尾工作。敬请关注，11/12 月刊的文章将涵盖 14.0 诸多令人兴奋的新特性。

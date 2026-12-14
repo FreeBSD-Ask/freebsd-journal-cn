@@ -1,5 +1,7 @@
 # FreeBSD 上的现代 Java
 
+- 原文：[Modern Java on FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/improving-software-quality/modern-java-on-freebsd)
+
 ## 专访 Harald Eilertsen
 
 ### Tom Jones

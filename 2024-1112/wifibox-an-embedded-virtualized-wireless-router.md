@@ -1,6 +1,6 @@
 # Wifibox：一种嵌入式虚拟化无线路由器
 
-- 原文链接：[Wifibox: An Embedded Virtualized Wireless Router](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/wifibox-an-embedded-virtualized-wireless-router/)
+- 原文：[Wifibox: An Embedded Virtualized Wireless Router](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/wifibox-an-embedded-virtualized-wireless-router/)
 - 作者：**Gábor Páli**
 
 ![Wifibox 文章配图](../png/2024-1112/wifibox-an-embedded-virtualized-wireless-router-1.png)

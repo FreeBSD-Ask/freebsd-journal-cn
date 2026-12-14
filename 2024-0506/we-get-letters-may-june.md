@@ -2,7 +2,7 @@
 
 - 作者：**Michael W Lucas**
 
-- 原文链接：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/we-get-letters-may-june>
+- 原文：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/we-get-letters-may-june>
 
 ![读者来信](../png/2024-0506/we-get-letters-may-june-1.png)
 

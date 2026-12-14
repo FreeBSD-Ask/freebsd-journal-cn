@@ -1,6 +1,6 @@
 # SSH 小窍门
 
-- 原文链接：[SSH Tips and Tricks](https://freebsdfoundation.org/wp-content/uploads/2022/11/reuschling_practical_programmer.pdf)
+- 原文：[SSH Tips and Tricks](https://freebsdfoundation.org/wp-content/uploads/2022/11/reuschling_practical_programmer.pdf)
 - 作者：**BENEDICT REUSCHLING**
 
 SSH 是一款多用途工具，几乎所有运行和管理 Unix 机器的人都会使用它，而且经常需要通过 SSH 在不同机器间登录。作为 SSH 的核心功能，安全加密的登录每天都能派上用场，但这个守护进程还能做更多事情。有很多用例，而我只会介绍我自己使用的一些用例，而非全部。我将从一些基本的加固选项开始，然后再讲一些更高级的用法。

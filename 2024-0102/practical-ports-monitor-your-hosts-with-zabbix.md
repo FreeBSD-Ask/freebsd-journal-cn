@@ -1,6 +1,6 @@
 # 实用 Port：使用 Zabbix 监控主机
 
-- 原文链接：[Practical Ports: Monitor Your Hosts with Zabbix](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-10th-anniversary/practical-ports-monitor-your-hosts-with-zabbix/)
+- 原文：[Practical Ports: Monitor Your Hosts with Zabbix](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-10th-anniversary/practical-ports-monitor-your-hosts-with-zabbix/)
 - 作者：**Benedict Reuschling**
 
 我想了解发生了什么，尤其是我负责的服务器和机器上发生了什么。监控这些系统已经成为我的良好习惯。每天需要检查的机器实在太多了，而在大多数时候，也不会发生什么特别的事情。但当出现问题时，我希望能够知道，即便事情发生在我睡觉时，或者不在终端旁边的时候。监控也能让我对机器群有个整体了解。有时我会发现某个主机已经完成了它的任务，但还未被回收。甚至有时候，我发现可以把新服务迁移到一台未充分利用的机器上，而不是启动另一台主机或 jail。

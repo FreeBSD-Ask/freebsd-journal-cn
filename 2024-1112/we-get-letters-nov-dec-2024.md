@@ -1,6 +1,6 @@
 # 读者来信
 
-- 原文链接：[We Get Letters](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/we-get-letters/)
+- 原文：[We Get Letters Nov/Dec 2024](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/we-get-letters-nov-dec-2024)
 - 作者：**Michael W Lucas**
 
 ![mailbox graphic](../png/2024-1112/we-get-letters-nov-dec-2024-1.png)

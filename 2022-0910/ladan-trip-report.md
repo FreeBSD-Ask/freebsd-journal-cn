@@ -1,6 +1,6 @@
 # MCH 2022 会议报告
 
-- 原文链接：[May Contain Hackers 2022 (MCH2022)](https://freebsdfoundation.org/wp-content/uploads/2022/11/ladan_trip_report.pdf)
+- 原文：[May Contain Hackers 2022 (MCH2022)](https://freebsdfoundation.org/wp-content/uploads/2022/11/ladan_trip_report.pdf)
 - 作者：**René Ladan**
 
 MCH2022 是非营利的户外黑客营地，于 2022 年 7 月 22 日至 26 日在荷兰 Zeewolde 举办。该活动由全球黑客社区的志愿者组织并参与，核心价值包括知识共享、技术进步、实验探索、与黑客同行建立联系、黑客实践。MCH2022 是自 1989 年以来每四年举办一次的一系列类似活动的继任者，其前身包括 GHP、HEU、HIP、HAL、WTH、HAR、OHM 和 SHA。更多信息可访问：[MCH2022 官网](https://mch2022.org/)。

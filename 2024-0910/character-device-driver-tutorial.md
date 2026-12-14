@@ -1,6 +1,6 @@
 # 字符设备驱动程序教程
 
-- 原文地址：[Character Device Driver Tutorial](https://freebsdfoundation.org/our-work/journal/browser-based-edition/kernel-development/character-device-driver-tutorial/)
+- 原文：[Character Device Driver Tutorial](https://freebsdfoundation.org/our-work/journal/browser-based-edition/kernel-development/character-device-driver-tutorial/)
 - 作者：**John Baldwin**
 
 ![字符设备驱动教程配图](../png/2024-0910/character-device-driver-tutorial-1.png)

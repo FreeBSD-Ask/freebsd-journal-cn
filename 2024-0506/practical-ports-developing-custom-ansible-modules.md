@@ -1,6 +1,6 @@
 # 实用软件：开发定制 Ansible 模块
 
-- 原文链接：[Practical Ports: Developing Custom Ansible Modules](https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/practical-ports-developing-custom-ansible-modules/)
+- 原文：[Practical Ports: Developing Custom Ansible Modules](https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/practical-ports-developing-custom-ansible-modules/)
 - 作者：**Benedict Reuschling**
 
 ![实用软件](../png/2024-0506/practical-ports-developing-custom-ansible-modules-1.png)

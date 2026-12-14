@@ -1,6 +1,6 @@
 # 基于 Samba 的时间机器备份
 
-- 原文链接：[Samba-based Time Machine Backups](https://freebsdfoundation.org/our-work/journal/browser-based-edition/storage-and-filesystems/samba-based-time-machine-backups/)
+- 原文：[Samba-based Time Machine Backups](https://freebsdfoundation.org/our-work/journal/browser-based-edition/storage-and-filesystems/samba-based-time-machine-backups/)
 - 作者：**Benedict Reuschling**
 
 ![实用软件](../png/2024-0708/samba-based-time-machine-backups-1.png)

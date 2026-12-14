@@ -1,6 +1,6 @@
 # 读者来信
 
-- 原文链接：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2022/11/letters.pdf)
+- 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2022/11/SeptOct_letters.pdf)
 - 作者：**Michael W Lucas**
 
 亲爱的期刊来信专栏：

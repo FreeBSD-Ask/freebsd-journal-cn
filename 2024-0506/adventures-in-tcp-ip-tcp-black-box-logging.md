@@ -1,6 +1,6 @@
 # TCP/IP 历险记：TCP BBLog
 
-- 原文链接：[Adventures in TCP/IP: TCP Black Box Logging](https://freebsdfoundation.org/adventures-in-tcp-ip-tcp-black-box-logging/)
+- 原文：[Adventures in TCP/IP: TCP Black Box Logging](https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/adventures-in-tcp-ip-tcp-black-box-logging)
 - 作者：**Randall Stewart**、**Michael Tüxen**
 
 ![TCP/IP 历险记](../png/2024-0506/adventures-in-tcp-ip-tcp-black-box-logging-1.png)

@@ -1,5 +1,7 @@
 # 读者来信
 
+- 原文：[We Get Letters](https://freebsdfoundation.org/our-work/journal/browser-based-edition/improving-software-quality/we-get-letters-8)
+
 **Michael W. Lucas**
 
 亲爱的来信专栏：

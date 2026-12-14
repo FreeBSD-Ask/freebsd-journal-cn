@@ -1,6 +1,6 @@
 # FreeBSD 中的 RACK 栈和替代 TCP 栈
 
-- 原文链接：[RACK and Alternate TCP Stacks for FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-10th-anniversary/rack-and-alternate-tcp-stacks-for-freebsd/)
+- 原文：[RACK and Alternate TCP Stacks for FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-10th-anniversary/rack-and-alternate-tcp-stacks-for-freebsd/)
 - 作者：**Randall Stewart**、**Michael Tüxen**
 
 2017 年，FreeBSD 对 TCP 栈进行了修改，实现了多 TCP 栈共存。这样，现有 TCP 栈可以保持不变，只需付出有限的函数调用开销，就能继续创新。某些功能仍然是所有 TCP 栈共享的：例如，SYN 缓存的实现，包括 SYN Cookie 的处理；以及处理传入 TCP 段的初步步骤，比如校验和验证和根据端口号与 IP 地址查找 TCP 端点。在任何时刻，单个 TCP 连接只由单个 TCP 栈处理，但在 TCP 连接的生命周期内，此 TCP 栈是可更换的。

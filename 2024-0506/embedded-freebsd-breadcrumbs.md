@@ -2,7 +2,7 @@
 
 - 作者：**CHRISTOPHER R. BOWMAN**
 
-- 原文链接：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/embedded-freebsd-breadcrumbs/>
+- 原文：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/embedded-freebsd-breadcrumbs/>
 
 我使用 FreeBSD 已近三十年。最开始，在上世纪九十年代初我安装了 FreeBSD，因为 FreeBSD 的软件包系统让我能轻松安装当时用于设计首批硅芯片的免费 CAD 软件（**译者注：freeCAD 诞生于 2001，时间不符，此处不是 freeCAD**），工艺精度为 2 微米（即 2000 纳米，这里不是错别字）。不必自己配置编译 3-4 个软件包，这意味着我在一个晚上就可以安好系统，然后在家里的地下室进行芯片设计。在那之前，我需要驱车赶往大学，然后每天在昂贵的 Sun 工作站上花费数个小时工作到深夜。现在我在家就能完成所有工作，而且工具的运行速度还更快！虽然我会编程，但我一直把 FreeBSD 用作计算基础，从未参与过社区开发。现在，我想要用 FreeBSD 做一些东西，而不仅仅是用 FreeBSD 完成我的工作。
 

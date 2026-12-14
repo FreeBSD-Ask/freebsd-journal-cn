@@ -1,5 +1,7 @@
 # 使用 CHERI 调试
 
+- 原文：[Debugging with CHERI](https://freebsdfoundation.org/our-work/journal/browser-based-edition/improving-software-quality/debugging-with-cheri-2)
+
 ## CHERI 旨在提升既有与未来软件的安全性。
 
 ### John Baldwin

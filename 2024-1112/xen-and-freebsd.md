@@ -1,6 +1,6 @@
 # Xen 与 FreeBSD
 
-- 原文地址：[Xen and FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/xen-and-freebsd/)
+- 原文：[Xen and FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/xen-and-freebsd/)
 - 作者：**Roger Pau Monné**
 
 Xen 管理程序最初始于 1990 年代末剑桥大学计算机实验室，项目名称为 Xenoservers。当时，Xenoservers 的目标是提供“一种新的分布式计算范式，称为‘全球公共计算’，能让任何用户在任何地方运行任何代码。这种平台对计算资源进行定价，并最终按资源消耗向用户收费。”

@@ -1,5 +1,7 @@
 # 基金会来信
 
+- 原文：[Foundation Letter](https://freebsdfoundation.org/our-work/journal/browser-based-edition/improving-software-quality/foundation-letter-6)
+
 **亲爱的《FreeBSD 期刊》社区：**
 
 欢迎阅读本年度第二季度《FreeBSD 期刊》。

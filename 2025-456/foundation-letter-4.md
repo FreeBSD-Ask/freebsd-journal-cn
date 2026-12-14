@@ -1,5 +1,7 @@
 # 基金会来信
 
+- 原文：[Foundation Letter](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-3/foundation-letter-4)
+
 欢迎阅读本期《FreeBSD 期刊》！本期的主题是网络——不只是技术本身，还包括那些让人与系统之间更便捷、更安全地互联的工具和改进。
 
 在本期中，你将了解到 Overlord——一种在编写代码时快速灵活地部署 Jail 的方式。我们还会深入探讨安装程序的易用性，包括与其他操作系统安装程序的对比、经验教训，以及 FreeBSD 自身安装体验的改进进展。如果你对 FreeBSD 的无线网络支持感兴趣，不要错过《WiFi 开发入门》。此外，还有你期待已久的常规栏目和专栏。

@@ -2,7 +2,7 @@
 
 - 作者：**Cy Schubert**
 
-- 原文链接：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/rdist/>
+- 原文：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/rdist/>
 
 ## 什么是 rdist？
 

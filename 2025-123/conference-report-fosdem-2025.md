@@ -1,6 +1,6 @@
 # 会议报告：FOSDEM 2025
 
-- 原文链接：[Conference Report: FOSDEM 2025](https://freebsdfoundation.org/our-work/journal/browser-based-edition/downstreams/conference-report-fosdem-2025)
+- 原文：[Conference Report: FOSDEM 2025](https://freebsdfoundation.org/our-work/journal/browser-based-edition/downstreams/conference-report-fosdem-2025)
 - 作者：**Tom Jones**
 
 ![布鲁塞尔街景](../png/2025-123/conference-report-fosdem-2025-01.png)

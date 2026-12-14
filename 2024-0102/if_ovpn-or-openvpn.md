@@ -1,6 +1,6 @@
 # if_ovpn 还是 OpenVPN
 
-- 原文链接：[if_ovpn or OpenVPN](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-10th-anniversary/if_ovpn-or-openvpn/)
+- 原文：[if_ovpn or OpenVPN](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-10th-anniversary/if_ovpn-or-openvpn/)
 - 作者：**Kristof Provost**
 
 今天 ①，你将了解 ② OpenVPN 的 DCO（数据通道卸载）功能。

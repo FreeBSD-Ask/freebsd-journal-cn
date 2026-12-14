@@ -1,6 +1,6 @@
 # 在 Firecracker 上的 FreeBSD
 
-- 原文链接：<https://freebsdfoundation.org/wp-content/uploads/2023/08/percival_firecracker.pdf>
+- 原文：<https://freebsdfoundation.org/wp-content/uploads/2023/08/percival_firecracker.pdf>
 - 作者：**COLIN PERCIVAL**
 - 译者：ykla & ChatGPT
 

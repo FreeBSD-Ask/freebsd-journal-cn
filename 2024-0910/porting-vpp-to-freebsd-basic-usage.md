@@ -1,6 +1,6 @@
 # VPP 移植到了 FreeBSD：基础用法
 
-- 原文链接：[Porting VPP to FreeBSD: Basic Usage](https://freebsdfoundation.org/our-work/journal/browser-based-edition/kernel-development/porting-vpp-to-freebsd-basic-usage/)
+- 原文：[Porting VPP to FreeBSD: Basic Usage](https://freebsdfoundation.org/our-work/journal/browser-based-edition/kernel-development/porting-vpp-to-freebsd-basic-usage/)
 - 作者：**Tom Jones**
 
 **Vector Packet Process (VPP)** 是高性能框架，用于在用户空间处理数据包。得益于 FreeBSD 基金会和 RGNets 的项目，我获得资助将 VPP 移植到 FreeBSD，非常高兴与《FreeBSD 期刊》的读者分享一些基本用法。

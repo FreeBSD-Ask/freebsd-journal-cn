@@ -1,6 +1,6 @@
 # 字符设备驱动程序教程（第二部分）
 
-- 原文链接：[Character Device Driver Tutorial (Part 2)](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/character-device-driver-tutorial-part-2/)
+- 原文：[Character Device Driver Tutorial (Part 2)](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/character-device-driver-tutorial-part-2/)
 - 作者：**John Baldwin**
 
 ![字符设备驱动教程配图](../png/2024-1112/character-device-driver-tutorial-part-2-1.png)

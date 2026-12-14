@@ -1,6 +1,6 @@
 # 悼念：Hans Petter Selasky
 
-- 原文链接：<https://freebsdfoundation.org/wp-content/uploads/2023/08/gallatin_memoriam.pdf>
+- 原文：[In Memoriam: Hans Petter Selasky](https://freebsdfoundation.org/wp-content/uploads/2023/08/In_Memoriam.pdf)
 - 作者：**DREW GALLATIN**
 - 译者：ykla
 

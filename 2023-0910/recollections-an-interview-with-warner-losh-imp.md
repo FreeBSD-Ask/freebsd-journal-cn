@@ -1,6 +1,6 @@
 # 回忆录：与 Warner Losh（@imp）的访谈
 
-- 原文链接：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/recollections-an-interview-with-warner-losh-imp/>
+- 原文：[Recollections: An Interview with Warner Losh (@imp)](https://freebsdfoundation.org/our-work/journal/browser-based-edition/13099/recollections-an-interview-with-warner-losh-imp)
 - 作者：**TOM JONES**
 - 译者：Canvis-Me & ChatGPT
 

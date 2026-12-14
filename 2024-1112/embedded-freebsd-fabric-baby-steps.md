@@ -1,6 +1,6 @@
 # 嵌入式 FreeBSD：Fabric——起步阶段
 
-- 原文地址：[Fabric – Baby Steps](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/embedded-freebsd-fabric-baby-steps/)
+- 原文：[Fabric – Baby Steps](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/embedded-freebsd-fabric-baby-steps/)
 - 作者：**Christopher R. Bowman**
 
 ![嵌入式 FreeBSD](../png/2024-1112/embedded-freebsd-fabric-baby-steps-1.png)

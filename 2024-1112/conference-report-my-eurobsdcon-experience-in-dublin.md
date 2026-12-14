@@ -1,6 +1,6 @@
 # 会议报告：我在都柏林的 EuroBSDCon 体验
 
-- 原文链接：[Conference Report: My EuroBSDCon Experience in Dublin](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/conference-report-my-eurobsdcon-experience-in-dublin/)
+- 原文：[Conference Report: My EuroBSDCon Experience in Dublin](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/conference-report-my-eurobsdcon-experience-in-dublin/)
 - 作者：**Stefano Marinelli**
 
 ![Conference Report](../png/2024-1112/conference-report-my-eurobsdcon-experience-in-dublin-1.png)

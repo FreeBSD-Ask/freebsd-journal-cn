@@ -1,6 +1,6 @@
 # CARP 简介
 
-- 原文地址：[Introduction to CARP](https://freebsdfoundation.org/wp-content/uploads/2022/11/zaborski_CARP.pdf)
+- 原文：[Introduction to CARP](https://freebsdfoundation.org/wp-content/uploads/2022/11/zaborski_CARP.pdf)
 - 作者：**MARIUSZ ZABORSKI**
 
 在大型网络中，高可用性可能既具挑战性又复杂，因此我们应当寻求简单、易于维护和理解的解决方案。毫无疑问，CARP 协议正是其中之一。CARP 是 Common Address Redundancy Protocol（通用地址冗余协议）的缩写，其基本功能是让多台主机共享一组 IP 地址。CARP 协议并非新鲜事物——它最初作为 CISCO 协议 VRRP 的替代方案，于 2003 年在 OpenBSD 中首次引入。由于专利问题（超出本文讨论范围），CARP 用于取代 VRRP 协议。在 OpenBSD 推出 CARP 后，它随后集成到 FreeBSD 和 NetBSD 中。最终，ucarp 问世——这是 CARP 协议的用户态实现，为内核实现提供了另一种选择，并使其在 Linux 上也得以使用。

@@ -1,6 +1,6 @@
 # 使用 ZFS 原生加密保护数据
 
-- 原文链接：[Protecting Data with ZFS Native Encryption](https://freebsdfoundation.org/our-work/journal/browser-based-edition/storage-and-filesystems/protecting-data-with-zfs-native-encryption/)
+- 原文：[Protecting Data with ZFS Native Encryption](https://freebsdfoundation.org/our-work/journal/browser-based-edition/storage-and-filesystems/protecting-data-with-zfs-native-encryption/)
 - 作者：**Roller Angel**
 
 ![ZFS 加密文章配图](../png/2024-0708/protecting-data-with-zfs-native-encryption-1.jpg)

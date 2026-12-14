@@ -1,5 +1,7 @@
 # 来吧，友好的 SBOM
 
+- 原文：[Come Friendly SBOMs](https://freebsdfoundation.org/our-work/journal/browser-based-edition/improving-software-quality/come-friendly-sboms)
+
 ## 利用软件物料清单为你保驾护航
 
 ### Alice Sowerby

@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文链接：[Letter from the Foundation](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-10th-anniversary/letter-from-the-foundation-3/)
+- 原文：[Letter from the Foundation](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-10th-anniversary/letter-from-the-foundation-3/)
 - 作者：**John Baldwin**
 
 欢迎阅读 1 月/2 月刊《FreeBSD 期刊》！十年前，我们发布创刊号，聚焦 FreeBSD 10.0 的发布，并围绕向 clang 作为基本系统 C 和 C++ 编译器的过渡，以及 ZFS 等关键话题展开讨论。过去十年间，《期刊》刊载了大量内容，发表文章逾 250 篇，并配有大量书评和精彩的旅行报告。这一切离不开 FreeBSD 社区作者、历任与现任编委，以及广大读者的宝贵贡献。衷心感谢所有人！

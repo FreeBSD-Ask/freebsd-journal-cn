@@ -2,7 +2,7 @@
 
 - 作者：**Dave Cottlehuber**
 
-- 原文链接：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/hashicorp-vault/>
+- 原文：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/hashicorp-vault/>
 
 ![Vault 文章配图](../png/2024-0506/hashicorp-vault-1.png)
 

@@ -1,6 +1,6 @@
 # 读者来信
 
-- 原文链接：[We Get Letters](https://freebsdfoundation.org/our-work/journal/browser-based-edition/13099/we-get-letters-2/)
+- 原文：[We Get Letters](https://freebsdfoundation.org/our-work/journal/browser-based-edition/13099/we-get-letters-2/)
 - 作者：**Michael W Lucas**
 
 **亲爱的某不知名啰嗦大王，不知怎么居然混到了这个职位：**

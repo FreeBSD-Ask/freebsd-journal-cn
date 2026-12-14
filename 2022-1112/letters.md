@@ -1,6 +1,6 @@
 # 读者来信
 
-- 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2023/01/letters.pdf)
+- 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2023/01/NovDec_letters.pdf)
 - 作者：**Michael W Lucas**
 
 亲爱的最后一线希望：

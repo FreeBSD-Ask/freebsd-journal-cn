@@ -1,6 +1,6 @@
 # 书评：《深入理解软件性能——一种动态视角》—— Richard L. Sites 著
 
-- 原文链接：[Understanding Software Dynamics by Richard L. Sites](https://freebsdfoundation.org/wp-content/uploads/2022/11/book_review.pdf)
+- 原文：[Understanding Software Dynamics by Richard L. Sites](https://freebsdfoundation.org/wp-content/uploads/2022/11/book_review.pdf)
 - 审阅：**TOM JONES**
 
 **性能分析是一门困难的学科** —— 在这个领域，任何结论都必须经过严谨的论证、详尽的工作细节支撑，并且你必须对自己的结果有极大的信心。在计算机科学领域，人们几乎总是劝我们不要担心性能问题。经常被提及的 Knuth 名言——**“过早优化是万恶之源”**——被用来引导初级开发者不要过分纠结于琐碎的细节。这种建议大多数时候出于善意。在学习阶段，完成项目并不断进步比纠结于微小的细节更重要。

@@ -1,6 +1,6 @@
 # DGP：一种新的数据包控制方法
 
-- 原文链接：[Dynamic Goodput Pacing: A New Approach to Packet Pacing](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/dynamic-goodput-pacing-a-new-approach-to-packet-pacing/)
+- 原文：[Dynamic Goodput Pacing: A New Approach to Packet Pacing](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/dynamic-goodput-pacing-a-new-approach-to-packet-pacing/)
 - 作者：**Randall Stewart**
 
 ![TCP/IP 历险记](../png/2024-1112/dynamic-goodput-pacing-a-new-approach-to-packet-pacing-1.png)

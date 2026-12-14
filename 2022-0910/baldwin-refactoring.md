@@ -1,6 +1,6 @@
 # 重构内核加密服务框架
 
-- 原文链接：[Refactoring the Kernel Cryptographic Services Framework](https://freebsdfoundation.org/wp-content/uploads/2022/11/baldwin_refactoring.pdf)
+- 原文：[Refactoring the Kernel Cryptographic Services Framework](https://freebsdfoundation.org/wp-content/uploads/2022/11/baldwin_refactoring.pdf)
 - 作者：**JOHN BALDWIN**
 
 FreeBSD 内核包含一个加密服务框架，供其他内核子系统用于数据加密和认证。该框架的使用者包括 GELI、IPsec、内核 TLS 卸载以及 ZFS。这个框架最常见的简称是 OCF。最初，OCF 代表 OpenBSD Cryptographic Framework（详见 [https://www.openbsd.org/papers/crypt-service.pdf](https://www.openbsd.org/papers/crypt-service.pdf)），但随着时间的推移，它已成为 OpenCrypto Framework 的缩写。

@@ -1,6 +1,6 @@
 # 采访 Kajetan Staszkiewicz
 
-- [Starting FreeBSD Development An Interview with Kajetan Staszkiewicz](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-3/starting-freebsd-development/)
+- 原文：[Starting FreeBSD Development An Interview with Kajetan Staszkiewicz](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-3/starting-freebsd-development/)
 - 作者：**Tom Jones**
 
 ![采访](../png/2025-456/starting-freebsd-development-01.png)
