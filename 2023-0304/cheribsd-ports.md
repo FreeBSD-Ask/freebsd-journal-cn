@@ -7,17 +7,17 @@
 - 译者：冰
 - 校对整理：ykla
 
-CHERI 是一个硬件/软件/语义联合设计项目，旨在提高现有和未来硬件-软件栈实现的安全性。来自谷歌和微软的最新研究表明，他们产品中大约 70% 的漏洞与内存安全问题有关。CHERI 不仅能阻止大多数这类漏洞被利用，还能对软件进行分区，从而限制软件维护者目前未知的、已被成功利用的漏洞的影响（例如，第三方软件依赖中的后门）。
+CHERI 是一个硬件/软件/语义联合设计项目，旨在提高现有和未来硬件-软件栈实现的安全性。来自谷歌和微软的最新研究表明，他们产品中大约 70% 的漏洞与内存安全问题有关。CHERI 不仅能阻止大多数这类漏洞被利用，还能对软件进行分区，从而减轻已被成功利用、但维护者尚不知情的漏洞（例如第三方软件依赖中的后门）带来的影响。
 
 随着 Arm Morello 平台的发布，CHERI 的生态系统迅速扩大。
 
-直到 2022 年，CHERI 项目主要由剑桥大学、SRI International 和他们的合作伙伴开发，包括微软、谷歌和 Arm。随着 Arm Morello 平台的发布，CHERI 生态系统迅速扩大，这是 CHERI 第一个面向大众的硬件实现。2022 年 1 月，Arm 开始向公司、学术和政府机构运送第一批（大约一千块）Morello 开发板。为了给 Morello 用户提供友好的工作环境，**CheriBSD**——基于 FreeBSD 的操作系统，适配 Arm Morello 和 CHERI-RISC-V——需要在 Morello 发布之前拥有一套基础设施，用于构建和分发兼容 CHERI 的第三方软件。今天，有几十所大学、政府研究实验室和公司在 Morello 的工作中使用 CheriBSD，并且每天都依赖这套基础设施。
+直到 2022 年，CHERI 项目主要由剑桥大学、SRI International 和他们的合作伙伴开发，包括微软、谷歌和 Arm。随着 Arm Morello 平台的发布，CHERI 生态系统迅速扩大，这是 CHERI 第一个面向大众的硬件实现。2022 年 1 月，Arm 开始向公司、学术和政府机构运送第一批（大约一千块）Morello 开发板。为了给 Morello 用户提供友好的工作环境，**CheriBSD**——基于 FreeBSD 的操作系统，适配 Arm Morello 和 CHERI-RISC-V——需要在 Morello 发布之前拥有一套基础设施，用于构建和分发兼容 CHERI 的第三方软件。如今，有几十所大学、政府研究实验室和公司在 Morello 平台上使用 CheriBSD，并且每天都依赖这套基础设施。
 
-这篇文章介绍了我们在没有 CHERI 的硬件支持情况下，使用 QEMU 用户模式、FreeBSD Ports 和 Poudriere 为 CheriBSD 构建第三方软件包的历程。在讨论软件包构建基础设施的实施细节的同时，文章总结了我们做出了哪些决定和修改，以最终实现约 24,000 个 AArch64 软件包和约 9,000 个支持 CHERI 的软件包。
+这篇文章介绍了我们没有 CHERI 硬件支持，只能借助 QEMU 用户模式、FreeBSD Ports 和 Poudriere 为 CheriBSD 构建第三方软件包的历程。文章在讨论软件包构建基础设施实施细节的同时，也总结了我们的各项决定和修改，最终构建出约 24,000 个 AArch64 软件包和约 9,000 个支持 CHERI 的软件包。
 
 ## CHERI 硬件-软件栈
 
-为了充分了解 CheriBSD 软件包构建的基础设施，我们应该首先描述开发者可以用来构建 CHERI 软件的 SDK。CHERI 硬件-软件栈（见表 1）由硬件、仿真器、编译器、调试器、操作系统以及为支持 CHERI 的操作系统准备的应用程序组成。这个栈的每个组件都需要为 CHERI 进行调整，并且必须实现对 CHERI 能力的支持【注 22】。
+为了充分了解 CheriBSD 软件包构建的基础设施，我们应该首先描述开发者可以用来构建 CHERI 软件的 SDK。CHERI 硬件-软件栈（见表 1）由硬件、仿真器、编译器、调试器、操作系统以及为支持 CHERI 的操作系统准备的应用程序组成。这个栈的每个组件都需要为 CHERI 调整，并且必须支持 CHERI 能力【注 22】。
 
 | 第三方软件 | 约 9,000 个 CHERI 软件包 (Morello)；约 24,000 个非 CHERI 软件包 (Morello) |
 | :--------: | :-----------------------------------------------------------------------: |
@@ -27,7 +27,7 @@ CHERI 是一个硬件/软件/语义联合设计项目，旨在提高现有和未
 
 **表 1：目前的 CHERI 硬件-软件栈**
 
-在 Arm Morello 平台【注 20】发布之前，CheriBSD 和第三方软件已经使用 Morello 和 CHERI-RISC-V【注 9】的 QEMU 仿真器进行开发和移植了。这个环境在今天仍然很有用，可以在多个 CheriBSD 分支上工作，或者将 GDB 调试器连接到 QEMU 上，并在 CheriBSD 内核中单步调试。任何对我们的研究感兴趣的人都可尝试 CHERI 练习【注 25】，在 QEMU 下探索 CHERI 如何防止内存安全问题。可以通过 **cheribuild** 工具【注 1】在 FreeBSD、Linux 和 macOS 上创建一个基于 Morello QEMU 的虚拟机，使用一个简单的命令来获取和编译所需的软件，并运行该虚拟机：
+在 Arm Morello 平台【注 20】发布之前，CheriBSD 和第三方软件已经借助 Morello 和 CHERI-RISC-V【注 9】的 QEMU 仿真器开发和移植了。这个环境如今仍然很有用，可以在多个 CheriBSD 分支上工作，或者将 GDB 调试器连接到 QEMU 上，并在 CheriBSD 内核中单步调试。任何对我们的研究感兴趣的人都可尝试 CHERI 练习【注 25】，在 QEMU 下探索 CHERI 如何防止内存安全问题。可以通过 **cheribuild** 工具【注 1】在 FreeBSD、Linux 和 macOS 上创建一个基于 Morello QEMU 的虚拟机，用一条简单的命令获取并编译所需的软件，并运行该虚拟机：
 
 ```sh
 $ ./cheribuild.py --include-dependencies run-morello-purecap
@@ -41,7 +41,7 @@ $ ./cheribuild.py --include-dependencies run-morello-purecap
 
 虽然很多开源项目已移植到 CHERI【注 23】，但许多关键的应用程序仍无法编译为使用 CHERI 能力。例如，网络浏览器是非常复杂的软件，有大量的依赖项。
 
-为了提供一个全功能的开发平台，CheriBSD 允许运行适应 CHERI 的应用程序和为 CHERI 扩展的 CPU（例如，Morello 的 Armv8-A）基线架构编译的应用程序。与现有软件的兼容性对于 CHERI 项目来说至关重要，它允许为 CHERI 逐步调整软件，而不是要求从头开始重新实现应用程序。FreeBSD 作为 CheriBSD 的基础操作系统，使传统软件和 CHERI 感知软件的运行时环境得以实现。然而，当涉及到为多个运行时环境提供第三方软件时，CheriBSD 仍然有一些从 FreeBSD 继承的挑战。
+为了提供一个全功能的开发平台，CheriBSD 允许运行适应 CHERI 的应用程序和为 CHERI 扩展的 CPU（例如，Morello 的 Armv8-A）基线架构编译的应用程序。与现有软件的兼容性对于 CHERI 项目来说至关重要，它允许为 CHERI 逐步调整软件，而不是要求从头开始重新实现应用程序。FreeBSD 作为 CheriBSD 的基础系统，为传统软件和 CHERI 感知软件提供了运行时环境。然而，要为多个运行时环境提供第三方软件，CheriBSD 仍有一些从 FreeBSD 继承来的挑战。
 
 ## 多 ABI 支持
 
@@ -49,11 +49,11 @@ FreeBSD 有一个被称为兼容层的功能，它为针对与本地 ABI 不同�
 
 ### 缺少的跨 ABI 支持
 
-尽管 FreeBSD 和 CheriBSD 内核实现了对多 ABI 的支持，但 FreeBSD Ports 和 Poudriere 却不支持多 ABI 环境。这在 CHERI 的背景下是一个重要的问题。许多 Ports 需要的依赖项尚未针对 CHERI 进行调整。例如，Meson 和 Ninja 是常用的依赖 Python 的构建系统。我们目前还没有 CheriABI Python，无法为 CheriABI 构建这些实用程序来编译其他 Port。如果 FreeBSD Ports 和 Poudriere 支持编译时的跨 ABI 依赖项，我们就可以使用混合 ABI Meson 和 Ninja 来构建那些在运行时不需要它们的 CheriABI 包。**CheriBSD Ports** 一节简要地解释了我们如何设法部分地解决这个问题。
+尽管 FreeBSD 和 CheriBSD 内核支持多 ABI，但 FreeBSD Ports 和 Poudriere 却不支持多 ABI 环境。这对 CHERI 来说是个重要问题。许多 Ports 需要的依赖项尚未针对 CHERI 进行调整。例如，Meson 和 Ninja 是常用的依赖 Python 的构建系统。我们目前还没有 CheriABI Python，无法为 CheriABI 构建这些实用程序来编译其他 Port。如果 FreeBSD Ports 和 Poudriere 支持编译时的跨 ABI 依赖项，我们就可以使用混合 ABI Meson 和 Ninja 来构建那些在运行时不需要它们的 CheriABI 包。**CheriBSD Ports** 一节简要说明了我们如何部分解决这个问题。
 
 ### 软件包管理器
 
-**pkg(8)** 软件包管理器只能管理为单个 ABI 构建的软件包——默认为基本系统的 ABI（基于 **uname(1)**）。例如，i386 软件包不能与 amd64 软件包一起安装在 amd64 主机上，并在同一个软件包数据库中注册（**pkg-register(8)**）。当然，我们可以创建一个包含为 i386 编译的二进制文件和共享库的包，并将其标记为 amd64 创建，就像 FreeBSD 为 Linux 软件所做的那样，但这需要为同一个 Port 创建两个包（为 amd64 和 i386），并且不能在包管理器级别上反映打包文件的实际 ABI。为了更好地支持这种多 ABI 环境，有两个重要问题必须解决：
+**pkg(8)** 软件包管理器只能管理为单个 ABI 构建的软件包——默认为基本系统的 ABI（基于 **uname(1)**）。例如，i386 软件包不能与 amd64 软件包一起安装在 amd64 主机上，并在同一个软件包数据库中注册（**pkg-register(8)**）。当然，我们可以创建一个包含为 i386 编译的二进制文件和共享库的包，并将其标记为 amd64 创建，就像 FreeBSD 为 Linux 软件所做的那样，但这需要为同一个 Port 创建两个包（为 amd64 和 i386），而且包管理器层面也无法反映打包文件的实际 ABI。要更好地支持这种多 ABI 环境，必须解决两个重要问题：
 
 1. 两个具有相同预编译 Port 但适用于不同 ABI 的软件包必须使用不同的路径，以免相互冲突。例如，为两个不同的 ABI 编译的 Git 使用相同的本地 base 路径（如 **/usr/local**），会因安装在该路径下的文件（如 **/usr/local/bin/git**）而发生冲突。
 
@@ -67,7 +67,7 @@ FreeBSD 有一个被称为兼容层的功能，它为针对与本地 ABI 不同�
 
 ### CheriBSD ABI 版本
 
-在默认情况下，**pkg(8)** 软件包管理器会根据 **uname(1)** 的 `NT_FREEBSD_ABI_TAG` ELF 注释来决定使用哪个软件包仓库。该注释的值被用来构建 ABI pkg 变量的值，可嵌入到软件包仓库的 URL 中（参见 **pkg.conf(5)** 和 **/etc/pkg/FreeBSD.conf**）。例如，在运行 FreeBSD 14-CURRENT 的 amd64 主机上，URL：
+默认情况下，**pkg(8)** 软件包管理器会根据 **uname(1)** 的 `NT_FREEBSD_ABI_TAG` ELF 注释来决定使用哪个软件包仓库。该注释的值被用来构建 ABI pkg 变量的值，可嵌入到软件包仓库的 URL 中（参见 **pkg.conf(5)** 和 **/etc/pkg/FreeBSD.conf**）。例如，在运行 FreeBSD 14-CURRENT 的 amd64 主机上，URL：
 
 ```sh
 pkg+http://pkg.FreeBSD.org/${ABI}/latest
@@ -79,7 +79,7 @@ pkg+http://pkg.FreeBSD.org/${ABI}/latest
 pkg+http://pkg.FreeBSD.org/FreeBSD:14:amd64/latest
 ```
 
-与 FreeBSD 相比，CheriBSD 没有任何关于 ABI 在不同版本和分支中稳定性的假设。相反，CheriBSD 维护着 ABI 计数器 `__CheriBSD_version`（在递增时被设置为当前日期），类似于 `__FreeBSD_version`，也位于 **sys/param.h** 中，它描述了当前 CheriBSD 分支所使用的 ABI 版本。因此，两个 CheriBSD 发布版本可以使用相同的 ABI 版本，而两个不同的 CheriBSD 分支版本可以使用两个不同的 ABI 版本。
+与 FreeBSD 不同，CheriBSD 不假设 ABI 在不同版本和分支之间保持稳定。相反，CheriBSD 维护着 ABI 计数器 `__CheriBSD_version`（在递增时被设置为当前日期），类似于 `__FreeBSD_version`，也位于 **sys/param.h** 中，它描述了当前 CheriBSD 分支所使用的 ABI 版本。因此，两个 CheriBSD 发布版本可以使用相同的 ABI 版本，而两个不同的 CheriBSD 分支版本可以使用两个不同的 ABI 版本。
 
 这种方法可以灵活修改 CheriBSD 开发分支，并向使用该分支不同版本的用户提供软件包库。至于发布版本，我们不会在一个版本中做任何会破坏 ABI 的改动，因为这会严重破坏用户的工作环境，并需要重新编译所有的用户代码。
 
@@ -115,7 +115,7 @@ CheriBSD/Morello 软件包构建基础设施包括：本地机器发起构建，
 - 为 CheriBSD 扩展的 Poudriere【注 5、7】；
 - Poudriere 配置文件和辅助脚本（例如，`poudriere-remote.sh`）【注 8】。
 
-图 1 展示了上述组件的概况。根据 `poudriere-remote.sh` 的命令，FreeBSD/amd64 和 FreeBSD/arm64 主机会创建 Poudriere jail、Ports 树，并分别在 CheriBSD/aarch64c 和 CheriBSD/aarch64 jail 中构建 Ports 树。CheriBSD/aarch64c jail 使用 QEMU 用户模式执行为 CheriABI 编译的程序，而为 amd64 架构编译的工具链实用程序则以原生方式执行。同样地，CheriBSD/aarch64 jail 也是以原生方式执行所有程序，因为它们是为 arm64 编译的。目前没有任何 Ports 需要部分使用 CHERI 能力且必须在构建过程中执行的混合 ABI 编译时依赖项。因此，混合 ABI 包不需要 QEMU 用户模式。下面几节将更详细地描述构建基础设施组件。
+图 1 展示了上述组件的概况。根据 `poudriere-remote.sh` 的命令，FreeBSD/amd64 和 FreeBSD/arm64 主机会创建 Poudriere jail、Ports 树，并分别在 CheriBSD/aarch64c 和 CheriBSD/aarch64 jail 中构建 Ports 树。CheriBSD/aarch64c jail 使用 QEMU 用户模式执行为 CheriABI 编译的程序，而为 amd64 架构编译的工具链实用程序则以原生方式执行。同样地，CheriBSD/aarch64 jail 也是以原生方式执行所有程序，因为它们是为 arm64 编译的。目前没有任何 Port 需要那种部分使用 CHERI 能力、又必须在构建时执行的混合 ABI 编译时依赖项。因此，混合 ABI 包不需要 QEMU 用户模式。下面几节将更详细地描述构建基础设施组件。
 
 ![图 1](../2023-0304/2.1.png)
 
@@ -168,7 +168,7 @@ b. 我们修改了 QEMU，使其更接近 CheriBSD/FreeBSD 的系统调用接口
 
 4. 为 CHERI-RISC-V 和 Arm Morello 进行的与机器相关的修改，包括 CHERI 能力许可位和能力寄存器访问例程。
 
-这部分工作我们耗时最长。目前，用户模式本身可以通过 cheribuild 的 qemu-cheri-bsd-user 分支【注 2】轻松使用。
+我们在这一部分耗时最长。目前，用户模式本身可以通过 cheribuild 的 qemu-cheri-bsd-user 分支【注 2】轻松使用。
  例如，你可以在 FreeBSD/amd64 主机上从 CheriBSD/riscv64c 基本系统运行 CheriABI shell，使用
 
 ```sh
@@ -203,7 +203,7 @@ $ ./cheribuild.py run-user-shell-riscv64-purecap
 
 ### Poudriere
 
-我们的 Poudriere fork【注 7】支持在 FreeBSD 和 CheriBSD 主机上构建软件包。在默认情况下，它使用其执行的操作系统的基本系统压缩包，但用户可以用 **poudriere-jail(8)** 的一个新选项 `-o` 来指定操作系统。由于 CheriBSD 的基本系统中不包含工具链，Poudriere 使用 pkg 或 pkg64 在 Poudriere jail 中安装它，在本地基本目录之外，以免与从 CheriBSD Ports 构建的工具链发生冲突。Poudriere 自带两种预置配置：cheriabi 和 hybridabi。两者都使用相同的工具链，但定义了不同的 LOCALBASE 值，而且 cheriabi 可以启用 CheriABI 无法使用的混合 ABI 构建工具。
+我们的 Poudriere fork【注 7】支持在 FreeBSD 和 CheriBSD 主机上构建软件包。默认情况下，它使用所运行操作系统的基本系统压缩包，但用户可以用 **poudriere-jail(8)** 的新选项 `-o` 指定操作系统。由于 CheriBSD 的基本系统中不包含工具链，Poudriere 使用 pkg 或 pkg64 在 Poudriere jail 中安装它，在本地基本目录之外，以免与从 CheriBSD Ports 构建的工具链发生冲突。Poudriere 自带两种预置配置：cheriabi 和 hybridabi。两者都使用相同的工具链，但定义了不同的 LOCALBASE 值，而且 cheriabi 可以启用 CheriABI 无法使用的混合 ABI 构建工具。
 
 在 CheriBSD/Morello 主机上为开发分支构建 CheriABI 包需要执行三个简单的命令：
 
@@ -219,7 +219,7 @@ $ poudriere ports -c -p main
 $ poudriere bulk -j aarch64c-dev -p main -z cheriabi -a
 ```
 
-把软件移植到 CHERI 时，CheriBSD 用户也可以从 Poudriere 中获益，轻松地启动构建环境。这对混合 ABI 软件特别有用，因为有时需要设置自定义共享库搜索路径，以避免误用默认搜索路径下的 CheriABI 库。有了 Poudriere 混合 ABI jail，开发者不必担心可能与 CheriABI 库链接，因为这种 jail 只包括混合 ABI 程序和库。
+把软件移植到 CHERI 时，CheriBSD 用户也可以从 Poudriere 中获益，轻松启动构建环境。这对混合 ABI 软件特别有用，因为有时需要设置自定义共享库搜索路径，以避免误用默认搜索路径下的 CheriABI 库。有了 Poudriere 混合 ABI jail，开发者不必担心可能与 CheriABI 库链接，因为这种 jail 只包括混合 ABI 程序和库。
 
 ## Poudriere 配置和脚本
 
@@ -229,7 +229,7 @@ $ poudriere bulk -j aarch64c-dev -p main -z cheriabi -a
 
 截至 2023 年 3 月，CheriBSD 提供了 9104 个 CheriABI 软件包和 24494 个混合 ABI 软件包【注 4、5】。只有 37 个 CheriBSD Port 有补丁。大部分针对 CHERI 的修改已成功提交到第三方软件仓库上游。一些补丁包括针对 CHERI 限制的修改（例如，更强的指针对齐到 16 字节），这表明开源社区认为 CHERI 和 Arm Morello 是一个有前景的平台。
 
-CheriBSD 用户可以使用从 CheriBSD.org 获得的 memstick 安装程序，轻松搭建 Morello 主机（见图 2）。CheriBSD 中的 **bsdinstall(8)** 包括了安装步骤【注 21】，用户可以决定是否要安装运行 CheriABI 图形环境（使用 KDE Plasma 和 Wayland；见图 3）和其他混合 ABI 程序（目前是 Firefox 和 Chromium）的软件包。这些包可以很容易地用元包来安装：
+CheriBSD 用户可以使用从 CheriBSD.org 获得的 memstick 安装程序，轻松搭建 Morello 主机（见图 2）。CheriBSD 中的 **bsdinstall(8)** 包括了安装步骤【注 21】，用户可以决定是否要安装运行 CheriABI 图形环境（使用 KDE Plasma 和 Wayland；见图 3）和其他混合 ABI 程序（目前是 Firefox 和 Chromium）的软件包。这些包用元包就能轻松安装：
 
 ```sh
 $ pkg64c install cheri-desktop
@@ -247,7 +247,7 @@ $ pkg64 install cheri-desktop-hybrid-extras
 
 **图 3：内存安全的 Morello 桌面环境（CheriBSD, KDE Plasma, Wayland）【注 3】**
 
-CheriBSD 发布的版本和软件包已被技术接入计划（TAP）参与者使用。由英国研究与创新署（UK Research and Innovation）负责的数字安全设计（DSbD）计划组织了 TAP，让英国的公司试验 Arm Morello 平台并构建内存安全项目原型。目前，我们与约 30 家这样的公司合作。得益于 CheriBSD 安装程序和预编译的第三方软件包，TAP 参与者可以轻松部署工作环境，而无需为 CheriABI 适配甚至交叉编译软件依赖项。然而，由于一些第三方软件的缺失，其中许多人仍然需要重新设计项目，或者自己移植这些软件。
+技术接入计划（TAP）参与者已经在使用 CheriBSD 发布的版本和软件包。由英国研究与创新署（UK Research and Innovation）负责的数字安全设计（DSbD）计划组织了 TAP，让英国的公司试验 Arm Morello 平台并构建内存安全项目原型。目前，我们与约 30 家这样的公司合作。得益于 CheriBSD 安装程序和预编译的第三方软件包，TAP 参与者可以轻松部署工作环境，而无需为 CheriABI 适配甚至交叉编译软件依赖项。然而，一些第三方软件仍然缺失，许多人仍不得不重新设计项目，或者自己移植这些软件。
 
 ## 未来的工作
 
@@ -318,4 +318,4 @@ CheriBSD 是成熟的研究操作系统，可用于为利用 CHERI 提供的新�
 
  -----
 
-**KONRAD WITASZCZYK** 是剑桥大学的研究助理和博士生，从事 CHERI 项目。他拥有亚捷隆大学的理论计算机科学学士学位和哥本哈根大学的计算机科学硕士学位，自 2013 年以来一直在研究 FreeBSD 及其安全相关机制，包括在 Fudo Security 工作。作为他的博士论文的一部分，他正在研究 CheriBSD 内核的分区策略，因此也在研究 FreeBSD 内核的分区策略。
+**KONRAD WITASZCZYK** 是剑桥大学的研究助理和博士生，从事 CHERI 项目。他拥有亚捷隆大学的理论计算机科学学士学位和哥本哈根大学的计算机科学硕士学位，自 2013 年以来一直在研究 FreeBSD 及其安全相关机制，包括在 Fudo Security 工作。他的博士论文研究 CheriBSD 内核的分区策略，因此也涉及 FreeBSD 内核的分区策略。

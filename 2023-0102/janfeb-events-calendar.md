@@ -23,7 +23,7 @@ SCaLE 是北美规模最大的社区主办开源与自由软件大会，每年�
 
 <https://opensource101.com/>
 
-Open Source 101 是一场为期一天的教育性大会，涵盖开源、开放技术和开放网络的基础流程与工具。所有演讲均在线上进行，内容定位为入门或中级，以提供最佳入门或回顾体验。目标受众包括开发者、技术从业者、学生和决策者。形式包括 TED 式主题演讲，以及来自业界专家的分论坛演讲。FreeBSD 基金会很荣幸成为媒体合作伙伴。
+Open Source 101 是一场为期一天、以教育为目的的大会，涵盖开源、开放技术和开放网络的基础流程与工具。所有演讲均在线上进行，内容定位为入门或中级，以提供最佳入门或回顾体验。目标受众包括开发者、技术从业者、学生和决策者。形式包括 TED 式主题演讲和业界专家的分论坛演讲。FreeBSD 基金会很荣幸成为媒体合作伙伴。
 
 ## AsiaBSDCon 2023
 
@@ -39,6 +39,6 @@ AsiaBSDCon 面向所有开发、部署和使用 FreeBSD、NetBSD、OpenBSD、Dra
 
 <https://wiki.freebsd.org/OfficeHours>
 
-来和 FreeBSD 社区成员一起参加 FreeBSD Office Hours 吧。从一般问答到以主题为线索的演示和教程，Office Hours 是解答你 FreeBSD 相关问题的好去处。
+来和 FreeBSD 社区成员一起参加 FreeBSD Office Hours 吧。从一般问答到按主题组织的演示和教程，Office Hours 是解答你 FreeBSD 相关问题的好去处。
 
 往期节目可在 FreeBSD YouTube 频道观看：<https://www.youtube.com/c/FreeBSDProject>。
