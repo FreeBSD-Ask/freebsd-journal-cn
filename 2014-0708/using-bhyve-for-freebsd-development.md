@@ -79,7 +79,7 @@ firewall_type="open"
 
 `dnsmasq` 守护进程同时提供 DNS 转发服务器和 DHCP 服务器。它可以处理本地 DNS 请求，将其 DHCP 客户端的主机名映射到所分配的地址。对于私有网络设置，这意味着每个客户机可使用 DHCP 配置其网络接口。此外，所有客户机和宿主机都能解析每个客户机的主机名。
 
-`dnsmasq` 守护进程通过 **/usr/local/etc/dnsmasq.conf** 配置文件中的设置进行配置。Port 安装时会安装一份示例配置。该配置建议为 DNS 服务器启用 `domain-needed` 和 `bogus-priv` 设置，以避免向上游 DNS 服务器发送无用的 DNS 请求。要启用 DHCP 服务器，必须将 `interface` 设置为宿主机上应运行服务器的网络接口，并将 `dhcp-range` 设置为可分配给客户机的 IP 地址范围。
+`dnsmasq` 守护进程由 **/usr/local/etc/dnsmasq.conf** 配置文件中的设置决定。Port 安装时会安装一份示例配置。该配置建议为 DNS 服务器启用 `domain-needed` 和 `bogus-priv` 设置，以避免向上游 DNS 服务器发送无用的 DNS 请求。要启用 DHCP 服务器，必须将 `interface` 设置为宿主机上应运行服务器的网络接口，并将 `dhcp-range` 设置为可分配给客户机的 IP 地址范围。
 
 **示例 4** 指示 `dnsmasq` 守护进程在 bridge0 接口上运行 DHCP 服务器，并将 192.168.16.0/24 子网的一部分分配给客户机。
 
@@ -247,7 +247,7 @@ Continuing.
 
 串行端口也可用于让宿主机调试客户机内核。这可通过在宿主机上加载 **nmdm(4)** 驱动并为用于调试的串行端口使用 **nmdm(4)** 设备来实现。
 
-为避免在控制台上输出垃圾字符，将 **nmdm(4)** 设备连接到第二个串行端口。在管理程序中通过向 **bhyve(8)** 传递 `-l com2,/dev/nmdm0B` 启用此功能。客户机必须通过在 **bhyveload(8)** 中设置内核环境变量 `hint.uart.1.flags=0x80` 来配置使用第二个串行端口进行调试。宿主机上的 **kgdb(1)** 调试器通过 `target remote /dev/nmdm0A` 连接到客户机。
+为避免在控制台上输出垃圾字符，将 **nmdm(4)** 设备连接到第二个串行端口。在管理程序中通过向 **bhyve(8)** 传递 `-l com2,/dev/nmdm0B` 启用此功能。客户机必须通过在 **bhyveload(8)** 中设置内核环境变量 `hint.uart.1.flags=0x80` 来让第二个串行端口用于调试。宿主机上的 **kgdb(1)** 调试器通过 `target remote /dev/nmdm0A` 连接到客户机。
 
 ## 结论
 
