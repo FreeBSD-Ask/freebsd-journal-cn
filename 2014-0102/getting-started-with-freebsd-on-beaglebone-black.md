@@ -3,7 +3,7 @@
 - 原文：[BeagleBone Black](https://freebsdfoundation.org/wp-content/uploads/2014/01/Getting-Started-with-FreeBSD-on-BeagleBone-Black.pdf)
 - 作者：**Tim Kientzle**
 
-BeagleBone Black（BBB）是一款售价 45 美元、可放进 Altoids 薄荷糖铁盒的 PC。它采用与早期 BeagleBone（白色电路板）相同的德州仪器“Sitara”芯片，但价格更低、性能大幅提升。
+BeagleBone Black（BBB）是一台售价 45 美元、可放进 Altoids 薄荷糖铁盒的 PC。它采用与早期 BeagleBone（白色电路板）相同的德州仪器“Sitara”芯片，但价格更低、性能大幅提升。
 
 从 BeagleBoard.org 网站可以看到，BeagleBone Black（BBB）的潜力巨大。下方侧栏列出了若干可能的应用场景。最棒的是，BBB 可以运行标准的 FreeBSD 系统，并配备你已习惯的全部工具和支持。
 

@@ -7,7 +7,7 @@
 
 ## 新 Ports 提交者与保管
 
-今年前两个月，有 3 个提交位被收回保管：mmoll、milki 和 brian。另一方面，有 2 个新的提交位被授予。第一个新提交位授予 Olivier Cochard-Labbe，他是 FreeNAS 和 BSD 路由器项目（BSDRP）的创建者，在社区中早已闻名。第二个提交位授予 Christoph Moench-Tegeder，他向 Chromium、Firefox 和 Thunderbird 提交了若干重要补丁，自 2005 年以来累计近 200 份问题报告。2 月，我们也很高兴恢复了 Dima Panov（fluffy@）的提交位——去年 9 月，该提交位因 18 个月未活跃被收回保管。
+今年前两个月，有 3 个提交位进入代管状态：mmoll、milki 和 brian。另一方面，授予了 2 个新的提交位。第一个新提交位授予 Olivier Cochard-Labbe，他是 FreeNAS 和 BSD 路由器项目（BSDRP）的创建者，在社区中早已闻名。第二个提交位授予 Christoph Moench-Tegeder，他向 Chromium、Firefox 和 Thunderbird 提交了若干重要补丁，自 2005 年以来累计近 200 份问题报告。2 月，我们也很高兴恢复了 Dima Panov（fluffy@）的提交位——去年 9 月，该提交位因 18 个月未活跃而进入代管状态。
 
 ## 统计
 

@@ -22,7 +22,7 @@
 
 1 月与 2 月间有两位新提交者获得 Ports 提交权限：Jan Beich，由 bapt@、flo@ 担任导师；Brad Davis，他此前已拥有 doc 提交权限，由 bdrewery@、swills@、zi@ 担任导师。
 
-过去两个月仅有一位提交者的权限被收回保管（rafan@），但也有令人惋惜的消息：decke@ 决定辞去在 FreeBSD 的职务，转而专注于家庭与职业生活。decke@ 对 FreeBSD 项目贡献卓著，他是 redports.org、QAT 的创建者，也是为 FreeBSD 移植并维护 VirtualBox 的开发者。衷心感谢他的所有辛勤工作。想进一步了解 Bernhard，可阅读他的访谈：<http://blogs.freebsdish.org/portmgr/2013/10/29/getting-to-know-your-portmgr-bernhard-froehlich/>。
+过去两个月仅有一位提交者的权限进入代管状态（rafan@），但也有令人惋惜的消息：decke@ 决定辞去在 FreeBSD 的职务，转而专注于家庭与职业生活。decke@ 对 FreeBSD 项目贡献卓著，他是 redports.org、QAT 的创建者，也是为 FreeBSD 移植并维护 VirtualBox 的开发者。衷心感谢他的所有辛勤工作。想进一步了解 Bernhard，可阅读他的访谈：<http://blogs.freebsdish.org/portmgr/2013/10/29/getting-to-know-your-portmgr-bernhard-froehlich/>。
 
 在本期专栏结尾，我们想给出一些统计数据，让大家更直观地了解志愿者完成的大量工作。2015 年前两个月，Ports 树共应用了 4046 次提交，关闭了 1182 个 PR，portmgr@ 共收到 1002 封邮件（未计入垃圾邮件……）。而这一切，是由平均仅 130 名活跃的 Ports 开发者完成的！
 

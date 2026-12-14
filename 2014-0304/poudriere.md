@@ -100,7 +100,7 @@ $ poudriere bulk -j 91amd64 -f /usr/local/etc/poudriere.d/ports.list
 
 ## FreeBSD 如何构建软件包
 
-FreeBSD 项目过去只在发布时和偶尔在 STABLE 分支上构建软件包。旧软件包构建器使用一套名为 Portbuild 的分布式系统。它使用一大群 2GB-4GB 的小型机器来构建软件包。这种方式容易出错且缓慢，主要由于机器老旧。一次完整构建仍可能花费一周。
+FreeBSD 项目过去只在发布时和偶尔在 STABLE 分支上构建软件包。旧软件包构建器使用一套名为 Portbuild 的分布式系统。它使用一大批 2GB-4GB 的小型机器来构建软件包。这种方式容易出错且缓慢，主要由于机器老旧。一次完整构建仍可能花费一周。
 
 如今软件包使用单台大型机器配合 Poudriere 构建。FreeBSD 基金会慷慨地采购了几台 24-32 CPU、96GB 内存的机器来替换旧集群。使用新系统配合 Poudriere，整个 Ports 树可在一台机器上从头构建，耗时约 16 小时。
 

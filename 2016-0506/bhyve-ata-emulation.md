@@ -23,7 +23,7 @@ ATA（AT Attachment）定义了存储设备内部连接到主机系统的物理�
 
 ## bhyve 管理程序结构概览
 
-bhyve 是 BSD 管理程序的缩写，是被引入 FreeBSD 操作系统的管理程序/虚拟机管理器。它类似于 Linux KVM，运行在宿主操作系统上，依赖 Intel VT-x、扩展页表和 VirtIO 网络及存储驱动等现代 CPU 特性。
+bhyve 是 BSD 管理程序的缩写，是 FreeBSD 操作系统引入的管理程序/虚拟机管理器。它类似于 Linux KVM，运行在宿主操作系统上，依赖 Intel VT-x、扩展页表和 VirtIO 网络及存储驱动等现代 CPU 特性。
 
 bhyve 由 `vmm.ko` 可加载内核模块、libvmmapi 库以及 bhyve、bhyveload 和 bhyvectl 工具组成。使用这些工具前，必须先加载 `vmm.ko` 模块。bhyveload 工具帮助从磁盘镜像加载 FreeBSD 内核。例如，`/usr/sbin/bhyveload -m 256 -d ./vm0.img vm0`。它会显示 FreeBSD 加载器界面，你应该能看到设备 **/dev/vmm/vm0**。
 

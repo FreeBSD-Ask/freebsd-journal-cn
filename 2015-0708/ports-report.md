@@ -7,7 +7,7 @@
 
 ## 新的 Ports 提交者与权限保管
 
-5 月到 6 月期间，一位新的提交者获得了 Ports 提交权限：Bernard Spil，由 vsevolord@ 和 koobs@ 担任导师。还有一些提交权限被收回保管，有的是应提交者本人要求（如 sahil@ 的情况），有的是因超过 18 个月不活跃（如 clsung@、dhn@、obrien@ 和 tmseck@ 的情况）。
+5 月到 6 月期间，一位新的提交者获得了 Ports 提交权限：Bernard Spil，由 vsevolord@ 和 koobs@ 担任导师。还有一些提交权限进入代管状态，有的是应提交者本人要求（如 sahil@ 的情况），有的是因超过 18 个月不活跃（如 clsung@、dhn@、obrien@ 和 tmseck@ 的情况）。
 
 ## 重要的 Ports 更新
 

@@ -7,7 +7,7 @@
 
 ## 新的 Ports 提交者与保管
 
-3–4 月期间，仅有一位新提交者获得 Ports 提交权限，他就是 Michael Moll，由 swills@ 与 mat@ 担任导师。期间没有提交权限被收回保管。
+3–4 月期间，仅有一位新提交者获得 Ports 提交权限，他就是 Michael Moll，由 swills@ 与 mat@ 担任导师。期间没有提交权限进入代管状态。
 
 ## 重要的 Ports 更新
 

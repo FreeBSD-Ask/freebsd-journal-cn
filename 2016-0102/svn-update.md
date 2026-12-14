@@ -19,7 +19,7 @@ bhyve 的开发依然十分活跃，并迅速获得广泛采用。最近的一�
 
 ## LLDB 在 amd64 和 arm64 上默认启用
 
-LLDB 是下一代高性能调试器，以 BSD 风格许可证发布。大量测试表明其表现与树内 gdb 版本相当，随后它被提升为 amd64 和 arm64 上的默认调试器。LLDB 也对 FreeBSD 的 arm、mips、i386 和 powerpc 提供了一定程度的支持，但尚不能在这些平台上取代 gdb 作为默认调试器。（<https://svnweb.freebsd.org/changeset/base/292350>）
+LLDB 是下一代高性能调试器，以 BSD 风格许可证发布。大量测试表明其表现与树内 gdb 版本相当，随后它升格为 amd64 和 arm64 上的默认调试器。LLDB 也对 FreeBSD 的 arm、mips、i386 和 powerpc 提供了一定程度的支持，但尚不能在这些平台上取代 gdb 作为默认调试器。（<https://svnweb.freebsd.org/changeset/base/292350>）
 
 ## ZFS 启动环境
 
