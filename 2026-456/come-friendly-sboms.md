@@ -174,7 +174,7 @@ OSV 项目旨在解决开源使用者在将 CVE 条目映射到所用包版本�
 该分类法按照工具的使用方式对 SBOM 相关工具进行分类。我从备受好评的 awesome-sbom 仓库收录的精选列表中，补充了一些示例工具。
 
 | 类别 | 类型 | 描述 | 工具 |
-| ---- | ---- | ---- | ---- |
+| :--: | :--: | :--: | :--: |
 | Produce（生产） | Build（构建） | SBOM 作为构建软件制品的一部分自动生成，并包含构建相关信息。 | Syft Microsoft SBOM Tool CycloneDX Maven Plugin spdx-sbom-generator cdxgen |
 | Analyse（分析） | | 通过检查制品及任何相关源代码，分析源文件或二进制文件以生成 SBOM。 | Syft Trivy Tern cdxgen |
 | Edit（编辑） | | 辅助人员手工录入或编辑 SBOM 数据的工具。 | SBOM-Manager |

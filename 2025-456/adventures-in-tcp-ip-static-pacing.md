@@ -93,7 +93,7 @@ TCP 端点重传用户数据的方式有两种：一种是在重传定时器到�
 以下表格列出了这些套接字选项。
 
 | 套接字选项名称 | 值类型 | 说明 |
-| -------------- | ------ | ---- |
+| :------------: | :----: | :--: |
 | `TCP_RACK_PACE_RATE_CA` | `uint64_t` | 设置拥塞控制算法处于拥塞避免（congestion avoidance）阶段时的静态 pacing 速率，单位为字节每秒。 |
 | `TCP_RACK_PACE_RATE_SS` | `uint64_t` | 设置拥塞控制算法处于慢启动（slow start）阶段时的静态 pacing 速率，单位为字节每秒。 |
 | `TCP_RACK_PACE_RATE_REC` | `uint64_t` | 设置拥塞控制算法进入恢复（recovery）阶段时的静态 pacing 速率，单位为字节每秒，用于恢复丢失的数据包。 |
