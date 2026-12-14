@@ -122,7 +122,7 @@ special 命令要求 `rdist` 在复制操作之后运行 `chown` 和 `chmod`。
 命令列表包含的关键字有 `install`、`except`、`special` 和 `cmdspecial`。
 
 | 关键字 | 说明 |
-| ------ | ---- |
+| :----: | :--: |
 | install | 指定目标文件的安装位置。 |
 | notify | 列出复制操作完成后要通知的电子邮件地址。 |
 | except | 无需复制的文件，即例外模式。 |
