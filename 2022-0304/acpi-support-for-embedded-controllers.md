@@ -11,7 +11,7 @@ ARM64 是广泛应用于各种产品的单一架构——它既可用于最小�
 
 在一定程度上，设备树（DT）的引入提高了可移植性，并允许在多个设备上使用单一内核镜像，但这并未彻底解决问题。设备树的描述方式十分灵活，不幸的是，厂商经常滥用这种灵活性，导致设备树绑定随时间推移变得不一致。哪怕在今天，U-Boot 使用的设备树 blob 仍然可能与操作系统引导时使用的设备树不同（尽管它们描述的是同一块硬件！），而且通常缺乏向后兼容性。在这样的限制下，实现广泛的软件生态系统和多操作系统支持这一长期目标将十分困难。
 
-不过，早已有成熟的解决方案存在。x86 体系所使用的接口被引入并扩展到了 ARM64，包括启动过程、EFI、SMBIOS 和 ACPI。在符合这些标准并使用合适固件的服务器级设备上，现在可以直接使用安装镜像来安装 FreeBSD、其他操作系统或管理程序（hypervisor）。
+不过，成熟的解决方案早已存在。x86 体系所使用的接口被引入并扩展到了 ARM64，包括启动过程、EFI、SMBIOS 和 ACPI。在符合这些标准并使用合适固件的服务器级设备上，现在可以直接使用安装镜像来安装 FreeBSD、其他操作系统或管理程序（hypervisor）。
 
 那么，小型嵌入式平台呢？幸运的是，它们也能以类似方式利用这一丰富的生态系统。当然，这需要一定的前提——硬件不能偏离标准（至少不能偏离太多），并且固件需要满足严格的要求。这些规范被归纳在一系列标准中，即 [BSA](https://developer.arm.com/documentation/den0094/latest)（ARM 基本系统架构）和 [BBR](https://developer.arm.com/documentation/den0044/latest)（ARM 基础启动要求）。结果是，现在已经有一些 ARM64 平台可以通过单一固件镜像和 ACPI 描述成功引导 FreeBSD、Windows 和多个 Linux 发行版。
 
@@ -50,7 +50,7 @@ PCIe 控制器的描述更为复杂，必须包含在 MCFG 和 DSDT/SSDT 表中�
 
 ## 处理嵌入式控制器
 
-连接到 **SoC** 内部总线的嵌入式控制器在 **ACPI** 表中可以两种方式处理：
+连接到 **SoC** 内部总线的嵌入式控制器在 **ACPI** 表中可以按两种方式处理：
 
 1. 使用“方法”（指令）编译为 AML——这样操作系统可以直接解释并执行相应指令。例如，[热管理](https://uefi.org/specs/ACPI/6.4/11_Thermal_Management/Thermal_management.html)（thermal management）、[SMBUS](https://uefi.org/specs/ACPI/6.4/12_ACPI_Embedded_Controller_Interface_Specification/smbus-devices.html) 或 [GPIO](https://uefi.org/specs/ACPI/6.4/19_ASL_Reference/ACPI_Source_Language_Reference.html#gpioio-gpio-connection-io-resource-descriptor-macro) 就采用这种方式。
 2. 使用标准对象（Standard Objects）描述——对于 **ACPI** 规范未明确定义的设备或子系统，可利用 **ACPI** 提供的标准对象，让操作系统解析并获取驱动程序所需的所有硬件资源。
@@ -61,9 +61,9 @@ PCIe 控制器的描述更为复杂，必须包含在 MCFG 和 DSDT/SSDT 表中�
 
 **图 2. ACPI 和设备树世界中 FreeBSD 总线层次结构示例的高层比较。**
 
-从高层来看，**FreeBSD** 中嵌入式控制器的总线层级在 **ACPI** 和 **DT（Device Tree）** 体系下是相似的（参见 **图 2**）。这对于设计设备驱动程序非常有帮助，因为在内核初始化过程中，平台数据结构可以在两种情况下以相同方式填充。随后，探测到的驱动程序可以凭 **ACPI** 的 `_HID` 字段值匹配，该字段相当于 **Device Tree** 中的 **compatible** 字符串。此外，其他标准类型的资源也以类似方式处理。
+从高层来看，**FreeBSD** 中嵌入式控制器的总线层级在 **ACPI** 和 **DT（Device Tree）** 体系下是相似的（参见 **图 2**）。这对于设计设备驱动程序非常有帮助，因为在内核初始化过程中，平台数据结构可以在两种情况下以相同方式填充。随后，探测到的驱动程序可以根据 **ACPI** 的 `_HID` 字段值匹配，该字段相当于 **Device Tree** 中的 **compatible** 字符串。此外，其他标准类型的资源也以类似方式处理。
 
-**FreeBSD** 中 **ACPI** 支持的前两种 **ARM64** 嵌入式控制器是 [USB](https://cgit.freebsd.org/src/tree/sys/dev/usb/usb_generic.c) 和 [SATA](https://cgit.freebsd.org/src/tree/sys/dev/ahci/ahci_generic.c)。其中，**SATA** 的匹配方式较为特殊，并非通过 `_HID` 进行匹配，而是通过 **设备类值（device class value）** 进行匹配，即 **ACPI** `_CLS` 对象（参见 **清单 1**）。
+**FreeBSD** 中 **ACPI** 支持的前两种 **ARM64** 嵌入式控制器是 [USB](https://cgit.freebsd.org/src/tree/sys/dev/usb/usb_generic.c) 和 [SATA](https://cgit.freebsd.org/src/tree/sys/dev/ahci/ahci_generic.c)。其中，**SATA** 的匹配方式较为特殊，并非通过 `_HID` 匹配，而是通过 **设备类值（device class value）** 匹配，即 **ACPI** `_CLS` 对象（参见 **清单 1**）。
 
 ```c
 Device(AHC0) {
@@ -188,7 +188,7 @@ Device (MMC0)
 
 随着 FreeBSD 内核的最新改进，嵌入式产品中使用的 ARM64 SoC 现在可以同时通过 ACPI 和设备树（DT）获得类似功能集的支持。对于 ACPI 而言，自定义控制器的分层表示也足够灵活，能够适用于大多数类型的设备和子系统。例如，一些复杂的网络控制器和通用 MDIO 层的实现也证明了这一点。
 
-FreeBSD 现在沿这条路径发展没有限制，尤其是其总线架构允许干净、优雅地扩展，就像 **SD/MMC 控制器** 示例所展示的那样。
+FreeBSD 现在沿这条路径发展没有限制，尤其是其总线架构允许清晰、优雅地扩展，就像 **SD/MMC 控制器** 示例所展示的那样。
 
 ---
 

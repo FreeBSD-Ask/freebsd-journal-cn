@@ -148,7 +148,7 @@ pf_syncookie_validate(struct pf_pdesc *pd)
 }
 ```
 
-我们检查 cookie 是否包含正确的认证字符串。如果是，进入 `pf_syncookie_recreate()`，在其中重建原始 SYN 包。这对于 syncookie 系统本身来说并不是严格要求的，但需要告诉 pf 我们最初丢弃的 SYN 包，以便 pf 创建相关状态条目。
+我们检查 cookie 是否包含正确的认证字符串。如果是，进入 `pf_syncookie_recreate()`，在其中重建原始 SYN 包。这对于 syncookie 系统本身来说并不是严格要求的，但需要让 pf 知道我们最初丢弃的 SYN 包，以便 pf 创建相关状态条目。
 
 这还允许 pf 继续处理，并可能将重建的 SYN 包转发到远程服务器。远程服务器随后会以不同的序列号回复自己的 SYN+ACK 包。pf 必须修改客户端和服务器之间所有流量的序列号和确认号。幸运的是，这是 pf 的标准功能。
 
@@ -160,7 +160,7 @@ pf_syncookie_validate(struct pf_pdesc *pd)
 
 我们已经谈到了 MSS 和 WSCALE。使用 syncookies 时，我们无法完全忠实反映客户端提出的值。这可能意味着对于某些客户端，我们会损失一些 TCP 性能。通常无需担心。
 
-另一个缺点是 syncookies 工作方式中隐含的问题：我们无条件地对 SYN 包回复 SYN+ACK。即使端口实际上是关闭的。这意味着客户端可能认为连接正在工作，直到它完全建立，然后收到 RST。那并不理想，可能会引发客户端的意外行为。也就是说，这可能会让用户觉得连接失败的表现与“正常”失败不同。
+另一个缺点是 syncookies 工作方式中隐含的问题：即使端口实际上是关闭的，我们也会无条件地对 SYN 包回复 SYN+ACK。这意味着客户端可能认为连接正在工作，直到它完全建立，然后收到 RST。那并不理想，可能会引发客户端的意外行为。也就是说，这可能会让用户觉得连接失败的表现与“正常”失败不同。
 
 通过确保防火墙立即拒绝发送到关闭端口的包，可以大大减轻这种情况。无论如何，这通常都是好做法，如果启用了 syncookies，更是如此。
 
@@ -180,7 +180,7 @@ OpenBSD pf 的 syncookie 代码基于 FreeBSD TCP 栈中的 syncookie 代码，�
 
 ## 实现笔记
 
-虽然 OpenBSD 和 FreeBSD 的 pf 版本多年来已经有所不同，但相似性仍然远远超过差异。因此，将 OpenBSD pf 特性移植到 FreeBSD 通常是相对简单的。主要的障碍是锁定策略的不同。OpenBSD 的 pf 和 OpenBSD 的网络栈一样，由单一锁（NET_LOCK）保护。这有很大优点，即简单，但也有一些性能缺点。
+虽然 OpenBSD 和 FreeBSD 的 pf 版本多年来已经有所不同，但相似性仍然远远超过差异。因此，将 OpenBSD pf 特性移植到 FreeBSD 通常是相对简单的。主要的障碍是锁定策略的不同。OpenBSD 的 pf 和 OpenBSD 的网络栈一样，由单一锁（NET_LOCK）保护。这有很大的优点，就是简单，但也有一些性能缺点。
 
 FreeBSD 的 pf 采用了更复杂的锁定策略，但性能更好。
 

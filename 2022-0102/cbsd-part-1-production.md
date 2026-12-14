@@ -3,11 +3,11 @@
 - 原文：[CBSD: Part 1-Production](https://freebsdfoundation.org/wp-content/uploads/2022/03/CBSD-Part-1-Production.pdf)
 - 作者：**OLEG GINZBURG**
 
-2012 年，我作为 Nevosoft 的 IT 系统管理员工作，这是一家小型游戏开发公司，所有的服务器基础设施都基于 FreeBSD 操作系统开发。当时，没人听说过 Kubernetes 和 Docker，但得益于 FreeBSD Jail，公司的服务器通过将所有组件分开，每个服务都使用独立的 Jail 容器，从而受益。如今，FreeBSD 拥有十几个（甚至更多）容器编排程序，尽管在 2012 年时，选择并不广泛。那时有 ezjail，但它是为独立服务器提供的解决方案。我们的安装环境有三十到四十台物理服务器，每台服务器上运行着十到二十个容器。除了基本的创建操作外，删除、启动和克隆容器，公司的系统管理员还需要更高级的功能，如远程服务器上的容器管理、容器从一台服务器迁移到另一台服务器的能力，以及将容器保存为可移植镜像的功能。这些结果是通过创建简单的 shell 脚本实现的。然而，2013 年，出于应用专有软件的需要，导致公司开始迁移到 Linux。因为到那时，所有创建的 shell 脚本在功能上已经与 ezjail 平起平坐，某些情况下还增加了独特的功能（例如，最初有 TUI—基于文本的用户界面），于是决定将这些脚本集合合并，并以相同的标题发布到 FreeBSD Ports Tree 中。这标志着 CBSD 项目的开始。
+2012 年，我在 Nevosoft 担任 IT 系统管理员，这是一家小型游戏开发公司，所有的服务器基础设施都基于 FreeBSD 构建。当时，没人听说过 Kubernetes 和 Docker，但得益于 FreeBSD Jail，公司的服务器因此受益：所有组件相互隔离，每个服务都使用独立的 Jail 容器。如今，FreeBSD 拥有十几个（甚至更多）容器编排程序，尽管在 2012 年时，选择并不广泛。那时有 ezjail，但它是为独立服务器提供的解决方案。我们的安装环境有三十到四十台物理服务器，每台服务器上运行着十到二十个容器。除了创建、删除、启动和克隆容器这些基本操作，公司的系统管理员还需要更高级的功能，如管理远程服务器上的容器、把容器从一台服务器迁移到另一台服务器，以及将容器保存为可移植镜像。他们通过编写简单的 shell 脚本实现了这些功能。然而，2013 年，公司因为需要在服务器上使用专有软件，开始迁移到 Linux。到那时，所有已编写的 shell 脚本在功能上已经与 ezjail 不相上下，某些情况下还多了独特的功能（例如最初有一个 TUI，即基于文本的用户界面），于是决定把这些脚本合并成一个集合，并以相同的名称发布到 FreeBSD Ports Tree 中。这标志着 CBSD 项目的开始。
 
 ## 与其他管理系统的比较
 
-如今，FreeBSD 至少支持三十种用于管理容器和虚拟机的工具。在 FreeBSD 平台上有 bhyve，从这里开始，列表逐渐变长。2022 年是 CBSD 项目十周年——它持续更新并继续扩展。到目前为止，它是 FreeBSD 平台上最早的虚拟环境管理系统之一。虚拟环境不仅意味着基于 Jail 的容器化，还支持基于 bhyve、XEN 和 QEMU / NVMM 虚拟机监控器的虚拟机。
+如今，FreeBSD 至少支持三十种用于管理容器和虚拟机的工具。在 FreeBSD 平台上有 bhyve，从这里开始，列表逐渐变长。2022 年是 CBSD 项目十周年——它持续更新并继续扩展。到目前为止，它是 FreeBSD 平台上最早的虚拟环境管理系统之一。虚拟环境不仅意味着基于 Jail 的容器化，还支持基于 bhyve、Xen 和 QEMU / NVMM 管理程序的虚拟机。
 
 该项目的开发基于以下概念和理念：
 
@@ -28,16 +28,16 @@
 
 ## 子项目
 
-CBSD 不仅是面向最终用户的产品，也是参与构建复杂解决方案的元素，通过委派创建和管理 CBSD 虚拟环境的功能，能够节省大量工时。因此有多个独立的项目和发行版，用于展示 CBSD 工作如何被重用并了解相关实践：
+CBSD 不仅是面向最终用户的产品，也是构建复杂解决方案时可用的组件：把创建和管理 CBSD 虚拟环境的工作委派给它，能节省大量工时。因此有多个独立的项目和发行版，用于展示 CBSD 工作如何被重用并了解相关实践：
 
 - Reggae（由 Goran Mekic 开发）使用 CBSD 自动化 DevOps 任务；
-- 发行包 [https://k8s-bhyve.convectix.com/](https://k8s-bhyve.convectix.com/)（k8s-bhyve）展示了在 bhyve 虚拟机监控器上快速（几秒到 1 分钟内）启动 Kubernetes 集群的能力；
+- 发行包 [https://k8s-bhyve.convectix.com/](https://k8s-bhyve.convectix.com/)（k8s-bhyve）展示了在 bhyve 管理程序上快速（几秒到 1 分钟内）启动 Kubernetes 集群的能力；
 - 发行包 [https://clonos.convectix.com/](https://clonos.convectix.com/) 能够在 CBSD 上为 bhyve 容器和虚拟机构建 Web/UI 界面；
 - 发行包 [https://myb.convectix.com/](https://myb.convectix.com/)（MyBee）使用户能够通过 CBSD 操作云镜像，而无需使用 UI 和 CLI：可以通过向 CBSD API 发送 HTTP 请求（例如，使用 curl 工具）或使用 nubectl 瘦客户端（[https://github.com/bitcoin-software/nubectl](https://github.com/bitcoin-software/nubectl)）来获取虚拟机。
 
 ## CBSD 和 Jail 容器：实际应用
 
-下面更好地了解可用的 CBSD jail 操作方法。网站上有关于初始 CBSD 安装和自定义过程的描述，假设你已经拥有运行时版本。设置容器的方式有多种：
+下面我们更好地了解可用的 CBSD jail 操作方法。网站上有关于初始 CBSD 安装和自定义过程的描述，假设你已经有一个可运行的版本。设置容器的方式有多种：
 
 **选项 1**：命令行对话格式。这种方法不需要学习各种可能的 jail 参数，因为脚本会自动调取它们：
 
@@ -55,7 +55,7 @@ cbsd jconstruct-tui
 
 **选项 3**：使用配置文件或命令行参数。
 
-与之前的方法相比，这种方法较为复杂，因为它需要了解可配置参数的名称，但适合环境开发的自动化。你可以通过以下方式合成配置文件模板：
+与之前的方法相比，这种方法较为复杂，因为它需要了解可配置参数的名称，但适合环境搭建的自动化。你可以通过以下方式合成配置文件模板：
 
 ```sh
 jname="myjail1"
@@ -90,7 +90,7 @@ cbsd jcreate jconf=<文件路径> ip4_addr="10.0.0.2" runasap=1
 
 ## Jail 模板
 
-我们不会详细讨论典型的容器工作操作，因为这些内容已经在 [网站](https://www.bsdstore.ru/en/docs.html) 上描述。我们将介绍一些 CBSD 项目的创新，旨在简化 jail 中的操作——特别是与容器模板相关的工作。模板是容器描述和配置的方法。容器可以导出为可移植镜像。容器可以包含标准运行时环境，但在大多数情况下，它们用于服务/应用程序的隔离和通过镜像分发。这种方式有其优缺点。容器方法的一些优点包括服务部署的速度、不会影响基本系统环境，以及能够固定依赖项版本，确保应用程序正常运行。
+我们不会详细讨论典型的容器工作操作，因为这些内容已经在 [网站](https://www.bsdstore.ru/en/docs.html) 上描述。我们将介绍一些 CBSD 项目的创新，旨在简化 jail 中的操作——特别是与容器模板相关的工作。模板是容器描述和配置的方法。容器可以导出为可移植镜像。容器可以包含标准运行时环境，但在大多数情况下，它们用于服务/应用程序的隔离和通过镜像分发。这种方式有其优缺点。容器方法的一些优点包括服务部署快、不影响基本系统，以及能够固定依赖项版本，确保应用程序正常运行。
 
 谈到这种方法的缺点，存在安全性问题，特别是当使用没有自包含构建脚本（模板）的容器或镜像时。这使得对容器中的软件进行更新变得困难（例如，修复 [0-day](<https://en.wikipedia.org/wiki/Zero-day_(computing)>) 漏洞），并且容易出现后门，这些后门可能是镜像收集者故意或无意留下的。考虑到安装某些软件的复杂性，通常会发现容器中配置的服务是手动放置的，或者丢失了组装说明。
 
@@ -220,7 +220,7 @@ maxmemory 4g
 maxmemory-policy noeviction
 ```
 
-大多数 Puppet 模块会验证数据、配置文件和服务状态，以防止不正确的输入。因此，因无效参数输入导致服务不可用的可能性，比静态模板要小得多。
+大多数 Puppet 模块会验证数据、配置文件和服务状态，以防止不正确的输入。因此，无效参数导致服务不可用的可能性，比静态模板要小得多。
 
 现在已了解 TUI 界面，下面转向自动化。cbsd forms 允许通过环境变量接受模板的参数，从而省去交互式对话。为了查看某个特定模板接受哪些变量，可以使用参数 `vars` 并指明所需模块：
 
@@ -267,7 +267,7 @@ env H_PORT=9999 cbsd forms module=redis jname=jail1 inter=0
 
 ## 它是如何工作的
 
-Puppet 模块（或任何其他类似系统）包含了在 99% 的情况下采用值参数形式的参数，这些参数通常采用 YAML 格式参数化。为了方便用户，CBSD 提供 TUI 界面来处理基本表单，在这个界面中，与 HTML 表单类似，可以存在以下元素：
+Puppet 模块（或任何其他类似系统）中的参数，99% 的情况下都采用值参数的形式，通常以 YAML 格式参数化。为了方便用户，CBSD 提供 TUI 界面来处理基本表单，在这个界面中，与 HTML 表单类似，可以存在以下元素：
 
 • 单选按钮（布尔类型的值为 true/false、yes/no）；
 
@@ -277,7 +277,7 @@ Puppet 模块（或任何其他类似系统）包含了在 99% 的情况下采�
 
 • 用于用户输入的自定义输入框；
 
-为了将参数保持在通用形式中，CBSD forms 使用 [SQLite3](https://www.sqlite.org/index.html) 数据库——一种描述参数输入的表单，存储输入的值。记录（写入）格式是通用的，既适用于 TUI 对话框的自动生成（CBSD forms），也适用于 WEB/HTML 表单（[ClonOS](https://clonos.convectix.com/)），如下例所示。下面使用 CBSD forms 所需的格式创建 SQLite3 数据库：
+为了让参数保持通用，CBSD forms 使用 [SQLite3](https://www.sqlite.org/index.html) 数据库，它是一种描述参数输入、存储输入值的表单。记录（写入）格式是通用的，既适用于 TUI 对话框的自动生成（CBSD forms），也适用于 WEB/HTML 表单（[ClonOS](https://clonos.convectix.com/)），如下例所示。下面使用 CBSD forms 所需的格式创建 SQLite3 数据库：
 
 ```sh
 sqlite3 /tmp/myforms.sqlite <<EOF
@@ -321,7 +321,7 @@ EOF
 - `new` – 用户输入的新值；
 - `type` – 字段类型：inputbox、delimiter、password、group_add、group_del、radio、checkbox。
 
-接下来的两行可以添加两个参数，我们希望获取的值是：FreeBSD 和 DragonFlyBSD，每个都有自己的默认值，并且都使用 inputbox 字段格式，因此用户可以自由地输入任意字符串值。
+接下来的两行添加了两个参数，也就是我们希望获取的值：FreeBSD 和 DragonFlyBSD。每个参数都有自己的默认值，并且都使用 inputbox 字段格式，因此用户可以自由输入任意字符串。
 
 在这个表单上运行 cbsd forms 脚本：
 
@@ -357,7 +357,7 @@ TUI 界面提供了类似的选择：
 >
 > 所有 CBSD TUI 对话框都可以通过类似的基于 SQL 的表单来描述，这些表单目前仅用于模板操作。
 
-在获取并处理参数后，cbsd forms 之后，cbsd puppet 模块介入操作。接下来发生的事情如下：
+参数获取并处理完毕后，就轮到 cbsd puppet 模块了。接下来发生的事情如下：
 
 - 使用 nullfs 挂载 overlay 文件系统，将 cbsdpuppet1 系统容器中的 puppet7 包文件挂载到目标容器（jail1）的 **/tmp/XXX** 目录；
 - 将包含模块参数的 YAML 文件渲染到目标容器（jail1）；
@@ -367,7 +367,7 @@ TUI 界面提供了类似的选择：
 
 ![nullfs 挂载点截图](../png/2022-0102/cbsd-part-1-production-12.png)
 
-服务配置完成后，临时 nullfs 文件系统会卸载，因为它们已经不再需要。因此，查看上述示例中 jail1 容器内已安装的软件，将不会看到 puppet7 包或它依赖的文件。
+服务配置完成后，临时 nullfs 文件系统会被卸载，因为它们已经不再需要。因此，在上述示例中查看 jail1 容器内已安装的软件，不会看到 puppet7 包或它依赖的文件。
 
 ```sh
 ~ # cbsd jexec jname=jail1 pkg info

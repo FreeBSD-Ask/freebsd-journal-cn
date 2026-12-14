@@ -42,7 +42,7 @@ NetBSD 注意到面板在温重启时会出现故障。他们提供了一个补�
 
 ## 快速开始
 
-稍后我会介绍如何从源码安装，但你可以直接从 [GitHub](https://github.com/jsm222/drm-subtree/releases) 获取测试镜像，和后面提到的修改后软件包。
+稍后我会介绍如何从源码安装，但你可以直接从 [GitHub](https://github.com/jsm222/drm-subtree/releases) 获取测试镜像，以及后面提到的修改后的软件包。
 
 如果你已经禁用了 eMMC，或者已为 Pinebook Pro 安装了补丁版 U-Boot（你可以在 [这里](https://github.com/jsm222/u-boot-pinebookpro/releases/tag/0.1) 找到），那么你就可以开始了。请注意，**RELEASE(7)** 默认创建了两个不安全的用户：`root`（密码：`root`）和 `freebsd`（密码：`freebsd`）。SSH 也是默认启用的。这样的默认设置适用于 ARM 开发板，但对于笔记本来说并不太合适。此外，别忘了将自己的用户添加到 `video` 组，否则图形堆栈将无法访问图形设备节点。
 
@@ -62,7 +62,7 @@ NetBSD 注意到面板在温重启时会出现故障。他们提供了一个补�
 
 但编译需要一段时间。（在 10 代 10 核 Intel CPU 上大约需要 1.5 到 2 小时。）
 
-在撰写本文时，Panfrost 仍处于开发阶段，因此我修改了 Ruslan Bukin 提交的最新 PR（针对 `drm-subtree`），以避免使用连续内存。因为在相对高负载（比如在 Firefox 中运行 [webglsamples.org](https://webglsamples.org) 的水族馆示例）时，Pinebook Pro 似乎很难保持足够的连续空闲内存。我将 Panfrost 构建为模块，因为如果将其编译为设备，系统在启动时会崩溃。要构建该模块，你可以 `chroot` 到 `release.sh` 的 `scratchdir` 目录，并在 **/usr/src** 目录下设置以下环境变量进行编译：
+在撰写本文时，Panfrost 仍处于开发阶段，因此我修改了 Ruslan Bukin 提交的最新 PR（针对 `drm-subtree`），以避免使用连续内存，因为在相对高负载（比如在 Firefox 中运行 [webglsamples.org](https://webglsamples.org) 的水族馆示例）时，Pinebook Pro 似乎很难保持足够的连续空闲内存。我将 Panfrost 构建为模块，因为如果将其编译为设备，系统在启动时会崩溃。要构建该模块，你可以 `chroot` 到 `release.sh` 的 `scratchdir` 目录，并在 **/usr/src** 目录下设置以下环境变量进行编译：
 
 ```sh
 setenv TARGET arm64
@@ -100,7 +100,7 @@ make DESTDIR=$ROOTFS install
 
 ## Ports 和修改后的软件包
 
-如前所述，我将 `sway`、`wlroots` 和 `hikari` 还原到了较早的版本。同时，我对 `libdrm` 进行了修改，以便通过此 [补丁](https://gist.github.com/jsm222/7df208cc5a72918a70cfbef8ee15b51b) 检测 `panfrost`。`hikari` 还需要一个小补丁来修复其参数解析 [问题](https://hub.darcs.net/raichoo/hikari/issue/20)。此外，`mesa-dri` 和 `mesa-libs` 也经过修改，以便编译 `panfrost` 驱动程序，并启用 `gles1` 和 `gles2`，即按照 Ruslan Bukin 在其文章中描述的方式进行编译。
+如前所述，我将 `sway`、`wlroots` 和 `hikari` 还原到了较早的版本。同时，我修改了 `libdrm`，以便通过此 [补丁](https://gist.github.com/jsm222/7df208cc5a72918a70cfbef8ee15b51b) 检测 `panfrost`。`hikari` 还需要一个小补丁来修复其参数解析 [问题](https://hub.darcs.net/raichoo/hikari/issue/20)。此外，`mesa-dri` 和 `mesa-libs` 也经过修改，以便编译 `panfrost` 驱动程序，并启用 `gles1` 和 `gles2`，即按照 Ruslan Bukin 在其文章中描述的方式进行编译。
 
 这些软件包均已预编译，可直接下载。同时，如果你更倾向于从源码构建，我也提供了 Ports 树的补丁。你可以利用 `pkg lock` 功能，防止 `pkg` 命令重新安装这些修改后的软件包。只需运行 `pkg lock <pkgname>`。在我的系统上，我锁定了以下软件包：
 
@@ -119,4 +119,4 @@ wlroots-0.14.1_2
 
 ---
 
-**JESPER SCHMITZ MOURIDSEN** 是自学成才的系统管理员和开发者，目前担任系统管理员，主要从事 OpenStack 相关工作。他是 FreeBSD Ports 的提交者，主要关注 `LXQt`，并且是 **rtsx(4)** 的合著者。工作之余，他喜欢骑自行车，是骑行爱好者。
+**JESPER SCHMITZ MOURIDSEN** 是自学成才的系统管理员和开发者，目前担任系统管理员，工作主要围绕 OpenStack。他是 FreeBSD Ports 的提交者，主要关注 `LXQt`，并且是 **rtsx(4)** 的合著者。工作之余，他喜欢骑自行车。

@@ -3,7 +3,7 @@
 - 原文：[Letter from the Foundation](https://freebsdfoundation.org/wp-content/uploads/2023/01/NovDec_foundation_letter.pdf)
 - 作者：**Deb Goodkin**
 
-## 亲爱的读者们：
+## 亲爱的读者：
 
 随着我们迈入出版《FreeBSD 期刊》的第十个年头，我对自己投入心血为你打造这份高品质出版物的成就深感自豪。回顾过去一年的各期内容，最让我印象深刻的就是《期刊》内容的质量——这些文章均由各领域知名专家以志愿者身份撰写。我们也感谢卓越的志愿编辑和顾问委员会，他们负责规划未来话题、邀请作者，确保我们为全球读者提供最有帮助、最及时的内容。
 

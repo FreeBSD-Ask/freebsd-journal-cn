@@ -11,11 +11,11 @@ DTrace 是 FreeBSD 内置的软件跟踪框架，允许用户实时检查和修�
 
 操作系统是极其复杂的软件，包含众多组件。单一的跟踪系统若试图支持几乎整个操作系统的跟踪，可能会因其复杂性而变得难以管理。为了解决这一问题并支持未来的扩展，DTrace 引入了 **provider（提供者）** 的概念。
 
-在 FreeBSD 中，**provider** 默认作为内核模块（kernel module）运行，并负责实现特定操作系统组件的跟踪功能。它们提供 **DTrace probes（探测点）**，即操作系统代码中的命名位置，可通过 **D** 语言编写的可脚本化例程进行动态跟踪。
+在 FreeBSD 中，**provider** 默认作为内核模块（kernel module）运行，并负责实现特定操作系统组件的跟踪功能。它们提供 **DTrace probes（探测点）**，即操作系统代码中的命名位置，可通过用 **D** 语言编写的可脚本化例程动态跟踪。
 
 FreeBSD 自带的一些示例 **provider** 包括：
 
-- **函数边界跟踪提供者（fbt.ko）**：负责对 **内核函数** 的入口和退出点进行跟踪。
+- **函数边界跟踪提供者（fbt.ko）**：负责跟踪 **内核函数** 的入口和退出点。
 - **性能分析提供者（profile.ko）**：提供基于脚本指定的固定时间间隔触发的探测点。
 - **PID 提供者（fasttrap.ko）**：类似于 fbt，但适用于 **用户进程及其链接的库**。
 - **其他多种 provider**。
@@ -57,7 +57,7 @@ user = 1001, gid = 1001: /bin/ls
 
 在上面的示例中，我们可以通过 **`uid`** 和 **`gid`** 这两个内置变量来访问用户 ID 和组 ID。
 
-此外，DTrace 还支持以多种方式对跟踪结果进行 **聚合**。例如，我们可以统计 **每个程序执行的系统调用次数**。
+此外，DTrace 还支持以多种方式 **聚合** 跟踪结果。例如，我们可以统计 **每个程序执行的系统调用次数**。
 
 ```sh
 # dtrace -n 'syscall:::entry { @syscall_agg[execname, pid] = count(); }'
@@ -75,13 +75,13 @@ dtrace: description 'syscall:::entry ' matched 1148 probes
  ls                                                    46569            35755
 ```
 
-在变量前使用 **`@`** 作为前缀，会将其定义为 **聚合变量**。 `@syscall_agg` 以两个键进行索引，不过也可以继续添加更多的键。 `@syscall_agg` 的聚合输出应解读为：
+在变量前使用 **`@`** 作为前缀，会将其定义为 **聚合变量**。 `@syscall_agg` 用两个键索引，不过也可以继续添加更多的键。 `@syscall_agg` 的聚合输出应解读为：
 
 ```c
 execname                                              pid            count
 ```
 
-我们的最后一个示例涉及 **堆栈追踪**。DTrace 允许用户使用 **`stack()`** 和 **`ustack()`** 例程分别收集 **内核** 和 **用户空间** 的堆栈追踪。此外，DTrace 还可以通过 **语言特定的堆栈展开器** 进行扩展。例如，**`jstack()`** 操作可以为用户提供 Java 程序的可读 **回溯信息**。在我们的示例中，我们将重点关注 **`stack()`**：
+我们的最后一个示例涉及 **堆栈追踪**。DTrace 允许用户使用 **`stack()`** 和 **`ustack()`** 例程分别收集 **内核** 和 **用户空间** 的堆栈追踪。此外，DTrace 还可以用 **语言特定的堆栈展开器** 来扩展。例如，**`jstack()`** 操作可以为用户提供 Java 程序的可读 **回溯信息**。在我们的示例中，我们将重点关注 **`stack()`**：
 
 ```c
 # dtrace -x quiet -n 'io:::start { @[stack()] = count(); }'
@@ -153,7 +153,7 @@ bin:/usr/sbin:/usr/bin /etc/rc.d/sendmail onestop
 2022 Nov 24 18:47:09 1001.1001 sh[46924]: /sbin/sysctl -n -q kern.boottrace.enabled
 ```
 
-此外，**dwatch** 支持基于 **jail**、用户组、进程等多种条件进行过滤，即便是经验丰富的 **DTrace** 用户也值得学习这款工具。演讲《All along the dwatch tower》介绍了 **dwatch** 并详细讲解了其功能。此外，**FreeBSD** 的 **dwatch(1)** 手册页也提供了许多优秀的示例，适合感兴趣的用户尝试。
+此外，**dwatch** 支持按 **jail**、用户组、进程等多种条件过滤，即便是经验丰富的 **DTrace** 用户也值得学习这款工具。演讲《All along the dwatch tower》介绍了 **dwatch** 并详细讲解了其功能。此外，**FreeBSD** 的 **dwatch(1)** 手册页也提供了许多优秀的示例，适合感兴趣的用户尝试。
 
 ## CTFv3
 
@@ -163,9 +163,9 @@ bin:/usr/sbin:/usr/bin /etc/rc.d/sendmail onestop
 
 ## kinst —— 用于指令级跟踪的全新 DTrace 提供程序
 
-在 2022 年谷歌编程之夏（GSoC）中，**Christos Margiolis（<christos@freebsd.org>）** 在 **Mark Johnston（<markj@freebsd.org>）** 的指导下成功完成了一项项目，并将 **指令级跟踪（Instruction-level Tracing）** 功能合并到 **FreeBSD**。实现该功能的提供程序被称为 **kinst**。
+在 2022 年谷歌编程之夏（GSoC）中，**Christos Margiolis（<christos@freebsd.org>）** 在 **Mark Johnston（<markj@freebsd.org>）** 的指导下完成了一个项目，并将 **指令级跟踪（Instruction-level Tracing）** 功能合并到 **FreeBSD**。实现该功能的提供程序被称为 **kinst**。
 
-**kinst** 复用了 **fbt** 机制的部分内容，并扩展了它，使其能够对 **内核函数的任意位置** 进行插桩（Instrumentation），而不仅仅是入口和出口点。对于熟悉 **内核开发** 的读者而言，**kinst** 在分析某些分支的调用栈时所带来的潜力不言而喻。因此，**kinst** 可以帮助更快地发现 **FreeBSD** 中的 **bug** 及 **性能问题**。
+**kinst** 复用了 **fbt** 机制的部分内容，并扩展了它，使其能够在 **内核函数的任意位置** 插桩（Instrumentation），而不仅仅是入口和出口点。对于熟悉 **内核开发** 的读者而言，**kinst** 在分析某些分支的调用栈时所带来的潜力不言而喻。因此，**kinst** 可以帮助更快地发现 **FreeBSD** 中的 **bug** 及 **性能问题**。
 
 以下是一个类似 **C 语言** 伪代码的示例场景：
 
@@ -240,14 +240,14 @@ probename] = count(); }'
  138 8
 ```
 
-熟悉 DTrace 的人可能会注意到，这本可以通过使用推测性追踪而不需要使用 kinst 来轻松实现。然而，可以很容易地想象出一些场景，其中 “慢路径” 或其等效物并不是一个简单的函数调用，或者相同的函数调用可能出现在所有的分支中。
-kinst 对 FreeBSD 上的 DTrace 生态系统也有其他影响。历史上，使用 fbt 对内核中的内联函数进行插桩存在一个问题。用于实现 kinst 的机制可以帮助扩展 fbt，以支持可靠地追踪内联函数。
+熟悉 DTrace 的人可能会注意到，这本可以不用 kinst，改用推测性追踪轻松实现。然而，可以很容易地想象出一些场景，其中 “慢路径” 或其等效物并不是一个简单的函数调用，或者相同的函数调用可能出现在所有的分支中。
+kinst 对 FreeBSD 上的 DTrace 生态系统也有其他影响。历史上，用 fbt 在内核中插桩内联函数存在一个问题。用于实现 kinst 的机制可以帮助扩展 fbt，以支持可靠地追踪内联函数。
 
 ## 正在进行的工作
 
 ### DTrace 和 eBPF – 比较
 
-Mateusz Piotrowski (<0mp@FreeBSD.org>) 一直在研究 FreeBSD 上 DTrace 的性能分析，以及它与 Linux 上 eBPF 的比较。今年，他在 EuroBSDcon 2022 上展示了部分结果。这项工作可能会得出有趣的结果，可以作为进一步优化 DTrace 的基础。这将使在性能关键的系统上启用插桩变得更少干扰。
+Mateusz Piotrowski (<0mp@FreeBSD.org>) 一直在研究 FreeBSD 上 DTrace 的性能分析，以及它与 Linux 上 eBPF 的比较。今年，他在 EuroBSDcon 2022 上展示了部分结果。这项工作可能会得出有趣的结果，可以作为进一步优化 DTrace 的基础。这将使在性能关键的系统上启用插桩时的干扰更小。
 
 ### HyperTrace
 
@@ -279,7 +279,7 @@ scylla1-webserver-0: user = 0, gid = 0: /bin/sh
 scylla1-webserver-0: user = 0, gid = 0: /usr/libexec/atrun
 ```
 
-我们修改了脚本，以实现两个新的功能：使用内建变量 `vmname` 指定每个进程执行的位置前缀，以及在探针规范中添加第五个元组条目：`FreeBSD-14*`。这允许用户指定要插桩的目标机器（虚拟机），并可以通过命令行标志来控制，支持通过操作系统版本或机器的主机名进行名称解析。类似的修改也可以应用到我们的块 I/O 示例中：
+我们修改了脚本，加入了两个新功能：使用内建变量 `vmname` 指定每个进程执行的位置前缀，以及在探针规范中添加第五个元组条目：`FreeBSD-14*`。这允许用户指定要插桩的目标机器（虚拟机），并可以通过命令行标志来控制，支持按操作系统版本或主机名解析名称。类似的修改也可以应用到我们的块 I/O 示例中：
 
 ```c
 # dtrace -x quiet -En 'scylla1-*:io:::start { @[vmname, immstack()] = count(); }'
@@ -330,7 +330,7 @@ g_io_request+0x2d7
  10605
 ```
 
-在这里，使用了一个新的 DTrace 动作 `immstack()`，它与 `stack()` 类似，但符号解析发生在内核中，而不是在打印输出时。HyperTrace 的工作原理是旨在主机内核上执行整个 D 脚本，而不是在客户机内部运行 DTrace，同时每个客户机负责自行插桩，并在客户机执行探针时向主机发出同步的超调用（类似于操作系统中的系统调用）。这种设计使得能够在一个地方保持跨所有客户机和主机的全局状态——提高了在追踪虚拟机时 D 的整体表现力。该工作仍在进行中，可以在 GitHub 上查看。
+在这里，使用了一个新的 DTrace 动作 `immstack()`，它与 `stack()` 类似，但符号解析发生在内核中，而不是在打印输出时。HyperTrace 的设计是在主机内核上执行整个 D 脚本，而不是在客户机内部运行 DTrace，同时每个客户机负责自行插桩，并在客户机执行探针时向主机发出同步的超调用（类似于操作系统中的系统调用）。这种设计把所有客户机和主机的全局状态集中在一个地方——提高了在追踪虚拟机时 D 的整体表现力。该工作仍在进行中，可以在 GitHub 上查看。
 
 ## 进一步阅读
 

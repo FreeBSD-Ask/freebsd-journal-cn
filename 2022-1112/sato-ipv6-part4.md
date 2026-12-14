@@ -271,7 +271,7 @@ ff02::1:ff02:7b%vlan84 scopeid 0x7 mode exclude
 1. 全球范围单播地址（Global-scope Unicast Address）。这是可路由的地址，由你的 ISP 分配的前缀和你分配的或通过 SLAAC² 或 DHCPv6 自动分配的 IID（接口标识符）组成。
 2. 链路本地地址（Link-Local-scope Address）。前缀始终为 fe80::/64。该地址仅在链路上唯一，不可路由。
 3. L3 代表 OSI 参考模型中的第三层（Layer 3）。这是 ISO/IEC 7498 中定义的通信协议的经典抽象。用于互联网的 TCP/IP 协议套件并没有完全遵循这一抽象模型。然而，第 1 层、第 2 层和第 3 层对于理解以太网、IP 和 UDP/TCP 的层次结构仍然很有帮助。
-4. 该算法在 RFC 4291 中进行了说明。
+4. 该算法在 RFC 4291 中有说明。
 5. 八位字节（octet）指 8 位长的数据。
 6. 最低有效位（Least Significant Bit）。二进制值中的最低位。
 7. <https://www.iana.org/assignments/ipv6-multicast-addresses/ipv6-multicast-addresses.xhtml>
