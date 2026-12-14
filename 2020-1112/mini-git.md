@@ -3,9 +3,9 @@
 - 原文链接：[FreeBSD mini-Git Primer](https://freebsdfoundation.org/wp-content/uploads/2021/01/Mini-Git.pdf)
 - 作者：**WARNER LOSH**
 
-FreeBSD 项目已开始从 Subversion 迁移到 Git。这一举措经过一年多的规划，代表了 FreeBSD 持续改进工作流程的下一步。项目希望 Git 更庞大的生态系统能帮助其改进持续集成（CI）流程，使补丁提交更加便捷，并整体上提高项目质量。
+FreeBSD 项目已开始从 Subversion 迁移到 Git。这一举措筹划了一年多，是 FreeBSD 持续改进工作流程的下一步。项目希望 Git 更庞大的生态系统能帮助改进持续集成（CI）流程，让补丁提交更便捷，整体提高项目质量。
 
-本文面向下载 FreeBSD 源码、进行本地修改，并偶尔向项目贡献修改的用户。它将介绍 FreeBSD 在 Git 方面的使用，适用于已经大致熟悉 Git 基础知识的读者。在可能的情况下，本文会提供更深入的 Git 资料。网上有许多 Git 入门指南，其中《Git Book》是较为优秀的参考资料之一。
+本文面向这样的用户：下载 FreeBSD 源码、做本地修改，偶尔也向项目贡献修改。它将介绍 FreeBSD 在 Git 方面的使用，适用于已经大致熟悉 Git 基础知识的读者。在可能的情况下，本文会提供更深入的 Git 资料。网上有许多 Git 入门指南，其中 Git Book 是比较好的参考资料。
 
 ## 跟进 FreeBSD src 代码库的最新动态
 
@@ -45,7 +45,7 @@ GitHub 代码库地址：
 
 以上命令用于执行完整克隆。`branch` 应该是前一节中列出的分支之一。如果是 `main/master` 分支，则可以省略。`目录` 是可选参数，指定克隆后的存放位置（默认为克隆的代码库名称，如 `freebsd` 或 `src`）。
 
-如果你对历史记录感兴趣、计划进行本地修改，或者需要在多个分支上工作，完整克隆是最佳选择。此外，这种方式也最容易保持代码库的最新状态。如果你只对某个分支的历史感兴趣，并且磁盘空间有限，可以使用参数 `--single-branch` ，仅下载指定分支的历史记录（但某些合并提交可能不会引用被合并的分支，这对某些需要详细历史记录的用户来说可能很重要）。
+如果你对历史记录感兴趣、计划做本地修改，或者需要在多个分支上工作，完整克隆是最佳选择。此外，这种方式也最容易保持代码库的最新状态。如果你只对某个分支的历史感兴趣，并且磁盘空间有限，可以使用参数 `--single-branch` ，仅下载指定分支的历史记录（但某些合并提交可能不会引用被合并的分支，这对某些需要详细历史记录的用户来说可能很重要）。
 
 ### 浅克隆（Shallow Clone）
 
@@ -101,11 +101,12 @@ GitHub 代码库地址：
 
 ```sh
 Note: checking out '08b8197a742a96964d2924391bf9fdfeb788865d'.
-You are in 'detached HEAD' state. You can look around, make experimental changes and commit them, and you can discard any commits you make in this state without  
-impacting any branches by performing another checkout.  
-If you want to create a new branch to retain commits you create, you may do so  
-(now or later) by using -b with the checkout command again. Example:  
-git checkout -b  
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by performing another checkout.
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -b with the checkout command again. Example:
+git checkout -b
 HEAD is now at 08b8197a742a hook gpiokeys.4 to the build
 ```
 
@@ -113,9 +114,9 @@ HEAD is now at 08b8197a742a hook gpiokeys.4 to the build
 
 ## 二分查找（Bisecting）
 
-有时候，代码会出现问题——上一个版本还能正常运行，而刚更新的版本却不行了。开发者可能会要求进行二分查找（bisect），以确定哪个提交导致了回归问题。
+有时候，代码会出现问题——上一个版本还能正常运行，而刚更新的版本却不行了。开发者可能会要求做二分查找（bisect），以确定哪个提交导致了回归问题。
 
-如果你读过上一节，可能会想：“这些奇怪的版本号，我该怎么用它们进行二分查找？”那么这一节正适合你。当然，如果你没想过这个问题，但仍然想学习如何二分查找，这一节同样适合你。
+如果你读过上一节，可能会想：“这些奇怪的版本号，我该怎么用它们做二分查找？”那么这一节正适合你。当然，如果你没想过这个问题，但仍然想学习如何二分查找，这一节同样适合你。
 
 幸运的是，Git 提供了 `git bisect` 命令来完成这个任务。以下是 `git bisect` 的基本使用步骤。如需更详细的介绍，可以参考以下链接：
 
@@ -136,12 +137,11 @@ Git 的 `man` 手册对 `git bisect` 可能遇到的问题有很好的描述，�
 如果你不记得上次检出的版本，可以使用 `git reflog` 命令来查看：
 
 ```sh
-5ef0bd68b515 (HEAD -> master, freebsd/master, freebsd/HEAD) HEAD@{0}:  
-pull --ff-only: Fast-forward  
+5ef0bd68b515 (HEAD -> master, freebsd/master, freebsd/HEAD) HEAD@{0}: pull --ff-only: Fast-forward
 a8163e165c5b (upstream/master) HEAD@{1}: checkout: moving from b6fb97efb682994f59b21fe4efb3fcfc0e5b9eeb to master  
 ```
 
-显示我将工作树移动到 master 分支（`a816...`），然后从上游更新到 `5ef0...`。在本例中，`bad` 版本是 `HEAD`（或 `5ef0bd68`），`good` 版本是 `a8163e165`。从输出中可以看出，`HEAD@{1}` 也通常可以使用，但如果在更新后又对 Git 树进行了其他操作，然后才发现需要进行二分查找，这种方法可能并不可靠。
+显示我将工作树移动到 master 分支（`a816...`），然后从上游更新到 `5ef0...`。在本例中，`bad` 版本是 `HEAD`（或 `5ef0bd68`），`good` 版本是 `a8163e165`。从输出中可以看出，`HEAD@{1}` 也通常可以使用，但如果在更新之后又对 Git 树做了其他操作，然后才发现要做二分查找，这种方法可能并不可靠。
 
 回到 `git bisect`。先设置 `good` 版本，然后设置 `bad` 版本（顺序无关紧要）。设置 `bad` 版本后，Git 会提供一些关于二分查找过程的统计信息：
 
@@ -206,7 +206,7 @@ cgit 镜像地址目前为：
 % git checkout main
 % git checkout -b no-color-ls
 % cd bin/ls
-% vi ls.c # 进行修改
+% vi ls.c # 修改一下
 % git diff # 查看修改内容
 diff --git a/bin/ls/ls.c b/bin/ls/ls.c
 index 7378268867ef..cfc3f4342531 100644
@@ -228,7 +228,7 @@ index 7378268867ef..cfc3f4342531 100644
 
 ## 该是更新的时候了
 
-当你需要引入新版本时，几乎与没有分支时相同。你会像之前一样更新，但在更新之前有一个额外的命令，更新之后还有一个命令。以下假设你从未修改过的树开始操作。重要的是在进行变基操作时使用一个干净的树（Git 通常要求这样）。
+当你需要引入新版本时，几乎与没有分支时相同。你会像之前一样更新，但在更新之前有一个额外的命令，更新之后还有一个命令。以下假设你从未修改过的树开始操作。重要的是变基时用一棵干净的树（Git 通常要求这样）。
 
 ```sh
 % git checkout main
@@ -310,7 +310,7 @@ Could not apply 646e0f9cda11... no color ls
 
 ### 从现有的 Git 克隆迁移
 
-如果你基于之前的 Git 转换或本地运行的 git-svn 转换进行工作，迁移到新的仓库可能会遇到问题，因为 Git 对两者之间的连接没有任何认知。
+如果你基于之前的 Git 转换或本地 git-svn 转换来工作，迁移到新的仓库可能会遇到问题，因为 Git 对两者之间的连接没有任何认知。
 
 如果你没有很多本地更改，最简单的方法是将你的更改 cherry-pick 到新的基础分支：
 
@@ -327,7 +327,7 @@ Could not apply 646e0f9cda11... no color ls
 
 如果你有很多更改，你可能更愿意执行一次合并操作。这个想法是创建一个合并点，将 `老分支` 的历史和新的事实来源（`main`）合并在一起。
 
-我们计划发布一组 SHA1 对应的列表，但如果你在本地进行转换，可以通过查找两个父分支上找到的相同提交来找出：
+我们计划发布一组 SHA1 对应的列表，但如果你在本地做转换，可以通过两个父分支上都有的相同提交来找出对应关系：
 
 ```sh
 % git show 老分支
@@ -351,7 +351,7 @@ Could not apply 646e0f9cda11... no color ls
 % git merge -s ours -m "Mark old branch as merged" 老分支
 ```
 
-这样，你就可以在任何顺序下合并你的工作分支或 `main` 分支，且不会出现问题。最终，当你准备将你的工作提交回 `main` 时，你可以执行一次变基到 `main`，或者通过将所有内容合并成一个提交来进行压缩提交。
+这样，你就可以在任何顺序下合并你的工作分支或 `main` 分支，且不会出现问题。最终，当你准备将你的工作提交回 `main` 时，你可以变基到 `main`，也可以把所有内容合并成一个提交，压掉中间历史。
 
 ---
 
