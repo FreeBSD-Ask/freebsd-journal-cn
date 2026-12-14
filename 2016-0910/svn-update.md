@@ -49,7 +49,7 @@ MFC r302174（<https://svnweb.freebsd.org/base?view=revision&revision=302688>）
 
 MFC r301545（<https://svnweb.freebsd.org/base?view=revision&revision=302270>）
 
-mlx5en 驱动新增 SR-IOV 客户机支持。这补全了设备设置的缺失部分：在通过 SR-IOV 提供硬件访问的虚拟机内，可以使用 mlx5en 驱动进行设备设置。
+mlx5en 驱动新增 SR-IOV 客户机支持。这补全了设备设置的缺失部分：在通过 SR-IOV 提供硬件访问的虚拟机内，可以用 mlx5en 驱动完成设备设置。
 
 ---
 
