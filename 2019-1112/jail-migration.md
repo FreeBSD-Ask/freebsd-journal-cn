@@ -1,6 +1,7 @@
 # Jail 迁移
 
-作者：Benedict Reuschling
+- 原文：[Jail Migration](https://freebsdfoundation.org/wp-content/uploads/2020/01/Jail-Migration.pdf)
+- 作者：**Benedict Reuschling**
 
 系统中时不时需要把东西挪来挪去。通常是为了给其他东西腾地方，或者新位置更合适。简单的文件和目录如此，ZFS 数据集如此，有时整个安装也是如此。我的情况是 jail，最初作为测试系统起步，我很喜欢它的安装，不想在原来那台宿主机改作他用时从头再搭一遍。幸好我用 iocage 作为管理框架搭建了这个 jail。我知道它支持迁移，但从未用过。所以这正好是个机会，把我的学习整理成一篇文章。
 

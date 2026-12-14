@@ -1,7 +1,7 @@
 # 七种提升新安装 FreeBSD 安全性的方法
 
 - 原文链接：[Seven Ways to Increase Security in a New FreeBSD Installation](https://freebsdfoundation.org/wp-content/uploads/2021/07/Seven-Ways-to-Increase-Security-in-a-New-FreeBSD-Installation.pdf)
-- 作者：MARIUSZ ZABORSKI
+- 作者：**MARIUSZ ZABORSKI**
 
 FreeBSD 可以作为桌面操作系统和服务器操作系统使用。在设置新机器时，选择最安全的配置至关重要。我们的计算机上存储了大量数据，这些数据都需要得到保护。本文介绍了在配置新 FreeBSD 系统时，大家应记住的七项配置优化。
 
@@ -13,8 +13,8 @@ FreeBSD 可以作为桌面操作系统和服务器操作系统使用。在设置
 
 在 FreeBSD 中，主要有三种加密存储的方式：
 
-- GBDE  
-- ZFS 原生加密  
+- GBDE
+- ZFS 原生加密
 - GELI
 
 基于 Geom 的磁盘加密（GBDE）是 FreeBSD 中最早的磁盘加密机制。但目前 GBDE 被开发者忽视。GBDE 仅支持 AES-CBC 加密算法，使用 128 位密钥长度，并且每次写入时使用不同的密钥，这可能会带来一定的 CPU 开销。它还需要存储每个扇区的密钥，这增加了一些磁盘空间开销。出现了其他更高效、更灵活的加密替代方案后，GBDE 对开发者和用户来说不再有吸引力。
@@ -161,9 +161,9 @@ FreeBSD 的安全补丁可以使用以下命令下载和安装：
 
 在本文中，我们介绍了七种提高 FreeBSD 系统安全性的方法。在 FreeBSD 中使用 ZFS 非常流行，但减少数据集执行 setuid 和 exec 文件的能力并不常见——而用户可以从中受益。我们希望全盘加密、备份和 **sudo(8)** 的使用已经成为标准，但总是值得提醒大家使用它们。我们还讨论了 FreeBSD 配置中的一些小调整，这些调整可以随机化或隐藏一些系统信息。
 
-1. 错误的写/读是指硬盘从与系统请求的不同位置写入/读取数据的情况。这可能是由于 CPI/电缆的位翻转，或者硬盘磁头出现问题导致的。  
-2. 虚假写入是指操作系统认为某些数据已经存储到磁盘上，但由于某种原因，操作并未成功写入磁盘。  
-3. [勒索软件：如果你成为攻击的受害者，这是你应该首先考虑的事情](https://www.zdnet.com/article/ransomware-this-is-the-first-thing-you-should-think-about-if-you-fall-victim-to-an-attack/)  
+1. 错误的写/读是指硬盘从与系统请求的不同位置写入/读取数据的情况。这可能是由于 CPI/电缆的位翻转，或者硬盘磁头出现问题导致的。
+2. 虚假写入是指操作系统认为某些数据已经存储到磁盘上，但由于某种原因，操作并未成功写入磁盘。
+3. [勒索软件：如果你成为攻击的受害者，这是你应该首先考虑的事情](https://www.zdnet.com/article/ransomware-this-is-the-first-thing-you-should-think-about-if-you-fall-victim-to-an-attack/)
 4. [法国 OVH 火灾](https://www.reuters.com/article/us-france-ovh-fire-idUSKBN2B20NU)
 
 ---

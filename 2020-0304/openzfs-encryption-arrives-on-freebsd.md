@@ -1,5 +1,7 @@
 # OpenZFS 加密功能登陆 FreeBSD
 
+- 原文：[OpenZFS Encryption Arrives on FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/07/OpenZFS-Encryption-Arrives-on-FreeBSD.pdf)
+
 OpenZFS
 GELI
 

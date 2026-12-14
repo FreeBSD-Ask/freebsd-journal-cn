@@ -45,7 +45,7 @@ monitor# pkg install icinga2 icingaweb2-php74 postgresql13-server nginx \
 ImageMagick7-nox11 php74-pecl-imagick-im7
 ```
 
-在撰写本文时，这些软件包版本是最新可用的。请访问 [www.freshports.org](https://www.freshports.org) 检查是否有更新的软件包版本。特别是 PHP 可能已经更新了版本。  
+在撰写本文时，这些软件包版本是最新可用的。请访问 [www.freshports.org](https://www.freshports.org) 检查是否有更新的软件包版本。特别是 PHP 可能已经更新了版本。
 
 其中一些服务需要在 **/etc/rc.conf** 中添加相应的条目，以确保系统启动时自动运行。包括以下服务：
 

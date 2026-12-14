@@ -1,6 +1,7 @@
 # 用 Prometheus 进行监控与趋势分析
 
-作者：Ed Schouten
+- 原文：[Monitoring & Trending with Prometheus](https://freebsdfoundation.org/wp-content/uploads/2017/12/Monitoring-and-Trending-with-Prometheus.pdf)
+- 作者：**Ed Schouten**
 
 Prometheus 由 SoundCloud 的软件工程师于 2012 年创建，是一个监控系统，其设计灵感来自 Borgmon——负责监控谷歌内部 Borg 集群上运行任务的系统。本文将通过实践方式讨论 Prometheus 的工作原理。在这个过程中，我们还会考察一些常与 Prometheus 配合使用的其他工具，例如 Grafana 以及一些 metrics 导出器。在文章末尾，我们还会介绍一款我们正在开发、近期将以开源软件形式发布的自动化工具，名为 Promenade。
 

@@ -1,6 +1,7 @@
 # Ports 报告
 
-作者：Thomas Abthorpe
+- 原文：[Ports Report](https://freebsdfoundation.org/wp-content/uploads/2014/01/Ports-Report.pdf)
+- 作者：**Thomas Abthorpe**
 
 欢迎来到全新《FreeBSD 期刊》的首期 Ports 报告专栏。我是 Thomas Abthorpe，FreeBSD Ports 管理团队秘书，即 `portmgr-secretary@`。邀请我来写这个专栏似乎顺理成章，因为我负责团队的大部分通信事务。
 

@@ -5,7 +5,7 @@
 
 *FreeBSD Mastery: Advanced ZFS*
 
-- 作者：Allan Jude 和 Michael W. Lucas
+- 作者：**Allan Jude 和 Michael W. Lucas**
 - 出版社：Tilted Windmill Press
 - ISBN-10：0692688684
 - ISBN-13：978-0692688687

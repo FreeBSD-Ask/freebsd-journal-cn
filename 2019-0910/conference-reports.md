@@ -1,8 +1,10 @@
 # 会议报告
 
+- 原文：[Conference Reports](https://freebsdfoundation.org/wp-content/uploads/2019/11/Conference-Reports.pdf)
+
 ## COSCUP
 
-作者：Benedict Reuschling
+作者：**Benedict Reuschling**
 
 COSCUP（<https://coscup.org/2019/en>）是台湾台北的开源会议，自 2006 年起每年举办。今年的会议于 2019 年 8 月 17-18 日在台湾科技大学（NTUST）校园举行。我未能参加 2017 年的 BSD TW 会议（<https://2017.bsdtw.org/>），但人们一直告诉我他们在那里度过了一段美好时光，于是我决定向今年的 COSCUP 会议提交演讲。类似于 FOSDEM BSD 开发室——主会议中关于特定主题的独立分会场——COSCUP 有一个名为“BSDTW x Cat System Workshop”的 BSD 分会场。幸运的是，我的演讲被接受了，于是我预订了前往台湾的旅行和酒店。
 

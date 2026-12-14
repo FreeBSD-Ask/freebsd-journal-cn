@@ -1,5 +1,7 @@
 # 基金会致信
 
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2017/04/Letter-From-the-Foundation.pdf)
+
 配置管理——从这里开始！
 
 本期文章聚焦最受欢迎的配置管理系统，它们在 FreeBSD 上都有良好支持。打头阵的是 Michael Lucas，他著有多部广为人知的 BSD 书籍，在本期分享了他对配置管理这一话题的整体思考。如果你正打算第一次尝试配置管理，我建议你先读他的这篇入门文章，再阅读 CFEngine、Puppet、SaltStack 和 Vagrant 的系统专题。每个系统都有优劣，但有一点是共通的——它们都能帮助你部署和管理 FreeBSD。

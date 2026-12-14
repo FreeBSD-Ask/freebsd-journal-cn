@@ -1,5 +1,6 @@
 # 基金会来信：令人期待的这一年！
 
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2016/03/Letter-From-the-Foundation.pdf)
 - 作者：**George Neville-Neil**
 
 代表 FreeBSD 期刊编辑委员会

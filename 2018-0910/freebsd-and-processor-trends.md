@@ -1,6 +1,7 @@
 # FreeBSD 与处理器趋势
 
-作者：**Matt Macy**
+- 原文：[FreeBSD and Processor Trends](https://freebsdfoundation.org/wp-content/uploads/2018/10/FreeBSD-and-Processor-Trends.pdf)
+- 作者：**Matt Macy**
 
 在 Computex 2018 上，Intel 展示了一台 28 核原型系统。几个月内，AMD 推出了世界上最并行的桌面处理器 ThreadRipper 2，具有 32 个核心（64 个硬件线程）。AMD 的 EPYC2 已经在实验室中，据传是 64 核（128 个硬件线程），为商品服务器双路系统带来 256 个硬件线程。历史上，FreeBSD 一直存在于硬件商品曲线的“拐点”处。为了保持在服务器领域的相关性，FreeBSD 需要跟上最新的处理器发展。
 

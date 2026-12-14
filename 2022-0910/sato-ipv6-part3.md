@@ -36,17 +36,17 @@ Hurricane Electric 是一家总部位于加利福尼亚的互联网服务提供�
 
 ### 网络参数
 
-在“Tunnel Details”（隧道详情）页面上，会显示四个 IP 地址，分别为“Server IPv4 Address”（服务器 IPv4 地址）、“Server IPv6 Address”（服务器 IPv6 地址）、“Client IPv4 Address”（客户端 IPv4 地址）和“Client IPv6 Address”（客户端 IPv6 地址）。  
+在“Tunnel Details”（隧道详情）页面上，会显示四个 IP 地址，分别为“Server IPv4 Address”（服务器 IPv4 地址）、“Server IPv6 Address”（服务器 IPv6 地址）、“Client IPv4 Address”（客户端 IPv4 地址）和“Client IPv6 Address”（客户端 IPv6 地址）。
 
-- **Server IPv4 Address** 是 HE 那边端点的地址；  
-- **Server IPv6 Address** 则是你网络中应使用的 IPv6 默认路由器地址；  
+- **Server IPv4 Address** 是 HE 那边端点的地址；
+- **Server IPv6 Address** 则是你网络中应使用的 IPv6 默认路由器地址；
 - **Client IPv6 Address** 是你端点的地址。
 
 请注意，你需要了解两个网络——两个路由器之间的网络（该网络是虚拟的）和你的局域网（LAN）。详见图 2。图中黄色圆圈代表接口。这两个网络由你的路由器分隔开，该路由器在本配置中同时作为两个端点，因此你将获得两个 IPv6 前缀。你可以看到服务器和客户端的 IPv6 地址位于同一子网前缀中，也就是说，这就是两个端点之间的虚拟网络。你的 IPv6 局域网的前缀显示为“Routed IPv6 Prefixes”。你可以将其配置到路由器的 LAN 侧。默认情况下，你会获得 /64 前缀。点击“Routed /48 prefix”按钮后，除了 /64 前缀之外，你还会获得 /48 前缀。
 
 ![HE 网络与本地网络的隧道传输示意图](../png/2022-0910/sato-ipv6-part3-02.png)
 
-**图 2：HE 的网络与你的网络之间的隧道传输**  
+**图 2：HE 的网络与你的网络之间的隧道传输**
 
 现在你可以开始配置你的 FreeBSD 设备了。
 
@@ -152,7 +152,7 @@ ifconfig_bge0="inet6 ROUTED-IPV6-PREFIX/64"
 # ping6 IPV6-SERVER
 ```
 
-就是这样！现在，你可以在你的 LAN 内搭建支持 IPv6 的互联网服务器了，因为配置的 IPv6 地址可以从 IPv6 互联网访问。  
+就是这样！现在，你可以在你的 LAN 内搭建支持 IPv6 的互联网服务器了，因为配置的 IPv6 地址可以从 IPv6 互联网访问。
 
 `ipv6_defaultrouter` 还有一点需要补充说明。虽然上述示例使用 `IPV6-SERVER`，但它也可以是 HE 端的 LLA（链路本地地址），你可以通过 ping 查看，或者将其设置为 `-interface gif0`。
 
@@ -202,7 +202,7 @@ sshd_flags=" \
 "
 ```
 
-尽管在配置文件中，IPv6 地址应按照 **RFC 5952** ⁶ 推荐的格式书写，但几乎所有软件都接受冗余表示，例如 `2001:0db8:0000:0000:0000:0000:0000:0001`。此外，如果使用的是 LLA（链路本地地址），必须添加 `%zoneid` 部分。  
+尽管在配置文件中，IPv6 地址应按照 **RFC 5952** ⁶ 推荐的格式书写，但几乎所有软件都接受冗余表示，例如 `2001:0db8:0000:0000:0000:0000:0000:0001`。此外，如果使用的是 LLA（链路本地地址），必须添加 `%zoneid` 部分。
 
 然而，一些软件不会直接使用原始的 IPv6 地址，因为这样会破坏与 IPv4 的向后兼容性。以 **syslogd(8)** 为例：
 
@@ -314,15 +314,15 @@ FreeBSD 提供了一整套丰富的网络实验工具。在用户态程序的 IP
 
 ## 附注
 
-1. **GUA** 代表 **Global Unicast Address**（全局单播地址），可在 IPv6 互联网中路由。  
+1. **GUA** 代表 **Global Unicast Address**（全局单播地址），可在 IPv6 互联网中路由。
 2. 记住，IPv6 GUA 由 **前缀（prefix）** 和 **IID（Interface IDentifier，接口标识符）** 组成，IID 通常为 64 位。如果你的前缀是 48 位，你可以使用 16 位的子网编号，在 **LAN** 内创建 **65,536** 个子网；如果前缀是 64 位，你只能创建一个子网。
 3. 该协议定义在 **RFC 4213**《IPv6 主机和路由器的基本过渡机制》中。
 4. **LLA** 代表 **Link-Local Address（链路本地地址）**。在执行 `ifconfig gif0 up` 之后，系统会自动配置 **LLA**。详情请参考前一期文章。
-5. **IID** 代表 **Interface Identifier（接口标识符）**，用于 IPv6 地址的低位部分，每个主机的 IID 都是唯一的。长度通常设为 64 位，但理论上任何长度 **≤ 128 −（子网前缀长度）** 都是允许的。  
-6. IPv6 地址的文本表示规则已在第一期文章中介绍。详情请参考 **RFC 5952**《IPv6 地址文本表示法的推荐规范》。  
-7. 作者正在研究这些问题，并希望在不久的将来修复它们。  
-8. 作者同样在研究此问题。  
-9. **MSA** 代表 **Mail Submission Agent（邮件提交代理）**，它负责将邮件提交给 **MTA（Mail Transfer Agent，邮件传输代理）**。**sendmail** 既可以作为 **MSA**，也可以作为 **MTA**。  
+5. **IID** 代表 **Interface Identifier（接口标识符）**，用于 IPv6 地址的低位部分，每个主机的 IID 都是唯一的。长度通常设为 64 位，但理论上任何长度 **≤ 128 −（子网前缀长度）** 都是允许的。
+6. IPv6 地址的文本表示规则已在第一期文章中介绍。详情请参考 **RFC 5952**《IPv6 地址文本表示法的推荐规范》。
+7. 作者正在研究这些问题，并希望在不久的将来修复它们。
+8. 作者同样在研究此问题。
+9. **MSA** 代表 **Mail Submission Agent（邮件提交代理）**，它负责将邮件提交给 **MTA（Mail Transfer Agent，邮件传输代理）**。**sendmail** 既可以作为 **MSA**，也可以作为 **MTA**。
 
 ---
 

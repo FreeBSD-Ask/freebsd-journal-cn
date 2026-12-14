@@ -1,6 +1,7 @@
 # SVN 动态
 
-作者：**Steven Kreuzer**
+- 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2019/01/svn-Update.pdf)
+- 作者：**Steven Kreuzer**
 
 最近我遇到了一件令人兴奋的事。某天晚上，我在 **/usr/src** 中运行 `svn up`，启动构建，然后上床睡觉。第二天早上醒来时，发现笔记本停在提示符下，要求我登录到 FreeBSD 13.0 工作站。这只能意味着一件事。我们目前正处于 FreeBSD 12.0 发布周期中！
 

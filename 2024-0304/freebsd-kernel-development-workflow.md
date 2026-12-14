@@ -1,7 +1,7 @@
 # FreeBSD 内核开发工作流程
 
 - 原文链接：[FreeBSD Kernel Development Workflow](https://freebsdfoundation.org/our-work/journal/browser-based-edition/development-workflow-and-ci/freebsd-kernel-development-workflow/)
-- 作者：Navdeep Parhar
+- 作者：**Navdeep Parhar**
 
 内核和其他软件一样，采用传统工作流程开发，即克隆、编辑、构建、测试、调试、提交。但与用户空间软件不同，内核开发必然涉及反复重启（以及死锁和内核 panic），而且没有专用的测试系统，开发过程会非常不便。本文介绍了一种适用于内核开发的实用设置，使用虚拟机进行测试和调试。
 

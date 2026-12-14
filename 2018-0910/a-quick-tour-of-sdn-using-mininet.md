@@ -1,5 +1,7 @@
 # 使用 Mininet 快速浏览 SDN
 
+- 原文：[A Quick Tour of SDN Using Mininet](https://freebsdfoundation.org/wp-content/uploads/2018/10/A-Quick-Tour-of-SDN-Using-Mininet.pdf)
+
 从 20 世纪 90 年代中期开始，我就不间断地使用 FreeBSD 和 Linux。多年来我运行过许多不同的 Linux 发行版，最近专注于 CentOS。我也有大量 Mac OS X 和 NetBSD 的使用经验，并尝试过许多其他 BSD 平台。作为坚信开放标准价值的不可知论者，我喜欢熟悉 POSIX 世界的所有选项，以便随时为工作选择最佳工具。
 
 作者：**Ayaka Koshibe**

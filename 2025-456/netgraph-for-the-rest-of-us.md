@@ -3,7 +3,7 @@
 将 FreeBSD 强大的网络框架带给所有运行 Jail 和虚拟机操作系统的用户
 
 - 原文：[Netgraph for the Rest of Us](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-3/netgraph-for-the-rest-of-us/)
-- 作者：Daniel J. Bell
+- 作者：**Daniel J. Bell**
 
 在几年前，我写过一篇文章，讨论如何在数据中心中利用 FreeBSD 作为一种高性能、低成本的云计算替代方案，依靠的是 FreeBSD 基本系统中的工具。随着我的基础设施不断扩展，我开始探索提升性能和管理效率的方法，而构建理想的网络栈成为我的主要目标之一。这促使我尝试使用 Netgraph，而我对它的喜爱程度甚至让我基于 rc 服务机制创建了一个简化其基础配置的工具 —— **ngbuddy(8)**。
 

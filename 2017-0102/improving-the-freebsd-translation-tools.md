@@ -1,6 +1,7 @@
 # 改进 FreeBSD 翻译工具
 
-作者：Warren Block
+- 原文：[Improving the FreeBSD Translation Tools](https://freebsdfoundation.org/wp-content/uploads/2017/03/Improving-the-FreeBSD-Translation-Tools.pdf)
+- 作者：**Warren Block**
 
 ## 改进 FreeBSD 翻译工具
 

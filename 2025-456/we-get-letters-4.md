@@ -1,6 +1,6 @@
 # 读者来信
 
-作者：Michael W Lucas
+- 作者：**Michael W Lucas**
 
 ![邮箱插图](../png/2025-456/we-get-letters-4-01.png)
 

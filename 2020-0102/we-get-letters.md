@@ -1,5 +1,7 @@
 # 读者来信
 
+- 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2020/03/We-Get-Letters.pdf)
+
 亲爱的困惑者，
 
 你好吗？家人如何？过着那种生活是什么感觉——能把别人在计算史上都懒得问的随机问题扔进虚空，全然不顾社交礼数，还指望素未谋面的人花宝贵时间回答？

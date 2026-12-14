@@ -1,6 +1,7 @@
 # 书评：《凤凰项目：一个 IT 运维的传奇故事》
 
-作者：**Benedict Reuschling**
+- 原文：[Book Review](https://freebsdfoundation.org/wp-content/uploads/2018/04/Book-Review.pdf)
+- 作者：**Benedict Reuschling**
 
 《凤凰项目：一个 IT 运维的传奇故事》
 

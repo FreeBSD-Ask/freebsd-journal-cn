@@ -1,6 +1,7 @@
 # 会议报告
 
-作者：Roller Angel
+- 原文：[Conference Report](https://freebsdfoundation.org/wp-content/uploads/2017/08/Conference-Report.pdf)
+- 作者：**Roller Angel**
 
 ## BSDCan 2017
 

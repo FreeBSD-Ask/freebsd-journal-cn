@@ -1,7 +1,7 @@
 # 撰写有效的 Bug 报告
 
 - 原文：[Writing Effective Bug Reports](https://freebsdfoundation.org/our-work/journal/browser-based-edition/embedded-2/writing-effective-bug-reports/)
-- 作者：Tom Jones
+- 作者：**Tom Jones**
 
 ![Bug 报告](../png/2025-789/writing-effective-bug-reports-01.jpg)
 

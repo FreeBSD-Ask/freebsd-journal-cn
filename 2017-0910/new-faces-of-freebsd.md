@@ -1,7 +1,7 @@
 # FreeBSD 新面孔
 
 - 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2017/10/New-Faces-of-FreeBSD.pdf)
-- 作者：DRU LAVIGNE
+- 作者：**DRU LAVIGNE**
 
 本栏目旨在聚焦介绍近期获得提交权限的贡献者，并将他们介绍给 FreeBSD 社区。本月聚焦的是 Matt Joras，他在 7 月获得了 src 提交权限。
 

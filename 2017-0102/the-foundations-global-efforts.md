@@ -1,6 +1,7 @@
 # 基金会的全球努力
 
-作者：Anne Dickison
+- 原文：[The Foundation’s Global Efforts](https://freebsdfoundation.org/wp-content/uploads/2017/03/The-Foundations-Global-Efforts.pdf)
+- 作者：**Anne Dickison**
 
 与 FreeBSD 项目互动
 

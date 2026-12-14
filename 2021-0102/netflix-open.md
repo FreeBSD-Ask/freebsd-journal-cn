@@ -1,7 +1,7 @@
 # Netflix Open Connect
 
 - 原文链接：[Netflix Open Connect](https://freebsdfoundation.org/wp-content/uploads/2021/03/Netflix-Open.pdf)
-- 作者：GREG WALLACE
+- 作者：**GREG WALLACE**
 
 ## 概述
 
@@ -45,8 +45,8 @@ Netflix 实行开放对等互联政策，意味着会与任何同意该计划条
 
 除了在 Netflix 数据中心和互联网交换点（IXP）部署 OCAs，Netflix 还免费向符合条件的 ISP 提供 OCA，让其直接安装在 ISP 的网络中。这进一步提高了本地化程度，并减少了上游流量 ¹。有趣的是，这些 OCA 虽由 Netflix 拥有，但由 ISP 使用，这引发了一些许可方面的考量，最初促使 Open Connect 工程师因 FreeBSD 宽松的许可证而选择它 ²。
 
-1 详情请见 <https://openconnect.netflix.com/Open-Connect-Overview.pdf>。  
-2 <https://www.nginx.com/blog/why-netflix-chose-nginx-as-the-heart-of-its-cdn/>  
+1 详情请见 <https://openconnect.netflix.com/Open-Connect-Overview.pdf>。
+2 <https://www.nginx.com/blog/why-netflix-chose-nginx-as-the-heart-of-its-cdn/>
 
 ## Open Connect Appliances
 
@@ -58,9 +58,9 @@ Open Connect CDN 的主力是 Open Connect Appliances，简称 OCA。这些设�
 
 ![Open Connect Appliance 设备图](../png/2021-0102/netflix-open-02.png)
 
-- 40Gb/s OCA 存储设备，具有 248TB 存储（2RU 机架形式）  
-  - FreeBSD  
-  - NGINX  
+- 40Gb/s OCA 存储设备，具有 248TB 存储（2RU 机架形式）
+  - FreeBSD
+  - NGINX
   - BIRD 互联网路由守护进程
 
 ## 吞吐量效率
@@ -104,7 +104,7 @@ Open Connect CDN 的主力是 Open Connect Appliances，简称 OCA。这些设�
 
 ![内核 TLS 性能对比图](../png/2021-0102/netflix-open-06.png)
 
-内核 TLS 性能 90Gb/s，68% CPU（软件），35% CPU（T6 NIC kTLS）  
+内核 TLS 性能 90Gb/s，68% CPU（软件），35% CPU（T6 NIC kTLS）
 
 原始（~2016）Netflix 100G NVMe 闪存设备
 

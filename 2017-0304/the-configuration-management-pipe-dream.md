@@ -1,6 +1,7 @@
 # 配置管理的白日梦
 
-作者：MICHAEL W LUCAS
+- 原文：[The Pipe Dream](https://freebsdfoundation.org/wp-content/uploads/2017/04/The-Configuration-Management-Pipe-Dream.pdf)
+- 作者：**MICHAEL W LUCAS**
 
 配置管理是一场梦。一场辉煌而美妙的梦。在一个中央数据库里定义你所有的服务器特征！按工作负载部署云服务器！它们全部一模一样！行为完全一致！一切都能正常运转！绝对的复现性，绝对的可预测性！
 

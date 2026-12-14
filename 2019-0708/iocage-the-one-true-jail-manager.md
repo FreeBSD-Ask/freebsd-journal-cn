@@ -1,6 +1,7 @@
 # iocage：真正的 Jail 管理器
 
-作者：**Michael W Lucas**
+- 原文：[iocage: The One True Jail Manager](https://freebsdfoundation.org/wp-content/uploads/2019/09/iocage-The-One-True-Jail-Manager.pdf)
+- 作者：**Michael W Lucas**
 
 iocage
 真正的 Jail 管理器

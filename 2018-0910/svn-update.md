@@ -1,6 +1,7 @@
 # SVN 动态
 
-作者：**Steven Kreuzer**
+- 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2018/10/svn-Update.pdf)
+- 作者：**Steven Kreuzer**
 
 我们已经进入了 12.0 发布周期！代码冻结已经开始，12.0-RELEASE 公告定于 11 月 13 日。很可能在你阅读本专栏时，releng/12.0 分支已经创建。
 

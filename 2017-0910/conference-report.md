@@ -1,7 +1,7 @@
 # 会议报告
 
 - 原文：[BSDCam 2017 Trip Report](https://freebsdfoundation.org/wp-content/uploads/2017/10/Conference-Report.pdf)
-- 作者：MICHAEL W LUCAS
+- 作者：**MICHAEL W LUCAS**
 
 数十年来，FreeBSD 的开发与协调从纯线上协作，逐渐转向越来越多地依赖面对面的协调与合作。FreeBSD 基金会在 BSDCan、EuroBSDCon 和 AsiaBSDCon 之前都会赞助一场开发者峰会，让前去参会的开发者能顺便利用机票解决一些问题。互联网确实便于协调，但比不上一群开发者花 10 分钟在白板上勾画，把某件事做到万无一失。除了协调工作之外，会议开发者峰会都是有层级结构的。议程固定，议题事先确定。每场会议都有主持人。会议可能极具信息量，也可能演变成激烈的争论，或介于两者之间。
 

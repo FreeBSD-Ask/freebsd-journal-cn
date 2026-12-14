@@ -1,6 +1,7 @@
 # FreeBSD 新面孔
 
-作者：Dru Lavigne
+- 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2017/04/New-Faces-of-FreeBSD.pdf)
+- 作者：**Dru Lavigne**
 
 本专栏旨在聚焦近期获得提交权限的贡献者，并向 FreeBSD 社区介绍他们。本月聚焦的是 Johannes Dieterich 和 Mahdi Mokhtari，他们分别于 1 月和 2 月成为 Ports 提交者。
 

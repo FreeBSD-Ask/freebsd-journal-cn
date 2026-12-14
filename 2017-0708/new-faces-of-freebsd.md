@@ -1,6 +1,7 @@
 # FreeBSD 新面孔
 
-作者：Dru Lavigne
+- 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2017/08/New-Faces-of-FreeBSD.pdf)
+- 作者：**Dru Lavigne**
 
 本专栏聚焦近期获得提交权限的贡献者，并向 FreeBSD 社区介绍他们。本月聚焦的是 Danilo Baio 和 Richard Gallamore，他们分别在 2017 年 5 月获得 Ports 提交权限。
 

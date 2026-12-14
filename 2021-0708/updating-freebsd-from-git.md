@@ -1,7 +1,7 @@
 # 用 Git 更新 FreeBSD
 
 - 原文链接：[Updating FreeBSD from Git](https://freebsdfoundation.org/wp-content/uploads/2021/08/Updating-FreeBSD-From-Git.pdf)
-- 作者：DREW GURKOWSKI
+- 作者：**DREW GURKOWSKI**
 
 随着 FreeBSD 正在从 Subversion 迁移到 Git，更新 FreeBSD 源代码的系统也进行了相应的调整。本指南将介绍如何从 Git 获取源代码、如何更新它们以及如何进行源代码的二分查找。它旨在为一般用户提供新的操作机制的入门。
 
@@ -17,10 +17,10 @@
 
 ### 1.2 仓库
 
-• 官方的地理分布式镜像供公众使用，访问 URL 为：<https://git.freebsd.org/src.git>  
-• 该仓库也可以通过 SSH 访问：ssh://anongit@git.freebsd.org/src.git  
-• 还有几个官方维护的外部镜像，列表可在 <https://docs.freebsd.org/en/books/handbook/mirrors/#external-mirrors> 查找  
-• 如果使用 Web 浏览器查看内容，可以通过 cgit Web 界面访问：<https://cgit.freebsd.org/src>  
+• 官方的地理分布式镜像供公众使用，访问 URL 为：<https://git.freebsd.org/src.git>
+• 该仓库也可以通过 SSH 访问：ssh://anongit@git.freebsd.org/src.git
+• 还有几个官方维护的外部镜像，列表可在 <https://docs.freebsd.org/en/books/handbook/mirrors/#external-mirrors> 查找
+• 如果使用 Web 浏览器查看内容，可以通过 cgit Web 界面访问：<https://cgit.freebsd.org/src>
 • 还有一个旧的实验性 GitHub 仓库，位于 <https://github.com/freebsd/freebsd-legacy/>（以前是 <https://github.com/freebsd/freebsd>），与新的 Git 仓库类似。然而，GitHub 仓库中存在大量错误，在我们将 Git 仓库作为项目的真源时，需要重新生成该仓库的导出。
 
 这些仓库的哈希值是不同的。要从旧仓库迁移到新仓库，请参阅 <https://github.com/freebsd/freebsd-legacy/commit/de1aa3dab-23c06fec962a14da3e7b4755c5880cf>
@@ -324,8 +324,8 @@ Could not apply 646e0f9cda11... no color ls
 
 ## 参考文献
 
-[1] 使用 Git，FreeBSD 手册，<https://docs.freebsd.org/en/books/handbook/mirrors/#git>  
-[2] Git，FreeBSD 维基，<https://wiki.freebsd.org/Git>  
+[1] 使用 Git，FreeBSD 手册，<https://docs.freebsd.org/en/books/handbook/mirrors/#git>
+[2] Git，FreeBSD 维基，<https://wiki.freebsd.org/Git>
 [3] 从源代码更新 FreeBSD，FreeBSD 手册，<https://docs.freebsd.org/en/books/handbook/cutting-edge/#makeworld>
 
 ---

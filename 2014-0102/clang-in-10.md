@@ -1,6 +1,7 @@
 # FreeBSD 10 中的 Clang
 
-作者：David Chisnall
+- 原文：[Clang in 10](https://freebsdfoundation.org/wp-content/uploads/2014/01/Clang-in-10.pdf)
+- 作者：**David Chisnall**
 
 FreeBSD 10 内置支持大部分 C11 和 C++11 标准。走到这一步的路途漫长，期间替换了工具链的大部分组件。如今默认的 C/C++（和 Objective-C）编译器是 clang，默认的 C++ 标准库实现是 libc++。
 

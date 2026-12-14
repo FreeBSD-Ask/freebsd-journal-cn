@@ -1,7 +1,7 @@
 # 嵌入式 FreeBSD：构建 U-boot
 
 - 原文：[Embedded FreeBSD: Building U-boot](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/building-u-boot/)
-- 作者：Christopher R. Bowman
+- 作者：**Christopher R. Bowman**
 
 ![嵌入式 FreeBSD](../png/2025-101112/building-u-boot-01.png)
 

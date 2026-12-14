@@ -1,6 +1,7 @@
 # 在 FreeBSD 上配置全盘加密
 
-作者：Roller Angel
+- 原文：[Configuring Full-disk Encryption on FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2019/11/Configuring-Full-Disk-Encryption.pdf)
+- 作者：**Roller Angel**
 
 在 FreeBSD 上配置全盘加密有多种方法，本文聚焦其中一种，提供一条简单路径让你使用 GELI 快速上手。如果你的机器上已安装 FreeBSD，想为附加到现有安装的另一块磁盘启用 GELI 全盘加密，可参阅 Michael W Lucas 所著的 FreeBSD Storage Essentials 一书了解详情。
 

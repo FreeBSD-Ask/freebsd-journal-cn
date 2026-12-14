@@ -1,7 +1,7 @@
 # Git 不够吗？
 
 - 原文链接：[Can’t Git Enough?](https://freebsdfoundation.org/wp-content/uploads/2021/05/Practical-Ports-Cant-Git-Enough.pdf)
-- 作者：BENEDICT REUSCHLING
+- 作者：**BENEDICT REUSCHLING**
 
 本专栏介绍 FreeBSD 的 Ports 和软件包，它们在某些方面有用，或者奇特，或者值得了解。Ports 扩展了基本系统的功能，确保你能完成某些工作，或者仅仅是让你会心一笑。一起来看看吧，也许你会发现新东西。
 

@@ -1,7 +1,7 @@
 # FreeBSD WiFi 开发第二部分：驱动开发
 
 - 原文：[FreeBSD WiFi Development Part 2: Working on a Driver](https://freebsdfoundation.org/our-work/journal/browser-based-edition/embedded-2/freebsd-wifi-development-part-2-working-on-a-driver/)
-- 作者：Tom Jones
+- 作者：**Tom Jones**
 
 ![WiFi 开发](../png/2025-789/freebsd-wifi-development-part-2-working-on-a-driver-01.png)
 

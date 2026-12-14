@@ -1,6 +1,7 @@
 # iohyve 入门
 
-作者：Trent Thompson
+- 原文：[Getting Started with iohyve](https://freebsdfoundation.org/wp-content/uploads/2017/08/Getting-Started-with-iohyve.pdf)
+- 作者：**Trent Thompson**
 
 如果你曾在系统管理的波涛中航行，大概接触过虚拟化——它能让你轻松不少。不必再架子上摆满计算机硬件，虚拟化能将一台计算机变成多台，节省宝贵的空间和计算周期。虚拟化既能帮上小忙，比如在工作站上安装 VirtualBox 或 VMWare 来试用最新最热门的 Linux 发行版；也能撑起大生意——科技巨头亚马逊用 Xen 虚拟化驱动其 AWS 云产品，2016 年带来超过 120 亿美元营收。当然，本文的目的不是让你成为亿万富翁，而是让你的生活轻松一点。我们将借助 FreeBSD 内置的两项关键技术来实现：ZFS 与 bhyve。
 
@@ -8,7 +9,7 @@
 
 ZFS 是文件系统兼逻辑卷管理器，早在 2008 年的 FreeBSD 7 中就已进入 FreeBSD，当时还被视为实验性。它源自 Sun Microsystems（现 Oracle）在 2005 年随 OpenSolaris 操作系统发布，此后被移植到许多其他操作系统。ZFS 的关键特性包括自动数据完整性、软件 RAID（称为 RAID-Z）、可充当裸盘的逻辑卷（Zvol）以及快照（还能回滚到之前的快照）。我们稍后再说这些特性为何对 iohyve 重要。
 
-当然，要把一台计算机变成多台，还需要某种虚拟化技术。事实上，FreeBSD 自大约 FreeBSD 4 起就有了 Jail（比 ZFS 支持更早）。FreeBSD Jail 提供轻量级虚拟化 FreeBSD 用户空间的手段——你只能虚拟化 FreeBSD，因为所有 Jail 共享同一个 FreeBSD 内核。它是把一台 FreeBSD 主机变成多台 FreeBSD“虚拟机”的好办法，每台都有自己的 IP 地址，并彼此隔离（按设计和默认配置，一个 Jail 无法访问另一个 Jail 中的数据）。Solaris 有类似技术叫 Solaris Zones，至今仍被 SmartOS（基于 OpenSolaris）等虚拟化方案使用。Linux 也有自己的容器，由 LXC 甚至 Docker 提供。这些方案大多有一个问题：无法虚拟化其他操作系统。比如，你无法在 Jail 中运行 Linux，也无法在 Docker 容器中运行 FreeBSD。这正是硬件辅助虚拟化派上用场的地方。借助 Intel CPU 上的 VT-x 或 AMD CPU 上的 AMD-V 等 CPU 技术，一种称为 hypervisor 的特殊软件套件允许一个操作系统虚拟化另一个。注意我用的不是“模拟”这个词。模拟器（如 QEMU）只模拟处理器；而 hypervisor 把虚拟机直接接到 CPU 本身，因此相比模拟，性能提升巨大。我提到过几个方案，包括 Xen。Xen 是强大的 hypervisor，在 FreeBSD 上也可用。它自 2003 年起步，发展相当可观。Linux 发行版内置了 KVM（Kernel-based Virtual Machine）。Linux KVM 自 2007 年起就有，SmartOS 甚至用它来虚拟化 Zones 派不上用场的其他操作系统。iohyve 使用的 hypervisor 是 bhyve，自 FreeBSD 10（2014 年）起内置于 FreeBSD。你会注意到，相比前面提到的其他 hypervisor，它相当年轻。bhyve 是更轻量级的 hypervisor，其内核模块和用户空间工具占用不到 500 KB。bhyve 也被移植到其他操作系统，包括 Mac OS X，在那里叫 xhyve，Docker 用它来为 Linux 容器干重活。bhyve 虽轻量，但功能强大、特性丰富。
+当然，要把一台计算机变成多台，还需要某种虚拟化技术。事实上，FreeBSD 自大约 FreeBSD 4 起就有了 Jail（比 ZFS 支持更早）。FreeBSD Jail 提供轻量级虚拟化 FreeBSD 用户空间的手段——你只能虚拟化 FreeBSD，因为所有 Jail 共享同一个 FreeBSD 内核。它是把一台 FreeBSD 主机变成多台 FreeBSD“虚拟机”的好办法，每台都有自己的 IP 地址，并彼此隔离（按设计和默认配置，一个 Jail 无法访问另一个 Jail 中的数据）。Solaris 有类似技术叫 Solaris Zones，至今仍被 SmartOS（基于 OpenSolaris）等虚拟化方案使用。Linux 也有自己的容器，由 LXC 甚至 Docker 提供。这些方案大多有一个问题：无法虚拟化其他操作系统。比如，你无法在 Jail 中运行 Linux，也无法在 Docker 容器中运行 FreeBSD。这正是硬件辅助虚拟化派上用场的地方。借助 Intel CPU 上的 VT-x 或 AMD CPU 上的 AMD-V 等 CPU 技术，一种称为管理程序的特殊软件套件允许一个操作系统虚拟化另一个。注意我用的不是“模拟”这个词。模拟器（如 QEMU）只模拟处理器；而管理程序把虚拟机直接接到 CPU 本身，因此相比模拟，性能提升巨大。我提到过几个方案，包括 Xen。Xen 是强大的管理程序，在 FreeBSD 上也可用。它自 2003 年起步，发展相当可观。Linux 发行版内置了 KVM（Kernel-based Virtual Machine）。Linux KVM 自 2007 年起就有，SmartOS 甚至用它来虚拟化 Zones 派不上用场的其他操作系统。iohyve 使用的管理程序是 bhyve，自 FreeBSD 10（2014 年）起内置于 FreeBSD。你会注意到，相比前面提到的其他管理程序，它相当年轻。bhyve 是更轻量级的管理程序，其内核模块和用户空间工具占用不到 500 KB。bhyve 也被移植到其他操作系统，包括 Mac OS X，在那里叫 xhyve，Docker 用它来为 Linux 容器干重活。bhyve 虽轻量，但功能强大、特性丰富。
 
 几年前，我在自己的系统管理工作中需要虚拟化一些 Linux 服务器。尝试多种方案后，我选定了 FreeBSD，主要看中 ZFS 支持。当时我用 Oracle VirtualBox 配合 phpVirtualBox 作为 GUI，远程管理虚拟机。我把 VirtualBox 配置成把所有虚拟机存放在单个 ZFS dataset 上。这样做还行，可以给 dataset 拍快照做备份，但无法把虚拟机分别存放在独立的 ZFS dataset 上——对我来说后者更合理，这样可以单独为每台虚拟机拍快照，而不是给所有虚拟机一起拍。我曾短暂尝试修改 VirtualBox，让它为每台虚拟机创建独立的 dataset，但工作量超出我的预期。差不多同一时间，我在玩 FreeBSD Jail，甚至用 Jail 把 phpVirtualBox 与 VirtualBox 主机隔离开——万一 PHP Web 服务器被攻破，攻击者也被困在 Jail 里，到不了 VirtualBox 主机本身。起初我用 ezjailadmin 实现这一点，但很快换成了 iocage——一个以类似我想对 VirtualBox 做的方式利用 ZFS 的 Jail 管理器（每个 Jail 都在自己的 ZFS dataset 上）。如前所述，Jail 很棒，但只能“虚拟化”FreeBSD，不能虚拟化 Linux 等其他操作系统。不过我非常喜欢 iocage 的设计理念：每个 Jail 不仅有自己的 dataset，还把每个 Jail 的属性存储在该 dataset 的 ZFS 用户属性中，从根本上消除了配置文件或对数据库依赖的需要。iocage 项目还吸引我的一点是使用 shell 脚本——代码一眼就能看懂，无需编译。不过 iocage 项目后来放弃了这两点，主要因为此后它成长太多——他们改用 UCL 配置以加快速度（ZFS 用户属性查询在繁忙系统上可能很慢），又改用 Python 来摆脱编写庞大 shell 脚本的头疼。
 

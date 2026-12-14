@@ -1,7 +1,7 @@
 # FreeBSD 2024 年秋季峰会
 
 - 链接：[Fall 2024 FreeBSD Summit](https://freebsdfoundation.org/our-work/journal/browser-based-edition/downstreams/fall-2024-freebsd-summit)
-- 作者：Alice Sowerby
+- 作者：**Alice Sowerby**
 
 我参加了 2024 年秋季在 NetApp 圣何塞校园（Santana Row）举办的 FreeBSD 峰会。此次活动让我有机会与 FreeBSD 社区建立联系、交流思想，并讨论正在进行的项目。我的主要目标是通过演讲以及非正式的交流，强调直接资助项目在 FreeBSD 基金会工作中的作用。
 

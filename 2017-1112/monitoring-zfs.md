@@ -1,6 +1,7 @@
 # 监控 ZFS
 
-作者：Allan Jude
+- 原文：[Monitoring ZFS](https://freebsdfoundation.org/wp-content/uploads/2017/12/Monitoring-ZFS.pdf)
+- 作者：**Allan Jude**
 
 ZFS 是先进的文件系统，也是最具可观察性的文件系统之一。ZFS 内置的静态和动态 DTrace 探针、统计信息以及工具组合，使其成为最容易分析性能的文件系统之一。本文介绍如何检查存储池健康度、实时测量负载与性能，以及如何用历史统计信息检测健康度、性能或行为上的变化。最后简要介绍其他可用于更深入监控系统的工具。
 

@@ -1,6 +1,7 @@
 # 我的 BSD 会议旅行之年
 
-作者：Benedict Reuschling
+- 原文：[Conference Report](https://freebsdfoundation.org/wp-content/uploads/2020/01/Conference-Reports-My-Year-of-BSD-Conference-Talks.pdf)
+- 作者：**Benedict Reuschling**
 
 9 月的 vBSDcon 上的一场演讲期间，我决定跳过当前这场，去走廊待会儿，这时 Colin Percival 走到我面前。他这样开场：“你今年去了好多活动。”是的，我确实去了。我给他看了我磁盘上保存旅行文件的目录，意识到今年去过的活动比去年还多，而去年已经超过前年了。我的所有旅行都跟 BSD 和开源有关——总体上为开源布道，特别为 FreeBSD 布道。从小型活动到大型聚会，每场活动都有自己的魅力和吸引我前往的理由。
 

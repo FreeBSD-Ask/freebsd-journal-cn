@@ -1,7 +1,7 @@
 # 会议报告：C 与 BSD 正如拉丁语与我们——一位神学家的旅程
 
 - 原文链接：<https://freebsdfoundation.org/wp-content/uploads/2023/08/stephan_conference_report.pdf>
-- 作者：COREY STEPHAN
+- 作者：**COREY STEPHAN**
 - 译者：ykla & ChatGPT
 
 坐在我那历经战火的 ThinkPad 前，它正运行着 OpenBSD 7.3-current，我正在加拿大多伦多飞往美国德克萨斯州休斯顿的加拿大航空航班上，回家与妻子、孩子团聚，并恢复我那（不）规律的工作——担任圣托马斯大学的神学助理教授和核心研究员。这是我第一次参加有关计算机科学或信息技术的会议，此刻我感到疲惫但满足。我从会议离开时就穿着那件芥末色的 OpenBSD 7.2 发行 T 恤，上面有着 Dr. Seuss 的主题：“One diff, two OKs, commit, blowfish”（这是对“One fish, two fish, red fish, blue fish”【译者注：类似美国版的《千字文》】的一种模仿）。我意识到我再次置身于现实世界，可惜普通人在笔记本电脑上不（还未？）运行 BSD 操作系统，我不禁轻笑，同时思考着在渥太华国际机场遭遇个人安全检查不只是巧合这一极其遥远的可能性。毕竟，这件 T 恤代表着一个操作系统，其创始人 Theo de Raadt 因美国有关密码学出口的法律而将项目从美国迁至加拿大。

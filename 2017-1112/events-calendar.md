@@ -1,5 +1,6 @@
 # 活动日历
 
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2017/12/Events-Calendar.pdf)
 - 作者：**Dru Lavigne**
 
 2018 年 2 月—3 月

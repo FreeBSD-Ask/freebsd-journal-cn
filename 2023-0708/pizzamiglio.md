@@ -1,7 +1,9 @@
 # 使用 pot 和 nomad 管理 Jail
 
+- 原文：[Jail Orchestration with pot and nomad](https://freebsdfoundation.org/wp-content/uploads/2023/08/Pizzamiglio.pdf)
+
 - 原链接：<https://freebsdfoundation.org/wp-content/uploads/2023/08/Pizzamiglio.pdf>
-- 作者：LUCA PIZZAMIGLIO
+- 作者：**LUCA PIZZAMIGLIO**
 - 译者：段龙甫
 
 容器是很好的工具，可在多台服务器上分发水平可扩展的应用。当应用数量和其实例数增长时，容器数量很容易变得难以手工管理。

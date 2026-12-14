@@ -1,6 +1,7 @@
 # STDDEV，否则就是没发生过！
 
-作者：Poul-Henning Kamp
+- 原文：[STDDEV or “It didn’t happen!”](https://freebsdfoundation.org/wp-content/uploads/2017/12/STDDEV-It-Didnt-Happen.pdf)
+- 作者：**Poul-Henning Kamp**
 
 ## STDDEV：“It Didn’t Happen!”
 

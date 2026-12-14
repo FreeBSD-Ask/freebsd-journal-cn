@@ -1,6 +1,7 @@
 # FreeBSD 12.0 工具链更新
 
-作者：**John Baldwin & Ed Maste**
+- 原文：[FreeBSD 12.0 Toolchain Update](https://freebsdfoundation.org/wp-content/uploads/2019/01/FreeBSD-12.0-Toolchain-Update.pdf)
+- 作者：**John Baldwin & Ed Maste**
 
 FreeBSD 12.0 延续了近期 FreeBSD 版本的趋势，从过时的 GPLv2 许可证工具链组件向现代工具链过渡。在 12.0 开发周期中，这项工作主要集中于两个领域：尽可能使用更多基于 LLVM 的工具链，以及改善对现代 GNU 工具链的支持。因此，开发者在 12.0 开发周期接近尾声时，开始使用现代工具链独有的特性。
 

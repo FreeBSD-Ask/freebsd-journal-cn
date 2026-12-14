@@ -1,5 +1,7 @@
 # 活动日历
 
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2019/11/Events-Calendar.pdf)
+
 以下 BSD 活动将在 2020 年 2 月前举行
 
 - 作者：**ANNE DICKISON**

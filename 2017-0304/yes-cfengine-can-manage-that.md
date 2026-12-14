@@ -1,6 +1,7 @@
 # 没错，CFEngine 能管那个
 
-作者：Phillip R. Jaenke
+- 原文：[Yes, CFEngine Can Manage That](https://freebsdfoundation.org/wp-content/uploads/2017/04/Yes-CFEngine-Can-Manage-That.pdf)
+- 作者：**Phillip R. Jaenke**
 
 配置管理，你可能猜到了，目前是 IT 界的热门话题。随着人们随手就开出十几台 VMware 虚拟机、再在 AWS 上加 50 个实例，它比以往任何时候都更必要。曾经，在两打主机上跑 200 个环境（因为 jail 确实好用）就算大型环境了。那也是两名熟练的系统管理员能轻松维护的规模，因为每个环境都是他们亲手搭建的。当然，会有不少一次性特例，但你用一个文本文件、一张便利贴就能轻松跟踪它们。（不要禁用 clx9oa 上的密码登录，因为他们从 AS/400 上访问那台机器。）
 

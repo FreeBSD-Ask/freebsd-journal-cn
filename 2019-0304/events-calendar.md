@@ -1,5 +1,7 @@
 # 活动日历
 
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2019/05/Events-Calendar.pdf)
+
 2019 年 5 月和 6 月的 BSD 活动
 
 ## FreeBSD 安全黑客松

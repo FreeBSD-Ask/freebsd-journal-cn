@@ -1,7 +1,7 @@
 # 使用 mdo(1) 与 mac_do(4) 进行凭证转换
 
 - 原文：[Credentials Transitions with mdo(1) and mac_do(4)](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/)
-- 作者：Olivier Certner
+- 作者：**Olivier Certner**
 
 在本文中，我们探讨如何使用 **mdo(1)** 程序，轻松快速地以不同的凭据启动新进程，和系统管理员如何利用内核模块 **mac_do(4)**，使非特权用户能够发起凭据转换，从而在简单的基于角色的场景中，无需安装诸如 **sudo(8)** 或 **doas(1)** 等第三方程序。
 

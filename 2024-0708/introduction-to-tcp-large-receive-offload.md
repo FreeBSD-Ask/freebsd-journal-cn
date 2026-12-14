@@ -1,7 +1,7 @@
 # TCP LRO 简介
 
 - 原文链接：[Introduction to TCP Large Receive Offload](https://freebsdfoundation.org/our-work/journal/browser-based-edition/storage-and-filesystems/introduction-to-tcp-large-receive-offload/)
-- 作者：Randall Stewart、Michael Tüxen
+- 作者：**Randall Stewart、Michael Tüxen**
 
 ![TCP/IP 历险记](../png/2024-0708/introduction-to-tcp-large-receive-offload-1.png)
 

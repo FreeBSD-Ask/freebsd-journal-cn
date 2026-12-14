@@ -1,5 +1,7 @@
 # FreeBSD/RISC-V 入门
 
+- 原文：[Getting Started with FreeSBD/RISC-V](https://freebsdfoundation.org/wp-content/uploads/2020/03/Getting-Started-With-FreeBSD-RISC-V.pdf)
+
 介绍 FreeBSD 最新的 CPU 架构：RISC-V。本文将带你快速了解该架构所需的知识，并演示如何使用 QEMU 构建并运行你自己的 FreeBSD/RISC-V 系统。
 
 ## RISC-V 架构简介

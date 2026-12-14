@@ -1,6 +1,7 @@
 # 书评：*Designing BSD Rootkits: An Introduction to Kernel Hacking*
 
-作者：Steven Kreuzer
+- 原文：[Book Review](https://freebsdfoundation.org/wp-content/uploads/2017/06/Book-Review-Designing-BSD-Rootkits.pdf)
+- 作者：**Steven Kreuzer**
 
 **Designing BSD Rootkits: An Introduction to Kernel Hacking**，Joseph Kong 著
 

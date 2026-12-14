@@ -1,10 +1,11 @@
 # Vagrant
 
-作者：STEVE WILLS
+- 原文：[Vagrant](https://freebsdfoundation.org/wp-content/uploads/2017/04/Vagrant.pdf)
+- 作者：**STEVE WILLS**
 
 Vagrant（<https://www.vagrantup.com/>）是一个命令行工具，用于构建和管理可移植的开发环境，例如虚拟机（VM）。它能轻松创建、启动、部署和销毁 VM。它常被用作在笔记本等设备上搭建开发和测试环境的工具。
 
-Vagrant 让你能以自动化且可复现的方式搭建这些环境，最终提升生产力，并让你能与他人分享这些自动化环境。Vagrant 用 Ruby（<https://www.ruby-lang.org/>）编写，是一个跨平台工具，可在 Mac OS、Windows、Linux 和 FreeBSD 上轻松运行。通过支持多种 hypervisor——包括 VirtualBox、VMWare、Bhyve（需做一些工作）——以及云托管——如 Amazon AWS、谷歌 Cloud Compute、Azure 等——Vagrant 提供了很大的灵活性。在部署或初始 VM 设置方面，它支持多种工具，如 Ansible、Chef、Puppet、Salt，甚至 shell 脚本。Hypervisor 和 provisioner 的支持由插件提供，因此最终用户可以轻松为特定的 provider 或 provisioner 开发插件。已有许多插件可用（<https://github.com/mitchellh/vagrant/wiki/Available-Vagrant-Plugins>）。
+Vagrant 让你能以自动化且可复现的方式搭建这些环境，最终提升生产力，并让你能与他人分享这些自动化环境。Vagrant 用 Ruby（<https://www.ruby-lang.org/>）编写，是一个跨平台工具，可在 Mac OS、Windows、Linux 和 FreeBSD 上轻松运行。通过支持多种管理程序——包括 VirtualBox、VMWare、Bhyve（需做一些工作）——以及云托管——如 Amazon AWS、谷歌 Cloud Compute、Azure 等——Vagrant 提供了很大的灵活性。在部署或初始 VM 设置方面，它支持多种工具，如 Ansible、Chef、Puppet、Salt，甚至 shell 脚本。Hypervisor 和 provisioner 的支持由插件提供，因此最终用户可以轻松为特定的 provider 或 provisioner 开发插件。已有许多插件可用（<https://github.com/mitchellh/vagrant/wiki/Available-Vagrant-Plugins>）。
 
 ## 为什么用 Vagrant？
 
@@ -14,7 +15,7 @@ Vagrant 一般由软件开发者或测试者使用，对运维人员也有用，
 
 ## 如何获取 Vagrant
 
-在 FreeBSD 上，可以使用 `pkg install vagrant` 命令安装 Vagrant。这会安装 Vagrant 及其所有依赖。你还需要安装一个 hypervisor。出于本文目的，我将演示 VirtualBox 和 Bhyve 两种 hypervisor。在 FreeBSD 上安装 VirtualBox，使用 `pkg install virtualbox-ose`。请务必遵循列出的关于系统设置的说明。
+在 FreeBSD 上，可以使用 `pkg install vagrant` 命令安装 Vagrant。这会安装 Vagrant 及其所有依赖。你还需要安装一个管理程序。出于本文目的，我将演示 VirtualBox 和 Bhyve 两种管理程序。在 FreeBSD 上安装 VirtualBox，使用 `pkg install virtualbox-ose`。请务必遵循列出的关于系统设置的说明。
 
 ## Vagrant 项目的组成
 
@@ -131,7 +132,7 @@ config.vm.provider :bhyve do |vm|
 end
 ```
 
-注意我们为每个 hypervisor provider 设了单独的块。我们再为 VM 添加一块额外磁盘用于 ZFS。这同样是 hypervisor 特定的。在 virtualbox 部分添加：
+注意我们为每个管理程序 provider 设了单独的块。我们再为 VM 添加一块额外磁盘用于 ZFS。这同样是管理程序特定的。在 virtualbox 部分添加：
 
 ```sh
 file_to_disk = File.realpath( "." ).to_s + "/extradisk.vdi"
@@ -223,7 +224,7 @@ end
 
 ## 现有项目
 
-Vagrant 最强大的能力之一来自用自动化创建 box 和 Vagrantfile 并与他人分享。我们来看一些现有项目。注意这些示例是使用 VirtualBox hypervisor 测试的。
+Vagrant 最强大的能力之一来自用自动化创建 box 和 Vagrantfile 并与他人分享。我们来看一些现有项目。注意这些示例是使用 VirtualBox 管理程序测试的。
 
 ### Minio
 

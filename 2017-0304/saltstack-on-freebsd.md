@@ -1,6 +1,7 @@
 # FreeBSD 上的 SaltStack：入门指南
 
-作者：Peter Wright
+- 原文：[SaltStack on FreeBSD: A Primer](https://freebsdfoundation.org/wp-content/uploads/2017/04/Saltstack-on-FreeBSD.pdf)
+- 作者：**Peter Wright**
 
 配置管理有许多风格和理念。从简单的基于 Makefile 的自动化任务，到完全编排的部署和管理环境，可以采取的方法多种多样。
 

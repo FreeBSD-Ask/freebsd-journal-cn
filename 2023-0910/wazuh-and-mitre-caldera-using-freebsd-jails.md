@@ -3,7 +3,7 @@
 ![image](../png/2023-0910/wazuh-and-mitre-caldera-1.png)
 
 - 原文链接：<https://freebsdfoundation.org/wp-content/uploads/2023/11/Cardenas.pdf>
-- 作者：ALONSO CÁRDENAS
+- 作者：**ALONSO CÁRDENAS**
 - 译者：Canvis-Me & ChatGPT
 
 在信息安全管理中，每天都需要越来越多支持实施控制的基础设施。组织中最常用的工具之一是 SIEM（安全信息与事件管理）。SIEM 通过在集中地点收集和分析普通消息、警告通知和日志文件，帮助实时识别攻击或攻击趋势。

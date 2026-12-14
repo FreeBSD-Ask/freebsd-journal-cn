@@ -3,7 +3,7 @@
 ![image](../png/2023-0910/pep-517-python-packagings-new-world-order-1.png)
 
 - 原文链接：<https://freebsdfoundation.org/wp-content/uploads/2023/11/li_python.pdf>
-- 作者：CHARLIE LI
+- 作者：**CHARLIE LI**
 - 译者：Canvis-Me & ChatGPT
 
 某一天，在 IRC，bofh@ 在尝试更新一个 Python Port 时遇到问题：源代码不再包含 setup.py 文件。而没有这样的文件，Ports 框架中的 Python 框架就无法工作，没有前进的路。出于好奇，我开始稍作调查，很快就发现了一个全新的打包和分发标准，我们迟早需要支持它。越来越多的软件包领先或效仿，而最终的 Python 3.12 版本将进一步加剧这一问题。我强调“标准”，因为 setup.py 和以前的第三方/附加 Python 软件分发从未被标准化或架构化过……

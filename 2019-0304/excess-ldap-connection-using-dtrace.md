@@ -1,5 +1,7 @@
 # 用 DTrace 排查 LDAP 连接过剩
 
+- 原文：[Diagnosing Excess LDAP Connections Using DTrace](https://freebsdfoundation.org/wp-content/uploads/2019/05/Excess-LDAP-Connection-Using-DTrace.pdf)
+
 我管理着我们计算机科学系的大数据集群，最近遇到了一个有趣的问题，并用 DTrace 完成了诊断。以下是事情经过。
 
 我为实验练习搭建了几台学生可访问的 FreeBSD 机器。学生通常通过 SSH 与 PAM 组合登录分配给他们的集群机器，并向系里的 LDAP 服务器进行身份认证。LDAP 服务器提供学生所需的全部信息，比如校验密码是否正确、家目录在哪里、用什么 shell。对于某些系统，不允许学生访问。这些节点在 **/etc/ssh/sshd_config** 中有一行 `AllowedUsers`，列出允许登录的账户。这套设置已正常运行多个学期，并集成到安装脚本中，让用户从系统安装之初就能登录。

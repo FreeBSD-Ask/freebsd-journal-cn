@@ -1,7 +1,7 @@
 # 回忆录：与 Warner Losh（@imp）的访谈
 
 - 原文链接：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/recollections-an-interview-with-warner-losh-imp/>
-- 作者：TOM JONES
+- 作者：**TOM JONES**
 - 译者：Canvis-Me & ChatGPT
 
 **TJ: 请问你能告诉我们，在 FreeBSD 项目启动前的 80 年代末 90 年代初，你都在做些什么吗？**

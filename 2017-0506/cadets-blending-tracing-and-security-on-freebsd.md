@@ -1,8 +1,10 @@
 # CADETS：在 FreeBSD 上融合追踪与安全
 
+- 原文：[CADETS: Blending Tracing and Security](https://freebsdfoundation.org/wp-content/uploads/2017/06/Cadets-Blending-Tracing-and-Security-on-FreeBSD.pdf)
+
 FreeBSD 操作系统已被用于许多需要强安全性的产品——从存储设备，到网络交换机、路由器以及游戏主机。在 FreeBSD 二十多年的发展中，安全领域已有显著进展。
 
-作者：Jonathan Anderson、George V. Neville-Neil、Arun Thomas 和 Robert N. M. Watson
+作者：**Jonathan Anderson、George V. Neville-Neil、Arun Thomas 和 Robert N. M. Watson**
 
 Jails [1] 系统引入了今天看来可视为轻量级虚拟化的机制。2002 年加入的强制访问控制（MAC）框架，提供了对用户和程序在系统中可执行操作的细粒度、全系统控制 [2]。审计子系统增加了按系统调用逐条追踪系统中所发生操作及其发起者的能力 [3]。近期 Capsicum 为操作系统引入了能力（capability），成为应用沙箱的基础 [4]。作为一个新研究项目的一部分，因果自适应分布式高效追踪系统（Causal Adaptive Distributed, and Efficient Tracing System，CADETS）正在为 FreeBSD 添加新的安全原语，同时利用现有原语，打造一个具有最高透明度的操作系统。抛开安全影响不谈，对系统具备更好的可见性也将帮助我们提升整体性能，并提供新的运行时调试工具。本文将介绍我们在 DTrace 和审计系统方面的工作——它们构成了这项工作的核心组件，并讨论将 DTrace 作为常驻追踪系统用于跟踪安全及其他事件所面临的挑战。
 

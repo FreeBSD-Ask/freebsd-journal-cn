@@ -1,6 +1,7 @@
 # OpenRC：专访 Joe Maloney
 
-作者：Benedict Reuschling
+- 原文：[OpenRC](https://freebsdfoundation.org/wp-content/uploads/2017/08/OpenRC.pdf)
+- 作者：**Benedict Reuschling**
 
 请简单介绍一下你自己，以及你是如何接触 OpenRC 的。
 

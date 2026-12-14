@@ -1,7 +1,7 @@
 # 利用 Kyua 的 Jail 功能提升 FreeBSD 测试套件的并行效率
 
 - 原文地址：[Enhancing FreeBSD Test Suite Parallelism with Kyua’s Jail Feature](https://freebsdfoundation.org/our-work/journal/browser-based-edition/kernel-development/enhancing-freebsd-test-suite-parallelism-with-kyuas-jail-feature/)
-- 作者：Igor Ostapenko
+- 作者：**Igor Ostapenko**
 
 **测试是一个相当广泛的概念** 如今，无论采用何种方法、学术观点或特定情境，很难抗拒这样一个简单愿望：不要让最终用户代替我们测试。即使是一个简单的错误，也可能在多个方面对业务造成重大损害：声誉、上市时间、转化率、业务扩展等。行业已经从依赖发布前的复杂手动检查，演变为尽可能拥抱自动化。自动化测试提供了许多优势：更短的周期、更频繁的反馈、对结果的额外信心、减少对变更的恐惧等。尽管自动化测试是开发流程中的重要组成部分，但它仅是改善软件交付的众多实践之一。
 
@@ -56,14 +56,14 @@ Kyuafile 中未显式提及测试用例（test cases），因为测试用例是�
 
 每个测试用例都可以包含可选的元数据属性，以键/值对的形式存在，用于修改 Kyua 针对该特定测试用例的行为。上面的 Kyuafile 示例展示了如何将相同的元数据应用于测试程序中的所有测试用例。示例中包含的属性如下：
 
-- **`timeout`**：允许更改默认超时时间（默认值为 300 秒）。  
+- **`timeout`**：允许更改默认超时时间（默认值为 300 秒）。
 - **`required_programs`**：如果所指定的二进制文件无论通过完整路径还是在 `PATH` 环境变量中都未找到，该测试用例将被标记为跳过，并显示相应的消息。
-- **`required_user="root"`**：如果 Kyua 未以 root 权限运行，则跳过该测试；而 **`required_user="unprivileged"`** 则确保测试在无 root 访问权限的情况下运行。  
+- **`required_user="root"`**：如果 Kyua 未以 root 权限运行，则跳过该测试；而 **`required_user="unprivileged"`** 则确保测试在无 root 访问权限的情况下运行。
 - **`is_exclusive="true"`**：指定该测试不能与其他测试同时运行。
 
 ## 并行性和 Jail
 
-Kyua 可以通过配置实现测试用例的并行运行。默认情况下，`parallelism` 设置为 1，这意味着测试是按顺序运行的。该设置可以在 [**kyua.conf(5)**](https://man.freebsd.org/cgi/man.cgi?query=kyua.conf&sektion=5) 文件中调整，或作为选项指定：  
+Kyua 可以通过配置实现测试用例的并行运行。默认情况下，`parallelism` 设置为 1，这意味着测试是按顺序运行的。该设置可以在 [**kyua.conf(5)**](https://man.freebsd.org/cgi/man.cgi?query=kyua.conf&sektion=5) 文件中调整，或作为选项指定：
 
 ```sh
 # kyua -v parallelism=8 test
@@ -79,10 +79,10 @@ Kyua 可以通过配置实现测试用例的并行运行。默认情况下，`pa
 
 默认情况下，测试仍然按照之前的方式运行，即通过生成子进程——这种方式称为主机执行环境。测试用例可以通过指定新的元数据属性 `execenv`，选择使用不同的执行环境。针对每个测试用例的一般步骤顺序已扩展，包括以下内容：
 
-1. 初始化执行环境  
-2. 执行测试  
-3. （可选）测试清理  
-4. 清理执行环境  
+1. 初始化执行环境
+2. 执行测试
+3. （可选）测试清理
+4. 清理执行环境
 
 目前，Kyua 仅支持一种额外的执行环境——jail 环境。虽然可以为单个测试用例配置该环境，但以下示例展示了如何将 `execenv` 元数据属性应用于测试程序中的所有测试用例：
 

@@ -2,6 +2,7 @@
 
 - 原文：<https://freebsdfoundation.org/wp-content/uploads/2023/06/mckusick_secret.pdf>
 - 作者：**Marshall Kirk McKusick**
+
 - 译者：一木
 
 今年，FreeBSD 项目迎来了提供完整系统发行版的第 30 周年。这篇文章的目的是了解是什么使得 FreeBSD 能够成为为数不多的长期的、可行的开源项目之一。大多数长期成功的项目都是由一些公司赞助的，这些公司的产品都是以他们积极培育的开源软件为基础。虽然 FreeBSD 有一些公司在积极地使用和支持它，但这些公司多年来兴衰更替，没有一家是其主要的长期支持者。

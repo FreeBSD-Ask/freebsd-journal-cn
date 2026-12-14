@@ -1,5 +1,7 @@
 # FreeBSD 新面孔
 
+- 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2017/12/New-Faces-of-FreeBSD.pdf)
+
 FreeBSD 新面孔  作者：Dru Lavigne
 
 本栏目旨在聚焦近期获得提交权限的贡献者，并向 FreeBSD 社区介绍他们。过去的一个季度对新提交者来说十分繁忙。在本期栏目中，焦点是 Fedor Uporov（8 月获得 src 提交权）和 Luca Pizzamiglio（8 月获得 Ports 提交权）；Adriaan de Groot 和 Craig Leres（9 月各获得 Ports 提交权）；Ilya Bakulin 和 Chuck Tuffli（9 月各获得 src 提交权）；以及 Yuri Victorovich（10 月获得 Ports 提交权）。

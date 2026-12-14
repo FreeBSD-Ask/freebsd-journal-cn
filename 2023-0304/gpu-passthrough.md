@@ -2,6 +2,7 @@
 
 - 原文：[GPU Passthrough](https://freebsdfoundation.org/wp-content/uploads/2023/05/a66452da2b483e5e92bde6533b7236c4d11382eb-1-1.pdf)
 - 作者：**Corvin Köhne** 和 **Daniel Kerkhoff**
+
 - 译者：冰
 - 校对：ykla
 

@@ -1,5 +1,7 @@
 # 最佳安全实践
 
+- 原文：[Best Security Practices](https://freebsdfoundation.org/wp-content/uploads/2018/06/Best-Security-Practices.pdf)
+
 我们在谈论安全。每个人都喜欢安全。
 
 黑客！盗窃！大屏幕上显示着坏家伙们把流量从一个国家路由到另一个国家的虚线！一队、二队、红队、蓝队！这让你心跳加速，甚至不用从椅子上站起来。

@@ -1,6 +1,7 @@
 # HashiCorp Nomad
 
-作者：**Tara Sawyer**
+- 原文：[HashiCorp Nomad](https://freebsdfoundation.org/wp-content/uploads/2019/09/HashiCorp-Nomad.pdf)
+- 作者：**Tara Sawyer**
 
 在 BSD 里我们有 RC 脚本，在 Windows 上我们有 Service Manager，在 Linux 上我们有 systemd。它们都缺了些什么，或者把事情弄得比应有的更复杂。它们几乎都不是声明式的，也不能让你轻松地定义（和限制）资源。如果我们能拥有这一切，跨所有平台做这些事，与容器交互，还包含所有热门的新功能呢？
 

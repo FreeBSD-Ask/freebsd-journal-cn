@@ -1,6 +1,7 @@
 # Lynx 网络流量分析
 
-作者：Pawel Jakub Dawidek 与 Milosz Kaniewski
+- 原文：[Lynx Network Traffic Analysis](https://freebsdfoundation.org/wp-content/uploads/2017/08/Network-Traffic-Analysis-Lynx.pdf)
+- 作者：**Pawel Jakub Dawidek 与 Milosz Kaniewski**
 
 过去几年，企业网络内部 TLS 连接的数量大幅增长。去年加密互联网流量占比超过 50%，而且这一趋势短期内不会放缓。看到加密被广泛采用当然是好事，但别忘了安全有多副面孔。
 
@@ -139,7 +140,7 @@ int sock = socket(PF_INET, SOCK_STREAM | VNET_TO_SOCKTYPE(100));
 3. 由 libuinet 栈处理包。
 4. 将包数据读入 worker 代码。
 
-这条路径上所有工作都在同一个 CPU 核心上完成。输出路径非常相似（在我们的方案中，一个 worker 进程同时负责收发包，所以输出处理仍在同一个 CPU 核心上完成）。使用 libuinet 和 netmap 还允许我们优化几处。比如，我们可以对非 TCP 包做零复制——它们不含 TLS，对我们不感兴趣。这个功能已在 libuinet 中实现，使用它就像设置一个 L2 网桥一样简单。把这些新架构部分实现后，我们开始了性能测试。如我们所料，新架构相比之前的（VNET）方案扩展性好得多（图 10）。
+这条路径上所有工作都在同一个 CPU 核心上完成。输出路径非常相似（在我们的方案中，一个 worker 进程同时负责收发包，所以输出处理仍在同一个 CPU 核心上完成）。使用 libuinet 和 netmap 还允许我们优化几处。比如，我们可以对非 TCP 包做零拷贝——它们不含 TLS，对我们不感兴趣。这个功能已在 libuinet 中实现，使用它就像设置一个 L2 网桥一样简单。把这些新架构部分实现后，我们开始了性能测试。如我们所料，新架构相比之前的（VNET）方案扩展性好得多（图 10）。
 
 ![Figure 10：libuinet 与 VIMAGE 架构的扩展性对比](../png/2017-0708/network-traffic-analysis-lynx-10.png)
 

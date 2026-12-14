@@ -1,7 +1,7 @@
 # 基金会来信
 
 - 原文链接：[Letter from the Foundation](https://freebsdfoundation.org/wp-content/uploads/2021/05/Letter-From-the-Foundation.pdf)
-- 作者：Deb Goodkin
+- 作者：**Deb Goodkin**
 
 欢迎阅读 13.0 发行版专刊！
 

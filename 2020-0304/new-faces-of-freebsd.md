@@ -1,6 +1,6 @@
 # FreeBSD 新面孔
 
-作者：DRU LAVIGNE
+- 作者：**DRU LAVIGNE**
 
 本栏目聚焦最近获得提交权限的贡献者，向 FreeBSD 社区介绍他们。
 

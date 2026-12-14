@@ -1,6 +1,7 @@
 # 什么是 Icinga？
 
-作者：Lars Engels 和 Benedict Reuschling
+- 原文：[What is Icinga?](https://freebsdfoundation.org/wp-content/uploads/2017/12/What-is-Icinga.pdf)
+- 作者：**Lars Engels 和 Benedict Reuschling**
 
 在网络监控的早期，有一种名为 Netsaint 的监控软件，后因法律原因改名为 Nagios。Nagios 在开源世界非常成功，但来自社区的补丁常常被拒绝或非常缓慢地被采纳。2009 年，Nagios 社区成员创建了一个分支，命名为 Icinga（祖鲁语意为“它审视”）。自 2014 年发布 Icinga 2.0 以来，它已不再是 Nagios 的分支，而是一次彻底重写，加入了分布式监控、HA 集群、REST API 等新功能。Icinga 可重用所有 Nagios 监控插件，同时提供现代 Web 界面和对其核心功能的强大扩展。
 

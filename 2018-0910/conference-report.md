@@ -1,5 +1,7 @@
 # 会议报告
 
+- 原文：[Conference Report](https://freebsdfoundation.org/wp-content/uploads/2018/10/Conference-Report.pdf)
+
 ## BSDCan 与开发者峰会
 
 作者：**Christian Schwarz**

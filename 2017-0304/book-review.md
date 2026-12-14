@@ -1,6 +1,7 @@
 # 书评：*DTrace: Dynamic Tracing in Oracle Solaris, Mac OS X and FreeBSD*
 
-作者：JOSEPH KONG
+- 原文：[Book Review](https://freebsdfoundation.org/wp-content/uploads/2017/04/Book-Review.pdf)
+- 作者：**JOSEPH KONG**
 
 - **书名：** DTrace: Dynamic Tracing in Oracle Solaris, Mac OS X and FreeBSD
 - **作者：** Brendan Gregg、Jim Mauro

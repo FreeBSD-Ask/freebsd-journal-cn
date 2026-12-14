@@ -1,7 +1,7 @@
 # FreeBSD 接口 API（IfAPI）
 
 - 原文链接：[FreeBSD Interface API (IfAPI)](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-10th-anniversary/freebsd-interface-api-ifapi/)
-- 作者：Justin Hibbits
+- 作者：**Justin Hibbits**
 
 ![IfAPI 文章配图](../png/2024-0102/freebsd-interface-api-ifapi-1.jpg)
 

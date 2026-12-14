@@ -1,7 +1,7 @@
 # 想给你的桌面加点佐料？
 
 - 原文链接：[Want Some Toppings on Your Desk?](https://freebsdfoundation.org/wp-content/uploads/2021/08/Practical-Ports.pdf)
-- 作者：BENEDICT REUSCHLING
+- 作者：**BENEDICT REUSCHLING**
 
 这篇专栏介绍了 FreeBSD 的 Ports 和软件包，它们在某些方面有用、独特，或者值得了解。Ports 扩展了基本系统的功能，确保你能完成某些任务，或者，简单来说，给你带来一些快乐。跟着一起走，也许你会发现一些新东西。
 

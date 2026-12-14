@@ -1,6 +1,7 @@
 # SVN 动态
 
-作者：Steven Kreuzer
+- 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2019/05/svn-Update.pdf)
+- 作者：**Steven Kreuzer**
 
 社区里围绕地址空间布局随机化（ASLR）争论多年，如今它终于合并进 FreeBSD 13。取决于你问的是谁，这种最先进的缓解技术要么能让你的机器比裹上水泥还安全，要么就是一种早已过时、只带来虚假安全感的技术。至于我对此话题的看法——和谈论政治一样，我不喜欢在餐桌上讨论安全，但我可以提一句：我最近在 **/etc/make.conf** 中加入了 `WITH_PIE=yes`。
 

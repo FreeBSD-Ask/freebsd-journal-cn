@@ -1,6 +1,7 @@
 # 会议报告
 
-作者：**Deb Goodkin**
+- 原文：[Conference Report](https://freebsdfoundation.org/wp-content/uploads/2018/04/Conference-Report.pdf)
+- 作者：**Deb Goodkin**
 
 ## FOSDEM 2018 / BSD 开发者会议室 / FreeBSD 开发者峰会
 

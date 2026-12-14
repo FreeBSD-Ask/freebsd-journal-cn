@@ -1,8 +1,7 @@
 # FreeBSD 和早期的 Unix 社区
 
 - 原文：[FreeBSD and the Early Unix Communities](https://freebsdfoundation.org/wp-content/uploads/2023/06/losh_early_unix.pdf)
-
-- 作者：WARNER LOSH
+- 作者：**WARNER LOSH**
 
 - 译者：basebyte【】为译者注
 

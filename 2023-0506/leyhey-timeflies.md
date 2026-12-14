@@ -1,8 +1,7 @@
 # 岁月如梭：我个人的时间线
 
 - 原文：[How Time Flies: A Personal Timeline](https://freebsdfoundation.org/wp-content/uploads/2023/06/leyhey_timeflies.pdf)
-
-- 作者：GREG LEHEY
+- 作者：**GREG LEHEY**
 
 - 译者：basebyte【】为译者注，部分链接为校对者注
 

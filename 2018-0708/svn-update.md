@@ -1,6 +1,7 @@
 # SVN 动态
 
-作者：**Steven Kreuzer**
+- 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2018/08/svn-Update.pdf)
+- 作者：**Steven Kreuzer**
 
 生活总是有些忙乱，所以我没能跟上 FreeBSD 快节奏的开发。有一天日月相合，不仅我的两个女儿都熟睡了，而且我也有足够的精力不仅睁开眼睛，还能形成连贯的思想。不知道用这些空闲时间做什么，我做了一个正常人都会做的事——开始翻阅 subversion 日志。令我惊讶的是，我发现 FreeBSD 现在支持 pNFS，有全新的 TCP 拥塞算法，甚至 cron 也获得了新功能！
 

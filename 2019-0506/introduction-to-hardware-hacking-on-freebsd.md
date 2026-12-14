@@ -1,6 +1,7 @@
 # FreeBSD 硬件黑客入门
 
-作者：**Tom Jones**
+- 原文：[Introduction to Hardware Hacking on FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2019/06/Introduction-to-Hardware-Hacking-on-FreeBSD.pdf)
+- 作者：**Tom Jones**
 
 FreeBSD 是创客和硬件黑客项目的理想平台，因为我们在各类板卡上都提供了扎实且统一的支持。
 

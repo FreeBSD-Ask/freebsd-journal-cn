@@ -1,6 +1,6 @@
 # FreeBSD 笔记本评测
 
-作者：**George V. Neville-Neil**
+- 作者：**George V. Neville-Neil**
 
 ## 在笔记本上运行 FreeBSD，从未有过的更好时机
 

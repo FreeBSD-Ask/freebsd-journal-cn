@@ -1,6 +1,7 @@
 # 磁带未死
 
-作者：**KEN MERRY**
+- 原文：[Tape’s Not Dead](https://freebsdfoundation.org/wp-content/uploads/2018/02/Tapes-Not-Dead.pdf)
+- 作者：**KEN MERRY**
 
 对许多评估存储方案、考察 NAS、SAN、对象存储、云存储、磁盘和闪存存储的人来说，磁带或许成了过时之物。磁带从计算诞生之初就存在，但它现在还有一席之地吗？我相信有。我职业生涯中有十多年在两家初创公司工作，它们明确致力于用磁盘（多数情况下基于 FreeBSD）取代磁带。如今我就职于一家既销售大量磁带产品，也销售（基于 FreeBSD 的）连接磁盘和磁带产品的公司。因此，这场辩论的两面我都见过。
 

@@ -1,5 +1,7 @@
 # 读者来信
 
+- 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2020/07/We-Get-Letters.pdf)
+
 > 亲爱的答疑者，
 >
 > 在操作系统里，“Research”到底是什么意思？

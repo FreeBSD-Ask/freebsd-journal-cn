@@ -3,7 +3,7 @@
 ![image](../png/2023-0910/custom-poudriere-packages-1.png)
 
 - 原文链接：<https://freebsdfoundation.org/wp-content/uploads/2023/11/reushling_poudrier.pdf>
-- 作者：BENEDICT REUSCHLING
+- 作者：**BENEDICT REUSCHLING**
 - 译者：Canvis-Me & ChatGPT
 
 我深深感激那些让 FreeBSD 上的 Ports 和软件包安装变得如此简单的人。其他类 Unix 系统需要手动安装大量库和依赖，更不用说以文本文件形式存在的软件包来源，而 BSD 通常不需要这些。简单的 `pkg install foo` 就能替我完成一切，最终 foo 也就装好了。这些预编译软件包来自官方 FreeBSD 软件包分发系统，配置了适用于大多数默认场景的默认选项。

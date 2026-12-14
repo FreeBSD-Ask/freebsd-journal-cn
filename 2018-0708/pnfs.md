@@ -1,6 +1,7 @@
 # pNFS
 
-作者：**Rick Macklem**
+- 原文：[pNFS](https://freebsdfoundation.org/wp-content/uploads/2018/08/pNFS.pdf)
+- 作者：**Rick Macklem**
 
 为 FreeBSD 创建 pNFS 服务的第一次尝试使用了 GlusterFS 以及通过 fuse 与之通信的内核 nfsd。它可以工作，但性能极差，上下文切换数量巨大。因此，我重新开始，设计一个使用 nfsd 和一些 FreeBSD 系统的内核内服务，但没有集群文件系统。我将其称为 Plan B，本文讨论的就是它。
 

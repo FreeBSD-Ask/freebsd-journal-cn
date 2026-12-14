@@ -1,7 +1,7 @@
 # 在 Firecracker 上的 FreeBSD
 
 - 原文链接：<https://freebsdfoundation.org/wp-content/uploads/2023/08/percival_firecracker.pdf>
-- 作者：COLIN PERCIVAL
+- 作者：**COLIN PERCIVAL**
 - 译者：ykla & ChatGPT
 
 许多出色的开源软件源于“解决问题”的动机。Firecracker 也是如此：在 2014 年，亚马逊推出了 AWS Lambda 作为“无服务器”计算平台：用户只需提供一个函数，比如十行 Python 代码，Lambda 就会提供在 HTTP 请求到达与函数被调用以处理请求并生成响应之间所需的全部基础架构。

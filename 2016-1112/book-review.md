@@ -6,7 +6,7 @@
 **《人月神话》及其对 FreeBSD 项目的现实意义**
 
 - 书名：The Mythical Man-Month
-- 作者：Frederick P. Brooks Jr.
+- 作者：**Frederick P. Brooks Jr.**
 - 出版社：Addison-Wesley Professional；周年纪念版（1995）
 - 纸质版定价：$42.99
 - 电子版定价：$34.99

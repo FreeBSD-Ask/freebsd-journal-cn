@@ -1,6 +1,7 @@
 # 会议报告：BSDTW 2017
 
-作者：**BROOKS DAVIS**
+- 原文：[Conference Report](https://freebsdfoundation.org/wp-content/uploads/2018/02/Conference-Reports.pdf)
+- 作者：**BROOKS DAVIS**
 
 2017 年 11 月 11 日和 12 日在台湾台北举办的 BSDTW 2017 取得了圆满成功。我以演讲者和 BSD 开发者的双重身份参加。这是首届 BSDTW，也是台湾第二次举办 BSD 大会。会议由 Open Culture Foundation 和 Skymizer 主办，Li-Wen Hsu 牵头组织。
 

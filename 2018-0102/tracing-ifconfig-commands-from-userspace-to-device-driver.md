@@ -1,6 +1,7 @@
 # 从用户空间到设备驱动追踪 ifconfig 命令
 
-作者：**FARHAN KHAN**
+- 原文：[Tracing ifconfig Commands](https://freebsdfoundation.org/wp-content/uploads/2018/02/Tracing-ifconfig-Commands-from-Userspace-to-Device-Driver.pdf)
+- 作者：**FARHAN KHAN**
 
 我目前正在扩展 FreeBSD 的 **rtwn(4)** 无线设备驱动。我已掌握基础功能，比如初始化、开关机、加载固件等，现在正在补充具体的 **ifconfig(8)** 方法。这要求深入理解 **ifconfig(8)** 命令最终如何传递到驱动。我找不到简明扼要的文档描述各阶段过程，于是自己写了一篇！
 

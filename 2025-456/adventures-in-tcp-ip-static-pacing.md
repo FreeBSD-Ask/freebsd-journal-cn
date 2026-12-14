@@ -1,7 +1,7 @@
 # TCP/IP 探险记：静态 Pacing
 
 - 原文：[Static Pacing in FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-3/adventures-in-tcp-ip-static-pacing/)
-- 作者：Randall Stewart、Michael Tüxen
+- 作者：**Randall Stewart、Michael Tüxen**
 
 之前的文章介绍了 FreeBSD 通过其高精度定时系统（High Precision Timing System，HPTS）支持的 pacing 机制，以及 RACK 协议栈中一种名为动态吞吐率 pacing（Dynamic Goodput Pacing，DGP）的软件 pacing 方法，该方法能根据当前网络状况动态调整到最佳速率。RACK 协议栈还提供另一种 pacing 方法，本文将介绍尚未描述的静态 pacing。
 

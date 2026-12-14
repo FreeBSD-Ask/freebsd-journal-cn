@@ -1,7 +1,7 @@
 # FreeBSD 与 KDE 持续集成（CI）
 
 - 原文链接：[KDE CI and FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/development-workflow-and-ci/kde-ci-and-freebsd/)
-- 作者：Ben Cooksley
+- 作者：**Ben Cooksley**
 
 ![KDE CI 文章配图](../png/2024-0304/kde-ci-and-freebsd-1.png)
 

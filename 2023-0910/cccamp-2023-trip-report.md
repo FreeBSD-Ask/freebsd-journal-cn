@@ -1,7 +1,7 @@
 # CCCamp 2023 旅行报告
 
 - 原文链接：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/cccamp-2023-trip-report/>
-- 作者：TOM JONES
+- 作者：**TOM JONES**
 - 译者：ChatGPT & Natsufumij
 
 ## 前言

@@ -1,5 +1,6 @@
 # 活动日历
 
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2018/08/Events-Calendar.pdf)
 - 作者：**ANNE DICKISON** 与 **DRU LAVIGNE**
 
 以下 BSD 相关会议将于 2018 年 8 月和 9 月举行。

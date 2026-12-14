@@ -1,8 +1,10 @@
 # 书评
 
+- 原文：[Book Review](https://freebsdfoundation.org/wp-content/uploads/2017/03/Book-Review.pdf)
+
 ## 《算法图解——给程序员和其他好奇者的图解指南》
 
-作者：Steven Kreuzer
+作者：**Steven Kreuzer**
 
 - **书名：** 《算法图解——给程序员和其他好奇者的图解指南》
 - **作者：** Aditya Y. Bhargava

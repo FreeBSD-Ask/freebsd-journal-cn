@@ -1,7 +1,8 @@
 # ZFS 是如何进入 FreeBSD 的呢？
 
 - 原文：[How ZFS Made its Way into FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2023/06/Dawidek_ZFS_2.pdf)
-- 作者：PAWEL DAWIDEK
+- 作者：**PAWEL DAWIDEK**
+
 - 译者：ykla【】为译者注
 
 ZFS 文件系统进入 FreeBSD 操作系统的故事是一段对编程的热情、对技术的热爱，一段引导我对 FreeBSD 项目做出最有价值贡献的旅程。那是在 2005 年的夏天。虽然我不太擅长记日期，但我还记得我第一次接触 ZFS 的情境：当时我和朋友们在波兰的马祖里地区，靠近 2000 多个美丽湖泊中的一个。我的其中一位朋友当时在波兰的一个电信公司工作，他们使用了大量来自 Sun Microsystems 的硬件和 Solaris 操作系统。他带来了一份 Sun 发来的通知的打印副本，其中描述了一个新的文件系统，它经过了一段时间的开发，即将作为 OpenSolaris 的一部分发布。但在继续讲述这个故事之前，先回到过去，来了解一些背景信息...

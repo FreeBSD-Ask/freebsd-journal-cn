@@ -1,7 +1,7 @@
 # 更现代的内核调试工具
 
 - 原文链接：[More Modern Kernel Debugging Tools](https://freebsdfoundation.org/our-work/journal/browser-based-edition/development-workflow-and-ci/more-modern-kernel-debugging-tools/)
-- 作者：Tom Jones
+- 作者：**Tom Jones**
 
 ![内核调试文章配图](../png/2024-0304/more-modern-kernel-debugging-tools-1.png)
 

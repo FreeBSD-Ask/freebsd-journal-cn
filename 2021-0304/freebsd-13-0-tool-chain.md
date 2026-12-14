@@ -1,7 +1,7 @@
 # FreeBSD 13.0 工具链
 
 - 原文链接：[FreeBSD 13.0 Toolchain](https://freebsdfoundation.org/wp-content/uploads/2021/05/FreeBSD-13.0-Tool-Chain.pdf)
-- 作者：ED MASTE
+- 作者：**ED MASTE**
 
 FreeBSD 13.0 标志着 FreeBSD 工具链演变的一个重要里程碑：完成了长达十年的迁移，采用现代的、许可宽松的编译器、链接器、调试器以及其他各种二进制工具，适用于所有 FreeBSD 支持的架构。
 

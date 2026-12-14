@@ -1,7 +1,7 @@
 # FreeBSD 上的 Valgrind
 
 - 原文链接：[Valgrind on FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/kernel-development/valgrind-on-freebsd/)
-- 作者：Paul Floyd
+- 作者：**Paul Floyd**
 
 ![Valgrind 标志](../png/2024-0910/valgrind-on-freebsd-1.png)
 
@@ -19,13 +19,13 @@ Valgrind 现在已有超过 [20 年的历史](https://nnethercote.github.io/2022
 
 这些工具在这 20 年里不断发展。从 2002 年初始版本开始，添加的工具包括：
 
-**2002 memcheck  
-2002 helgrind  
-2002 cachegrind  
-2004 massif  
-2006 callgrind  
-2008 drd  
-2009 exp-bbv  
+**2002 memcheck
+2002 helgrind
+2002 cachegrind
+2004 massif
+2006 callgrind
+2008 drd
+2009 exp-bbv
 2018 DHAT**
 
 此外，还有一些工具在树外维护（或不再维护）。

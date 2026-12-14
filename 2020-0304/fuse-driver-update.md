@@ -1,5 +1,7 @@
 # FUSE 驱动更新
 
+- 原文：[FUSE Driver Update](https://freebsdfoundation.org/wp-content/uploads/2020/07/FUSE-Driver-Update.pdf)
+
 你在 FreeBSD 或 Linux 笔记本上挂载过 NTFS 格式的硬盘吗？或者把 PTP 相机连到笔记本，通过文件浏览器翻看过照片？也许你还用过 MooseFS、GlusterFS 或 CephFS 这样的分布式文件系统？只要答过一个是，你就用过 FUSE。
 
 ## FUSE 是什么？

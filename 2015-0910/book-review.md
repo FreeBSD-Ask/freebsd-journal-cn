@@ -5,7 +5,7 @@
 
 《云系统管理实践》
 
-- 作者：Thomas A. Limoncelli、Strata R. Chalup 与 Christina J. Hogan
+- 作者：**Thomas A. Limoncelli、Strata R. Chalup 与 Christina J. Hogan**
 - 出版社：Addison-Wesley Professional
 - 印刷版定价：US $54.99
 - 电子书定价：US $43.99

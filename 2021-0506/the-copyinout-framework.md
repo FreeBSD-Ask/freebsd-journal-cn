@@ -3,7 +3,7 @@
 ——FreeBSD 和 CheriBSD 中的 ABI 独立、类型感知、能力感知、copyin 和 copyout API
 
 - 原文链接：[The copyinout Framework](https://freebsdfoundation.org/wp-content/uploads/2021/07/The-copyinout-Framework.pdf)
-- 作者：KONRAD WITASZCZYK
+- 作者：**KONRAD WITASZCZYK**
 
 在用户空间和内核空间之间的内存复制是系统调用中的一个关键操作。它用于复制系统调用的参数和系统调用的结果。目前的复制函数原型与类型无关，从任意缓冲区复制一定数量的字节。当内核将其内存复制到用户空间时，必须确保不会泄露任何可能包含机密数据的内核数据。本文概述了 FreeBSD 和 CheriBSD 中当前复制函数的局限性，并提出可提升系统调用处理程序安全性和代码质量的框架。
 

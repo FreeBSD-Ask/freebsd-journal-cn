@@ -1,5 +1,7 @@
 # Jail vnet 实例教程
 
+- 原文：[Jail vnet by Examples](https://freebsdfoundation.org/wp-content/uploads/2020/03/Jail-vnet-by-Examples.pdf)
+
 为理解虚拟网络特性（vnet），切勿与 VirtIO Ethernet 驱动 **vtnet(4)** 混淆，我们先引用 **vnet(9)** 手册页的一段：
 
 ## DESCRIPTION

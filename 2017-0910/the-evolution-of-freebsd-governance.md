@@ -1,7 +1,7 @@
 # FreeBSD 管理架构的演变
 
 - 原文：[The Evolution of FreeBSD Governance](https://freebsdfoundation.org/wp-content/uploads/2017/10/The-Evolution-of-FreeBSD-Governance.pdf)
-- 作者：DR. MARSHALL KIRK MCKUSICK、BENNO RICE
+- 作者：**DR. MARSHALL KIRK MCKUSICK、BENNO RICE**
 
 伯克利软件发行版（BSD）始于 1977 年，是比尔·乔伊（Bill Joy）在加州大学伯克利分校发起的一个个人项目。到 1980 年，BSD 发行版已经从最初几款可以添加到 AT&T UNIX 系统的小程序发展为一个完整的系统，由四位自称计算机系统研究组（CSRG）的人协调管理。
 

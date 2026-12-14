@@ -1,7 +1,7 @@
 # Unix 沙箱技术比较
 
 - 原文：[A Comparison of Unix Sandboxing Techniques](https://freebsdfoundation.org/wp-content/uploads/2017/10/A-Comparison-of-Unix-Sandboxing-Techniques.pdf)
-- 作者：JONATHAN ANDERSON
+- 作者：**JONATHAN ANDERSON**
 
 为什么沙箱（sandboxing）不同于历史上的 Unix 安全方法、我们是如何发展至今，以及 Capsicum 与 Linux 的 seccomp(2) 和 OpenBSD 的 pledge(2) 的比较。
 

@@ -1,5 +1,7 @@
 # 基金会来信
 
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2018/08/Letter-From-the-Foundation.pdf)
+
 读者朋友们也许并非都知道，Berkeley Software Distribution（BSD）是 FreeBSD 的前身，它最初本质上是一个科研项目。自 BSD 早期在加州大学伯克利分校诞生以来，我们的系统就常常被用于推动科学进步，无论是计算机科学本身，还是支持物理、化学、生物等非计算机科学领域。许多如今已成为主流的技术，例如虚拟内存和 TCP/IP 协议，最初都是在 BSD 上开展的实验。早在“机器学习”这个词出现之前，全球各大学的实验室以及美国和其他国家的国家实验室就已使用 BSD 来存储和处理科学数据。
 
 在本期 FreeBSD 期刊中，我们将探讨现代 FreeBSD 在科学计算中的应用，收录 Jason Bacon、Benedict Reuschling 和 Johannes Dieterich 撰写的文章。

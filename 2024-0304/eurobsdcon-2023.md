@@ -1,7 +1,7 @@
 # EuroBSDCon 2023
 
 - 原文链接：[EuroBSDCon 2023](https://freebsdfoundation.org/our-work/journal/browser-based-edition/development-workflow-and-ci/eurobsdcon-2023/)
-- 作者：Olivier Certner
+- 作者：**Olivier Certner**
 
 ![会议报告配图](../png/2024-0304/eurobsdcon-2023-01.png)
 

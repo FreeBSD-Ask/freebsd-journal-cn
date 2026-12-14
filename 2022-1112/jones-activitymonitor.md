@@ -3,7 +3,7 @@
 - 原文：[Tom Once Again,  Does Stupid Things  with a Computer:  activitymonitor.sh](https://freebsdfoundation.org/wp-content/uploads/2023/01/jones_activitymonitor.pdf)
 - 作者：**TOM JONES**
 
-在今年的维也纳 EuroBSDCon 上，我讲述了我在 FreeBSD 和 Linux 上研究 QUIC 性能的工作。  
+在今年的维也纳 EuroBSDCon 上，我讲述了我在 FreeBSD 和 Linux 上研究 QUIC 性能的工作。
 
 我的测量方法的核心部分是网络传输期间 CPU 饱和，发送方利用所有可用的 CPU 周期进行发送。我通过两种方式使用 CPU 饱和度，第一种是检测 CPU 是否是系统中的瓶颈。如果它不是瓶颈，那么我需要确认网络就是瓶颈，而不是我没有尝试测量的其他组件。其次，待我控制了 CPU 饱和度并确保没有其他瓶颈在起作用，我就可以利用实际的 CPU 使用率估算系统如果能够用 UDP 饱和网络卡，发送速度能有多快。这非常有用，因为在所有测量中，我的网络接口在任何测试的操作系统上对于任何形式的 UDP 流量都只能处理大约 6Gbit/s。但这并不会使 CPU 饱和，CPU 的利用率大约为 70%。通过良好的 CPU 测量，我可以发明一个指标，乐观地预测如果网络接口不成为障碍，处理器能达到的速度。
 
@@ -38,8 +38,8 @@ kern.cp_times: 1080959 3035 954019 4354 515101995 1062132 2823 815176 1143
 ## activitymonitor.sh
 
 这将我们引向 `activitymonitor.sh`，不按常规出牌的创作，违背了所有良好的规范，却能在网页浏览器中提供简单的图表。`activitymonitor.sh` 是单一的 shell 脚本，包含三个部分：
-• 由 `inetd` 运行的脚本。  
-• 一个基本的 HTML 页面。  
+• 由 `inetd` 运行的脚本。
+• 一个基本的 HTML 页面。
 • 一些 JavaScript 用于更新实时页面。
 
 `inetd` 是互联网服务运行器。`inetd` 的完整历史和功能略微超出了本文的范围，但它用于在主机太小、无法在内存中保持服务等待时按需启动应用程序。`inetd` 负责监听流量。当接收到连接或数据报（对于基于 UDP 的协议）时，`inetd` 启动内建处理程序或指定的程序。该程序从网络连接的标准输入读取。所有写入标准输出的内容将通过网络发送。这是非常简单的接口，但足够强大，可以实现纯文本的服务器协议。

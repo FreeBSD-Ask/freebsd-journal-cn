@@ -1,5 +1,7 @@
 # 会议报告
 
+- 原文：[Conference Report](https://freebsdfoundation.org/wp-content/uploads/2019/06/Conference-Report.pdf)
+
 ## LinuxFest Northwest 2019
 
 作者：**Conor Beh**

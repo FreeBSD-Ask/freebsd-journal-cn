@@ -1,5 +1,6 @@
 # FreeBSD 本月动态
 
+- 原文：[This Month in FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2014/01/This-Month-in-FreeBSD.pdf)
 - 作者：**Dru Lavigne**
 
 一月是新开端的月份——是回顾过去、思考来年要落实的新年决心的时刻。以软件为喻，这是发布新版、修复已知 bug 并可能引入新特性的时刻！FreeBSD 项目常在一月发布新版本，让我们回顾历史，看看项目当时在忙哪些发布。你的 FreeBSD 体验始于何处？哪些当时“前沿”的特性如今你已习以为常？

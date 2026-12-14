@@ -1,7 +1,7 @@
 # FreeBSD 与 GSoC 2025
 
 - 原文：[FreeBSD and Google Summer of Code 2025](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/freebsd-and-google-summer-of-code-2025/)
-- 作者：Joe Mingrone
+- 作者：**Joe Mingrone**
 
 GSoC 2025（谷歌 Summer of Code）的圆满完成标志着 FreeBSD 第 21 年参与该项目。今年有三大亮点。首先，我们收到了 64 份申请，是去年的两倍多，约 2023 年的四倍。人工智能工具可能推动了申请数量的激增，虽然产生了一些低质量提交，但大部分申请整体质量仍然很高。其次，我们注意到来自南亚的兴趣显著增加。鉴于 FreeBSD 社区调查显示 85% 的受访者来自欧洲或北美，来自亚洲和其他地区的关注尤为可喜。第三，被接受项目的数量和质量令人鼓舞。在 185 个参与组织中，共有 1200 个 GSoC 项目，而 FreeBSD 的 12 个被接受项目几乎是每个组织平均值的两倍，而且与去年不同，今年 12 个项目均顺利完成。
 

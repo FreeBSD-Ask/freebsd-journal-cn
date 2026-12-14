@@ -1,6 +1,7 @@
 # 书评：*Kill It with Fire: Manage Aging Computer Systems (and Future Proof Modern Ones)*
 
 - 原文：[Kill It with Fire: Manage Aging Computer Systems (and Future Proof Modern Ones) by Marianne Bellotti](https://freebsdfoundation.org/wp-content/uploads/2023/01/book_review.pdf)
+
 - 审阅：**TOM JONES**
 
 **FreeBSD 是款老系统。** 等一下！在你开始寻找东西扔过去之前，值得坐下来思考一下我们使用这个术语的方式。老系统是我们被迫使用的东西，很多我们不得不依赖的东西都很老旧、嘎吱作响，早已过了鼎盛时期。遗留带有被忽视的意味。老系统使用起来令人痛苦。我知道我有偏见，但我不认为 FreeBSD 使用起来痛苦。但是它的确有着深厚的历史遗留。

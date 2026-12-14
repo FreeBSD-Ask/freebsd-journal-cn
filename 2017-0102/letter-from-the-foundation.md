@@ -1,6 +1,7 @@
 # 基金会来信：欢迎来到 2017！
 
-作者：George Neville-Neil
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2017/03/Letter-From-the-Foundation.pdf)
+- 作者：**George Neville-Neil**
 
 代表 FreeBSD 期刊编辑委员会
 

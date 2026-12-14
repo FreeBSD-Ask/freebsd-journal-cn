@@ -1,5 +1,7 @@
 # 基金会来信
 
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2019/09/Letter-From-the-Foundation.pdf)
+
 ## 34 期与计数
 
 作者：**JOHN BALDWIN**

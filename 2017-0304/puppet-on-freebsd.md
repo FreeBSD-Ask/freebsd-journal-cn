@@ -1,6 +1,7 @@
 # FreeBSD 上的 Puppet
 
-作者：Brad Davis、Andrew Fengler
+- 原文：[Puppet On FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2017/04/Puppet-on-FreeBSD.pdf)
+- 作者：**Brad Davis、Andrew Fengler**
 
 在 Puppet 之前，主要的配置管理工具是 1993 年问世的 CFEngine。Puppet 于 2005 年首次发布，助推了配置管理领域的一次复兴。如今它被广泛认为是最流行的配置管理工具之一。
 

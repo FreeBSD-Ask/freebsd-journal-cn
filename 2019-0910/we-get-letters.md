@@ -1,6 +1,7 @@
 # 读者来信
 
-作者：Michael W Lucas
+- 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2019/11/We-Get-Letters.pdf)
+- 作者：**Michael W Lucas**
 
 > 嘿，来信奴才：
 >

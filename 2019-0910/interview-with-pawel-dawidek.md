@@ -1,6 +1,7 @@
 # 采访 Pawel Dawidek
 
-作者：Allan Jude 和 Kris Moore
+- 原文：[Interview with Paul Dawidek](https://freebsdfoundation.org/wp-content/uploads/2019/11/Interview-With-Pawel-Dawidek.pdf)
+- 作者：**Allan Jude 和 Kris Moore**
 
 Kris Moore：BSD Now，第 62 集，来自 Sun 的礼物。我们于 2014 年 10 月 29 日录制。我是主持人 Kris Moore。
 

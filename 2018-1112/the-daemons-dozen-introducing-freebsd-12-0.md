@@ -1,6 +1,7 @@
 # The Daemon’s Dozen——FreeBSD 12.0 简介
 
-作者：**Michael W Lucas**
+- 原文：[The Daemon’s Dozen – Introducing FreeBSD 12.0](https://freebsdfoundation.org/wp-content/uploads/2019/01/The-Daemons-Dozen-Introducing-FreeBSD-12.0.pdf)
+- 作者：**Michael W Lucas**
 
 自 FreeBSD 11.0 发布大约两小时后，我们就一直在急切等待 FreeBSD 12.0。这里我将查看一些新功能、移除的功能以及即将到来的变化，先从存储开始。
 

@@ -1,6 +1,7 @@
 # 读者来信
 
-作者：**Michael W. Lucas**（<letters@freebsdjournal.org>）
+- 原文：[Letters](https://freebsdfoundation.org/wp-content/uploads/2018/08/We-Get-Letters.pdf)
+- 作者：**Michael W. Lucas**（<letters@freebsdjournal.org>）
 
 嗨 Michael，
 

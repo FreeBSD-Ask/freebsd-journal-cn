@@ -1,7 +1,8 @@
 # 安装 FreeBSD 1.0：回顾 30 年前
 
 - 原文：[Installing FreeBSD 1.0: 30 Years On](https://freebsdfoundation.org/wp-content/uploads/2023/06/jones_installing.pdf)
-- 作者：TOM JONES
+- 作者：**TOM JONES**
+
 - 译者：ykla
 
 让 FreeBSD 1.0 在真实的硬件上运行，对我来说是一个探究我出生之前计算机历史的机会。我最早使用计算机的记忆是 Windows 98——我相信在我生活中还有其他的计算机。我和朋友们玩《城堡沃尔芬斯坦》的那台机器可能是台旧电脑或者过剩的办公机器。直到我有了第一台真正属于我的电脑（2000 年代中期的 G4 iBook），我开始探索计算机内部和操作系统。

@@ -1,5 +1,7 @@
 # 读者来信
 
+- 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2020/09/We-Got-Letters.pdf)
+
 > 亲爱的回信实体，
 >
 > 在操作系统里，给聚变反应堆超频是怎么回事？

@@ -5,35 +5,35 @@
 
 ## DTrace 简介
 
-DTrace 是 FreeBSD 内置的软件跟踪框架，允许用户实时检查和修改正在运行的系统。它高度可扩展，最初为 Solaris 设计，但后来被多次移植到其他环境，如 FreeBSD、macOS、Windows 和 Linux。本文将重点介绍在 FreeBSD 上 DTrace 的用法，并提供示例，同时总结 DTrace 在 FreeBSD 领域的最新发展。  
+DTrace 是 FreeBSD 内置的软件跟踪框架，允许用户实时检查和修改正在运行的系统。它高度可扩展，最初为 Solaris 设计，但后来被多次移植到其他环境，如 FreeBSD、macOS、Windows 和 Linux。本文将重点介绍在 FreeBSD 上 DTrace 的用法，并提供示例，同时总结 DTrace 在 FreeBSD 领域的最新发展。
 
 ## DTrace 概述
 
-操作系统是极其复杂的软件，包含众多组件。单一的跟踪系统若试图支持几乎整个操作系统的跟踪，可能会因其复杂性而变得难以管理。为了解决这一问题并支持未来的扩展，DTrace 引入了 **provider（提供者）** 的概念。  
+操作系统是极其复杂的软件，包含众多组件。单一的跟踪系统若试图支持几乎整个操作系统的跟踪，可能会因其复杂性而变得难以管理。为了解决这一问题并支持未来的扩展，DTrace 引入了 **provider（提供者）** 的概念。
 
-在 FreeBSD 中，**provider** 默认作为内核模块（kernel module）运行，并负责实现特定操作系统组件的跟踪功能。它们提供 **DTrace probes（探测点）**，即操作系统代码中的命名位置，可通过 **D** 语言编写的可脚本化例程进行动态跟踪。  
+在 FreeBSD 中，**provider** 默认作为内核模块（kernel module）运行，并负责实现特定操作系统组件的跟踪功能。它们提供 **DTrace probes（探测点）**，即操作系统代码中的命名位置，可通过 **D** 语言编写的可脚本化例程进行动态跟踪。
 
-FreeBSD 自带的一些示例 **provider** 包括：  
+FreeBSD 自带的一些示例 **provider** 包括：
 
-- **函数边界跟踪提供者（fbt.ko）**：负责对 **内核函数** 的入口和退出点进行跟踪。  
-- **性能分析提供者（profile.ko）**：提供基于脚本指定的固定时间间隔触发的探测点。  
-- **PID 提供者（fasttrap.ko）**：类似于 fbt，但适用于 **用户进程及其链接的库**。  
-- **其他多种 provider**。  
+- **函数边界跟踪提供者（fbt.ko）**：负责对 **内核函数** 的入口和退出点进行跟踪。
+- **性能分析提供者（profile.ko）**：提供基于脚本指定的固定时间间隔触发的探测点。
+- **PID 提供者（fasttrap.ko）**：类似于 fbt，但适用于 **用户进程及其链接的库**。
+- **其他多种 provider**。
 
-虽然深入了解 DTrace 并非理解本文的必要前提，但希望深入学习 DTrace 的读者可以参考以下资料：  
+虽然深入了解 DTrace 并非理解本文的必要前提，但希望深入学习 DTrace 的读者可以参考以下资料：
 
-1. **用户指南**  
-2. **DTrace 规范**  
-3. **FreeBSD 手册页面** ³  
-4. **DTrace 白皮书** ⁴  
-5. **DTrace 书籍** ⁵  
-6. **FreeBSD Wiki 页面（包括一些 DTrace 单行命令示例 ⁶）**。  
+1. **用户指南**
+2. **DTrace 规范**
+3. **FreeBSD 手册页面** ³
+4. **DTrace 白皮书** ⁴
+5. **DTrace 书籍** ⁵
+6. **FreeBSD Wiki 页面（包括一些 DTrace 单行命令示例 ⁶）**。
 
-此外，以往的 FreeBSD 期刊也曾多次发表关于 DTrace 的相关文章 ⁷⁸⁹。  
+此外，以往的 FreeBSD 期刊也曾多次发表关于 DTrace 的相关文章 ⁷⁸⁹。
 
 ## 简单示例
 
-**DTrace 探测点** 由 **provider:module:function:name** **四元组** 指定。其中的每个字段可以使用通配符匹配多个值，或留空表示“匹配所有”。  
+**DTrace 探测点** 由 **provider:module:function:name** **四元组** 指定。其中的每个字段可以使用通配符匹配多个值，或留空表示“匹配所有”。
 
 下面是一个简单的 DTrace **监视脚本（snooper script）**，用于检测 **用户正在运行的程序**。我们在执行时使用选项 `-x quiet`，以避免 DTrace 输出额外的信息。
 
@@ -53,9 +53,9 @@ user = 1001, gid = 1001: /sbin/sysctl
 user = 1001, gid = 1001: /bin/ls
 ```
 
-正如我们所看到的，**D 语言** 在语法上与 **C 语言** 非常相似，但也有一些特定的特殊语法形式。与 C 语言不同，D 语言 **不支持循环**，因此任何形式的循环都必须 **手动展开**。  
+正如我们所看到的，**D 语言** 在语法上与 **C 语言** 非常相似，但也有一些特定的特殊语法形式。与 C 语言不同，D 语言 **不支持循环**，因此任何形式的循环都必须 **手动展开**。
 
-在上面的示例中，我们可以通过 **`uid`** 和 **`gid`** 这两个内置变量来访问用户 ID 和组 ID。  
+在上面的示例中，我们可以通过 **`uid`** 和 **`gid`** 这两个内置变量来访问用户 ID 和组 ID。
 
 此外，DTrace 还支持以多种方式对跟踪结果进行 **聚合**。例如，我们可以统计 **每个程序执行的系统调用次数**。
 
@@ -119,11 +119,11 @@ execname                                              pid            count
                1
 ```
 
-这个 D 脚本统计了 **所有导致块设备 I/O 的内核堆栈追踪**。  
+这个 D 脚本统计了 **所有导致块设备 I/O 的内核堆栈追踪**。
 
-在此脚本中，我们省略了 **聚合名称**，因为它只包含一个聚合，并且 **键** 是 `stack()`——这是一个 DTrace 内置操作，返回一个 **程序计数器数组**，在打印结果时会解析为符号。  
+在此脚本中，我们省略了 **聚合名称**，因为它只包含一个聚合，并且 **键** 是 `stack()`——这是一个 DTrace 内置操作，返回一个 **程序计数器数组**，在打印结果时会解析为符号。
 
-此外，DTrace 还可以使用 **profile** 提供者收集 **CPU 上的堆栈追踪**，从而支持 **生成火焰图（Flame Graphs）**。  
+此外，DTrace 还可以使用 **profile** 提供者收集 **CPU 上的堆栈追踪**，从而支持 **生成火焰图（Flame Graphs）**。
 
 ## 新进展
 
@@ -157,7 +157,7 @@ bin:/usr/sbin:/usr/bin /etc/rc.d/sendmail onestop
 
 ## CTFv3
 
-**紧凑 C 类型格式（CTF）** 是一种用于在 **FreeBSD ELF** 二进制文件中编码 **C** 类型信息的格式。它使 **DTrace** 能够了解目标二进制文件（进程或内核）的 **C** 类型布局，以便用户编写的脚本可以引用和探索这些类型。  
+**紧凑 C 类型格式（CTF）** 是一种用于在 **FreeBSD ELF** 二进制文件中编码 **C** 类型信息的格式。它使 **DTrace** 能够了解目标二进制文件（进程或内核）的 **C** 类型布局，以便用户编写的脚本可以引用和探索这些类型。
 
 过去，由于 **CTFv2** 的实现方式，**DTrace** 在单个二进制文件中最多仅支持 **2^15** 种 **C** 类型。这一限制导致了 **FreeBSD** 中许多与 **DTrace** 相关的错误报告。今年 **3 月**，**Mark Johnston（<markj@freebsd.org>）** 提交了相关更改，使 **DTrace** 切换为 **CTFv3**，这不仅提高了 **DTrace** 可处理的 **C** 类型数量，同时还扩展了 **CTF** 的其他多个限制。
 
@@ -334,18 +334,18 @@ g_io_request+0x2d7
 
 ## 进一步阅读
 
-1. [https://illumos.org/books/dtrace/preface.html#preface](https://illumos.org/books/dtrace/preface.html#preface)  
-2. [https://github.com/opendtrace](https://github.com/opendtrace)  
-3. [https://docs.freebsd.org/en/books/handbook/dtrace/](https://docs.freebsd.org/en/books/handbook/dtrace/)  
-4. [https://www.cs.princeton.edu/courses/archive/fall05/cos518/papers/dtrace.pdf](https://www.cs.princeton.edu/courses/archive/fall05/cos518/papers/dtrace.pdf)  
-5. [https://www.brendangregg.com/dtracebook/](https://www.brendangregg.com/dtracebook/)  
-6. [https://wiki.freebsd.org/DTrace/One-Liners](https://wiki.freebsd.org/DTrace/One-Liners)  
-7. [https://freebsdfoundation.org/wp-content/uploads/2014/05/DTrace.pdf](https://freebsdfoundation.org/wp-content/uploads/2014/05/DTrace.pdf)  
-8. [https://issue.freebsdfoundation.org/publication/?m=29305&i=417423&p=14&ver=html5](https://issue.freebsdfoundation.org/publication/?m=29305&i=417423&p=14&ver=html5)  
-9. [http://www.onlinedigeditions.com/publication/?m=29305&i=536657&p=4&ver=html5](http://www.onlinedigeditions.com/publication/?m=29305&i=536657&p=4&ver=html5)  
-10. [https://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html](https://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html)  
-11. [https://papers.freebsd.org/2018/bsdcan/teske-all_along_the_dwatch_tower/](https://papers.freebsd.org/2018/bsdcan/teske-all_along_the_dwatch_tower/)  
-12. [https://github.com/freebsd/freebsd-papers/pull/112](https://github.com/freebsd/freebsd-papers/pull/112)  
+1. [https://illumos.org/books/dtrace/preface.html#preface](https://illumos.org/books/dtrace/preface.html#preface)
+2. [https://github.com/opendtrace](https://github.com/opendtrace)
+3. [https://docs.freebsd.org/en/books/handbook/dtrace/](https://docs.freebsd.org/en/books/handbook/dtrace/)
+4. [https://www.cs.princeton.edu/courses/archive/fall05/cos518/papers/dtrace.pdf](https://www.cs.princeton.edu/courses/archive/fall05/cos518/papers/dtrace.pdf)
+5. [https://www.brendangregg.com/dtracebook/](https://www.brendangregg.com/dtracebook/)
+6. [https://wiki.freebsd.org/DTrace/One-Liners](https://wiki.freebsd.org/DTrace/One-Liners)
+7. [https://freebsdfoundation.org/wp-content/uploads/2014/05/DTrace.pdf](https://freebsdfoundation.org/wp-content/uploads/2014/05/DTrace.pdf)
+8. [https://issue.freebsdfoundation.org/publication/?m=29305&i=417423&p=14&ver=html5](https://issue.freebsdfoundation.org/publication/?m=29305&i=417423&p=14&ver=html5)
+9. [http://www.onlinedigeditions.com/publication/?m=29305&i=536657&p=4&ver=html5](http://www.onlinedigeditions.com/publication/?m=29305&i=536657&p=4&ver=html5)
+10. [https://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html](https://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html)
+11. [https://papers.freebsd.org/2018/bsdcan/teske-all_along_the_dwatch_tower/](https://papers.freebsd.org/2018/bsdcan/teske-all_along_the_dwatch_tower/)
+12. [https://github.com/freebsd/freebsd-papers/pull/112](https://github.com/freebsd/freebsd-papers/pull/112)
 13. [https://github.com/cadets/freebsd](https://github.com/cadets/freebsd)
 
 ---

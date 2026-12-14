@@ -1,7 +1,7 @@
 # 基金会来信
 
 - 原文：[Letter From the Foundation](https://freebsdfoundation.org/wp-content/uploads/2017/10/Letter-From-the-Foundation.pdf)
-- 作者：GEORGE NEVILLE-NEIL
+- 作者：**GEORGE NEVILLE-NEIL**
 
 来自董事会的信
 

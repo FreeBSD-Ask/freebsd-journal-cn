@@ -1,5 +1,7 @@
 # SVN 动态
 
+- 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2017/12/svn-Update.pdf)
+
 svn 更新  作者：Steven Kreuzer
 
 过去几期 SVN 动态都围绕某个主题展开，我也尽力寻找与特定主题相符的近期提交。这次苦于写作瓶颈，我决定把本月主题定为“我感兴趣的杂集”——我想你也能把它看作一个主题。

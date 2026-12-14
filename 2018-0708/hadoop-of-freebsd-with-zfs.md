@@ -1,6 +1,7 @@
 # 在 FreeBSD 上使用 ZFS 部署 Hadoop 教程
 
-作者：**Benedict Reuschling**
+- 原文：[Hadoop on FreeBSD with ZFS Tutorial](https://freebsdfoundation.org/wp-content/uploads/2018/08/hadoop-of-FreeBSD-with-ZFS.pdf)
+- 作者：**Benedict Reuschling**
 
 Hadoop 是开源的分布式框架，使用 map-reduce 编程范式将大型计算任务分解为更小的片段。这些片段随后分发到集群中的所有节点（map 步骤），参与的 datanode 并行计算问题的部分。在 reduce 步骤中，收集这些部分结果并计算最终结果。结果存储在 Hadoop 分布式文件系统（HDFS）中。由称为 namenode 的主节点协调。Hadoop 由许多组件组成，可以在商用硬件上运行，无需大量资源。参与集群的节点越多，并且问题可以用 map-reduce 表示，性能就比在单节点上运行计算更好。Hadoop 主要用 Java 编写，旨在提供足够的冗余，允许节点故障，同时维持计算集群正常运行。围绕 Hadoop 发展出丰富的附加软件生态系统，这使得为大数据应用搭建 Hadoop 机器集群成为困难任务。
 

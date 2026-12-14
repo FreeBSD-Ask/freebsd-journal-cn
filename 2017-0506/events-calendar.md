@@ -1,5 +1,7 @@
 # 活动日历
 
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2017/06/Events-Calendar.pdf)
+
 2017 年夏季
 
 - 作者：**Dru Lavigne**

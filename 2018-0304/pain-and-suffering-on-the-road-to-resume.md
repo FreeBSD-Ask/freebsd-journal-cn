@@ -1,6 +1,7 @@
 # 唤醒之路上的痛与苦
 
-作者：**John Baldwin**
+- 原文：[Pain and Suffering on the Road to Resume](https://freebsdfoundation.org/wp-content/uploads/2018/04/Pain-and-Suffering-on-the-Road-to-Resume.pdf)
+- 作者：**John Baldwin**
 
 ## 唤醒之路上的痛与苦
 

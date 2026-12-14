@@ -1,7 +1,7 @@
 # 使用 TLS 改善 NFS 安全性
 
 - 原文链接：[Using TLS to improve NFS Security](https://freebsdfoundation.org/wp-content/uploads/2021/07/Using-TLS-to-Improve-NFS-Security.pdf)
-- 作者：RICK MACKLEM
+- 作者：**RICK MACKLEM**
 
 传统上，NFS 提供的安全性非常有限，主要基于客户端的 IP 地址/DNS 主机名，使用 **exports(5)** 配置。这种方式可以通过 IP 地址欺骗来绕过，且对于没有固定、众所周知的 IP 地址或 DNS 主机名的移动客户端来说根本无法使用。此外，所有数据通常以明文在网络上传输，因此容易被嗅探。
 
@@ -61,19 +61,19 @@ rpc.tlsservd 还有命令行选项，指定守护进程要求客户端 IP 地址
 当 NFS 挂载与服务器建立新的 TCP 连接，并且指定了“tls”挂载选项时，krpc 将执行以下操作：
 
 - 发送带有 AUTH_TLS 类型凭证的 Null RPC 请求。
-- 如果收到带有凭证验证器（由 ASCII 字节“STARTTLS”组成）的 Null RPC 回复：  
+- 如果收到带有凭证验证器（由 ASCII 字节“STARTTLS”组成）的 Null RPC 回复：
   - 阻止内核 RPC 在新 TCP 套接字上的接收。
-  - 向 rpc.tlsclntd 执行握手上行调用。为了处理握手，rpc.tlsclntd 中的操作为：  
-    - 为 TCP 套接字获取文件描述符。此时 krpc 已经拥有客户端的 NFS 连接的 TCP 套接字，但没有该套接字的文件描述符引用。通过守护进程的自定义系统调用来完成这项操作，类似于 rpc.tlsservd。  
-    - 调用 SSL_set_fd() 将套接字与 SSL 上下文关联。  
+  - 向 rpc.tlsclntd 执行握手上行调用。为了处理握手，rpc.tlsclntd 中的操作为：
+    - 为 TCP 套接字获取文件描述符。此时 krpc 已经拥有客户端的 NFS 连接的 TCP 套接字，但没有该套接字的文件描述符引用。通过守护进程的自定义系统调用来完成这项操作，类似于 rpc.tlsservd。
+    - 调用 SSL_set_fd() 将套接字与 SSL 上下文关联。
     - 如果守护进程是使用 -m/--mutualverf 命令行选项启动的，则调用 SSL_[ctx_] use_certificate_file()/SSL_[ctx_] use_PrivateKey_file() 在握手期间提供证书。上行调用的参数可以覆盖证书/密钥文件的默认名称。默认名称为“cert.pem”和“certkey.pem”，但可以通过“tlscertname”挂载选项在每个挂载上覆盖，以防不同的 NFS 服务器需要不同的证书。
-    - 调用 SSL_connect() 执行实际的握手。  
-    - 如果握手成功，调用 BIO_get_ktls_send() 和 BIO_get_ktls_recv() 检查 KTLS 是否已在套接字上启用。如果其中任何一个返回零，则认为握手失败。如果握手成功：  
+    - 调用 SSL_connect() 执行实际的握手。
+    - 如果握手成功，调用 BIO_get_ktls_send() 和 BIO_get_ktls_recv() 检查 KTLS 是否已在套接字上启用。如果其中任何一个返回零，则认为握手失败。如果握手成功：
       - 向套接字文件描述符的链表中添加结构，使用唯一的 64 位引用号作为键。
-      - 向上行调用 RPC 回复，指示握手成功。回复中包含套接字的唯一 64 位引用号，以及守护进程的启动日期/时间，以便内核在随后的上行调用中可以引用该套接字。  
-    否则：  
-      - 关闭套接字。  
-      - 向内核回复失败，这将导致所有后续的 NFS RPC 失败并返回 EACCES。  
+      - 向上行调用 RPC 回复，指示握手成功。回复中包含套接字的唯一 64 位引用号，以及守护进程的启动日期/时间，以便内核在随后的上行调用中可以引用该套接字。
+    否则：
+      - 关闭套接字。
+      - 向内核回复失败，这将导致所有后续的 NFS RPC 失败并返回 EACCES。
   - 收到上行调用回复后，krpc 设置标志，指示握手是否成功，并解除对套接字的 krpc 接收阻塞。
 
 对于客户端，如果在指定了“tls”选项的挂载时，STARTTLS Null RPC 或 TLS 握手失败，则所有 RPC 将失败并返回 EACCES。这样做是为了确保在指定了“tls”选项的 NFS 挂载只有在 TLS 成功工作时才会正常运行。

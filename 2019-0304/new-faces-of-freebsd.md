@@ -1,5 +1,7 @@
 # FreeBSD 新面孔
 
+- 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2019/05/New-Faces-of-FreeBSD.pdf)
+
 本专栏聚焦近期获得提交权限的贡献者，并向 FreeBSD 社区介绍他们。本期聚焦 2 月获得 Ports 提交权限的 Kai Knoblich。
 
 “你第一次提交的感觉是无价的。”

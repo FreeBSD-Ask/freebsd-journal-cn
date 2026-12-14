@@ -1,7 +1,7 @@
 # 实现量子安全网站
 
 - 原文：[implementing-a-quantum-safe-website](https://freebsdfoundation.org/our-work/journal/browser-based-edition/embedded-2/implementing-a-quantum-safe-website/)
-- 作者：Gergely Poór
+- 作者：**Gergely Poór**
 
 不久前，在我目前的工作单位里，有人提醒我：传统密码学将不再被视为安全。
 

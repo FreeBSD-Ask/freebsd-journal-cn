@@ -1,5 +1,7 @@
 # 活动日历
 
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2017/03/Events-Calendar.pdf)
+
 截至 2017 年 3 月
 
 - 作者：**Dru Lavigne**

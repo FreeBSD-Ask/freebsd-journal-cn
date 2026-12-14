@@ -1,8 +1,10 @@
 # pfSense 与安全
 
+- 原文：[pfSense® and Security](https://freebsdfoundation.org/wp-content/uploads/2017/06/pfSense-and-Security.pdf)
+
 FreeBSD 是一个以高级网络栈和安全性著称的操作系统。它通过 Ports Collection 提供数以千计的第三方软件包，使有经验的用户能以最少投入运行出色的防火墙。其他经验较少甚至没有 FreeBSD 经验的用户，或在某些情况下资金更充裕的用户，更愿意使用商业产品运行安全解决方案。
 
-作者：James Dekker、Luiz Otavio O. Souza 和 Renato Botelho
+作者：**James Dekker、Luiz Otavio O. Souza 和 Renato Botelho**
 
 pfSense® 软件存在于这两个世界之间。pfSense 是一个运行在 FreeBSD 之上的开源防火墙/路由器发行版。所有配置都通过易用的 Web GUI 完成，许多功能由其他开源应用程序提供（如 Unbound、Strongswan、OpenVPN 等）。pfSense 软件为用户提供大多数商业防火墙所提供的主要功能，但主要优势在于成本更低且开源。开源软件在其行为或安全性存疑时可以被审计和修复。开源模式还允许任何人修复损坏的代码，而闭源软件只能由供应商修复。pfSense 软件诞生于 2004 年，作为 m0n0wall 的分支。此后持续开发和改进，使其成为全球数十万用户信赖的产品。目前有超过 550,000 个活跃的 pfSense 软件安装。Netgate 是 pfSense 背后的公司，雇用核心开发者，确保一年 365 天都有人工作和提供支持。Netgate 提供 7×24 小时支持和专业服务，帮助用户从零开始设计网络、审查现有配置，以及从大多数知名商业产品迁移到 pfSense 软件以满足客户需求。
 

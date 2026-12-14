@@ -1,7 +1,7 @@
 # BSD Now 与将来
 
 - [BSD Now and Then](https://freebsdfoundation.org/our-work/journal/browser-based-edition/downstreams/bsd-now-and-then)
-- 作者：Benedict Reuschling
+- 作者：**Benedict Reuschling**
 
 ![BSD Now 与将来](../png/2025-123/bsd-now-and-then-01.png)
 

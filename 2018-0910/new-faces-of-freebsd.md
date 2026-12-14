@@ -1,6 +1,7 @@
 # FreeBSD 新面孔
 
-作者：**Dru Lavigne**
+- 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2018/10/New-Faces-of-FreeBSD.pdf)
+- 作者：**Dru Lavigne**
 
 这个专栏旨在聚焦最近获得提交位的贡献者，并将他们介绍给 FreeBSD 社区。本月的专栏聚焦于 5 月获得 src 位的 Breno Leitao。
 

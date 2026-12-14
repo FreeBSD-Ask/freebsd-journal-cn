@@ -1,7 +1,7 @@
 # 基金会来信
 
 - 原文链接：[Letter from the Foundation](https://freebsdfoundation.org/our-work/journal/browser-based-edition/storage-and-filesystems/letter-from-the-foundation/)
-- 作者：John Baldwin
+- 作者：**John Baldwin**
 
 欢迎阅读 7/8 月刊的《FreeBSD 期刊》！写这封信时，夏天即将结束，我们正步入秋季。距上一封信以来，FreeBSD 迎来了新的核心团队，14.1 版本正式发布。发布工程师 Colin Percival 也公布了后续版本的发布计划，13.4 即将完成，14.2 预计年底发布。今年 5 月 BSDCan 期间，《期刊》编辑委员会聚首，规划来年各期内容。FreeBSD 社区活力四射，我们有幸在这些页面中为你带来精彩故事，倍感振奋。
 

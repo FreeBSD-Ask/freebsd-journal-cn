@@ -1,7 +1,9 @@
 # 基于 Jail 的广告拦截教程
 
+- 原文：[Practical Ports](https://freebsdfoundation.org/wp-content/uploads/2023/08/reuschling_practical_ports.pdf)
+
 - 原链接：<https://freebsdfoundation.org/wp-content/uploads/2023/08/reuschling_practical_ports.pdf>
-- 作者：BENEDICT REUSCHLING
+- 作者：**BENEDICT REUSCHLING**
 - 译者：ykla & ChatGPT
 
 FreeBSD 最早吸引我的一点是它能够轻松运行服务。这些服务可以是随操作系统提供的系统服务（最简单的例子可能是 ssh 守护进程），也可以是通过 pkg 或 Ports 安装的第三方软件。无论哪种情况，过程都是相同的：你在 **/etc/rc.conf** 中添加一行以启用该服务（可以通过 sysrc 或 `service ... enable`），使其在系统下次启动时运行。接下来通常会有一个配置文件，用于自定义设置以满足你的需求。通常，这需要输入要监听的 IP 地址或 DNS 主机名、网络端口和软件的一些具体细节。从那时起，要么直接启动该服务（使用 `service ... start`），要么在下次重新启动时启动，若需要加载 `kldload` 无法加载的内核模块（这种情况在如今很少出现）。

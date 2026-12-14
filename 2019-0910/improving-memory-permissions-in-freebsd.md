@@ -1,6 +1,7 @@
 # 改进 FreeBSD 中的内存权限
 
-作者：Brooks Davis
+- 原文：[Improving Memory Permissions in FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2019/11/Improving-Memory-Permissions-in-FreeBSD.pdf)
+- 作者：**Brooks Davis**
 
 进程的虚拟地址空间包含若干映射到内存中的物理页。这些页可能来自程序、库、普通文件，或初始为零页的匿名页。这些映射维护在转译后备缓冲器（TLB）中。在现代架构上，TLB 允许页以读、写、执行权限的组合进行映射。这使得进程间可以只读共享代码和数据，以提高物理内存利用率。
 

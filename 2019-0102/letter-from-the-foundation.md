@@ -1,5 +1,7 @@
 # 基金会来信
 
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2019/03/Letter-From-the-Foundation.pdf)
+
 ## 欢迎阅读 2019 年 1/2 月号 FreeBSD 期刊
 
 正如上一期所宣布，FreeBSD 期刊现已免费订阅。读者可以免费访问并分享当前及过刊内容。

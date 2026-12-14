@@ -1,5 +1,7 @@
 # Capsicum：动手应用
 
+- 原文：[Capsicum](https://freebsdfoundation.org/wp-content/uploads/2018/06/Capsicum-Just-Apply-Me.pdf)
+
 应用沙箱一直显得很困难，这有历史原因。例如，使用 Linux `seccomp(2)`——最古老的沙箱技术之一——需要大量精力。`seccomp(2)` 最简单的模式——`SECCOMP_SET_MODE_STRICT`——将程序限制到不可用状态。另一方面，最流行的模式——`SECCOMP_SET_MODE_FILTER`——应用和维护都很难，也很容易反过来伤害我们。本文讨论 FreeBSD 内置的沙箱技术 Capsicum。如果读者对不同沙箱技术有更深入的对比感兴趣，作者推荐几篇文章 [1][2] [3]。这里我们讨论 Capsicum 是什么、我们有哪些工具，以及最重要的——如何在应用中使用它。
 
 ## Capsicum 概览

@@ -1,5 +1,7 @@
 # 会议报告
 
+- 原文：[Conference Report](https://freebsdfoundation.org/wp-content/uploads/2017/12/Conference-Report.pdf)
+
 会议报告  作者：Benedict Reuschling
 
 ## EuroBSDcon 2017 之旅

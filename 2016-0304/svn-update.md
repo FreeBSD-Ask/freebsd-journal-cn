@@ -1,5 +1,6 @@
 # SVN 动态
 
+- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2016/04/svn-Update.pdf)
 - 作者：**Steven Kreuzer**
 
 10.3-RELEASE 的代码冻结已经持续了一段时间。你读到本栏目时，它应该已经可用。我本打算在本期 SVN 动态中介绍一些新特性和改进，但 11-CURRENT 最近的更新让我兴奋不已，于是最后一刻改了主意。你们中许多人也在翘首以待 10.3 的到来，stable/10 的发行说明中列出了自 10.2-RELEASE 以来的变更（<https://www.freebsd.org/relnotes/10-STABLE/relnotes/article.html>）。如果你想通过参与发布周期来提供帮助，强烈建议试用现已可下载的 10.3-BETA 构建，并务必报告任何你可能遇到的回归问题。

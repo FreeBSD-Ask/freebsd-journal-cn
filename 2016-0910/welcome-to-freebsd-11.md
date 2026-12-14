@@ -13,15 +13,15 @@ FreeBSD 11 对无线网络的支持更广。新的 **iwm(4)** 驱动通过 802.1
 
 11 对 UEFI 的支持也有所改进。FreeBSD amd64（又称 x86_64 或 x64）安装介质现在既可从 UEFI 启动，也可从传统模式启动。UEFI 系统现在可以直接从 ZFS 文件系统启动。其他针对 UEFI 和传统系统的启动改进（包括对 ZFS 启动环境和通过 GELI 实现的整盘加密的支持）详见 Allan Jude 在本期中的文章。
 
-bhyve hypervisor 在 FreeBSD 11 中新增多项特性。客户机现在可以使用 UEFI 固件启动，而不必使用用户空间启动加载器。这使支持 UEFI 的客户机操作系统能够使用原生启动流程。此外，bhyve 在使用 UEFI 时支持图形帧缓冲，并为键盘和鼠标输入添加了额外的设备模拟。这些模拟设备由 VNC 服务器提供后端，使客户机操作系统能够使用图形界面。用户通过 VNC 客户端与这些客户机交互。连同其他修复，这些改动使 Microsoft Windows 可以作为 bhyve 虚拟机的客户机运行。此外，FreeBSD 11 的 bhyve 包含 Intel 82545 网络适配器的设备模拟，使不支持 VirtIO 设备的操作系统也能使用网络。特别是 Windows 可以即装即用，安装时不需要额外的 VirtIO 设备驱动。
+bhyve 管理程序在 FreeBSD 11 中新增多项特性。客户机现在可以使用 UEFI 固件启动，而不必使用用户空间启动加载器。这使支持 UEFI 的客户机操作系统能够使用原生启动流程。此外，bhyve 在使用 UEFI 时支持图形帧缓冲，并为键盘和鼠标输入添加了额外的设备模拟。这些模拟设备由 VNC 服务器提供后端，使客户机操作系统能够使用图形界面。用户通过 VNC 客户端与这些客户机交互。连同其他修复，这些改动使 Microsoft Windows 可以作为 bhyve 虚拟机的客户机运行。此外，FreeBSD 11 的 bhyve 包含 Intel 82545 网络适配器的设备模拟，使不支持 VirtIO 设备的操作系统也能使用网络。特别是 Windows 可以即装即用，安装时不需要额外的 VirtIO 设备驱动。
 
 最后，FreeBSD 11 支持 PCIexpress 原生 HotPlug。这包括处理笔记本电脑中 ExpressCard 适配器的运行时插拔，以及具备 HotPlug 能力的插槽中 PCI-express 适配器的运行时插拔。
 
 ## 企业级
 
-FreeBSD 当然不纯粹是桌面操作系统，11 也为企业级用户带来了多项新特性。除了支持 PCI-express HotPlug 外，11 还支持 PCI Single-Root I/O Virtualization（SR-IOV），包括在受支持的设备驱动上创建 virtual function（VF）。这些 VF 可以传递给在 bhyve hypervisor 下执行的虚拟机，使 I/O 请求能够直接访问硬件。
+FreeBSD 当然不纯粹是桌面操作系统，11 也为企业级用户带来了多项新特性。除了支持 PCI-express HotPlug 外，11 还支持 PCI Single-Root I/O Virtualization（SR-IOV），包括在受支持的设备驱动上创建 virtual function（VF）。这些 VF 可以传递给在 bhyve 管理程序下执行的虚拟机，使 I/O 请求能够直接访问硬件。
 
-FreeBSD 10 引入的 iSCSI 栈在 11 中有多项改进。FreeBSD 现在支持 iSCSI Extensions for RDMA（iSER），提供对 SCSI 数据缓冲区更高效的零复制 I/O 访问。**cxgbei(4)** 驱动支持在具备 TOE 能力的 Chelsio 适配器上对 iSCSI 连接进行硬件加速卸载。最后，reroot 工具可用于以 iSCSI 根文件系统启动系统。
+FreeBSD 10 引入的 iSCSI 栈在 11 中有多项改进。FreeBSD 现在支持 iSCSI Extensions for RDMA（iSER），提供对 SCSI 数据缓冲区更高效的零拷贝 I/O 访问。**cxgbei(4)** 驱动支持在具备 TOE 能力的 Chelsio 适配器上对 iSCSI 连接进行硬件加速卸载。最后，reroot 工具可用于以 iSCSI 根文件系统启动系统。
 
 本地存储栈在 11 中也有一系列改动。FreeBSD 现在包含 zfsd 守护进程，用于处理热备设备的自动激活以及内核未处理的其他 ZFS 相关事件。**sesutil(8)** 工具支持磁盘机柜管理，**mpsutil(8)** 工具支持 LSI Fusion-MPT 2（**mps(4)**）和 Fusion-MPT 3（**mpr(4)**）SAS/SATA 控制器管理。FreeBSD 11 在 CAM 层支持可插拔的磁盘 I/O 调度。11 中包含一个面向 NVMe 磁盘的 CAM 前端，可以替代 **nvd(4)** 驱动，以启用 NVMe 磁盘的 CAM 特定行为。FreeBSD 11 还为各类硬件提供了新驱动。OFED Infiniband 栈更新至 2.1 版本，支持 RoCE。**ixl(4)** 驱动支持 Intel XL710 40Gb 以太网适配器，**mlx5en(4)** 驱动支持 Mellanox ConnectX-4 和 ConnectX-4LX 适配器。
 

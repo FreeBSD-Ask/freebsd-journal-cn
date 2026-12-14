@@ -1,6 +1,7 @@
 # 实现系统控制节点（sysctl）
 
-作者：John Baldwin
+- 原文：[System Control Nodes (sysctl)](https://freebsdfoundation.org/wp-content/uploads/2014/01/Implementing-System-Control-Nodes-sysctl.pdf)
+- 作者：**John Baldwin**
 
 FreeBSD 内核提供一组系统控制节点，可用于查询和设置状态信息。这些节点可用于获取各种统计信息和配置参数。每个节点接受和提供的信息可使用多种类型，包括整数、字符串和结构。
 

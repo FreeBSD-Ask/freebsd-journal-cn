@@ -1,5 +1,7 @@
 # FreeBSD 中的网络互联
 
+- 原文：[Internetworking in FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2018/10/Internetworking-in-FreeBSD.pdf)
+
 FreeBSD 网络栈是内核软件，整体上允许一台计算机上的程序与另一台计算机上的程序通信。它是高度可重用的软件工件，不仅用于操作系统内部，还多次移植到其他环境，包括与 FreeBSD 完全无关的嵌入式操作系统。对于大多数在操作系统内核内外工作的开发者来说，网络栈是黑盒，可以使用但很少有人理解。本文简要概述网络栈软件及其工作原理。
 
 ## TCP/IP 概述

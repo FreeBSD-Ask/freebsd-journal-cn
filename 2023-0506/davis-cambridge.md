@@ -1,7 +1,8 @@
 # CheriBSD 近十多年的历程
 
 - 原文：[A Dozen Years of CheriBSD](https://freebsdfoundation.org/wp-content/uploads/2023/06/davis_cambridge.pdf)
-- 作者：BROOKS DAVIS
+- 作者：**BROOKS DAVIS**
+
 - 译者：ykla
 
 自 2010 年末以来，剑桥大学和 SRI International 的 CHERI 研究项目一直致力于开发、展示，并将提供内存安全性和高效分区功能的体系结构扩展转化为现实世界产品。我们的 CheriBSD 是 FreeBSD 的一个 CHERI 增强分支，是我们工作中最重要的成果之一。将 FreeBSD 适配 CHERI 的支持，不仅为我们的体系结构变更提供了指导，同时也证明了我们的想法在大型现代操作系统的规模上是可行的。

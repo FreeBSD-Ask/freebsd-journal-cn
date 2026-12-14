@@ -1,5 +1,7 @@
 # FreeBSD 在网络研究与标准化中的应用
 
+- 原文：[Network Research and Standardization](https://freebsdfoundation.org/wp-content/uploads/2020/03/FreeBSD-in-Network-Research-and-Standardization.pdf)
+
 我们的研究关注互联网协议，以及如何改进它们让互联网变得更好。我们在网络上进行测量，了解实际部署情况，并基于测量结果开发新的机制、增强与改进。我们的工作成果进入并指导互联网工程任务组（IETF）的互联网标准，并将工作公开发表，让整个互联网社区受益。
 
 我们的研究组参与 IETF 工作已超过三十年，贡献了广泛的标准。近年我们有两项重点工作：尝试让互联网支持更大的分组尺寸，以及确保新协议在卫星网络中良好运行。

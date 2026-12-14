@@ -1,5 +1,6 @@
 # 活动日历
 
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2019/09/Events-Calendar.pdf)
 - 作者：**DRU LAVIGNE** 与 **ANNE DICKISON**
 
 以下 BSD 活动将于 2019 年 9 月和 10 月举行。

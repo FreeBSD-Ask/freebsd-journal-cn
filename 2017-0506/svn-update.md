@@ -1,6 +1,7 @@
 # SVN 动态
 
-作者：Steven Kreuzer
+- 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2017/06/svn-Update.pdf)
+- 作者：**Steven Kreuzer**
 
 添加 `ipfw_pmod` 内核模块（<https://svnweb.freebsd.org/changeset/base/316435>）
 

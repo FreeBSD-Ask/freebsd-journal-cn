@@ -1,6 +1,7 @@
 # ZFS 2018 及展望
 
-作者：**Allan Jude**
+- 原文：[ZFS 2018 and Onward](https://freebsdfoundation.org/wp-content/uploads/2018/04/ZFS-2018-and-Onward.pdf)
+- 作者：**Allan Jude**
 
 2018 年对 FreeBSD 和 OpenZFS 都将是重要的一年。OpenZFS 是来自 IllumOS、FreeBSD、Linux、Mac OS X、众多行业厂商以及其他若干项目的开发者的协作组织，旨在维护和推进 Sun 的 ZFS 文件系统的开源版本。
 

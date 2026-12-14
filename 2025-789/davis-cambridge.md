@@ -1,7 +1,7 @@
 # CHERIoT
 
 - 原文：[CHERIoT](https://freebsdfoundation.org/our-work/journal/browser-based-edition/embedded-2/27494/)
-- 作者：David Chisnall
+- 作者：**David Chisnall**
 
 [CHERI](https://cheri-cpu.org/) 项目与 FreeBSD 一直关系密切。最初的出发点是这样的洞察：基于 Capsicum 的分区隔离对新代码非常有效，但要把它改造进既有库（每个库实例对应一个进程）却很难，原因有二：
 

@@ -1,6 +1,7 @@
 # FreeBSD 与商业工作负载：NYI 的托管服务
 
-作者：Joseph Kong
+- 原文：[Managed Services](https://freebsdfoundation.org/wp-content/uploads/2014/01/FreeBSD-and-Commercial-Workloads-Managed-Services-at-NYI.pdf)
+- 作者：**Joseph Kong**
 
 本文探讨 FreeBSD 在商业工作负载中的角色。我们将讨论运营 ISP（尤其是托管服务）所面临的挑战，并展示 FreeBSD 提供的一些独特解决方案。为便于阐述，我们以总部位于纽约的 ISP——NYI 为案例。NYI 提供主机托管、专用服务器、Web 与邮件托管、托管服务、交钥匙灾难恢复和业务连续性方案。NYI 专注于为金融、建筑、时尚、法律、生命科学、媒体和房地产行业提供关键任务数据服务。
 

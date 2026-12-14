@@ -1,7 +1,8 @@
 # 我不是来自约克郡的，我保证！
 
 - 原文：[I’m Not from Yorkshire, I Promise!](https://freebsdfoundation.org/wp-content/uploads/2023/06/kamp_yorkshire.pdf)
-- 作者：POUL HENNING-KAMP
+- 作者：**POUL HENNING-KAMP**
+
 - 译者：basebyte【】为译者注
 
 我这篇文章的初稿保存在 Unix_from_Yorkshire.txt 中，随着文章变得越来越长，越发像是 UNIX 版本的蒙提·派森“[四个约克郡人](https://juejin.cn/s/monty%20python%20sketch%20four%20yorkshiremen%20script)”小品：

@@ -1,7 +1,7 @@
 # FreeBSD 中的 NVMe-oF
 
 - 原文链接：[NVMe Over Fabrics in FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/storage-and-filesystems/nvme-over-fabrics-in-freebsd-2/)
-- 作者：John Baldwin
+- 作者：**John Baldwin**
 
 **NVM Express (NVMe) 是一种新兴的非易失性存储设备（如固态硬盘）访问标准。**
 

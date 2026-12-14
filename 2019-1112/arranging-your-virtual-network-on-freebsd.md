@@ -1,6 +1,7 @@
 # 在 FreeBSD 上组织你的虚拟网络
 
-作者：Michael Gmelin
+- 原文：[Arranging Your Virtual Network on FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/01/Arranging-Your-Virtual-Network-on-FreeBSD.pdf)
+- 作者：**Michael Gmelin**
 
 现代 FreeBSD 提供一系列虚拟化选项，从传统的 jail 环境（与宿主操作系统共享网络栈），到 vnet jail（每个 jail 拥有自己的网络栈），再到运行各自内核/操作系统的 bhyve 虚拟机。根据不同需求，配置虚拟网络有不同的方式。jail 和 VM 管理工具通过抽象（至少部分）底层复杂性，可以简化这一过程。
 

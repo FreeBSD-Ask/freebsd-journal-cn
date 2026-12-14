@@ -1,5 +1,6 @@
 # 活动日历
 
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2019/01/Events-Calendar.pdf)
 - 作者：**Dru Lavigne**
 
 2019 年第一季度将举办以下与 BSD 相关的会议。

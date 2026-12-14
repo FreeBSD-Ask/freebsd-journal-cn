@@ -1,5 +1,7 @@
 # CloudABI 的最新进展
 
+- 原文：[What’s Going On with CloudABI](https://freebsdfoundation.org/wp-content/uploads/2017/06/Whats-Going-on-With-CloudABI.pdf)
+
 CloudABI？
 
 FreeBSD 期刊 2015 年 9/10 月刊刊登了一篇关于 CloudABI 的文章，这是我同年早些时候开始工作的一个开源项目。距离那篇文章发表已经过去相当一段时间了，让我们来看看此期间发生的一些进展以及接下来的计划。但首先，回顾一下 CloudABI 是什么以及使用它是什么样子。

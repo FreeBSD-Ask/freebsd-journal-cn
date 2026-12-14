@@ -1,5 +1,7 @@
 # 基金会致辞
 
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2014/01/Letter-From-the-Foundation.pdf)
+
 ## 欢迎致辞
 
 向整个 FreeBSD 社区致以问候！

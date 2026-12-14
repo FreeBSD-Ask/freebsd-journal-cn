@@ -1,5 +1,7 @@
 # 活动日历
 
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2014/01/Events-Calendar.pdf)
+
 ## 新任 Ports 提交者
 
 有个由来已久的玩笑：如果你提交了太多 PR、修复了太多 Ports，并在邮件列表中持续热心贡献，就会被“惩罚”——给予 commit 权限。最近几个月，我们“惩罚”了以下诸位：John Marino（`marino@`），许多 BSD 项目的贡献者，尤为著名的是他在 DragonFlyBSD 中负责 DPorts；Rusmir Dusko（`nemysis@`），同时为 FreeBSD Ports 和 PC-BSD PBI 工作；David Chisnall（`theraven@`），近年担任 src 提交者，凭其丰富经验将在 FreeBSD 10 发布周期中为 Ports 工作提供关键助力；Danilo Gondolfo，长期为 Ports 树作贡献。

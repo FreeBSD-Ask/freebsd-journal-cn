@@ -1,7 +1,7 @@
 # FreeBSD 中对 SYN 段的处理
 
 - [The Handling of SYN Segments in FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/downstreams/the-handling-of-syn-segments-in-freebsd)
-- 作者：Randall Stewart & Michael Tüxen
+- 作者：**Randall Stewart & Michael Tüxen**
 
 ## TCP 连接设置
 
@@ -9,16 +9,16 @@
 
 TCP 握手不仅用于同步两个端点之间的状态，包括提供可靠性的初始序列号，还用于通过 TCP 选项协商使用 TCP 扩展。如今的互联网中，在握手过程中（SYN 和 SYN ACK 段中包含）最广泛部署的 TCP 选项是：
 
-1. 最大报文段长度（MSS）选项  
+1. 最大报文段长度（MSS）选项
     MSS 选项包含一个 16 位数字（介于 0 和 65535 之间），它表示发送此选项的端点愿意在单个 TCP 段中接收的最大负载字节数。假设此数字不使用 IP 层和 TCP 层的选项。如果使用了这样的选项，则该数字必须减去选项的大小。这有助于 TCP 发送方避免发送需要在 IP 层进行分段的 TCP 段。
 
-2. SACK-允许选项  
+2. SACK-允许选项
     此选项宣布发送方能够处理选择性确认（SACK）选项。这在发生数据包丢失时有助于提高性能。
 
-3. TCP 窗口缩放选项  
+3. TCP 窗口缩放选项
     此选项包含一个介于 0 到 14 之间的自然数。如果双方都发送了此选项，则启用接收窗口缩放。这允许使用比 TCP 头格式允许的更大的接收窗口，因为接收窗口在 TCP 头中被限制为 16 位（因此为 65535 字节）。这避免了 TCP 中接收窗口字段的大小限制了 TCP 连接的吞吐量的问题。
 
-4. TCP 时间戳选项  
+4. TCP 时间戳选项
     此选项包含两个 32 位数字，通常以毫秒级别编码一些时间信息。它用于提高 TCP 性能。
 
 TCP 使用状态事件机来指定。最初，一个端点处于 CLOSED 状态。当端点愿意接受 TCP 连接（在服务器端），TCP 端点进入 LISTEN 状态。当接收到来自客户端的 SYN 段并回复 SYN ACK 段时，端点进入 SYN RECEIVED 状态。一旦 TCP 端点接收到客户端发送的 ACK 段，TCP 端点进入 ESTABLISHED 状态。可以使用 `netstat` 或 `sockstat` 命令行工具来观察这些状态。

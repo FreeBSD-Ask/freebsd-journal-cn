@@ -1,7 +1,8 @@
 # 抒怀之旅：与 Doug Rabson 的访谈
 
 - 原文：<https://freebsdfoundation.org/wp-content/uploads/2023/08/jones_interview.pdf>
-- 作者：TOM JONES
+- 作者：**TOM JONES**
+
 - 译者：ykla & ChatGPT
 
 FreeBSD 项目最初凝聚了许多人的贡献，但该项目的早期阶段以及我们最喜爱的操作系统背后的人物并没有得到详细介绍。作为 FreeBSD 成立 30 周年的一部分，我开始与开发初期参与其中的人员交流。

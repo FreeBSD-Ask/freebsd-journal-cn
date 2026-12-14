@@ -1,5 +1,7 @@
 # 基金会来信
 
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2020/07/Letter-From-the-Foundation.pdf)
+
 ## 庆祝免费开放一周年
 
 亲爱的读者：

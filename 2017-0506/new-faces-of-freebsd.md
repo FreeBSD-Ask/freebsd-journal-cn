@@ -1,6 +1,7 @@
 # FreeBSD 的新面孔
 
-作者：Dru Lavigne
+- 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2017/06/New-Faces-of-FreeBSD.pdf)
+- 作者：**Dru Lavigne**
 
 本栏目旨在聚焦近期获得提交权限的贡献者，并将他们介绍给 FreeBSD 社区。本月聚焦的是 Eugene Grosbein，一位长期贡献者，于 3 月成为 Ports 提交者。
 

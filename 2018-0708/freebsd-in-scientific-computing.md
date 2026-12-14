@@ -1,6 +1,7 @@
 # FreeBSD 在科学计算中的应用
 
-作者：**Jason Bacon**
+- 原文：[FreeBSD in Scientific Computing](https://freebsdfoundation.org/wp-content/uploads/2018/08/FreeBSD-in-Scientific-Computing.pdf)
+- 作者：**Jason Bacon**
 
 我自 20 世纪 90 年代中期以来一直使用 FreeBSD 和 Linux，从未间断。多年来我运行过许多不同的 Linux 发行版，最近主要使用 CentOS。我也大量使用 Mac OS X 和 NetBSD，并尝试过许多其他 BSD 平台。作为坚信开放标准价值的不可知论者，我喜欢熟悉 POSIX 世界的所有选项，以便随时为工作选择最佳工具。
 

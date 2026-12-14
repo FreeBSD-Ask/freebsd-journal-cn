@@ -1,6 +1,7 @@
 # 非 RPi 上的媒体服务器
 
-作者：**Roller Angel**
+- 原文：[Media Servers on non-RPi](https://freebsdfoundation.org/wp-content/uploads/2019/06/Media-Servers-on-non-RPi.pdf)
+- 作者：**Roller Angel**
 
 媒体服务器是网络的绝佳补充。它允许各类播放设备发现自己并从媒体服务器串流媒体。
 

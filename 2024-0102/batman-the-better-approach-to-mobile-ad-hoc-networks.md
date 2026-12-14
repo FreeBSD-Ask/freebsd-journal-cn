@@ -1,7 +1,7 @@
 # BATMAN：更优的移动 Ad-hoc 网络方案
 
 - 原文链接：[BATMAN: the Better Approach to Mobile Ad-hoc Networks](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-10th-anniversary/batman-the-better-approach-to-mobile-ad-hoc-networks/)
-- 作者：Aymeric Wibo
+- 作者：**Aymeric Wibo**
 
 ![BATMAN 文章配图](../png/2024-0102/batman-the-better-approach-to-mobile-ad-hoc-networks-1.jpg)
 

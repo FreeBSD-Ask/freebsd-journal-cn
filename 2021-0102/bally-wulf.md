@@ -1,7 +1,7 @@
 # BALLY WULFF
 
 - 原文链接：[BALLY WULFF](https://freebsdfoundation.org/wp-content/uploads/2021/03/Bally-Wulf.pdf)
-- 作者：MATEUSZ PIOTROWSKI
+- 作者：**MATEUSZ PIOTROWSKI**
 
 ![BALLY WULFF 公司形象](../png/2021-0102/bally-wulf-01.png)
 

@@ -1,6 +1,7 @@
 # 存储的未来：Z 文件系统
 
-作者：Allan Jude
+- 原文：[The Z File System](https://freebsdfoundation.org/wp-content/uploads/2014/01/The-Future-of-Storage.pdf)
+- 作者：**Allan Jude**
 
 Z 文件系统（ZFS）由 Sun Microsystems 的 Jeff Bonwick 和 Matthew Ahrens 创建，与以往的文件系统有根本性不同。关键区别在于 ZFS 实际上不止是文件系统，它同时承担 RAID 控制器、卷管理器和文件系统的角色。大多数以往的文件系统设计为在单个设备上使用。为克服此限制，RAID 控制器和卷管理器将若干磁盘组合成单个逻辑卷，再呈现给文件系统。ZFS 的强大之处在于，文件系统对底层存储设备的物理布局有深入了解，因此能就如何可靠存储数据和管理 I/O 操作做出更明智的决策。
 

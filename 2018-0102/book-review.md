@@ -1,10 +1,11 @@
 # 书评：*FreeBSD Mastery: Specialty Filesystems*
 
-作者：**MATT JORAS**
+- 原文：[Book Review](https://freebsdfoundation.org/wp-content/uploads/2018/02/Book-Review.pdf)
+- 作者：**MATT JORAS**
 
 *FreeBSD Mastery: Specialty Filesystems*
 
-- 作者：Michael W Lucas
+- 作者：**Michael W Lucas**
 - 出版社：Tilting Windmill Press（2016）
 - 纸质书定价：$24.99
 - 电子书定价：$9.99

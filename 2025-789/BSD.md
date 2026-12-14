@@ -1,7 +1,7 @@
 # 会议报告：2025 BSDCan
 
 - 原文：[Conference Report: BSDCan 2025](https://freebsdfoundation.org/our-work/journal/browser-based-edition/embedded-2/conference-report-bsdcan-2025/)
-- 作者：Christos Margiolis
+- 作者：**Christos Margiolis**
 
 今年，我在 [BSDCan 2025](https://www.bsdcan.org/2025/) 上做了一场题为 [《Vox FreeBSD: How sound(4) works》](https://www.bsdcan.org/2025/timetable/timetable-Vox-FreeBSD-How.html) 的演讲。
 

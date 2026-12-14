@@ -1,5 +1,7 @@
 # 基金会来信
 
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2019/01/Letter-From-the-Foundation.pdf)
+
 **来自董事会**
 
 欢迎来到 2018 年最后一期 FreeBSD 期刊，以及 FreeBSD 12.0 的发布。但首先，我们有一个重大公告。从 2019 年 1 月/2 月期开始，FreeBSD 期刊将向所有人免费。

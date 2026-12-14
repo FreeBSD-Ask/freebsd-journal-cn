@@ -1,6 +1,7 @@
 # SVN 动态
 
-作者：Glen Barber
+- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2014/01/svn-Update.pdf)
+- 作者：**Glen Barber**
 
 FreeBSD 10-RELEASE 发布周期正在高速推进，9.2-RELEASE 正式发布后，10 成为发布工程团队的主要焦点。
 

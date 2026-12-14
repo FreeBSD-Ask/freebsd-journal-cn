@@ -1,6 +1,7 @@
 # FreeBSD 的防火墙盛宴
 
-作者：Michael W Lucas
+- 原文：[FreeBSD’s Firewall Feast](https://freebsdfoundation.org/wp-content/uploads/2017/06/FreeBSDs-Firewall-Feast.pdf)
+- 作者：**Michael W Lucas**
 
 FreeBSD 因许多出色的特性而闻名，如 ZFS、Jail、bhyve 虚拟化和 Ports Collection。然而，它也因拥有三个不同的防火墙而有些“臭名昭著”：PF、IPFilter 和 IPFW。这些防火墙都是从哪里来的？为什么它们都还在系统中？IT 行业一再滥用、拉伸和折磨“防火墙”这个词，以适应各种不同的产品。当有人使用“防火墙”时，问他们具体指什么。他们指的是像 Squid 或 Varnish 那样的缓存 HTTP 代理？还是像 `relayd` 那样的通用代理？抑或 TCP/IP 包过滤器？FreeBSD 的所有防火墙都是包过滤器。它们控制哪些 TCP/IP 地址和端口可以连接到主机。如果你的 FreeBSD 主机在接口间转发数据包，那么防火墙就控制哪些流量被转发，哪些被静默丢弃，哪些连同抱怨信一起被退回给源地址。转发数据包的包过滤器是最初意义上的防火墙。
 

@@ -1,6 +1,7 @@
 # 读者来信
 
-作者：**Michael W Lucas**
+- 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2018/10/We-Get-Letters.pdf)
+- 作者：**Michael W Lucas**
 
 嗨，FJ Letters Dude，
 

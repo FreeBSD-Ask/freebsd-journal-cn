@@ -1,7 +1,7 @@
 # 嵌入式 FreeBSD：打造自己的镜像
 
 - 原文链接：[Rolling Your Own Images](https://freebsdfoundation.org/our-work/journal/browser-based-edition/storage-and-filesystems/embedded-freebsd-rolling-your-own-images/)
-- 作者：Christopher R. Bowman
+- 作者：**Christopher R. Bowman**
 
 ![嵌入式 FreeBSD](../png/2024-0708/embedded-freebsd-rolling-your-own-images-1.png)
 

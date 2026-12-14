@@ -1,5 +1,7 @@
 # 朴素的网桥
 
+- 原文：[The Humble Bridge](https://freebsdfoundation.org/wp-content/uploads/2020/07/The-Humble-Bridge.pdf)
+
 朴素的网桥。连接河流、沟壑、峡谷、山谷两岸的桥梁……等等，我们说的不是这种桥。`if_bridge` 把两条或更多以太网链路（IEEE 802 网络，如果你较真的话）连起来，相当于把你的电脑变成一台交换机，还不用一堆乱糟糟的线缆。
 
 `if_bridge` 的常见用法之一是把多台虚拟机（或 VNET Jail）接到真实网络接口上。

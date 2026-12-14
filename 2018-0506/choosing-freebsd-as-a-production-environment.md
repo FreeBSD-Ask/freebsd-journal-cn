@@ -1,5 +1,7 @@
 # 选择 FreeBSD 作为生产环境
 
+- 原文：[Choosing FreeBSD as a Production Environment](https://freebsdfoundation.org/wp-content/uploads/2018/06/Choosing-FreeBSD-as-a-Production-Environment.pdf)
+
 我领导一个小型开发者团队，在 Accordium APS 编写和运营服务于小（但不断增长的）客户群的软件。以下是关于我们如何最终选择 FreeBSD 作为生产环境以及这一选择的一些优缺点的记述。
 
 ## 我们一开始怎么选了 FreeBSD？

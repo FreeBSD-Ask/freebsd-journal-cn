@@ -1,7 +1,7 @@
 # 让休眠的 CPU 安睡 — S0ix
 
 - 原文：[Let Sleeping CPUs Lie — S0ix](https://freebsdfoundation.org/our-work/journal/browser-based-edition/laptop-desktop/let-sleeping-cpus-lie-s0ix/)
-- 作者：Aymeric Wibo
+- 作者：**Aymeric Wibo**
 
 现代笔记本电脑承诺一种魔法。合上盖子或按下睡眠按钮，把它扔进背包，几小时、几天或几周后，它应该会醒来，就像什么都没发生过一样，几乎没有电池消耗。这听起来像是相当简单的操作：你知道，你实际上只是要求计算机什么都不做。但在风扇停止转动、屏幕变暗、你的倒影凝视你的那个安静时刻，你的计算机及其所有小部件实际上正在努力完成它们的睡前例行程序。
 

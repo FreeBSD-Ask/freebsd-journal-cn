@@ -1,7 +1,7 @@
 # FreeBSD iSCSI 入门
 
 - 原文链接：[FreeBSD iSCSI Primer](https://freebsdfoundation.org/our-work/journal/browser-based-edition/storage-and-filesystems/freebsd-iscsi-primer/)
-- 作者：Jason Tubnor
+- 作者：**Jason Tubnor**
 
 我们经常听说网络附属存储（NAS）能够为网络上的设备提供额外的存储空间。然而，这种存储的协议可能并不适用于所有的使用场景。
 

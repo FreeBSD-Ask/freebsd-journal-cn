@@ -1,6 +1,7 @@
 # 存储多路径综述
 
-作者：**ALEXANDER MOTIN**
+- 原文：[A Review of Storage Multipathing](https://freebsdfoundation.org/wp-content/uploads/2018/02/A-Review-of-Storage-Multipathing.pdf)
+- 作者：**ALEXANDER MOTIN**
 
 存储多路径是一种旨在提升存储可靠性的技术，通过消除单点故障，并在多个物理连接之间分担负载以改善性能。多路径可在多个不同层次实现：传输层（如 iSCSI）、外设驱动层（如 SCSI 块设备驱动），或块存储转换层（如 FreeBSD GEOM）。每种实现各有优劣。
 

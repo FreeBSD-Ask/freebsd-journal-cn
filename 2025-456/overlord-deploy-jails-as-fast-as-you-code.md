@@ -1,7 +1,7 @@
 # Overlord：让部署 Jail 像编程一样快
 
 - 原文：[Overlord: Deploy Jails as Fast as You Code](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-3/overlord-deploy-jails-as-fast-as-you-code/)
-- 作者：Jesús Daniel Colmenares Oviedo
+- 作者：**Jesús Daniel Colmenares Oviedo**
 
 当我创建 [AppJail](https://github.com/DtxdF/AppJail) 时——这是一款完全用 **sh(1)** 和 C 语言编写的、基于 BSD-3 许可证的开源框架，用于利用 FreeBSD Jail 创建隔离、便携且易于部署的类似应用程序的环境——我的初衷是用它来测试 Ports，以避免破坏我的主环境。如今，AppJail 不仅仅是一个用于测试 Ports 的脚本，它变得高度灵活，具备许多非常实用的自动化功能。
 

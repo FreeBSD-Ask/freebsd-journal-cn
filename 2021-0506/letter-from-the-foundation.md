@@ -1,7 +1,7 @@
 # 基金会来信
 
 - 原文链接：[Letter from the Foundation](https://freebsdfoundation.org/wp-content/uploads/2021/07/Letter-From-The-Foundation.pdf)
-- 作者：Ed Maste
+- 作者：**Ed Maste**
 
 信息安全领域有一个“纵深防御”概念，这是一种应用多层安全措施的策略，这些措施协同工作，限制攻击者获得未授权访问所造成的影响，例如通过利用漏洞。这些层面包括应用于系统或程序设计阶段的技术、开发阶段应用的技术、运行时应用的缓解措施，以及操作流程和技术。
 

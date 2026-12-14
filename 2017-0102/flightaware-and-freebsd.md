@@ -1,6 +1,7 @@
 # FlightAware 与 FreeBSD
 
-作者：Sean Kelly
+- 原文：[FlightAware and FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2017/03/FlightAware-and-FreeBSD.pdf)
+- 作者：**Sean Kelly**
 
 ## FlightAware 与 FreeBSD
 

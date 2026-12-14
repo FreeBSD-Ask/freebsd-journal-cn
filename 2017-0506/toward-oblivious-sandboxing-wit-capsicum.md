@@ -1,6 +1,7 @@
 # 走向无感知沙箱：Capsicum
 
-作者：Jonathan Anderson、Stanley Godfrey 和 Robert N. M. Watson
+- 原文：[Toward Oblivious Sandboxing with Capsicum](https://freebsdfoundation.org/wp-content/uploads/2017/06/Toward-Oblivious-Sandboxing-wit-Capsicum.pdf)
+- 作者：**Jonathan Anderson、Stanley Godfrey 和 Robert N. M. Watson**
 
 Capsicum [Wat+10] 是一个框架，用于对 FreeBSD 应用程序进行有原则、连贯的分隔。
 
