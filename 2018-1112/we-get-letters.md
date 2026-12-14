@@ -97,4 +97,4 @@ FreeBSD 由志愿者创建。FreeBSD 会议也是如此。如果你所在大陆�
 
 ---
 
-**Michael W Lucas**（`https://mwl.io`）是太多书的作者，包括《Absolute FreeBSD》、《FreeBSD Mastery: Specialty Filesystems》和《git commit murder》。将你的问题发送到 `letters@freebsdjournal.com`。来信将按它们让专栏作家感到有趣、恼怒或受启发的顺序回答，并可能为专栏作家自己的目的进行编辑。
+**Michael W Lucas**（`https://mwl.io`）是太多书的作者，包括《Absolute FreeBSD》、《FreeBSD Mastery: Specialty Filesystems》和《git commit murder》。将你的问题发送到 `letters@freebsdjournal.com`。来信将按它们让专栏作家感到有趣、恼怒或受启发的顺序回答，并可能按专栏作家自己的目的做删改。

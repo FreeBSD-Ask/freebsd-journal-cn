@@ -113,7 +113,7 @@ FreeBSD Ports 系统提供了便捷安装 RHEL/CentOS Yum 包管理器使用的 
 
 FreeBSD 的 Linux 兼容性相当稳健，能够运行绝大多数商业 Linux 二进制文件。我个人在 FreeBSD 机器上运行过许多版本的 Linux Matlab，功能完整，包括 Java 桌面和 MEX 编译系统（使用 Linux GCC 编译器）。不过，到了这个阶段，我建议大多数 FreeBSD 用户运行 Octave——功能完备的开源 Matlab 兼容套件。对大多数典型用户，它几乎与 Matlab 完全相同，免费，几秒钟即可安装。
 
-当然，在 FreeBSD 上运行 Linux 二进制文件还需要一些额外工作。运行像 Matlab 或 ANSYS 这样复杂的软件可能需要相当多的努力。像共享内存 LS-DYNA 这样简单的应用程序安装起来很简单。依赖 MPI（Message Passing Interface）进行分布式并行计算的 Linux 二进制文件也可能是个挑战。如果你严重依赖复杂的闭源 Linux 应用程序，可能更适合运行 Enterprise Linux 系统。
+当然，在 FreeBSD 上运行 Linux 二进制文件还需要一些额外工作。运行像 Matlab 或 ANSYS 这样复杂的软件可能需要相当多的努力。像共享内存 LS-DYNA 这样简单的应用程序安装起来很简单。依赖 MPI（Message Passing Interface）做分布式并行计算的 Linux 二进制也可能是个挑战。如果你严重依赖复杂的闭源 Linux 应用程序，可能更适合运行 Enterprise Linux 系统。
 
 要让 FreeBSD 成为 HPC 中有竞争力的平台，它还需要更轻松地支持其他一些目前仅在 Linux 上良好工作的子系统，例如 NVIDIA 的 CUDA GPU 平台（尽管开放标准 OpenCL 正开始获得关注）和常用于分布式并行计算的 Infiniband 互连。
 

@@ -32,7 +32,7 @@ Capsicum 的一个非常常见的模式是使用两个进程。第一个具有�
 
 ## Capsicum 化
 
-Capsicum 化是我们用来描述对现有应用进行沙箱化的有趣名称。目前在 FreeBSD 中我们有大约 60 个沙箱化应用。从非常简单的如 **yes(1)**，到稍复杂的如 **jot(1)**，再到更复杂的如 **tcpdump(1)** 和 **ping(8)**。沙箱应用数量不少，但我们仍一直在为更多应用做沙箱化。完整的应用列表和当前进度可以在 Capsicum wiki [6] 上查看。在示例 1 中，我们有一个 capsicum 化 **cmp(1)**（比较两个文件的程序）的补丁。在此补丁中，我们用一种方法在进入能力模式之前预打开所需的所有文件。**cmp(1)** 在两个描述符 fd1 和 fd2 上工作，两者都有能力 `CAP_FSTAT` 和 `CAP_FCNTL`，分别允许我们用 **fstat(2)** 函数获取文件状态和用 **fcntl(2)** 进行文件控制。（**cmp(1)** 使用 **fdopen(3)** 函数，需要 `fcntl(F_GETFL)`。在原始补丁中，我们还用 **cap_fcntls_limit(2)** 限制 **fcntls(2)** 的数量，但这超出了本文范围。）我们还给描述符 `CAP_MMAP_R` 能力，允许我们将文件映射到内存。最后，我们限制 stdout 描述符并预缓存本地语言支持数据（NLS）。
+Capsicum 化是我们给“把现有应用放进沙箱”起的俏皮名字。目前在 FreeBSD 中我们有大约 60 个沙箱化应用。从非常简单的如 **yes(1)**，到稍复杂的如 **jot(1)**，再到更复杂的如 **tcpdump(1)** 和 **ping(8)**。沙箱应用数量不少，但我们仍一直在为更多应用做沙箱化。完整的应用列表和当前进度可以在 Capsicum wiki [6] 上查看。在示例 1 中，我们有一个 capsicum 化 **cmp(1)**（比较两个文件的程序）的补丁。在此补丁中，我们用一种方法在进入能力模式之前预打开所需的所有文件。**cmp(1)** 在两个描述符 fd1 和 fd2 上工作，两者都有能力 `CAP_FSTAT` 和 `CAP_FCNTL`，分别允许我们用 **fstat(2)** 函数获取文件状态和用 **fcntl(2)** 控制文件。（**cmp(1)** 使用 **fdopen(3)** 函数，需要 `fcntl(F_GETFL)`。在原始补丁中，我们还用 **cap_fcntls_limit(2)** 限制 **fcntls(2)** 的数量，但这超出了本文范围。）我们还给描述符 `CAP_MMAP_R` 能力，允许我们将文件映射到内存。最后，我们限制 stdout 描述符并预缓存本地语言支持数据（NLS）。
 
 最后，我们进入能力模式。
 
@@ -159,7 +159,7 @@ if(nvlist_send(sock,nvl)<0){
 
 新的服务之一是 system.syslog。让我们讨论一下为什么创建它。
 
-在启用 `kern.trap_enotcap` sysctl 引导操作系统时，我们注意到 **dhclient(8)** 在进行核心转储。示例 4 展示了这种情况。
+在启用 `kern.trap_enotcap` sysctl 引导操作系统时，我们注意到 **dhclient(8)** 正在核心转储。示例 4 展示了这种情况。
 
 ```sh
 Starting devd.
@@ -171,7 +171,7 @@ Trace/BPT trap/etc/rc.d/dhclient: WARNING: failed to start dhclient
 Starting syslogd.
 ```
 
-示例 4. **dhclient(8)** 在启动时进行核心转储。
+示例 4. **dhclient(8)** 启动时核心转储。
 
 ```sh
 void syslog(int priority, const char *message, ...);

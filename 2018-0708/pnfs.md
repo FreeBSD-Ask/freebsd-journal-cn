@@ -37,13 +37,13 @@ MDS 向知道如何为非镜像 DS 情况执行 pNFS 的 NFSv4.1 客户端生成
 
 如果 DS 与 MDS 在同一台机器上，MDS/DS 将作为代理在 DS 上执行 RPC，依此类推，直到机器耗尽某些资源（如会话槽或 mbufs）。因此，DS 不能与 MDS 在同一系统上。
 
-虽然我不认为这是一个实际的生产设置，但对于测试，你可以为所有 DSs 使用单个系统，该系统也可以用作客户端，允许仅使用两台系统进行测试。对于测试，可以在 DS 系统上创建多个 DS，但必须为此 DS 系统上的每个附加 DS 分配一个别名 IP 地址，并使用这些单独的别名地址挂载附加的 DSs。换句话说，每个 IP 地址只允许一个 DS 挂载。挂载还必须为每个 DS 使用单独的导出目录来存储数据文件。
+虽然我不认为这是一个实际的生产设置，但对于测试，你可以为所有 DSs 使用单个系统，该系统也可以用作客户端，只需两台系统就能测试。对于测试，可以在 DS 系统上创建多个 DS，但必须为此 DS 系统上的每个附加 DS 分配一个别名 IP 地址，并使用这些单独的别名地址挂载附加的 DSs。换句话说，每个 IP 地址只允许一个 DS 挂载。挂载还必须为每个 DS 使用单独的导出目录来存储数据文件。
 
-pNFS 服务位于 FreeBSD-current 中，将在 FreeBSD 12 发布时包含在其中。在 FreeBSD 12 发布之前，可以使用 FreeBSD-current 快照分发进行测试。
+pNFS 服务位于 FreeBSD-current 中，将在 FreeBSD 12 发布时包含在其中。在 FreeBSD 12 发布之前，可以用 FreeBSD-current 快照发行版测试。
 
 ## 设置使用 Plan B 的 FreeBSD pNFS 服务器
 
-让我们假设有五台 FreeBSD 12 系统，其中四台配置为 DSs，使用双向镜像和 AUTH_SYS 进行示例。
+让我们假设有五台 FreeBSD 12 系统，其中四台配置为 DSs，用双向镜像和 AUTH_SYS 做示例。
 
 • MDS，向客户端导出 **/export**。
   nfsv4-server
@@ -386,7 +386,7 @@ Linux 客户端目前有一个支持“松散耦合”变体但无法正确处�
 
 2. 在 DSs 上以 `-maproot=root` 导出 **/DSstore**，然后在 MDS 上设置 `vfs.nfsd.flexlinuxhack=1`。设置此 sysctl 使 pNFS 服务器在布局中发送 (0, 0) 的合成用户/组，使 Linux 客户端始终以 `root` 身份在 DSs 上执行 I/O。
 
-你还需要较新的 Linux 内核。我一直在使用 Linux-4.17-rc2 进行测试。Linux-4.12 可以工作，但测试期间会间歇性崩溃，更早的内核不支持 NFSv4.1 DSs 的 Flexible File 布局。这对于非镜像 pNFS 服务器不是问题，因为它会向 Linux 客户端发送 File 布局。
+你还需要较新的 Linux 内核。我一直用 Linux-4.17-rc2 测试。Linux-4.12 可以工作，但测试期间会间歇性崩溃，更早的内核不支持 NFSv4.1 DSs 的 Flexible File 布局。这对于非镜像 pNFS 服务器不是问题，因为它会向 Linux 客户端发送 File 布局。
 
 解决此问题后，Linux 上的挂载命令是：
 
