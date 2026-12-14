@@ -8,7 +8,7 @@ svn 更新  作者：Steven Kreuzer
 
 我希望你能像我一样享受这批随机挑选的有趣提交。希望新年到来时，我的脑子能恢复得更好。期待又一年精彩的 FreeBSD 开发！
 
-## 使用估算 RTT 而非时间戳进行接收缓冲区自动调整
+## 按估算 RTT 而非时间戳自动调整接收缓冲区
 
 <https://svnweb.freebsd.org/changeset/base/316676>
 

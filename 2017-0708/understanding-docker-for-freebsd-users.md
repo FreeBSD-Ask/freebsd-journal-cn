@@ -188,7 +188,7 @@ Successfully tagged centos-apache-testimage:latest
 
 ## 其他 Docker 命令
 
-Docker 还有其他命令，可用于自动启动容器，以及维护一组必须共同运行以完成给定任务的容器。全面研究 Docker 内所有可用命令超出本文范围。通过近期 Docker 版本中的“Docker Swarm”支持，可以跨多台主机编排运行多个容器，进行更高级的多容器协调。
+Docker 还有其他命令，可用于自动启动容器，以及维护一组必须共同运行以完成给定任务的容器。全面研究 Docker 内所有可用命令超出本文范围。通过近期 Docker 版本中的“Docker Swarm”支持，可以跨多台主机编排运行多个容器，实现更高级的多容器协调。
 
 ## 与 FreeBSD Jail 的比较
 

@@ -108,7 +108,7 @@ wxWidgets [14] 已被收录在 FreeBSD Ports 中，默认是基于 GTK 2 编译�
 ~/wxWidgets-2.8.12/wx-config --gl_libs
 ```
 
-### 通过 RS-232-C Port 进行电机控制
+### 用 RS-232-C Port 控制电机
 
 为简化程序，在我的程序打开 **/dev/ttyu0** 之前，先对 **/dev/ttyu0.init** 使用 **stty(1)** 来设置默认波特率、位数以及其他选项。
 
