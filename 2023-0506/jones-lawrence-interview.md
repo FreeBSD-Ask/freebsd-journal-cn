@@ -21,7 +21,7 @@ Tom Jones：**Julian 的机器是我之前没有听说过的。在未来的项�
 
 David Greenman Lawrence：此外，Nate Williams 为 386BSD 的主要参与者建立了邮件列表，名为 <interim@bsd.coe.montana.edu>。大部分讨论发生在 386BSD 0.1 之后的时期，当时我们正在等待 Bill Jolitz 发布 0.2 版本，但这似乎被无限期推迟了。
 
-Tom Jones：**你能告诉我你是如何编写 sendfile.2 函数以及其他优化，使 ftp.cdrom.com 能承载那么大的流量？**
+Tom Jones：**你能告诉我你是如何编写 **sendfile(2)** 函数以及其他优化，使 ftp.cdrom.com 能承载那么大的流量？**
 
 David Greenman Lawrence：Wcarchive（又名 ftp.cdrom.com）让我着迷，也是我在 FreeBSD 开发中的主要动力。Rod Grimes 在 1993 年建立了第一个基于 PC 的版本，但是我很快就开始处理机器每天都会出现的可靠性问题。不久之后，我接手了硬件和软件的管理工作。首要的挑战之一是 Walnut Creek CDROM 公司 1.5Mbps 的 T1 连接到 BARRnet 的非常有限的带宽。即使在那个非常早期的时候，wcarchive 也是当时最受欢迎共享软件的非常热门的 FTP 分发库。T1 连接 24x7 满负荷运转，大部分时间丢包率超过 50%。事实上，T1 连接超载导致了 BARRnet 的严重拥塞问题，对其他客户产生了不利影响。Bob Bruce (cdrom.com 的所有者) 提议将 T1 升级为 45Mbps 的 T3，但那个时候这个想法被证明是不切实际的（甚至不可能）。我想是 BARRnet/BBN 的某个人建议将服务器迁移到斯坦福大学位于圣何塞的数据中心（该地区的主要 BARRnet/BBN POP），这将缓解与 T1 连接的拥塞问题。因此，在 1994 年 9 月，我搭建了一台新机器，并将其部署在斯坦福大学。当然，没有人真正知道 T1 连接被过度使用的程度。BARRnet/BBN 认为负载只有 1.5Mbps。但令他们惊愕的是，待我们在数据中心将服务器上线，流量立即跳升至 30Mbps 以上，这给 BARRnet/BBN 的网络工程师带来了一些恐慌。我们继续运行服务器，但很明显 BBN 并没有看到为托管这种带宽昂贵的资源的经济盈利点，我认为他们不得不实施带宽限制来控制成本。最终，在一年左右的时间里，我不得不为这台机器找到一个没有限制的新家。
 

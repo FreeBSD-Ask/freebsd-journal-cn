@@ -116,7 +116,7 @@ boot: 0 -> 1
 
 ### 查看 Jail
 
-虽然你可以用 `jls(8)` 等标准命令查看 Jail，但你可以用 `iocage list` 获取运行中 Jail 的 iocage 特定信息。
+虽然你可以用 **jls(8)** 等标准命令查看 Jail，但你可以用 `iocage list` 获取运行中 Jail 的 iocage 特定信息。
 
 ```sh
 # iocage list

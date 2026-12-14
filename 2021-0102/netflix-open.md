@@ -71,7 +71,7 @@ Open Connect CDN 的主力是 Open Connect Appliances，简称 OCA。这些设�
 
 为以具有成本效益的方式实现这种性能，Netflix 工程师意识到需要尽可能减少内核与用户空间之间的上下文切换。异步 sendfile 就是帮助实现这一目标的关键技术之一。
 
-新的 sendfile.2 系统调用实现是旧版的直接替代，加速了 TCP 数据传输，因为避免了将文件数据复制到缓冲区再发送。新版 sendfile 通过支持异步 I/O 进一步加速并简化了大数据传输。
+新的 **sendfile(2)** 系统调用实现是旧版的直接替代，加速了 TCP 数据传输，因为避免了将文件数据复制到缓冲区再发送。新版 sendfile 通过支持异步 I/O 进一步加速并简化了大数据传输。
 
 > “运行 FreeBSD head 让我们能够非常高效地向用户传送大量数据，同时保持高节奏的功能开发。”
 > —— Jonathan Looney，Netflix
@@ -116,7 +116,7 @@ Open Connect CDN 的主力是 Open Connect Appliances，简称 OCA。这些设�
 
 NUMA 使 CPU 访问本地资源（例如内存）成本更低，访问连接到其他节点的资源成本更高。因此，内存和 I/O 本地化会影响性能。为充分利用 NUMA 提供的更高计算密度，Netflix 必须设法将尽可能多的磁盘到 CPU 到网络的流量保留在本地节点，并最小化消耗性能的 NUMA 总线传输。这促成了一系列增强，目前正以不同阶段合并到上游，包括：
 
-- 为通过 sendfile.9 发送的文件分配 NUMA 本地内存
+- 为通过 **sendfile(9)** 发送的文件分配 NUMA 本地内存
 - 为内核 TLS 加密缓冲区分配 NUMA 本地内存
 - 将连接引导到绑定到本地域的 TCP Pacers 和 kTLS 工作线程
 - 通过对 `SO_REUSEPORT_LB` 监听套接字的修改，将传入连接引导到绑定到本地域的 Nginx 工作线程

@@ -103,7 +103,7 @@ seccomp-bpf 过滤器与其过滤的程序行为紧密相关，因此由应用�
 
 自 2016 年 v5.9 发布以来，OpenBSD 引入了 pledge(2)，一种将进程置于“受限服务操作模式”的机制（之前的 tame(2) 机制在 v5.8 中引入，但默认未启用）。pledge(2) 的手册页并未将其描述为安全机制 [Pled17]，但其开发者的其他交流中明确指出了安全意图 [deRa15]。pledge(2) 的核心是对 seccomp(2) 概念的一种更简单易用的实现。
 
-与需要定义 BPF 程序来过滤系统调用不同，pledge(2) 将系统调用按类别分组，例如 **stdio**（包括 read(2)、write(2)、dup(2) 和 clock_getres(2)）和 **rpath**（允许通过 chdir(2)、openat(2) 等进行只读文件系统操作）。可以使用空字符串进行 pledge，此时除了 `_exit(2)` 外不允许其他系统调用，但这可能导致进程在 `_start()` 中由 C 启动例程触发的 atexit(3) 代码调用 libc 的 mprotect(2) 时中止。
+与需要定义 BPF 程序来过滤系统调用不同，pledge(2) 将系统调用按类别分组，例如 **stdio**（包括 read(2)、write(2)、dup(2) 和 clock_getres(2)）和 **rpath**（允许通过 chdir(2)、openat(2) 等进行只读文件系统操作）。可以使用空字符串进行 pledge，此时除了 **_exit(2)** 外不允许其他系统调用，但这可能导致进程在 `_start()` 中由 C 启动例程触发的 atexit(3) 代码调用 libc 的 mprotect(2) 时中止。
 
 ![Figure 4：使用 pledge(2) 安装系统调用过滤策略](../png/2017-0910/a-comparison-of-unix-sandboxing-techniques-04.png)
 
