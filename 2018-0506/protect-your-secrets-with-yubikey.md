@@ -1,5 +1,7 @@
 # 用 YubiKey 保护你的秘密
 
+- 原文：[Protect Your Secrets with YubiKey](https://freebsdfoundation.org/wp-content/uploads/2018/06/Protect-Your-Secrets.pdf)
+
 你创建复杂密码吗？记住新密码有多难？你把凭据放在显示器旁边的便利贴上吗？如果你做了以上任何一项，我们有一个替代方案，可以帮助保护你的隐私并让你更容易保持安全。
 
 ## YubiKey 概览

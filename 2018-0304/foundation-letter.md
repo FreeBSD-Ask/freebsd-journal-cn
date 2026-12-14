@@ -1,5 +1,7 @@
 # 基金会来信
 
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2018/04/Letter-From-the-Foundation.pdf)
+
 **来自董事会的信**
 
 你好，欢迎来到 3/4 月刊，本期我们关注在桌面和笔记本上运行 FreeBSD。本期有四篇主要文章：John Baldwin 谈论让挂起的系统恢复运行有多难，Ken Moore 介绍桌面范式，Allan Jude 全面讲述 OpenZFS 接下来的新内容。我则被拉去写一篇关于在各种现代笔记本上运行 FreeBSD 的文章——这对我而言挺有趣，因为正是笔记本把我带入了 BSD 世界，尤其是 FreeBSD。

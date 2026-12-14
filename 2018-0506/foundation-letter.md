@@ -1,5 +1,7 @@
 # 基金会来信
 
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2018/06/Letter-From-the-Foundation.pdf)
+
 ## 致谢
 
 你好，欢迎阅读 2018 年 5/6 月刊的 FreeBSD 期刊。

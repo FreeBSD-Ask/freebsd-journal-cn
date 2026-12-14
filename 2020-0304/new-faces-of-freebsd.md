@@ -1,5 +1,7 @@
 # FreeBSD 新面孔
 
+- 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/07/New-Faces-of-FreeBSD-1.pdf)
+
 - 作者：**DRU LAVIGNE**
 
 本栏目聚焦最近获得提交权限的贡献者，向 FreeBSD 社区介绍他们。

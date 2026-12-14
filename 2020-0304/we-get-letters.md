@@ -1,5 +1,7 @@
 # 读者来信
 
+- 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2020/07/We-Get-Letters-1.pdf)
+
 亲爱的“嘴炮傻瓜”：
 
 你说过一堆反对磁盘加密的话。你是不是疯了？在我们身处的这个世界，绝对需要存储加密。

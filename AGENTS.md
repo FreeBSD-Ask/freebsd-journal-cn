@@ -75,7 +75,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **每期独立目录**：每期对应一个 `<年份-月份>/` 目录，旗下每篇文章独立 `.md`。
 - **全部正文翻译**：每期所有正文文章一律翻译，包括但不限于技术文章、**基金会书信（Foundation Letter）、读者来信（We Get Letters / Letters）、日历日程（Calendar）、编辑前言** 等 "非技术正文"，均纳入 `SUMMARY.md`。
 - **英文源归档**：翻译与校对前，先将该期英文原文归档至 `en/<年份-月份>-<英文-slug>/`（如 `en/2014-0102-freebsd-10/`），网页源存为 Markdown，弯引号校正为直引号；网页缺失时下载 PDF 兜底。归档文件统一为 UTF-8 编码、LF 换行；archive.org 整期 OCR 全文可存为 `full-issue.md`，并配 `en-index.md` 记录每篇文章的起始行号。
-- **权威源目录（2026.12 起）**：`script/catalog.tsv` 由 `script/build_catalog.py` 抓取官方期号页生成，每行记录 `期号 <TAB> 期号slug <TAB> 英文标题 <TAB> 官方 PDF 直链`（现含 69 期、668 条）。补源、核对标题、生成 `- 原文：` 链接一律以此为准，不再依赖网页 404 页或猜测 URL。
+- **权威源目录（2026.12 起）**：`script/catalog.tsv` 由 `script/build_catalog.py` 抓取官方索引页与各期号页生成，每行记录 `期号 <TAB> 期号slug <TAB> 英文标题 <TAB> 原文链接 <TAB> 类型`（`web` 为网页版、`pdf` 为官方 PDF 直链、`flipbook` 为早期数字发行版翻页链接；现含 73 期、702 条，与中文文章一一对应）。补源、核对标题、生成 `- 原文：` 链接一律以此为准，不再依赖网页 404 页或猜测 URL。
 - **PDF 下载校验**：官方 PDF 下载后必须校验文件尾含 `%%EOF` 且 `pymupdf` 可打开（页数 > 0、可提取文本）；截断文件用 `script/repair_pdfs.py` 重新下载修复。抓回来的内容若是网站 “Page not found” 页面（正文为 HTML、无页），说明 URL 已失效，须回到 catalog 取正确地址。
 - **en 与中文 1:1**：`en/<期号>-<主题>/` 中的文件名必须与中文文件同名。整理时用 `script/match_en.py` 核对，多余的不同名副本移入 `en/_surplus/<期号>/` 保留备查，不留在期号目录里干扰校对。
 - **已有标题**：已有标题不宜修改，除非严重扭曲原意。

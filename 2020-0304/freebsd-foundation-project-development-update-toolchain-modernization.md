@@ -1,5 +1,7 @@
 # FreeBSD 基金会项目开发更新：工具链现代化
 
+- 原文：[FreeBSD Foundation Project Development Update: Toolchain Modernization](https://freebsdfoundation.org/wp-content/uploads/2020/07/Development-Project-Update-Toolchain-Modernization.pdf)
+
 - 作者：**DEB GOODKIN**
 
 移除 GCC 4.2.1 标志着 FreeBSD 向集成式、现代化、宽松许可证工具链迁移的重要里程碑。

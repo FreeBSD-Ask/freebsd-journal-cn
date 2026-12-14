@@ -1,5 +1,7 @@
 # FreeBSD 笔记本评测
 
+- 原文：[FreeBSD Laptop Shootout](https://freebsdfoundation.org/wp-content/uploads/2018/04/FreeBSD-Laptops.pdf)
+
 - 作者：**George V. Neville-Neil**
 
 ## 在笔记本上运行 FreeBSD，从未有过的更好时机
