@@ -51,7 +51,7 @@ Radeon KMS 驱动从 head/ 合并而来。它支持内核模式设置（KMS）�
 
 <http://svnweb.freebsd.org/base?view=revision&revision=r264106>
 
-将 FreeBSD/arm 镜像作为发布流程一部分进行构建的初步支持已合并至 stable/10。该变更将允许 FreeBSD 发布工程团队发布可用 **dd(1)** 写入 SD 卡的 ARM 镜像。目前已支持 BeagleBone Black、树莓派、PandaBoard、WandBoard Quad 和 ZedBoard。
+把 FreeBSD/arm 镜像纳入发布流程构建的初步支持已合并至 stable/10。该变更将允许 FreeBSD 发布工程团队发布可用 **dd(1)** 写入 SD 卡的 ARM 镜像。目前已支持 BeagleBone Black、树莓派、PandaBoard、WandBoard Quad 和 ZedBoard。
 
 FreeBSD/arm 镜像构建支持在 head/ 中以修订 r262810 加入，并使用 Tim Kientzle 编写的 Crochet 作为后端构建系统。head/ 和 stable/10 分支的每周镜像发布在 FreeBSD FTP 镜像：<ftp://ftp.FreeBSD.org/pub/FreeBSD/snapshots/ISO-IMAGES/arm/armv6/>。该工作由 Glen Barber 在 FreeBSD 基金会赞助下完成。
 
