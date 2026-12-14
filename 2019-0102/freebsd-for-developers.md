@@ -27,7 +27,7 @@
 # pkg search lang/
 ```
 
-另一个优点是所有包都保持最新。repology 项目（<https://repology.org/repositories/statistics/newest>）对大量包仓库与其它来源进行分析，比较各仓库中的包版本。结论是 FreeBSD 拥有最新程度数一数二的 Ports。例如，其包的更新程度远超 Ubuntu 最新版本。如果你需要保持最新的语言基础设施，FreeBSD 是个好选择。
+另一个优点是所有包都保持最新。repology 项目（<https://repology.org/repositories/statistics/newest>）分析大量包仓库与其它来源，比较各仓库中的包版本。结论是 FreeBSD 拥有最新程度数一数二的 Ports。例如，其包的更新程度远超 Ubuntu 最新版本。如果你需要保持最新的语言基础设施，FreeBSD 是个好选择。
 
 ## 开发者环境
 
@@ -65,7 +65,7 @@ DTrace 的真正威力来自 Brendan Gregg 编写的若干脚本（<https://gith
 - `procstat`——功能强大的工具，可获取大量进程信息
 - `ktrace`/`kdump`——**strace(1)** 的替代方案，可打印系统调用列表
 - `pmccontrol`——控制硬件性能监测计数器
-- `pmcstat`——通过硬件性能监测计数器进行性能测量
+- `pmcstat`——用硬件性能监测计数器测量性能
 
 至于底层调试，默认情况下基本系统中已找不到 gdb，但可以使用来自 LLVM 项目的优秀替代品 lldb，建议一试。
 
