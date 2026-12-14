@@ -1,5 +1,24 @@
 # 编辑日志
 
+- 2026.12.14
+  - 全项目英文源重建：抓取官方期号页生成 `script/catalog.tsv`（69 期、668 条，含每篇标题与 PDF 直链）；修复 54 个下载截断的 PDF，补下 529 个官方 PDF，重新提取 266 篇英文源
+  - `en/` 归档整理：`en/<期号>-<主题>/` 与中文文件达成 1:1 对应（637 篇），多余的不同名副本移至 `en/_surplus/`，不再参与校对
+  - slug 同步：2021-2023 各期共 60 篇按官方 PDF 文件名改名；2016-2020 各期沿用既有描述性 slug 并回写 en 归档；SUMMARY.md 路径与 `png/` 图片前缀同步更新，失效图片引用为 0
+  - 补齐 12 篇缺失译文：
+    - 2016-0304《用 FreeBSD 教授操作系统：跟踪、分析与实验》（George V. Neville-Neil、Robert N. M. Watson），配图 4 张
+    - 2017-0910《从微服务到单体》（Dave Cottlehuber）、《SIGINFO：留在黑暗里》（Benedict Reuschling），后者配终端截图 4 张
+    - 2018-0304《阐明桌面范式》（Ken Moore），裁取图 1、图 2 与表 1
+    - 2020-1112《2020 年终更新》（Deb Goodkin）
+    - 2021-0708 书评《Absolute FreeBSD》第 3 版（Corey J. Stephan）
+    - 2023-0102《基金会来信》（John Baldwin）
+    - 2023-0506《FreeBSD 时间轴》（海报渲染为大图并整理为编年文字）、《〈FreeBSD Journal〉简史》（George V. Neville-Neil）
+    - 2023-1112《黑客松：十月的奥斯陆》（Tom Jones、Trenton Schulz），配图 8 张
+    - 2024-0102《期刊十年》（Tom Jones）、《FreeBSD 基金会 2023 年回顾》（Deb Goodkin），配图 2 张
+  - 目录完整性：按 catalog 逐期核对，各期条目数与中文文件数一致，缺口归零
+  - 全库格式统一：224 篇补 `- 原文：` 链接（按 catalog 反查真实 PDF 或网页地址），196 篇作者名加粗，清理 34 个文件的行尾硬换行（670 处）
+  - 术语统一：`hypervisor` 全库改为“管理程序”（36 处，保留一处首现括注）；`零复制` 统一为 `零拷贝`
+  - 图片本地化：3 篇《活动日历》原本引用 `.pdf` 作为图片，渲染为 PNG 后替换引用
+
 - 2026.12.11
   - 2026-789 期（生产部署，Production Deployments）整体重译，按 `en/2026-789-production-deployments/` 归档同步文章 slug 与目录顺序
     - slug 与 en 对齐：`letter-from-the-foundation.md` → `foundation-letter-7.md`；`events-calendar.md` → `q3-calendar-of-events.md`；`we-get-letters.md` → `choice-of-agonies.md`

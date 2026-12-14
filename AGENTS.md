@@ -75,6 +75,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **每期独立目录**：每期对应一个 `<年份-月份>/` 目录，旗下每篇文章独立 `.md`。
 - **全部正文翻译**：每期所有正文文章一律翻译，包括但不限于技术文章、**基金会书信（Foundation Letter）、读者来信（We Get Letters / Letters）、日历日程（Calendar）、编辑前言** 等 "非技术正文"，均纳入 `SUMMARY.md`。
 - **英文源归档**：翻译与校对前，先将该期英文原文归档至 `en/<年份-月份>-<英文-slug>/`（如 `en/2014-0102-freebsd-10/`），网页源存为 Markdown，弯引号校正为直引号；网页缺失时下载 PDF 兜底。归档文件统一为 UTF-8 编码、LF 换行；archive.org 整期 OCR 全文可存为 `full-issue.md`，并配 `en-index.md` 记录每篇文章的起始行号。
+- **权威源目录（2026.12 起）**：`script/catalog.tsv` 由 `script/build_catalog.py` 抓取官方期号页生成，每行记录 `期号 <TAB> 期号slug <TAB> 英文标题 <TAB> 官方 PDF 直链`（现含 69 期、668 条）。补源、核对标题、生成 `- 原文：` 链接一律以此为准，不再依赖网页 404 页或猜测 URL。
+- **PDF 下载校验**：官方 PDF 下载后必须校验文件尾含 `%%EOF` 且 `pymupdf` 可打开（页数 > 0、可提取文本）；截断文件用 `script/repair_pdfs.py` 重新下载修复。抓回来的内容若是网站 “Page not found” 页面（正文为 HTML、无页），说明 URL 已失效，须回到 catalog 取正确地址。
+- **en 与中文 1:1**：`en/<期号>-<主题>/` 中的文件名必须与中文文件同名。整理时用 `script/match_en.py` 核对，多余的不同名副本移入 `en/_surplus/<期号>/` 保留备查，不留在期号目录里干扰校对。
 - **已有标题**：已有标题不宜修改，除非严重扭曲原意。
 
 ### 术语
@@ -86,8 +89,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - "The FreeBSD Foundation" 翻译为 "FreeBSD 基金会"，注意自动调整前后空格。代码块（启动信息、git 日志、系统输出）中的 "The FreeBSD Foundation" 不翻译。
 - "拷贝" → "复制"，"壳/外壳" → "shell"。禁止机械替换。
 - 第二人称一律使用 "你" 而非 "您"
-- "hypervisor" 统一译为 "管理程序"（如 "bhyve 管理程序"），不译 "虚拟机监控器"
+- "hypervisor" 统一译为 "管理程序"（如 "bhyve 管理程序"），不译 "虚拟机监控器"；"Xen 虚拟机监视器" 一律写作 "Xen 管理程序"。首次出现可括注一次原文，其后不再保留英文。
 - "boot environment" 译为 "启动环境"；"dataset" 译为 "数据集"；ZFS 池写 "ZFS 池"
+- "zero-copy" 统一写作 "零拷贝"，不写 "零复制"（"拷贝" 仅在 "复制" 义项上改写，"零拷贝" 作为固定术语保留）
 - "range lookup" 译为 "范围查询"；"k-anonymity" 译为 "k-匿名"；"Pwned Passwords"、"Have I Been Pwned（HIBP）" 保持英文
 - "Capsicum"、"bhyve"、"Jail"、"ZFS"、"pkgbase" 等 FreeBSD 专有名词保持英文，不加引号
 - 本节未列出的术语，以 FreeBSD 官方文档与中文社区通行译法为准；新增术语先补入本节再使用
