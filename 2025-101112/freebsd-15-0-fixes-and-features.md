@@ -7,7 +7,7 @@ FreeBSD 社区持续推进 15.0 的发布。相较于 2023 年 11 月发布的 1
 
 ## 改进项目结构
 
-在过去两年中，FreeBSD 的开发者虽然合并了大量补丁，同时也重构了项目的若干流程和结构。这些变更旨在优化开发工作流程，合理规划开发者的时间。
+在过去两年中，FreeBSD 的开发者合并了大量补丁，同时也重构了项目的若干流程和结构。这些变更旨在优化开发工作流程，合理规划开发者的时间。
 
 在 14.0 发布后不久，Colin Percival 提出了对 FreeBSD 发布计划的若干修改。正如他在今年早些时候的 [期刊文章](https://freebsdfoundation.org/our-work/journal/browser-based-edition/downstreams/freebsd-release-engineering-a-new-sheriff-is-in-town/) 中详细说明的那样，新计划设定了主版本和次版本发布的固定节奏。15.0 是遵循该新计划的第一个主版本。
 
@@ -33,13 +33,13 @@ FreeBSD 社区持续推进 15.0 的发布。相较于 2023 年 11 月发布的 1
 
 ## 虚拟化
 
-在 15.0 中，FreeBSD 的二类（Type 2）虚拟机管理程序 bhyve 也有多项更新。内核监控器和用户态虚拟机管理程序现在均支持 64 位 ARM 和 RISC-V 架构。一些高级功能，如 PCI 直通（PCI pass-through），尚未支持，但使用现有 bhyve 设备模型（如 VirtIO）的 FreeBSD 和 Linux 客机在这两种新架构上均可完全运行。
+在 15.0 中，FreeBSD 的二类（Type 2）虚拟机管理程序 bhyve 也有多项更新。内核管理程序和用户态管理程序现在均支持 64 位 ARM 和 RISC-V 架构。一些高级功能，如 PCI 直通（PCI pass-through），尚未支持，但使用现有 bhyve 设备模型（如 VirtIO）的 FreeBSD 和 Linux 客户机在这两种新架构上均可完全运行。
 
-除了增加架构支持外，bhyve 现在可以使用 **net/libslirp** 包为网络设备提供用户态后端。这使得主机无需额外配置网络（如 [**tap(4)**](https://man.freebsd.org/tap/4) 设备）即可通过网络连接与客机通信。
+除了增加架构支持外，bhyve 现在可以使用 **net/libslirp** 包为网络设备提供用户态后端。这使得主机无需额外配置网络（如 [**tap(4)**](https://man.freebsd.org/tap/4) 设备）即可通过网络连接与客户机通信。
 
 ## 架构相关
 
-15.0 内置了处理器跟踪框架 [**hwt(4)**](https://man.freebsd.org/hwt/4)，用于收集 CPU 记录的事件流。这些事件包括软件执行的详细信息，如控制流变化、异常和时间信息。该框架支持由 ARM 的 Coresight 和 Statistical Profiling Extension（SPE, 统计分析扩展）和 Intel 的 Processor Trace（PT）记录的事件。
+15.0 内置了处理器跟踪框架 [**hwt(4)**](https://man.freebsd.org/hwt/4)，用于收集 CPU 记录的事件流。这些事件包括软件执行的详细信息，如控制流变化、异常和时间信息。该框架支持由 ARM 的 Coresight、Statistical Profiling Extension（SPE，统计分析扩展）和 Intel 的 Processor Trace（PT）记录的事件。
 
 该版本还支持 AMD 的 IOMMU，这在多核系统上尤其有用。x86 系统上的 IOMMU 提供了多项功能。IOMMU 的主要用途是为设备 DMA 请求提供备用地址空间，这对虚拟化（如 PCI 直通）和安全性（限制不受信任设备的内存访问）都很有帮助。在 x86 上，IOMMU 还可在中断传递中进行干预，使设备中断可以路由到编号更大的 CPU。FreeBSD 先前版本已支持 Intel 的 IOMMU（DMAR），而 15.0 引入了对 AMD IOMMU 的支持。
 

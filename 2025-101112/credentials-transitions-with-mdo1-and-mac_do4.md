@@ -3,7 +3,7 @@
 - 原文：[Credentials Transitions with mdo(1) and mac_do(4)](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/)
 - 作者：**Olivier Certner**
 
-在本文中，我们探讨如何使用 **mdo(1)** 程序，轻松快速地以不同的凭据启动新进程，和系统管理员如何利用内核模块 **mac_do(4)**，使非特权用户能够发起凭据转换，从而在简单的基于角色的场景中，无需安装诸如 **sudo(8)** 或 **doas(1)** 等第三方程序。
+在本文中，我们探讨如何使用 **mdo(1)** 程序，轻松快速地以不同的凭据启动新进程，以及系统管理员如何利用内核模块 **mac_do(4)**，使非特权用户能够发起凭据转换，从而在简单的基于角色的场景中，无需安装诸如 **sudo(8)** 或 **doas(1)** 等第三方程序。
 
 传统的 UNIX 访问控制方法，本质上依赖于以下概念和组件：
 
@@ -11,13 +11,13 @@
 * 进程，作为代表某个用户和组行事的主体，这些用户和组被称为其凭据。
 * 文件所有权（一个用户、一个组）与权限，它们分别控制所有者、文件所属组的成员以及其他用户的访问。
 * 特殊的 root 用户 [1](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor003)，其拥有全部特权，尤其是不受访问控制约束。
-* set-user-ID / set-group-ID 可执行文件，这类程序在启动时，其进程会分别将可执行文件的所有者作为用户、将可执行文件的组作为“主”组认可 [2](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor000)。
+* set-user-ID / set-group-ID 可执行文件，这类程序在启动时，其进程会分别把可执行文件的所有者认作用户、把可执行文件的组认作“主”组 [2](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor000)。
 
 系统管理员的一项主要职责，是为其用户提供对系统各类资源的适当访问权限。在大多数情况下，这意味着定义用户和组，并确保文件权限符合预期的安全策略。
 
-UNIX 访问控制模型具有这样的灵活性：用户不必对应真实的、具体的人，而也可以表示角色，由多个需要访问特定资源和信息的真实用户来扮演。事实上，在除最简单的文件共享场景之外的所有情况下，这种依赖 UNIX 用户而不仅仅是组的基于角色的方法都是必要的。这使得临时采用另一组凭据——即基于目标用户建立的凭据——成为系统的一项重要功能，而这一功能传统上由程序 **su(1)** 来完成。
+UNIX 访问控制模型具有这样的灵活性：用户不必对应真实的、具体的人，而也可以表示角色，由多个需要访问特定资源和信息的真实用户来扮演。事实上，在除最简单的文件共享场景之外的所有情况下，这种依赖 UNIX 用户而不仅仅是组的基于角色的方法都是必要的。因此，临时采用另一组凭据——即基于目标用户建立的凭据——就成了系统的一项重要功能，而这一功能传统上由程序 **su(1)** 来完成。
 
-然而，**su(1)** 在切换到新用户的凭据之前，需要对该用户身份验证，通常是要求输入该用户的密码 [3](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor005)。这对于已经被分配了角色且本身已经完成认证的人类用户来说并不方便，对于自动化场景而言同样如此。它还必然会启动目标用户的 shell，这使其无法用于那些没有有效登录 shell 的用户，而这正是角色用户通常所期望的设置——任何人都不应当能够直接以其身份登录。此外，它还使得以指定参数启动某个特定程序变得比应有的更加繁琐 [4](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor006)。
+然而，**su(1)** 在切换到新用户的凭据之前，需要先验证该用户的身份，通常是要求输入该用户的密码 [3](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor005)。这对于已经被分配了角色且本身已经完成认证的人类用户来说并不方便，对于自动化场景而言同样如此。它还必然会启动目标用户的 shell，这使其无法用于那些没有有效登录 shell 的用户，而这正是角色用户通常所期望的设置——任何人都不应当能够直接以其身份登录。此外，它还使得以指定参数启动某个特定程序变得比应有的更加繁琐 [4](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor006)。
 
 为克服这些限制，系统管理员通常会安装其他用于代表其他用户运行命令的程序，例如 **sudo(8)** 或 **doas(1)**。然而，像 **sudo(8)** 这样的程序具有不可忽视的攻击面，部分原因在于其包含大量不常用的功能，尤其是其模块化设计，从安全角度看可能是危险的。更一般地说，安装可执行文件所有者为 root 且设置了 set-user-ID 模式位的程序，本身就是一项安全隐患，因为一旦这些程序被攻破，就可能通过以 root 用户身份执行代码而获得完整的管理权限。但传统的 UNIX 并未提供其他更改凭据的方式，这也是 **su(1)** 和 **login(1)** 等程序必须以这种方式安装的原因。
 
@@ -25,15 +25,15 @@ UNIX 访问控制模型具有这样的灵活性：用户不必对应真实的、
 
 **mdo(1)** 是 **mac_do(4)** 的配套程序，负责向内核实际请求所需的凭据转换。**mdo(1)** 可以由拥有全部特权的 root 用户单独使用；否则，其请求将根据管理员的配置，由内核模块 **mac_do(4)** 审核。
 
-在本文中，我们首先通过一系列示例，说明如何使用 **mdo(1)** 在新的凭据下启动命令。随后，我们解释如何配置 **mac_do(4)**，以在宿主系统和 jail 中启用对特定凭据转换的支持，从而实现基于角色的方案，并对当前设计提供一些见解。最后，我们征求用户反馈，了解短期内应当提供的内容，和可能的长期未来规划。
+在本文中，我们首先通过一系列示例，说明如何使用 **mdo(1)** 在新的凭据下启动命令。随后，我们解释如何配置 **mac_do(4)**，以在宿主系统和 jail 中启用对特定凭据转换的支持，从而实现基于角色的方案，并对当前设计提供一些见解。最后，我们征求用户反馈，了解短期内应当提供的内容，以及可能的长期规划。
 
 ## 使用 mdo(1)
 
-**mdo(1)** 的设计目标，是以任意一组凭据运行任意命令。如果你尚未配置 **mac_do(4)**（将在下节介绍），仍然可以以 root 身份运行下面的所有示例。对于大多数示例，需要 FreeBSD 15.0，因为 FreeBSD 14.3 中的 **mdo(1)** 仅支持选项 `-u` 和 `-i` [6](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor008)。
+**mdo(1)** 的设计目标是以任意一组凭据运行任意命令。如果你尚未配置 **mac_do(4)**（将在下节介绍），仍然可以以 root 身份运行下面的所有示例。对于大多数示例，需要 FreeBSD 15.0，因为 FreeBSD 14.3 中的 **mdo(1)** 仅支持选项 `-u` 和 `-i` [6](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor008)。
 
-出于安全原因，目标进程的凭据必须被完整指定：要么通过显式列出所有用户和组及其所请求的值，要么通过建立基线，为每一项提供默认值，然后再通过附加选项修订。
+出于安全原因，目标进程的凭据必须完整指定：要么通过显式列出所有用户和组及其所请求的值，要么通过建立基线，为每一项提供默认值，然后再通过附加选项修订。
 
-在基于角色的设置中，最常见的使用场景，可以说是认可某个用户的凭据，就好像该用户刚刚登录一样。因此，**mdo(1)** 以尽可能简单的形式支持这一点，唯一需要的选项是 `-u`（表示“user”），用于基于指定用户建立基线，例如：
+在基于角色的设置中，最常见的使用场景大概就是认可某个用户的凭据，就好像该用户刚刚登录一样。因此，**mdo(1)** 以尽可能简单的形式支持这一点，唯一需要的选项是 `-u`（表示“user”），用于基于指定用户建立基线，例如：
 
 ```sh
 $ mdo -u www /usr/local/bin/occ
@@ -41,7 +41,7 @@ $ mdo -u www /usr/local/bin/occ
 
 对于那些 **sudo(8)** 和 **doas(1)** 用户来说，这条命令行看起来应该与你使用这些工具时的方式极为相似：基本上，`mdo` 取代了 `sudo` 或 `doas`，其余部分完全一致。
 
-显然，如果传递的是某个用户的数值 ID 而不是用户名，这种方式就无法奏效，因为完整的登录凭据是由密码数据库和组数据库确定的，而这些数据库是按名称索引的 [7](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor009)。使用 `-u` 并指定用户数值 ID 时，只会指定用户本身（实际上是实际、有效和保存的用户 ID），此时还需要告知 **mdo(1)** 所有目标组。这要么像下面将看到的那样显式指定，要么通过 `-i` 来完成，`-i` 表示以当前的组作为基线；否则，**mdo(1)** 将直接报错。
+显然，如果传递的是某个用户的数值 ID 而不是用户名，这种方式就无法奏效，因为完整的登录凭据是由密码数据库和组数据库确定的，而这些数据库是按名称索引的 [7](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor009)。使用 `-u` 并指定用户数值 ID 时，只会指定用户本身（实际上是实际、有效和保存的用户 ID），此时还需要告知 **mdo(1)** 所有目标组。这要么像下面将看到的那样显式指定，要么使用 `-i`，`-i` 表示以当前的组作为基线；否则，**mdo(1)** 将直接报错。
 
 保留当前的组，例如：
 
@@ -77,7 +77,7 @@ $ mdo -u unprivileged_user -g wheel -G wheel,staff,operator
 $ mdo -u unprivileged_user -s +wheel
 ```
 
-或者，相反地，如果需要临时撤销某个组的成员资格，例如当该组被用作通过 **ugidfw(8)**（和 **mac_bsdextended(4)**）访问控制的标记时：
+或者反过来，如果需要临时撤销某个组的成员资格，例如当该组被用作通过 **ugidfw(8)**（和 **mac_bsdextended(4)**）访问控制的标记时：
 
 ```sh
 $ mdo -u unprivileged_user -s -tag_group
@@ -87,11 +87,11 @@ $ mdo -u unprivileged_user -s -tag_group
 
 需要注意的是，在所有情况下，都可以使用前面提到的显式选项（`-g`、`-G` 和 `-s`）来覆盖凭据中的组设置。
 
-最后，如有需要，还可以分别覆盖用户和主组的 real、effective 和 saved 变体，分别使用 `--ruid`、`--euid`、`--svuid`，和 `--rgid`、`--egid` 和 `--svgid`。当这三种变体都被指定时，就不再需要分别使用 `-u` 或 `-g`，尽管在使用用户名时指定 `-u` 仍然有助于获取其关联的组。
+最后，如有需要，还可以分别覆盖用户和主组的 real、effective 和 saved 变体，分别使用 `--ruid`、`--euid`、`--svuid`，以及 `--rgid`、`--egid` 和 `--svgid`。当这三种变体都被指定时，就不再需要分别使用 `-u` 或 `-g`，尽管在使用用户名时指定 `-u` 仍然有助于获取其关联的组。
 
-可以看到，除了在最常见使用场景下的简洁性之外，**mdo(1)** 相较于 **su(1)**、**sudo(8)** 或 **doas(1)** 的优势在于，它允许对目标凭据的各个方面精确控制。这使其成为在修改密码数据库和组数据库之前，用于测试或临时使用任意凭据的首选工具，或者用于这样一种基于角色的设置：角色的认可来源于加入额外的组，而不是切换用户。
+可以看到，除了在最常见使用场景下的简洁性之外，**mdo(1)** 相较于 **su(1)**、**sudo(8)** 或 **doas(1)** 的优势在于可以精确控制目标凭据的各个方面。这使其成为在修改密码数据库和组数据库之前，用于测试或临时使用任意凭据的首选工具，或者用于这样一种基于角色的设置：角色的认可来源于加入额外的组，而不是切换用户。
 
-**mdo(1)** 仅关注于更改凭据。因此，其代码相对简单，并且在设计时特别强调尽可能清晰和最小化，同时保持“显然正确”。这使得程序易于审计，并生成极小的二进制文件，在我的 **stable/14** 机器上仅略超过 7kB。相比之下，**doas(1)** 的体积略超 27kB，而 **sudo(8)** 为 229kB，加上其默认安全策略插件 **sudoers(5)** 为 628kB，两者都是以“setuid 可执行文件”形式安装，这与 **mdo(1)** 形成对比。
+**mdo(1)** 仅关注于更改凭据。因此，其代码相对简单，并且在设计时特别强调尽可能清晰和最小化，同时保持“显然正确”。这使得程序易于审计，编译出的二进制文件也极小，在我的 **stable/14** 机器上仅略超过 7kB。相比之下，**doas(1)** 的体积略超 27kB，而 **sudo(8)** 为 229kB，加上其默认安全策略插件 **sudoers(5)** 为 628kB，两者都是以“setuid 可执行文件”形式安装，这与 **mdo(1)** 形成对比。
 
 目前，**mdo(1)** 面向基于角色的场景，它在请求新凭据时不要求输入任何密码或其他形式的认证，而是完全依赖请求者自身的凭据。作为未来可能的发展方向（在本文结论中提及），我们可能会增加支持要求当前已登录用户输入密码的功能。根据用户反馈，还可能考虑增加与切换到其他用户相关的附加功能，例如登录类（login class）、登录名、调度优先级等。
 
@@ -107,7 +107,7 @@ $ mdo -u unprivileged_user -s -tag_group
 
 然后，你可以通过 **sysctl(8)** 项 `security.mac.do` 访问其参数。目前（FreeBSD 14.3 和 15.0）可用的参数如下：
 
-* `enabled`：模块是否启用（默认值为 true）。这是一个全局开关。也可以通过规则（下一个选项）或 jail 参数（见下文对应小节）在宿主系统或任意 jail 中选择性地停用 **mac_do(4)**。
+* `enabled`：模块是否启用（默认值为 true）。这是一个全局开关。也可以通过规则（下一个选项）或 jail 参数（见下文对应小节）在宿主系统或任意 jail 中单独停用 **mac_do(4)**。
 * `rules`：规则列表，用于指示允许哪些凭据转换。我们将在下一小节中研究多个示例。`rules` 默认值为空，意味着 **mac_do(4)** 本身不会允许任何凭据更改。
 * `print_parse_error`：当设置规则失败时，是否在控制台和系统日志中打印解析错误。
 
@@ -121,9 +121,9 @@ $ mdo -u unprivileged_user -s -tag_group
 # sysctl security.mac.do.rules='uid=10001>uid=80,gid=80,+gid=80'
 ```
 
-在这个示例中，只有一条规则。规则的 `>` 符号用于分隔两部分，左边是“from”部分，也称为“match”，右边是“to”部分，也称为“target”。历史上使用 `:` 作为分隔符，现在仍然可用，但我们认为 `>` 更易读，尤其对于习惯 UNIX 的用户来说，容易将 `:` 误解为类似元素之间的列表分隔符。`>` 是 shell 特殊字符，需要以某种方式引用。为简便起见，我们建议总是将传给 **sysctl(8)** 的值加引号。两个 token 之间可以使用任意数量的空格，这对人工阅读也有帮助，同时也需要 shell 引号以确保正确解析。
+在这个示例中，只有一条规则。规则的 `>` 符号用于分隔两部分，左边是“from”部分，也称为“match”，右边是“to”部分，也称为“target”。历史上使用 `:` 作为分隔符，现在仍然可用，但我们认为 `>` 更易读，尤其对习惯 UNIX 的用户来说，`:` 容易被误解为类似元素之间的列表分隔符。`>` 是 shell 特殊字符，需要以某种方式引用。为简便起见，我们建议总是将传给 **sysctl(8)** 的值加引号。两个 token 之间可以使用任意数量的空格，这对人工阅读也有帮助；当然，为保证正确解析，仍需 shell 引号。
 
-“from”部分（上述规则中的 uid=10001）非常直接，用于匹配用户 ID [10](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor012) 为 10001 的进程，从而匹配 unprivileged_user（和可能其他具有相同用户 ID 的用户）。注意，这里只能使用数值 ID，不能使用用户名。内核确实不识别用户名，从凭据角度看无关紧要。
+“from”部分（上述规则中的 uid=10001）非常直接，用于匹配用户 ID [10](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor012) 为 10001 的进程，从而匹配 unprivileged_user（和可能其他具有相同用户 ID 的用户）。注意，这里只能使用数值 ID，不能使用用户名。内核根本不识别用户名，从凭据角度看这无关紧要。
 
 “to”部分（`uid=80,gid=80,+gid=80`）稍微复杂一些。它包含三条由逗号分隔的子条款。`uid=80` 和 `gid=80` 非常直观：允许在用户 ID 和初始（“主”）组 ID 方面切换到 `www`。最后一条子条款 `+gid=80` 与附加组有关，表示附加组 ID 80 是允许的，但不是强制的。通常，带标志的 gid（这里是 `+`）应用于附加组。其他可能的标志包括 `!` 和 `-`，将在下面示例中说明。
 
@@ -149,7 +149,7 @@ $ mdo -u www /usr/local/bin/occ
 # sysctl security.mac.do.rules='uid=10001>uid=80,gid=80,+gid=80;uid=10001>uid=80,gid=10001,+gid=10001'
 ```
 
-这一次，有两条规则用 `;` 分隔。当存在多条规则时，只要其中一条验证通过，该转换就被允许 [13](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor015)。这种设置仍然允许 `mdo -u www` 和 `mdo -u www -i` 正常工作，同时排除了像 `mdo -u www -i -s +www` 或 `mdo -u www -g 10001` 这样的操作。
+这一次，有两条规则用 `;` 分隔。当存在多条规则时，只要其中一条验证通过，就允许该转换 [13](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor015)。这种设置仍然允许 `mdo -u www` 和 `mdo -u www -i` 正常工作，同时排除了像 `mdo -u www -i -s +www` 或 `mdo -u www -g 10001` 这样的操作。
 
 如果出于某种原因，即使当前组与 unprivileged_user 的数据库信息不符，也希望 `mdo -u www -i` 能生效，可以改用：
 
@@ -187,7 +187,7 @@ gid=0>any
 
 需要提醒的是，目前 **mdo(1)** 面向基于角色的方案，因此在任何情况下，即使目标用户是 root，也不会要求输入密码来切换用户。
 
-我们刚刚展示了 **mac_do(4)** 规则提供的丰富实用可能性，如你所见，它们非常灵活，能够精确表达允许的目标凭据 [15](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor017)。在设计时，我们努力保持语法尽可能易于理解，同时受限于 **sysctl(8)** 值本质上为单行的特性，这要求语法简洁、表达能力足够，并且内核只处理数值 ID，不访问密码和组数据库。即便你一开始不完全理解 `security.mac.do.rules` 的某个具体设置，也不必担心，稍加研究很快就能掌握，因此不要被示例淹没，根据需要花时间学习即可。
+我们刚刚展示了 **mac_do(4)** 规则所提供的丰富而实用的可能性，如你所见，它们非常灵活，能够精确表达允许的目标凭据 [15](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor017)。在设计时，我们努力保持语法尽可能易于理解，同时受限于 **sysctl(8)** 值本质上为单行的特性，这要求语法简洁、表达能力足够，并且内核只处理数值 ID，不访问密码和组数据库。即便你一开始不完全理解 `security.mac.do.rules` 的某个具体设置，也不必担心，稍加研究很快就能掌握，因此不要被示例淹没，根据需要花时间学习即可。
 
 规则的更完整和正式的规范，请参见 **mac_do(4)** 手册页。
 
@@ -202,7 +202,7 @@ FreeBSD 中的 Jail 形成一个层级结构 [16](https://freebsdfoundation.org/
 
 参数 `mac.do.rules` 包含适用规则，其格式与上一节中看到的 **sysctl(8)** 项 `security.mac.do.rules` 完全相同。
 
-通常，希望能够从 jail 外部控制安全参数，这实际上也是创建 jail 时唯一可行的方法。不过，也希望 jail 的行为尽可能接近宿主系统。**mac_do(4)** 是管理员用来授权凭据转换的工具，jail 中的管理员也应能使用它。
+通常，人们希望从 jail 外部控制安全参数，这实际上也是创建 jail 时唯一可行的方法。不过，也希望 jail 的行为尽可能接近宿主系统。**mac_do(4)** 是管理员用来授权凭据转换的工具，jail 中的管理员也应能使用它。
 
 为此，**sysctl(8)** 项 `security.mac.do.rules` 被设计为感知 jail，即它反映当前 jail 的设置，并且可以从 jail 内部设置。jail 内的 `security.mac.do.rules` 与对应 jail 的参数 `mac.do.rules` 实际上是同一个变量，因此它们的值始终一致。外部修改 `mac.do.rules` 会立即在 jail 内生效，反之，从 jail 内读取参数也会反映对 `security.mac.do.rules` 的任何内部修改。
 
@@ -218,7 +218,7 @@ FreeBSD 中的 Jail 形成一个层级结构 [16](https://freebsdfoundation.org/
 
 我们引入 [18](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor020) `mac.do` jail 参数有两个原因。首先，大多数支持 jail 的内核模块都会提供一个单一的开关来启用或禁用其在 jail 内的功能，我们认为设置这样一个开关既有利于系统一致性，也提供了比将 rules 设置为空字符串更自然的方式来禁用 **mac_do(4)**。其次，它提供了引入新的继承模式的机会，即 `inherit` 值，这对于希望一组 jail 行为一致的管理员非常有用。
 
-在探讨继承的具体含义之前，先看看 `mac.do` 与 `mac.do.rules` 如何保持一致。内部上，每个 jail 都有一个标志，用于指示它是否继承自父 jail；如果不继承，则会保存一份规则设置（`mac.do.rules`）及其内部表示，从而避免信息冗余 [19](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor021)。实际上，我们并不存储任何直接对应参数 `mac.do` 的值。该参数在读取时是根据现有数据生成的。由此可知，当继承标志被设置时，读取 `mac.do` 返回 `inherit`；否则，如果没有指定规则（空字符串）返回 `disable`；否则返回 `new`。在显式设置 `mac.do` 时，**mac_do(4)** 会检查其值是否与 `mac.do.rules` 一致。如果 `mac.do` 设置为 `new`，则必须指定 `mac.do.rules`。对于其他情况，我们应用鲁棒性原则 [20](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor022)，即使严格来说 jail 参数中不应存在空字符串的 `mac.do.rules`，也会容忍其存在。
+在探讨继承的具体含义之前，先看看 `mac.do` 与 `mac.do.rules` 如何保持一致。在内部，每个 jail 都有一个标志，用于指示它是否继承自父 jail；如果不继承，则会保存一份规则设置（`mac.do.rules`）及其内部表示，从而避免信息冗余 [19](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor021)。实际上，我们并不存储任何直接对应参数 `mac.do` 的值。该参数在读取时是根据现有数据生成的。由此可知，当继承标志被设置时，读取 `mac.do` 返回 `inherit`；否则，如果没有指定规则（空字符串）返回 `disable`；否则返回 `new`。在显式设置 `mac.do` 时，**mac_do(4)** 会检查其值是否与 `mac.do.rules` 一致。如果 `mac.do` 设置为 `new`，则必须指定 `mac.do.rules`。对于其他情况，我们应用鲁棒性原则 [20](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor022)，即使严格来说 jail 参数中不应存在空字符串的 `mac.do.rules`，也会容忍其存在。
 
 当 `mac.do` 设置为 `inherit` 时，**mac_do(4)** 会直接使用适用于父 jail 的配置，而父 jail 本身可能继承自更高层的 jail。主要结果是，对父 jail 中任意规则的更改（直到第一个不继承的父 jail）会自动且立即在继承的 jail 中生效。这减轻了管理员在树状结构中保持多个 jail 配置同步时的工作量。如前所述，在 jail 上显式设置规则（无论通过 `mac.do.rules` 还是 `security.mac.do.rules`）会建立独立的 per-jail 配置，有效打破继承。之后随时可以重新启用继承，只需再次将 `mac.do` 设置为 `inherit`。
 
@@ -236,7 +236,7 @@ jail -m name=test_jail mac.do=disable
 
 ## 启动配置
 
-宿主系统上的 **mac_do(4)** 配置通过 **sysctl(8)** knob（同时也是可调参数）完成，可以使用基本系统提供的两种机制之一在启动时设置。
+宿主系统上的 **mac_do(4)** 配置通过 **sysctl(8)** 项（同时也是可调参数）完成，可以使用基本系统提供的两种机制之一在启动时设置。
 
 第一种方式是调整 **loader.conf(5)** 配置，添加如下行：
 
@@ -246,45 +246,45 @@ security.mac.do.rules='uid=10001>uid=80,gid=80,+gid=80;uid=10001>uid=80'
 
 这种方式适用于规则必须在启动早期就可用的情况，或者例如你没有使用基本系统的 **rc(8)** 启动框架时。
 
-否则，你也可以将完全相同的行添加到 **sysctl.conf(5)** 中，当 **rc(8)** 执行时，**sysctl(8)** knob 会相应设置 [21](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor023)。
+否则，你也可以将完全相同的行添加到 **sysctl.conf(5)** 中，当 **rc(8)** 执行时，会相应设置 **sysctl(8)** 项 [21](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor023)。
 
-我们收到一些有限反馈，有少数人觉得 **mac_do(4)** 仅处理数值 ID 并且 **sysctl(8)** knob 语法过于简洁，不够实用。这本质上是由于将转换规则放在内核中，以应对某些用户态组件可能被破坏的强威胁模型。然而，我们理解大多数人并不需要如此高的安全级别，从密码和组数据库内容生成最终规则的用户态工具对他们可能更有用。曾有人提议设计专用可执行文件和配置文件来支持 **mac_do(8)**，但目前处于搁置状态，因为我们仍在反思整体设计，包括如何组织可执行文件、未来可能的配置文件和如何避免冲突。如果更多人对此功能感兴趣，这一方向可能会尽快取得进展。
+我们收到一些有限反馈，有少数人觉得 **mac_do(4)** 仅处理数值 ID 并且 **sysctl(8)** 项语法过于简洁，不够实用。这本质上是因为转换规则放在内核中，以应对某些用户态组件可能被攻破的强威胁模型。然而，我们理解大多数人并不需要如此高的安全级别，从密码和组数据库内容生成最终规则的用户态工具对他们可能更有用。曾有人提议设计专用可执行文件和配置文件来支持 **mac_do(8)**，但目前处于搁置状态，因为我们仍在反思整体设计，包括如何组织可执行文件、未来可能的配置文件和如何避免冲突。如果更多人对此功能感兴趣，这一方向可能会尽快取得进展。
 
 另见本文最后一节，我们计划在 **mdo(1)** 中添加的短期功能，其中之一将弥补这一差距的重要部分。
 
 ## 关于 **mac_do(4)** 设计的一些说明
 
-Baptiste Daroussin 最初启动 **mac_do(4)**/**mdo(1)** 项目的目标，是在不使用“setuid 可执行文件”的情况下实现基于角色的凭据转换。在高安全性、规范严格的环境中，即便可以安装这些可执行文件，也可能需要经历冗长复杂的安全审计，而且随着可执行文件的升级，这些审计通常需要重新进行。因此，**mac_do(4)** 被设计为基于内核的替代方案，借助 MAC 框架 [5]，能够授权非特权进程成功更改凭据。除了减少对“setuid 可执行文件”的依赖，这种架构还能立即降低凭据更改程序被攻击或出现编程漏洞时的潜在影响。
+Baptiste Daroussin 最初启动 **mac_do(4)**/**mdo(1)** 项目，目标是在不使用“setuid 可执行文件”的情况下实现基于角色的凭据转换。在高安全性、规范严格的环境中，即便可以安装这些可执行文件，也可能需要经历冗长复杂的安全审计，而且随着可执行文件的升级，这些审计通常需要重新进行。因此，**mac_do(4)** 被设计为基于内核的替代方案，借助 MAC 框架 [5]，能够授权非特权进程成功更改凭据。除了减少对“setuid 可执行文件”的依赖，这种架构还能立即降低凭据更改程序被攻击或出现编程漏洞时的潜在影响。
 
 **mac_do(4)** 的最初实现仅监控 `setuid()` 系统调用，根据匹配原始用户和目标用户的规则授权特定调用。为了让 **mdo(1)** 按目标用户的密码和组数据库修改组信息，**mac_do(4)** 必须接受任何 `setgroups()` 和 `setgid()` 系统调用。为了避免任意程序独立利用这些调用，**mac_do(4)** 仅授权来自 **mdo(1)** 程序生成的进程提出的凭据转换请求。
 
-因为允许 `setgroups()` 和 `setgid()` 的任意请求，会严重削弱减少攻击或漏洞影响的效果，我们修改了 **mac_do(4)**，验证完整的凭据转换，并通过规则指定哪些组可以出现在最终凭据中。
+因为允许 `setgroups()` 和 `setgid()` 的任意请求，会严重削弱降低攻击或漏洞影响的效果，我们修改了 **mac_do(4)**，验证完整的凭据转换，并通过规则指定哪些组可以出现在最终凭据中。
 
-验证或拒绝完整转换从根本上要求原子性，这意味着需要修改传统 UNIX 的安全 API。一种自然的方法是为其添加事务模式，在该模式下连续修改凭据的调用不会立即生效，而是累积这些更改，最终在“提交”时一次性应用。这种方法在一定程度上可以简化对现有程序的修改，和可能的凭据属性扩展，但对内核代码的侵入性较大，并且改变了现有系统调用 MAC 钩子的范式 [22](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor024)。因此，我们采用了另一种方案：新增独立系统调用 **setcred(2)**，能够一次性设置所有凭据属性。这些属性通过一个结构体传递，并可根据需要通过标志扩展或版本控制。新增的 MAC 钩子会传入当前凭据和请求的凭据，使 **mac_do(4)** 能一次性看到当前状态和目标状态，并据此做出决策。
+验证或拒绝完整转换从根本上要求原子性，这意味着需要修改传统 UNIX 的安全 API。一种自然的方法是为其添加事务模式，在该模式下连续修改凭据的调用不会立即生效，而是累积这些更改，最终在“提交”时一次性应用。这种方法在一定程度上可以简化对现有程序的修改，以及可能的凭据属性扩展，但对内核代码的侵入性较大，并且改变了现有系统调用 MAC 钩子的范式 [22](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor024)。因此，我们采用了另一种方案：新增独立系统调用 **setcred(2)**，能够一次性设置所有凭据属性。这些属性通过一个结构体传递，并可根据需要通过标志扩展或版本控制。新增的 MAC 钩子会传入当前凭据和请求的凭据，使 **mac_do(4)** 能一次性看到当前状态和目标状态，并据此做出决策。
 
-即便在这些修改之后，我们仍保留了 **mac_do(4)** 只能授权由 **mdo(1)** 可执行文件生成的进程的限制，因为这可能允许在 **mdo(1)** 内实现额外的转换限制。2025 年谷歌 Summer of Code（GSoC 2025）的一名学生 Kushagra Srivastava 被委派的任务之一是引入对该限制的可配置性，使管理员能够指定 **mac_do(4)** 可以授权哪些可执行文件。
+即便在这些修改之后，我们仍保留了 **mac_do(4)** 只能授权由 **mdo(1)** 可执行文件生成的进程的限制，因为这可能允许在 **mdo(1)** 内实现额外的转换限制。2025 年谷歌 Summer of Code（GSoC 2025）学生 Kushagra Srivastava 的任务之一，就是让这一限制变得可配置，使管理员能够指定 **mac_do(4)** 可以授权哪些可执行文件。
 
 有些人可能会觉得，将根据规则检查并决定凭据转换的代码移入内核而不是在用户态执行，这一做法显得奇怪，甚至可能构成安全隐患。诚然，一旦内核被攻破，其后果无疑比“setuid 可执行文件”更加灾难性，但我们认为，前者发生的可能性远低于后者，原因如下。
 
 首先，**mac_do(4)** 所接受的规则是完全明确定义的、自包含的，解析相对简单，也希望是容易理解的。
 
-其次，执行凭据变更的“setuid 可执行文件”通常涉及的组件远多于 **mac_do(4)** 实际使用的部分。后者本质上只依赖 MAC framework、jail 和 OSD 子系统，这些组件被广泛使用和测试，且不常发生频繁或深层次的变更；而前者则依赖用于读取密码和组数据库的库，这些库可能涉及网络访问，还包括用户态配置解析器，和用于建立新会话所有特征（包括凭据）的代码，这些代码有时甚至属于独立的库，更不用说常见的用户态支撑代码，例如动态链接器。
+其次，执行凭据变更的“setuid 可执行文件”通常涉及的组件远多于 **mac_do(4)** 实际使用的部分。后者本质上只依赖 MAC framework、jail 和 OSD 子系统，这些组件被广泛使用和测试，且变更不频繁，即便变更也很少触及深层；而前者则依赖用于读取密码和组数据库的库，这些库可能涉及网络访问，还包括用户态配置解析器，以及用于建立新会话所有特征（包括凭据）的代码，这些代码有时甚至属于独立的库，更不用说常见的用户态支撑代码，例如动态链接器。
 
-第三，我们在设计和编写 **mac_do(4)** 时格外注意清晰性与简洁性，特别关注底层子系统的约束，并确保所依赖的部分不会在不被察觉的情况下被修改，通过断言监控。结果是，尽管经过大量测试，我们至今尚未在 **mac_do(4)** 核心功能中发现漏洞（这可能是著名的“最后一句话”）。在收到的少量错误报告中，仅有两个在实际场景下被证实为真实问题，而这些场景起初确实未充分考虑或测试 [23](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor025)，这促使我们再次审计代码。我们的 GSoC 学生还被委派开发自动化测试，这些测试将在未来几周内加入官方源代码树。它们将作为额外保障，并在 **mac_do(4)** 及其依赖子系统演进时帮助维护代码质量。
+第三，我们在设计和编写 **mac_do(4)** 时格外注意清晰性与简洁性，特别关注底层子系统的约束，并确保所依赖的部分不会在不被察觉的情况下被修改，通过断言监控。结果是，尽管经过大量测试，我们至今尚未在 **mac_do(4)** 核心功能中发现漏洞（这可能是著名的“最后一句话”）。在收到的少量错误报告中，仅有两个在实际场景下被证实为真实问题，而这些场景起初确实未经充分考虑或测试 [23](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor025)，这促使我们再次审计代码。我们的 GSoC 学生还被委派开发自动化测试，这些测试将在未来几周内加入官方源代码树。它们将作为额外保障，并在 **mac_do(4)** 及其依赖子系统演进时帮助维护代码质量。
 
 ## 展望未来
 
-这里的核心信息是，尽管我们有一些简单的短期计划，和更宽泛的长期设想，未来方向在很大程度上将取决于当前或潜在用户的反馈。我们渴望听取对小改进或全新功能的建议，无论你是已经在使用 **mac_do(4)**/**mdo(1)**、计划使用，还是希望使用但现有功能无法满足需求。这将帮助我们在保持整体设计合理性的前提下，选择优先开发的内容。即便仅仅告知你正在使用这些工具，也属于有价值的反馈，因为了解用户数量和使用方式同样重要。
+这里的核心信息是，尽管我们有一些简单的短期计划，以及更宽泛的长期设想，未来方向在很大程度上将取决于当前或潜在用户的反馈。我们渴望听取对小改进或全新功能的建议，无论你是已经在使用 **mac_do(4)**/**mdo(1)**、计划使用，还是希望使用但现有功能无法满足需求。这将帮助我们在保持整体设计合理性的前提下，选择优先开发的内容。即便仅仅告知你正在使用这些工具，也属于有价值的反馈，因为了解用户数量和使用方式同样重要。
 
-短期内，我们计划为 **mac_do(4)**/**mdo(1)** 增加类似审计的功能。显示传递给内核的最终凭据有助于检查调用是否符合预期目标。生成 **mac_do(4)** 规则中授权特定 **mdo(1)** 调用的目标部分，可以帮助管理员构建 **mac_do(4)** 配置，或更好理解为何某些规则未按预期工作。与 **audit(4)** 子系统集成将允许事后跟踪凭据变更。通过 **syslog(3)** 记录失败尝试，将与 **login(1)** 和其他凭据变更程序的行为保持一致。**mac_do(4)** 很快还将允许配置它所考虑的可执行文件，以支持 thin-jails 场景和其他用户态程序 [24](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor026)。此外，它还将监控传统系统调用，如 **setuid(2)**，而不仅仅是 **setcred(2)**，每个调用都被视为一次完整的凭据转换。
+短期内，我们计划为 **mac_do(4)**/**mdo(1)** 增加类似审计的功能。显示传递给内核的最终凭据有助于检查调用是否符合预期目标。生成 **mac_do(4)** 规则中授权特定 **mdo(1)** 调用的目标部分，可以帮助管理员构建 **mac_do(4)** 配置，或更好地理解为何某些规则未按预期工作。与 **audit(4)** 子系统集成将允许事后跟踪凭据变更。通过 **syslog(3)** 记录失败尝试，将与 **login(1)** 和其他凭据变更程序的行为保持一致。**mac_do(4)** 很快还将允许配置它所考虑的可执行文件，以支持 thin-jails 场景和其他用户态程序 [24](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor026)。此外，它还将监控传统系统调用，如 **setuid(2)**，而不仅仅是 **setcred(2)**，每个调用都被视为一次完整的凭据转换。
 
-长期来看，我们可能考虑提供类似 `su` 或 `doas` 的功能，例如要求输入密码，或者更广泛利用 **pam(3)**、设置资源限制和其他属性（如完整登录过程），或仅允许启动特定命令。然而，目前尚不清楚这些功能如何整合到 **mdo(1)** 中，因为它并非“setuid 可执行文件”，也不确定是否应走不同的实现路径。
+长期来看，我们可能考虑提供类似 `su` 或 `doas` 的功能，例如要求输入密码，或者更广泛地利用 **pam(3)**、设置资源限制和其他属性（如完整登录过程），或仅允许启动特定命令。然而，目前尚不清楚这些功能如何整合到 **mdo(1)** 中，因为它并非“setuid 可执行文件”，也不确定是否应走不同的实现路径。
 
-例如，我们做过初步研究，探讨如何为某些凭据转换增加密码请求支持。**mdo(1)** 可以被任何用户启动，需要一种机制来检查密码，而密码数据库并非所有人都可直接读取 [25](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor027)。这种情况类似于使用 `CAPSICUM` 能力模式 [26](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor028) 的程序，有时需要访问比其直接权限更高的数据。这可以通过让一个不受限制的进程代表能力模式下的进程执行必要的访问来解决。**libcasper(3)** 是 FreeBSD 针对多个服务实现这一思路的方案，包括提供 **cap_pwd(3)** 服务以访问密码和组数据库。不幸的是，直接使用 **libcasper(3)** 不可行，因为 `cap_enter()` 会创建并连接到一个使用相同凭据启动的进程。**mdo(1)** 将需要一个具有特权的外部守护进程来提供 **cap_pwd(3)** 服务。
+例如，我们做过初步研究，探讨如何为某些凭据转换增加密码请求支持。**mdo(1)** 可以被任何用户启动，因此需要一种机制来检查密码，而密码数据库并非所有人都可直接读取 [25](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor027)。这种情况类似于使用 `CAPSICUM` 能力模式 [26](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor028) 的程序，有时需要访问比其直接权限更高的数据。这可以通过让一个不受限制的进程代表能力模式下的进程执行必要的访问来解决。**libcasper(3)** 是 FreeBSD 针对多个服务实现这一思路的方案，包括提供 **cap_pwd(3)** 服务以访问密码和组数据库。不幸的是，直接使用 **libcasper(3)** 不可行，因为 `cap_enter()` 会创建并连接到一个使用相同凭据启动的进程。**mdo(1)** 将需要一个具有特权的外部守护进程来提供 **cap_pwd(3)** 服务。
 
 我们还可以设想多种替代方案，开发成本各不相同，包括：将密码配置完全推入 **mac_do(4)**（类似规则的处理）、将 **mdo(1)** 转为“setuid”可执行文件，但在大部分操作中及调用 **setcred(2)** 时放弃 root 权限，或保持 **mdo(1)** 原样，同时为这些需求提供另一个“setuid”可执行文件 [27](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor029)。然而，除第一种方案外，其他方案提供的安全保证均低于初始方案，而第一种方案则灵活性较低，因为它不支持其他形式的认证，也不支持由用户态最佳施加的额外转换限制 [28](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/credentials-transitions-with-mdo1-and-mac_do4/centner.html#_idTextAnchor030)。
 
-我们希望你会觉得 **mac_do(4)**/**mdo(1)** 有用！请分享你的反馈，和更广泛的安全需求，即便不一定与本文介绍的框架直接相关。
+我们希望你会觉得 **mac_do(4)**/**mdo(1)** 有用！请分享你的反馈以及更广泛的安全需求，即便不一定与本文介绍的框架直接相关。
 
 ### 注释
 

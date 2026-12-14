@@ -35,7 +35,7 @@
 
 许多驱动只有在关机时才会经历 detach。**probe** 和 **attach** 阶段是我们在为已有驱动添加新硬件支持或编写新驱动时需要重点处理的。
 
-当总线发现某设备时，会依次询问所有已注册的驱动是否能支持该硬件。在所有驱动被询问后，总线会按照探测响应顺序，请求驱动是否能 `attach` 设备。第一款成功附加的驱动“获胜”。
+当总线发现某设备时，会依次询问所有已注册的驱动是否能支持该硬件。在所有驱动被询问后，总线会按照探测响应顺序，请求驱动是否能 `attach` 设备。第一个成功附加的驱动“获胜”。
 
 在之后的某个时刻，驱动可能会被移除：可能由于总线错误、设备移除（如 USB 拔出），或者系统关机、重启。
 
@@ -54,7 +54,7 @@ static device_method_t iwx_pci_methods[] = {
 };
 ```
 
-`if_iwx` 注册了 probe、attach 和 detach 方法，和 suspend 和 resume 方法，这些方法都会在需要时被调用。
+`if_iwx` 注册了 probe、attach、detach 方法，以及 suspend 和 resume 方法，这些方法都会在需要时被调用。
 
 ## Probe
 
@@ -117,7 +117,7 @@ ic->ic_caps =
 
 [来自 `if_iwx` 的 attach](https://cgit.freebsd.org/src/tree/sys/dev/iwx/if_iwx.c#n10127)
 
-这段代码位于 `if_iwx` 的 attach 方法末尾。前面的 attach 代码则负责执行驱动的初始化工作，例如识别具体的 PCIe 设备，和确定该网卡的具体 Intel Wireless 型号。
+这段代码位于 `if_iwx` 的 attach 方法末尾。前面的 attach 代码则负责执行驱动的初始化工作，例如识别具体的 PCIe 设备，以及确定该网卡的具体 Intel Wireless 型号。
 
 `if_iwx` 驱动支持 **station 模式**（`IEEE80211_C_STA`）和 **monitor 模式**（`IEEE80211_C_MONITOR`）；如果它支持 **host AP 模式**（像 rtwn 那样），那么在能力位掩码中就会额外包含标志 `IEEE80211_C_HOSTAP`。
 
@@ -259,7 +259,7 @@ iwx_vap_create(struct ieee80211com *ic, const char name[IFNAMSIZ], int unit,
 
 接下来看看这一系列命令会映射到哪些驱动方法。
 
-在我们的 attach 钩子中，为 **net80211** 层设置了两个用于发送数据包的回调：`ic_transmit` 和 `ic_raw_transmit`，和一个用于控制接口状态的回调：`ic_parent`。
+在我们的 attach 钩子中，为 **net80211** 层设置了两个用于发送数据包的回调：`ic_transmit` 和 `ic_raw_transmit`，以及一个用于控制接口状态的回调：`ic_parent`。
 
 ```c
 ic->ic_raw_xmit = iwx_raw_xmit;
@@ -318,7 +318,7 @@ iwx_parent(struct ieee80211com *ic)
 
 如果收不到任何数据包，我们能如何调试？系统提供了哪些工具？
 
-在本系列的第三部分，我们将介绍 **net80211 栈的内置调试功能**，和它们是如何与驱动结合，用于开发、测试和故障排查的。
+在本系列的第三部分，我们将介绍 **net80211 栈的内置调试功能**，以及它们是如何与驱动结合，用于开发、测试和故障排查的。
 
 ---
 

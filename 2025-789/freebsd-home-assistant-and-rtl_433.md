@@ -41,7 +41,7 @@ Home Assistant 系统捕获的两个传感器的温度曲线图。
 
 ## EuroBSDCon 来解围
 
-2019 年在挪威举办的 EuroBSDCon 上，Tom Jones 做了题为《使用 FreeBSD 进行硬件黑客入门》的教程。每个参与者都收到了一只小盒子，里面有开关、LED、电缆和其他组件，最重要的是一块 Arm SBC。
+2019 年在挪威举办的 EuroBSDCon 上，Tom Jones 做了题为《使用 FreeBSD 进行硬件黑客入门》的教程。每个参与者都收到了一个小盒子，里面有开关、LED、电缆和其他组件，最重要的是一块 Arm SBC。
 
 那是一块 FriendlyELEC 的 NanoPi NEOLTS。会议结束后，我用了一段时间，但现在它主要闲置在抽屉里。所以，我开始评估它作为运行 rtl_433 并获取无线数据的平台。
 
@@ -49,7 +49,7 @@ Home Assistant 系统捕获的两个传感器的温度曲线图。
 
 一开始一切运行正常，也很有趣，但几天后系统突然停止工作，无法通过 SSH 访问，所以我只好给它断电重启。最好是连接串口控制台来找出问题所在，但当时我没时间去正确排查。
 
-怀疑是与操作系统版本存在某些不兼容，我后来写了个粗糙的 shell 脚本，基于 Tom 的说明来自动化镜像创建。运行了几次之后，我开始把它参数化，以便更快地更换版本，并添加了一些其它实用的小功能。
+由于怀疑与操作系统版本存在某些不兼容，我后来写了个粗糙的 shell 脚本，基于 Tom 的说明来自动化镜像创建。运行了几次之后，我开始把它参数化，以便更快地更换版本，并添加了一些其它实用的小功能。
 
 ![NanoPi 与 USB SDR 接收棒最终实现](../png/2025-789/freebsd-home-assistant-and-rtl_433-03.png)
 
@@ -67,7 +67,7 @@ URL_IMG="https://download.freebsd.org/releases/arm/armv7/ISO-IMAGES/$VERSION/Fre
 URL_CHECKSUM="https://download.freebsd.org/releases/arm/armv7/ISO-IMAGES/$VERSION/CHECKSUM.SHA512-FreeBSD-$RELEASE_VERSION-arm-armv7-GENERICSD"
 ```
 
-接下来，我们定义目标镜像名称、目录树、所需软件包、u-boot 引导加载程序位置、时区、要在目标镜像上安装的软件包，和初始目标镜像大小。
+接下来，我们定义目标镜像名称、目录树、所需软件包、u-boot 引导加载程序位置、时区、要在目标镜像上安装的软件包，以及初始目标镜像大小。
 
 ```sh
 TARGET_IMG="nanopi-rtl-433-FreeBSD-$RELEASE_VERSION.img"
@@ -232,7 +232,7 @@ echo "Set the timezone: copy $IMG_MNT_DIR/$TIME_ZONE to $IMG_MNT_DIR/etc/localti
 cp $IMG_MNT_DIR/$TIME_ZONE $IMG_MNT_DIR/etc/localtime
 ```
 
-接下来，会为 FreeBSD 用户设置新密码，并将其复制到主目录中的文件，和镜像文件旁边。最后的清理步骤包括卸载镜像、移除内存磁盘，并向用户提供一些最终的使用说明。
+接下来，会为 FreeBSD 用户设置新密码，并将其复制到主目录中的文件，以及镜像文件旁边。最后的清理步骤包括卸载镜像、移除内存磁盘，并向用户提供一些最终的使用说明。
 
 ```sh
 # 配置用户

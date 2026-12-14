@@ -27,4 +27,4 @@
 
 <https://freebsdfoundation.org/news-and-events/event-calendar/fall-2025-freebsd-summit/>
 
-峰会为商业 FreeBSD 用户提供了独特机会，可与开发者和贡献者面对面交流，推动所需功能落地、解决问题、满足需求。峰会也开启关于改进和增强操作系统的讨论。
+峰会为商业 FreeBSD 用户提供了独特的机会，可与开发者和贡献者面对面交流，推动所需功能落地、解决问题、满足需求。峰会也开启关于改进和增强操作系统的讨论。
