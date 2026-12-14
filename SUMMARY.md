@@ -209,7 +209,9 @@
 ## 2023-0506 FreeBSD 三十周年纪念特刊
 
 * [基金会来信](2023-0506/mayjune23-foundationletter.md)
+* [FreeBSD 时间轴](2023-0506/freebsd-timeline.md)
 * [CheriBSD 近十多年的历程](2023-0506/davis-cambridge.md)
+* [《FreeBSD Journal》简史](2023-0506/neville-nevil-history.md)
 * [AArch64：成为 FreeBSD 新的一级架构](2023-0506/maste.md)
 * [岁月如梭：我个人的时间线](2023-0506/leyhey-timeflies.md)
 * [安装 FreeBSD 1.0：回顾 30 年前](2023-0506/jones-installing.md)
@@ -232,8 +234,9 @@
 * [会议报告：SCaLE20X](2023-0304/scale-conference-report.md)
 * [读者来信](2023-0304/marapril-letters.md)
 
-## 2023-0102 构建 FreEBSD Web 服务器
+## 2023-0102 构建 FreeBSD Web 服务器
 
+* [基金会来信](2023-0102/janfeb-foundation-letter.md)
 * [活动日历](2023-0102/janfeb-events-calendar.md)
 * [ZFS 的原子 I/O 与 PostgreSQL](2023-0102/munro-zfs.md)
 * [虚拟实验室——BSD 编程研讨会](2023-0102/angel-virtuallab.md)
@@ -352,6 +355,7 @@
 * [用 Git 更新 FreeBSD](2021-0708/updating-freebsd-from-git.md)
 * [FreeBSD 的新面孔](2021-0708/julyaugust-new-faces.md)
 * [想给你的桌面加点佐料？](2021-0708/practical-ports.md)
+* [书评：《Absolute FreeBSD》（第 3 版）](2021-0708/julyaugust-book-review.md)
 * [读者来信](2021-0708/we-get-letters.md)
 
 ## 2021-0506 安全
@@ -393,6 +397,7 @@
 ## 2020-1112 工作流/持续集成（CI）
 
 * [基金会来信](2020-1112/foundation-letter.md)
+* [2020 年终更新](2020-1112/year-update.md)
 * [活动日历](2020-1112/events-calendar.md)
 * [FreeBSD Git 快速入门](2020-1112/mini-git.md)
 * [使用 syzkaller 进行内核 Fuzzing](2020-1112/kernel-fuzzing.md)
