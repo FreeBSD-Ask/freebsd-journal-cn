@@ -12,7 +12,7 @@
 谨代表 FreeBSD 基金会与《FreeBSD 期刊》编辑委员会，
 
 **Anne Dickison**
-副执行董事
+副主任
 FreeBSD 基金会
 
 **John Baldwin**
