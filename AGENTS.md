@@ -94,6 +94,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - "zero-copy" 统一写作 "零拷贝"，不写 "零复制"（"拷贝" 仅在 "复制" 义项上改写，"零拷贝" 作为固定术语保留）
 - "range lookup" 译为 "范围查询"；"k-anonymity" 译为 "k-匿名"；"Pwned Passwords"、"Have I Been Pwned（HIBP）" 保持英文
 - "Capsicum"、"bhyve"、"Jail"、"ZFS"、"pkgbase" 等 FreeBSD 专有名词保持英文，不加引号
+- 德国应用科学型高校（Hochschule für angewandte Wissenschaften / University of Applied Sciences）统一译为 "应用技术大学"，如 "达姆施塔特应用技术大学"（h_da）、"明斯特应用技术大学"（FH Münster）；不写 "应用科技大学"、"应用科学大学"。非德国同类院校按各自官方中文名处理（如赫尔辛基都市应用科学大学）
 - 本节未列出的术语，以 FreeBSD 官方文档与中文社区通行译法为准；新增术语先补入本节再使用
 - "Google Summer of Code"（GSoC）三种译法等价：**谷歌 Summer of Code**、**谷歌编程之夏**、**编程之夏**（"Google" 已单独翻译为 "谷歌"，"GSoC" 为英文缩写）。**避免重复**：同一句或同一段中 "谷歌" 只能出现一次，禁止 "谷歌编程之夏（谷歌 Summer of Code）" 这类 "谷歌" 重复形式；首次提及可用 "谷歌 Summer of Code（GSoC）" 或 "谷歌编程之夏（GSoC）" 引入 GSoC 缩写，后续提及择一使用。禁止机械替换，需根据上下文选择形式。
 
