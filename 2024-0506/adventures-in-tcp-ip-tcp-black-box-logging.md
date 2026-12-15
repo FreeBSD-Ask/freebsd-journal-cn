@@ -89,9 +89,9 @@ net.inet.tcp.bb.tp.number: 0
 
 接下来要设置的 `sysctl` 变量是 `net.inet.tcp.bb.log_auto_ratio`。此值确定 n 分之一（n 由 `net.inet.tcp.bb.log_auto_ratio` 设置的值决定）的连接将启用 BBLog。例如，如果将 `net.inet.tcp.bb.log_auto_ratio` 设置为 100，则每 100 个连接中就会有 1 个启用 BBLog。如果需要为每个连接启用 BBLog，应将 `net.inet.tcp.bb.log_auto_ratio` 设置为 1。
 
-最后需要考虑的 `sysctl` 变量是 `net.inet.tcp.bb.log_auto_mode`。此值是 BBLog 状态的数值常量。对于 TCP 开发，默认值可以设置为 4，即 `TCP_LOG_STATE_CONTINUAL`，用于记录所有连接生成的每个事件，以便进行调试。
+最后需要考虑的 `sysctl` 变量是 `net.inet.tcp.bb.log_auto_mode`。此值是 BBLog 状态的数值常量。对于 TCP 开发，默认值可以设置为 4，即 `TCP_LOG_STATE_CONTINUAL`，用于记录所有连接生成的每个事件，以便调试。
 
-`sysctl` 变量中的其他一些项目也可能有用。例如，`net.inet.tcp.bb.log_session_limit` 控制一个连接可以收集的 BBLog 事件数量上限，达到此上限后需要对数据进行处理（例如，发送到收集系统或覆盖事件）。`net.inet.tcp.bb.log_global_limit` 则在全局范围内限制系统允许分配的 BBLog 事件总数。
+`sysctl` 变量中的其他一些项目也可能有用。例如，`net.inet.tcp.bb.log_session_limit` 控制一个连接可以收集的 BBLog 事件数量上限，达到此上限后需要处理数据（例如，发送到收集系统或覆盖事件）。`net.inet.tcp.bb.log_global_limit` 则在全局范围内限制系统允许分配的 BBLog 事件总数。
 
 最后三个 `sysctl` 变量与跟踪点相关。`net.inet.tcp.bb.tp.bbmode` 指定了触发跟踪点时要使用的 BBLog 状态。`net.inet.tcp.bb.tp.count` 限制了允许触发指定跟踪点的连接数量。例如，如果设置为 4，则允许 4 个连接触发跟踪点，之后不再触发该特定点（用于限制生成的 BBLog 事件数量）。`net.inet.tcp.bb.tp.number` 指定要启用的跟踪点编号。
 

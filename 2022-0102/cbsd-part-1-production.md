@@ -127,7 +127,7 @@ pkg install -y rabbitmq python27
 service rabbitmq restart
 ```
 
-还有更复杂的模板，涵盖了服务配置文件的复制，并且在某些情况下，配置过程还会使用复杂的 sed/awk 结构进行处理。
+还有更复杂的模板，涵盖了服务配置文件的复制，并且在某些情况下，配置过程还会用复杂的 sed/awk 结构处理。
 
 作为一般原则：
 

@@ -11,7 +11,7 @@
 
 TSLOG 框架跟踪通过 TSLOG 选项编译到内核中的事件。事件通过宏实现，没有该选项时，宏会编译为空。TSLOG 事件会进入缓冲区并累积，直至缓冲区满后静默丢弃，这使得 TSLOG 更倾向于捕捉早期的事件，而不是系统中的后期事件。
 
-通过 TSLOG，可以跟踪启动时间，并分析系统输出的日志。Colin 使用名为 FlameCharts 的时间序列图进行分析。FlameCharts 非常适合这个用途，它就像 FlameGraphs <https://www.brendangregg.com/flamegraphs.html>，不过按时间顺序而非字母顺序排列。
+通过 TSLOG，可以跟踪启动时间，并分析系统输出的日志。Colin 用名为 FlameCharts 的时间序列图分析。FlameCharts 非常适合这个用途，它就像 FlameGraphs <https://www.brendangregg.com/flamegraphs.html>，不过按时间顺序而非字母顺序排列。
 
 在每个火焰图中，水平轴表示时间，显示启动过程中在每个区域花费的时间；垂直方向则按子系统划分。
 

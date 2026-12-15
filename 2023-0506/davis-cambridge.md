@@ -66,7 +66,7 @@ CheriBSD 既是一个正在积极开发的研究成果，也是为数十个甚�
 - 2019 年 9 月—Morello CPU、SoC 和开发板宣布发布。
 - 2020 年 8 月—CheriBSD 移植到 CHERI-RISC-V。
 - 2021 年 6 月—纯能力内核（RISC-V）。
-- 2022 年 1 月—首批正式的 Morello 开发板发货。CheriBSD 协助进行验证。
+- 2022 年 1 月—首批正式的 Morello 开发板发货。CheriBSD 协助验证。
 - 2022 年 5 月—CheriBSD 22.05 版本发布，面向 Morello 开发板用户。这是一个初步支持版本，重点是安装程序和基本包基础设施。软件包集包括基本工具，包括 Morello LLVM 编译器。
 - 2022 年 12 月—CheriBSD 22.12 版本发布，包括基于库的分区化，ZFS 支持，内置 GPU 的 DRM 支持以及基本 GUI 环境，其中除了 Web 浏览器之外的所有程序都是纯能力程序。
 

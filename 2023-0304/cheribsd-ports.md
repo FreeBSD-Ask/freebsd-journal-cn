@@ -49,7 +49,7 @@ FreeBSD 有一个被称为兼容层的功能，它为针对与本地 ABI 不同�
 
 ### 缺少的跨 ABI 支持
 
-尽管 FreeBSD 和 CheriBSD 内核支持多 ABI，但 FreeBSD Ports 和 Poudriere 却不支持多 ABI 环境。这对 CHERI 来说是个重要问题。许多 Ports 需要的依赖项尚未针对 CHERI 进行调整。例如，Meson 和 Ninja 是常用的依赖 Python 的构建系统。我们目前还没有 CheriABI Python，无法为 CheriABI 构建这些实用程序来编译其他 Port。如果 FreeBSD Ports 和 Poudriere 支持编译时的跨 ABI 依赖项，我们就可以使用混合 ABI Meson 和 Ninja 来构建那些在运行时不需要它们的 CheriABI 包。**CheriBSD Ports** 一节简要说明了我们如何部分解决这个问题。
+尽管 FreeBSD 和 CheriBSD 内核支持多 ABI，但 FreeBSD Ports 和 Poudriere 却不支持多 ABI 环境。这对 CHERI 来说是个重要问题。许多 Ports 需要的依赖项尚未针对 CHERI 调整。例如，Meson 和 Ninja 是常用的依赖 Python 的构建系统。我们目前还没有 CheriABI Python，无法为 CheriABI 构建这些实用程序来编译其他 Port。如果 FreeBSD Ports 和 Poudriere 支持编译时的跨 ABI 依赖项，我们就可以使用混合 ABI Meson 和 Ninja 来构建那些在运行时不需要它们的 CheriABI 包。**CheriBSD Ports** 一节简要说明了我们如何部分解决这个问题。
 
 ### 软件包管理器
 

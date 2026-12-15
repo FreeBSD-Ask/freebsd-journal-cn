@@ -66,7 +66,7 @@ PR 应该以某种用户可见的方式改进项目。
 2. 每 10 分钟，FreeBSD 源代码库会被镜像到 GitHub 存储库——freebsd-src。
 3. 想创建 PR 的用户会在他们的 freebsd-src 存储库的复刻上创建一个分支。
 4. 通过用户分支上的更改来创建 FreeBSD PR。
-5. FreeBSD 开发人员审核 PR，提供反馈，并可能要求用户进行修改。
+5. FreeBSD 开发人员审核 PR，提供反馈，并可能要求用户修改。
 6. FreeBSD 开发人员将更改推送到 FreeBSD 源代码库。
 
 ## 为提交 PR 做准备
