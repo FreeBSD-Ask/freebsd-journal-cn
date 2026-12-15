@@ -24,7 +24,7 @@
 # make install clean
 ```
 
-在安装过程中会出现提示，保持默认设置并安装 Port。
+安装时会出现提示，保持默认设置并安装 Port。
 
 ## 第二步：配置 Poudriere
 
@@ -93,7 +93,7 @@ Poudriere 执行批量功能时需要设置 FreeBSD jail。可以使用以下命
 # ee poudriere-list
 ```
 
-像之前一样，使用 **ee(1)** 文本编辑器编辑文件，添加 Poudriere 要管理的 Ports 列表。上面是示例图像，其中包括 Firefox、i3 窗口管理器、irssi 和 tmux。可以通过使用 Port 原始路径（类别/名称）将 Ports 添加到列表中。
+像之前一样，使用 **ee(1)** 文本编辑器编辑文件，添加 Poudriere 要管理的 Ports 列表。上面是示例图像，其中包括 Firefox、i3 窗口管理器、irssi 和 tmux。使用 Port 原始路径（类别/名称）即可将 Ports 添加到列表中。
 
 按 **ESC** 键，然后按两次 **回车键** 以退出并保存对配置文件的更改。
 
@@ -103,7 +103,7 @@ Poudriere 执行批量功能时需要设置 FreeBSD jail。可以使用以下命
 
 此步骤是可选的，除非需要手动配置。
 
-尽管 Poudriere 可以用于自动化批量 Port 管理，但它仍然允许用户手动配置每个 Port。然而，这一步可以在安装之前进行，而不必在整个过程中都在场。例如，如果用户想要编辑 **tmux(1)**，可以使用以下命令：
+尽管 Poudriere 可以用于自动化批量 Port 管理，但它仍然允许用户手动配置每个 Port。然而，这一步可以在安装之前完成，而不必全程在场。例如，如果用户想要编辑 **tmux(1)**，可以使用以下命令：
 
 ```sh
 # poudriere options -c sysutils/tmux

@@ -47,7 +47,7 @@ install -m 755 -o root -g wheel /bin/sh /tmp/mnt/bin/sh
 
 无特权用户竟能创建 root 拥有的文件！乍看之下是个大安全漏洞。其实没问题，因为其他用户根本无法访问该文件系统。敏锐而多疑的读者可能会问：挂载用户能否创建 SUID 文件并借此提权？放心——他做不到。无特权挂载会自动设置 `nosuid`。实际发生的只是用户在修改自己拥有的 `/tmp/ext2.img`。这个特性很酷，比如可以用来创建完整的可启动镜像，用于嵌入式系统。
 
-当然，这只是用法之一。更传统的挂载方式也可行。例如，某文件系统在当前运行的内核中不可用时，可以 root 身份用选项 `allow_other` 和 `default_permissions` 挂载 FUSE 实现。这样所有用户都能使用，行为和任何其他文件系统一样：
+当然，这只是用法之一。更传统的挂载方式也可行。例如，某文件系统在当前运行的内核中不可用时，可以以 root 身份用选项 `allow_other` 和 `default_permissions` 挂载 FUSE 实现。这样所有用户都能使用，行为和任何其他文件系统一样：
 
 ```sh
 umount /tmp/mnt
@@ -61,7 +61,7 @@ sudo lklfuse -o type=ext2,allow_other,default_permissions \
 
 用户态编程的好处之一是不限于 C 语言。事实上，FUSE 绑定覆盖 Perl、Python、Rust、JavaScript、Java、Ruby、Nim、C#、Go，可能还有其他语言。
 
-启动 FUSE 守护进程略显复杂：守护进程先打开 **/dev/fuse**，再调用 `nmount` 并把该文件描述符作为参数之一传入。然后开始从同一文件描述符读取 FUSE 请求并写回响应。不过开发者很少需要操心这些细节，因为 `libfuse` 全包了。无论用 C 还是其他语言，开发者通常只需为每个支持的 FUSE 操作定义回调。剩下的接线和管道工作交给库。比如 Python 中“Hello World”示例的核心代码仅 37 行（完整示例见 <https://github.com/libfuse/python-fuse/blob/master/example/hello.py）。>
+启动 FUSE 守护进程略显复杂：守护进程先打开 **/dev/fuse**，再调用 `nmount` 并把该文件描述符作为参数之一传入。然后开始从同一文件描述符读取 FUSE 请求并写回响应。不过开发者很少需要操心这些细节，因为 `libfuse` 全包了。无论用 C 还是其他语言，开发者通常只需为每个支持的 FUSE 操作定义回调。剩下的接线和管道工作交给库。比如 Python 中“Hello World”示例的核心代码仅 37 行（完整示例见 <https://github.com/libfuse/python-fuse/blob/master/example/hello.py>）。
 
 ```python
 class HelloFS(Fuse):

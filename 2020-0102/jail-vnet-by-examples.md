@@ -473,7 +473,7 @@ traceroute to 192.0.2.9 (192.0.2.9), 64 hops max, 40 byte packets
   4  192.0.2.7  0.194 ms  0.197 ms  0.191 ms
   5  192.0.2.9  0.261 ms  0.201 ms  0.188 ms
 
-可选地，给此设置增添一点趣味（在拥有较大 IPv6 范围时，应能轻松编写填充 DNS 配置文件的 text-to-traceroute 脚本）。
+还可以给此设置增添一点趣味（在拥有较大 IPv6 范围时，应能轻松编写填充 DNS 配置文件的 text-to-traceroute 脚本）。
 
 ```sh
 # cat >> /etc/hosts <<EOF

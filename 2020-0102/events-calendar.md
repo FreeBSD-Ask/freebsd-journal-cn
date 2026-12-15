@@ -44,4 +44,4 @@ FOSSASIA Summit 是面向开发者、初创公司与 IT 专业人士的亚洲领
 
 <https://2020.asiabsdcon.org/>
 
-AsiaBSDCon 是面向基于 BSD 的系统用户与开发者的大会。会议面向所有开发、部署、使用 FreeBSD、NetBSD、OpenBSD、DragonFlyBSD、Darwin 与 macOS X 系统的人士。AsiaBSDCon 作为一场技术大会，旨在汇集最优秀的技术论文与演讲，确保开源社区的最新进展能传递给尽可能广泛的受众。
+AsiaBSDCon 是面向基于 BSD 的系统用户与开发者的大会。会议面向所有开发、部署、使用 FreeBSD、NetBSD、OpenBSD、DragonFlyBSD、Darwin 与 macOS X 系统的人士。AsiaBSDCon 作为一场技术大会，旨在汇集最优秀的技术论文与演讲，确保尽可能广泛的受众都能了解开源社区的最新进展。

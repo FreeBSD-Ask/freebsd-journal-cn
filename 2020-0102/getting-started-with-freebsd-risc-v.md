@@ -45,7 +45,7 @@ make -j4 CROSS_TOOLCHAIN=riscv64-gcc TARGET=riscv buildworld
 make -j4 CROSS_TOOLCHAIN=riscv64-gcc TARGET=riscv KERNCONF=QEMU buildkernel
 ```
 
-可选地，在编译前编辑 **sys/riscv/conf/QEMU**，将 **ROOTDEVNAME=/dev/vtbd0p1** 行指向此设置的正确根文件系统。
+你也可以在编译前编辑 **sys/riscv/conf/QEMU**，将 **ROOTDEVNAME=/dev/vtbd0p1** 行指向此设置的正确根文件系统。
 
 > **提示**：对于稍有冒险精神的读者，如果你运行 CURRENT，FreeBSD 树内版本的 clang 与 lld 应具备构建 FreeBSD/RISC-V 所需的支持。可尝试 `make -j4 TARGET=riscv buildworld`，但效果可能因情况而异！
 

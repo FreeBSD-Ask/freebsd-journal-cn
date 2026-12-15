@@ -77,7 +77,7 @@ stackcollapse-pmc.pl data.stacks > data.folded
 flamegraph.pl data.folded > data.svg
 ```
 
-`pmcstat` 是 FreeBSD 基本系统的一部分。`stackcollapse-pmc` 和 `flamegraph` 工具出自 Brendan Gregg（<https://github.com/brendangregg/FlameGraph）。>
+`pmcstat` 是 FreeBSD 基本系统的一部分。`stackcollapse-pmc` 和 `flamegraph` 工具出自 Brendan Gregg（<https://github.com/brendangregg/FlameGraph>）。
 
 不管怎样，看图时间到：
 
@@ -145,7 +145,7 @@ FreeBSD 13（尚未发布，目前为 CURRENT）带来了处理此类问题的�
 
 为本文起见，假设我其实懂它，这样我能解释它做什么。
 
-**epoch(9)** 设施源自 ConcurrencyKit（<http://concurrencykit.org）。配合> ConcurrencyKit 列表（`ck_queue`），我们无需获取锁（互斥锁或读写锁皆可）就能安全使用受保护的数据结构。
+**epoch(9)** 设施源自 ConcurrencyKit（<http://concurrencykit.org>）。配合 ConcurrencyKit 列表（`ck_queue`），我们无需获取锁（互斥锁或读写锁皆可）就能安全使用受保护的数据结构。
 
 对于 **if_bridge(4)**，主要数据结构是列表，典型的修改是向列表添加或从中移除条目。
 
