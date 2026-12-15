@@ -5,6 +5,8 @@
   - 欧化专项：角色类“们”（开发者们、程序员们、专家们、系统管理员们、爱好者们、贡献者们）改为单数通称 13 处；“地”字副词（安全地进行委托、隐式地进行访问、高效地实现）改为直接动词 3 处
   - 格式统一：正文文件路径 25 处、IP 地址与网段 20 处由反引号改为加粗；术语括注（Boot Environments、Base System、TPM、RPO/RTO、IID、SLAAC、Morello、LTbw、POSIX、API 等）统一为全角括号 16 处
   - 术语与代码块：`基础系统` 改为 `基本系统` 1 处；5 个代码块内 6 处字面量弯引号（panic 消息、`scrape_configs`、`rule_files`、`slow-mode`、`demo`、`HARD`）改为直引号
+  - 校名统一：德国应用科学型高校（h_da、FH Münster）三种混用译名统一为“应用技术大学”（44 处 / 41 篇），`AGENTS.md` 术语节补入规则；芬兰 Metropolia 保留既有“应用科学大学”
+  - 逐句复核 8 篇高风险技术文（对照 `en/` 原文）：SYN 段处理（SACK 允许选项统一、补“如下一节所述”等 6 处）、静态 pacing（7 处，含 New Reno 阶段表述、“它认为已丢失的”、PRR“每两个入站确认发送一个分段”等语义校正）、ZFS 最佳实践（`warm spare` 误译“热备件”改为“温备件”）、OpenZFS 加密（清掉页面残留标题与拼版词、补作者行）、CheriBSD Ports（删重复导语、补“在……情况下”、更正 `<UTILITY>_CMD` 变量语序、统一 ELF 注释）、CHERI 调试、ZFS 原生加密、S0ix 三篇逐句核对无事实性问题；`D57137` 链接联网核实确为 **ppp(8)** 该处修复
   - 表格：cheribsd-ports 表 1 因括注改全角后列宽变化，按 MD060 重算分隔行
   - 终检：markdownlint 全库 708 篇 0 问题；CJK 与英文/数字间缺空格 0 违例；SUMMARY 705 条引用无缺失，H1 与 SUMMARY 标题一致（`mu-lu.md` 为 CI 生成，按设计不同）
 
