@@ -118,7 +118,7 @@ round-trip min/avg/max/std-dev = 0.081/1.917/4.765/1.970 ms
 # sysctl net.inet6.ip6.forwarding=1
 ```
 
-该配置假设面向局域网 (LAN) 的接口为 bge0。`ROUTED-IPV6-PREFIX` 是 HE 服务分配给你的前缀，你应该同时拥有 /64 和 /48。你可以在同一接口上配置两者，也可以分配到不同的接口。
+该配置假设面向局域网（LAN）的接口为 bge0。`ROUTED-IPV6-PREFIX` 是 HE 服务分配给你的前缀，你应该同时拥有 /64 和 /48。你可以在同一接口上配置两者，也可以分配到不同的接口。
 
 在这里，你需要考虑：应该使用什么 IID⁵？也就是 LAN 上路由器的地址。
 

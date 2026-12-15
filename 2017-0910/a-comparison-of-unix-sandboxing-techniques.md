@@ -52,7 +52,7 @@ Provos 等人将 SSH 服务器进程拆分为：
 
 系统调用封装器的双重好处在于：实现相对简单，使用也相对容易。不幸的是，这种简单性导致它未能应对操作系统中并发访问的复杂性，正如 Watson 在 2007 年所证明的 [Wat07]。
 
-由 Unix 系统调用命名的对象在多个层面上都是并发的。在最浅层面上，进程的所有线程都在同一个虚拟地址空间中，因此可以操作相同的数据——这包括作为系统调用参数传递的字符串。当系统调用封装器在用户空间工作时，恶意进程可以发起一个路径已知在白名单中的系统调用，然后在封装器执行策略检查期间，把内存中的文件名改成其他路径。因此，经过策略检查的路径可能与最终访问的路径不同。用 Watson 的术语来说，这就是 **检查时-使用时 (Time-of-check-to-time-of-use, TOCTTOU) 漏洞** [Wat07]。
+由 Unix 系统调用命名的对象在多个层面上都是并发的。在最浅层面上，进程的所有线程都在同一个虚拟地址空间中，因此可以操作相同的数据——这包括作为系统调用参数传递的字符串。当系统调用封装器在用户空间工作时，恶意进程可以发起一个路径已知在白名单中的系统调用，然后在封装器执行策略检查期间，把内存中的文件名改成其他路径。因此，经过策略检查的路径可能与最终访问的路径不同。用 Watson 的术语来说，这就是 **检查时-使用时（Time-of-check-to-time-of-use，TOCTTOU）漏洞** [Wat07]。
 
 然而，TOCTTOU 漏洞并不仅存在于这一浅层拦截中。如果只是浅层问题，用 RPC 拦截即可保证安全。系统调用封装器在更深层次、更根本的方式上存在漏洞：即使用于访问操作系统对象（如文件）的名称保持不变，该名称的含义仍可能发生变化。在 Unix 中，路径查找是一个增量操作：查找名为 **/home/jon/foo.txt** 的文件，需要与虚拟文件系统中的至少四个 vnode 交互（根节点、两个目录和文件本身）。虽然每一次单独查找（如检索 `jon` 目录条目）必须妥善处理并发，例如在持锁期间执行，但整个路径查找并不是一个原子操作。
 
@@ -173,19 +173,19 @@ Capsicum 允许应用程序作者以最低限度的工作量对其应用程序�
 
 [DV66] Dennis, J.; Van Horn, E. “Programming semantics for multiprogrammed computations”，Communications of the ACM 9(3)，1966，第 143–155 页，DOI: 10.1145/365230.365252
 
-[FBF00] Fraser, T.; Badger, L.; Feldman, M. “Hardening COTS software with generic software wrappers”，发表于 2000 DARPA 信息生存能力会议论文集 (DISCEX)，2000，DOI: 10.1109/DISCEX.2000.821530
+[FBF00] Fraser, T.; Badger, L.; Feldman, M. “Hardening COTS software with generic software wrappers”，发表于 2000 DARPA 信息生存能力会议论文集（DISCEX），2000，DOI: 10.1109/DISCEX.2000.821530
 
 [Gros16] Grosse, J. “systrace(1) is removed for OpenBSD 6.0”，2016，网址：[http://daemonforums.org/showthread.php?t=9795](http://daemonforums.org/showthread.php?t=9795)
 
 [Lamp69] Lampson, B. “Dynamic protection structures”，发表于 AFIPS ’69 (Fall)：AFIPS 1969 年秋季联合计算机会议论文集，1969，DOI: 10.1145/1478559.1478563
 
-[MRA87] Mogul, J. C.; Rashid, R. F.; Accetta, M. “The Packet Filter: An Efficient Mechanism for User-level Network Code”，发表于第 11 届操作系统原理研讨会论文集 (SOSP)，1987，第 39–51 页，网址：[https://dl.acm.org/ft_gateway.cfm?id=37505](https://dl.acm.org/ft_gateway.cfm?id=37505)
+[MRA87] Mogul, J. C.; Rashid, R. F.; Accetta, M. “The Packet Filter: An Efficient Mechanism for User-level Network Code”，发表于第 11 届操作系统原理研讨会论文集（SOSP），1987，第 39–51 页，网址：[https://dl.acm.org/ft_gateway.cfm?id=37505](https://dl.acm.org/ft_gateway.cfm?id=37505)
 
 [MV93] McCanne, S.; Jacobson, V. “The BSD Packet Filter: A New Architecture for User-level Packet Capture”，发表于 USENIX Winter 1993 Conference，1993，网址：[https://www.usenix.org/legacy/publications/library/proceedings/sd93/mccanne.pdf](https://www.usenix.org/legacy/publications/library/proceedings/sd93/mccanne.pdf)
 
 [Pled17] “pledge—restrict system operations”，载于 OpenBSD 系统调用手册，2016–17，2017 年 9 月检索，网址：[https://man.openbsd.org/pledge.2](https://man.openbsd.org/pledge.2)
 
-[Pos1e] IEEE 计算机协会可移植应用标准委员会，“信息技术可移植操作系统接口 (POSIX) 第 1 部分：系统应用程序接口 (API) 草案标准—修订 #: 保护、审计与控制接口 [C 语言]”，IEEE 草案标准（已撤回），1997，网址：[http://wt.tuxomania.net/publications/posix.1e/download.html](http://wt.tuxomania.net/publications/posix.1e/download.html)
+[Pos1e] IEEE 计算机协会可移植应用标准委员会，“信息技术可移植操作系统接口（POSIX）第 1 部分：系统应用程序接口（API）草案标准—修订 #: 保护、审计与控制接口 [C 语言]”，IEEE 草案标准（已撤回），1997，网址：[http://wt.tuxomania.net/publications/posix.1e/download.html](http://wt.tuxomania.net/publications/posix.1e/download.html)
 
 [Prov03] Provos, N. “Improving Host Security with System Call Policies”，发表于第 12 届 USENIX 安全研讨会论文集，2003，网址：[https://dl.acm.org/citation.cfm?id=1251371](https://dl.acm.org/citation.cfm?id=1251371)
 
