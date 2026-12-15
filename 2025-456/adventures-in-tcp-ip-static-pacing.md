@@ -88,7 +88,7 @@ TCP 端点重传用户数据的方式有两种：一种是在重传定时器到�
 
 在 RACK 协议栈中，静态 pacing 需要应用程序分别为慢启动（slow start）、拥塞避免（congestion avoidance）和恢复（recovery）状态提供单独的 pacing 速率和 pacing 突发大小。包大小计算时会考虑 IP 头部大小、TCP 头部大小和 TCP 载荷大小，但不考虑链路层头部和尾部大小。
 
-静态 pacing 通过应用程序源码中使用的 `IPPROTO_TCP` 级别套接字选项进行控制。这些套接字选项中，有三个用于控制拥塞控制算法不同状态下的 pacing 速率，有一个用于设置 pacing 突发大小，还有一个用于启用或禁用静态 pacing。
+静态 pacing 通过应用程序源码中使用的 `IPPROTO_TCP` 级别套接字选项控制。这些套接字选项中，有三个用于控制拥塞控制算法不同状态下的 pacing 速率，有一个用于设置 pacing 突发大小，还有一个用于启用或禁用静态 pacing。
 
 以下表格列出了这些套接字选项。
 
