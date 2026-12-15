@@ -239,7 +239,7 @@ nfsv4-data2 现已被标记为禁用，并为所有使用 nfsv4-data2 的布局�
 
 注意，nfsv4-data2 没有被写入，因为它被禁用。文件“abc.c”仍然可以读/写，但不再有冗余副本。
 
-修复 nfsv4-data2 的第一步是确保 nfsv4-data2 上的文件的过期副本在 nfsv4-data2 重新上线时不被使用。为此，我们转到 MDS 上的 **/export** 目录，并通过以下命令将 nfsv4-data2 替换为 IP 地址 0.0.0.0：
+修复 nfsv4-data2 的第一步是确保 nfsv4-data2 上的文件的过期副本在 nfsv4-data2 重新上线时不被使用。为此，我们转到 MDS 上的 **/export** 目录，并通过以下命令将 nfsv4-data2 替换为 IP 地址 **0.0.0.0**：
 
 ```sh
     # pnfsdsfile -r nfsv4-data2 abc.c
@@ -338,7 +338,7 @@ ds5/207508569ff983350c000000a9730200eec58e800000000000000000
    # find . -type f -exec pnfsdsfile {} \; | sed "/0\.0\.0\.0/!d" | sed "/:.*//"
 ```
 
-（使用 `sh`，搜索仍具有 DS 地址 0.0.0.0 的任何文件。）
+（使用 `sh`，搜索仍具有 DS 地址 **0.0.0.0** 的任何文件。）
 
 如果这打印出文件，则需要对它们执行 `pnfsdscopymr -r` 命令。如果没有打印出任何内容，nfsv4-data2 已恢复，所有文件现在应该正确镜像。系统管理员也可以使用 **pnfsdscopymr(1)** 命令将数据文件从一个 DS 迁移到另一个 DS。要将 abc.c 的数据文件从 nfsv4-data3 移动到 nfsv4-data0，命令是：
 

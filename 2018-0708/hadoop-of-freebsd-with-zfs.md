@@ -172,7 +172,7 @@ SSH 在此之后显式重启，因为 playbook 很快就要使用 Hadoop SSH 登
           state: restarted
 ```
 
-下一个任务涉及从各节点收集 SSH 密钥信息，以便 Hadoop 不必在建立首次连接时确认目标系统的主机密钥。我们需要能够本地 ssh 到主节点本身，因此必须将 0.0.0.0、localhost、每台机器的 IP 地址、主 IP 地址（这样客户端节点就知道它，无需额外任务）添加到 `.ssh/known_hosts`。这就是 `ssh-keyscan` 在此任务步骤中所做的。变量 `{{workers}}` 稍后将在命令行中提供，包含所有将作为 datanode 运行 map-reduce 作业的机器。（当然，当机器数量静态且不变时，这些也可以放在 `vars.yml` 中。）
+下一个任务涉及从各节点收集 SSH 密钥信息，以便 Hadoop 不必在建立首次连接时确认目标系统的主机密钥。我们需要能够本地 ssh 到主节点本身，因此必须将 **0.0.0.0**、localhost、每台机器的 IP 地址、主 IP 地址（这样客户端节点就知道它，无需额外任务）添加到 `.ssh/known_hosts`。这就是 `ssh-keyscan` 在此任务步骤中所做的。变量 `{{workers}}` 稍后将在命令行中提供，包含所有将作为 datanode 运行 map-reduce 作业的机器。（当然，当机器数量静态且不变时，这些也可以放在 `vars.yml` 中。）
 
 ```sh
       - name: "Scan SSH Keys"
