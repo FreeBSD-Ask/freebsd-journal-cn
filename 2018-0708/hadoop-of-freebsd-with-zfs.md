@@ -223,7 +223,7 @@ export HADOOP_OPTS="$HADOOP_OPTS -Djava.library.path=$HADOOP_HOME/lib/native"
 
 ## 部署 Hadoop 配置文件
 
-是时候部署构成 Hadoop 发行版的文件了。它基本上是可以解压到任何目录的 tarball，因为它主要包含 JAR 和配置文件。这样，Hadoop 可以轻松作为整体复制，因为该目录包含运行 Hadoop 所需的一切。这些文件可以从 Hadoop 网页下载（<http://hadoop.apache.org/releases.html>）。有许多支持的版本不断发展，意味着将有新版本定期发布。该页面底部列出了每个版本修复了多少 bug。与听起来相反，无需跟上 Hadoop 项目设定的节奏，如果需要，旧版本的 Hadoop 可以运行多年。本文选择了相当新的版本（2.9.0）。请确保选择二进制发行版来下载，因为从源码构建 Hadoop 需要额外时间。文件名为 `hadoop-2.9.0.tar.gz`，名称将在 playbook 中使用 `vars.yml` 文件中的定义再次构造。Ansible 的 `unarchive` 模块负责在远程机器上将 tarball 解压到 `{{hdp_destdir}}`，即 **/usr/local/hadoop2.9.0**。将版本包含在目录/数据集名称中，便于并排安装不同版本的 Hadoop 进行测试。
+是时候部署构成 Hadoop 发行版的文件了。它基本上是可以解压到任何目录的 tarball，因为它主要包含 JAR 和配置文件。这样，Hadoop 可以轻松作为整体复制，因为该目录包含运行 Hadoop 所需的一切。这些文件可以从 Hadoop 网页下载（<http://hadoop.apache.org/releases.html>）。有许多支持的版本不断发展，意味着将有新版本定期发布。该页面底部列出了每个版本修复了多少 bug。与听起来相反，无需跟上 Hadoop 项目设定的节奏，如果需要，旧版本的 Hadoop 可以运行多年。本文选择了相当新的版本（2.9.0）。请确保选择二进制发行版来下载，因为从源码构建 Hadoop 需要额外时间。文件名为 `hadoop-2.9.0.tar.gz`，名称将在 playbook 中使用 `vars.yml` 文件中的定义再次构造。Ansible 的 `unarchive` 模块负责在远程机器上将 tarball 解压到 `{{hdp_destdir}}`，即 **/usr/local/hadoop2.9.0**。将版本包含在目录/数据集名称中，便于并排安装不同版本的 Hadoop 供测试。
 
 ```ini
 - name: "Unpack Hadoop {{hdp_ver}}"

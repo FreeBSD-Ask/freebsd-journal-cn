@@ -120,7 +120,7 @@ FreeBSD 有三个 Fibre Channel 驱动，其中两个在树中，一个即将入
 
 **ocs_fc(4)** 驱动由 Broadcom（前 Emulex）编写，应很快提交到 FreeBSD。它支持 Broadcom 的 16Gb 和 32Gb Fibre Channel 卡，并支持 FC-Tape。
 
-SAS 包含一项名为 TLR（Transport Layer Retries）的特性，类似于 FC-Tape 特性。它可根据需要重传命令和数据。有关其工作原理的更多细节，可从 t10.org 获取 SPL-4r12（SAS Protocol Layer 4, revision 12）规范并查看第 8.2.1 节。
+SAS 包含一项名为 TLR（Transport Layer Retries）的特性，类似于 FC-Tape 特性。它可根据需要重传命令和数据。其工作原理的更多细节，可从 t10.org 获取 SPL-4r12（SAS Protocol Layer 4, revision 12）规范并查看第 8.2.1 节。
 
 FreeBSD 中的 **mps(4)**（LSI/Broadcom 6Gb SAS）和 **mpr(4)**（LSI/Broadcom 12Gb SAS）驱动支持 TLR 并对磁带机默认开启。
 

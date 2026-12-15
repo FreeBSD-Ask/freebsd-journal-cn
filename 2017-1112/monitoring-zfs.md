@@ -88,7 +88,7 @@ DTrace 是非常强大的工具，旨在让你安全地检查和调试运行中�
 
 ZFS 通过 kstat 接口提供了数量可观的统计信息和计数器。在 FreeBSD 上，目前通过 `kstats.zfs` sysctl mib 暴露这些信息。
 
-ZFS 的优势之一是 ARC（自适应替换缓存），它提供的缓存命中率优于标准 LRU（最近最少使用）缓存。查看有关 ARC 的各种统计信息可以洞察系统正在发生什么。
+ZFS 的优势之一是 ARC（自适应替换缓存），它提供的缓存命中率优于标准 LRU（最近最少使用）缓存。查看 ARC 的各种统计信息，可以洞察系统正在发生什么。
 
 - `kstat.zfs.misc.arcstats.c_max` — ARC 的目标最大大小。
 - `kstat.zfs.misc.arcstats.c_min` — ARC 的目标最小大小。ARC 不会缩小到低于此大小，虽然可以用 `vfs.zfs.arc_min` sysctl 调整。

@@ -84,7 +84,7 @@ bundle agent hello_world_freebsd
 }
 ```
 
-bundlesequence 可以看作一个 policy。CFEngine 会按 bundlesequence 语句中包含的 promise 顺序执行。然后我可以用这些 promise 控制其他 promise 的行为。例如，我可能用一个 promise 判断系统的主机名是否以字母 qa 开头，若是则安装不同的 sudoers 文件。我也可以把主机名检查完全放在 sudoers promise 内部。但什么是 bundle，它又如何融入其中？尤其我们刚说 promise 进入 policy！bundle 是把相似或相关的 promise 收集到单个 promise 中的一种方式。例如，我的 policy 可以 promise，任何 `any::` 系统都接收 `standard_users` bundle。在该 bundle 内，我随后定义适当的 promise 覆盖每个用户和操作系统。换言之，bundle 提供了一种基于单个策略决策作出许多 promise 的方式。bundle 的限制在于，bundle 内的每个 promise 不能作为单独的 promise 对待，也就是说你不能在 bundle 之外复用这些 promise，除非把它做成单独的独立 promise。如果所有 promise 都需要在另一个 bundle 之前检查，你也不能使用它。这让 bundle 非常适合粗粒度的配置项。但 bundle promise 也能做独立 promise 能做的一切。所以那些粗线条其实可以极其针对具体系统——比如设置正确的 IP 地址、在 Active Directory 中注册、甚至加入集群。一切都取决于你如何编写 promise 本身。
+bundlesequence 可以看作一个 policy。CFEngine 会按 bundlesequence 语句中包含的 promise 顺序执行。然后我可以用这些 promise 控制其他 promise 的行为。例如，我可能用一个 promise 判断系统的主机名是否以字母 qa 开头，若是则安装不同的 sudoers 文件。我也可以把主机名检查完全放在 sudoers promise 内部。但什么是 bundle，它又如何融入其中？尤其我们刚说 promise 进入 policy！bundle 是把相似或相关的 promise 收集到单个 promise 中的一种方式。例如，我的 policy 可以 promise，任何 `any::` 系统都接收 `standard_users` bundle。在该 bundle 内，我随后定义适当的 promise 覆盖每个用户和操作系统。换言之，bundle 让你基于单个策略决策声明许多 promise。bundle 的限制在于，bundle 内的每个 promise 不能作为单独的 promise 对待，也就是说你不能在 bundle 之外复用这些 promise，除非把它做成单独的独立 promise。如果所有 promise 都需要在另一个 bundle 之前检查，你也不能使用它。这让 bundle 非常适合粗粒度的配置项。但 bundle promise 也能做独立 promise 能做的一切。所以那些粗线条其实可以极其针对具体系统——比如设置正确的 IP 地址、在 Active Directory 中注册、甚至加入集群。一切都取决于你如何编写 promise 本身。
 
 ## 那么我该怎么搭起来？
 
