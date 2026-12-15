@@ -446,7 +446,7 @@ main( void )
 
 - 《FreeBSD 设备驱动程序：勇敢者指南》by Joseph Kong
 - Openrazer 源代码 — <https://github.com/openrazer/openrazer>
-- Roland 的主页 — 从用户空间设置 Razer ornata chroma 颜色 (<https://rsmith.home.xs4all.nl/hardware/setting-the-razer-ornata-chroma-color-fromuserspace.html>)
+- Roland 的主页 — 从用户空间设置 Razer ornata chroma 颜色 (<https://rsmith.home.xs4all.nl/hardware/setting-the-razer-ornata-chroma-color-from-userspace.html>)
 
 ---
 
