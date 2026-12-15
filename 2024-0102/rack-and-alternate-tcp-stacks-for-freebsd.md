@@ -148,4 +148,4 @@ TCP RACK 栈在 Netflix 的设置和工作负载中进行了大量测试。但�
 
 **Randall Stewart**（[rrs@freebsd.org](mailto:rrs@freebsd.org)）在操作系统开发领域已有 40 余年的经验，并且作为 FreeBSD 开发者已逾 10 年。他专注于 TCP 和 SCTP 等传输协议，但有时也会涉足操作系统的其他领域。他目前在 Netflix 的传输团队工作，支持 TCP 栈，同时不断创新，以提高用户的体验质量。
 
-**Michael Tüxen**（[tuexen@freebsd.org](mailto:tuexen@freebsd.org)）是明斯特应用科技大学的教授，同时也是 Netflix 的兼职雇佣开发者，并且自 2009 年起就是 FreeBSD 源代码提交者。他的工作重点是 SCTP 和 TCP 等传输协议，及其在 IETF 中的标准化和在 FreeBSD 中的实现。
+**Michael Tüxen**（[tuexen@freebsd.org](mailto:tuexen@freebsd.org)）是明斯特应用技术大学的教授，同时也是 Netflix 的兼职雇佣开发者，并且自 2009 年起就是 FreeBSD 源代码提交者。他的工作重点是 SCTP 和 TCP 等传输协议，及其在 IETF 中的标准化和在 FreeBSD 中的实现。

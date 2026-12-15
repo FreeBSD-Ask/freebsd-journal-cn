@@ -4,7 +4,7 @@
 
 **作者：Benedict Reuschling 与 George Neville-Neil**
 
-2016 年 8 月第二周，George Neville-Neil 访问了我工作的德国达姆施塔特应用科学大学计算机科学系。George 与剑桥大学的 Robert Watson 合作多年，开发了一门硕士级课程。
+2016 年 8 月第二周，George Neville-Neil 访问了我工作的德国达姆施塔特应用技术大学计算机科学系。George 与剑桥大学的 Robert Watson 合作多年，开发了一门硕士级课程。
 
 这门课程用 DTrace 分析并探索运行中的 FreeBSD 操作系统。我邀请 George 来我校，在学期假期为一批有兴趣的本科生上本科版本的课程。此举目标众多：我们想了解课程材料（在 teachbsd.org 在线可得）对本科生、尤其是未修过操作系统课程的人效果如何；另一目标是改编课程减少论文写作（在硕士版本中较强调），仍聚焦实践内容；最后，我们想看看德国学生能否理解英语授课的课程，是否愿意提问与参与课堂。
 
@@ -34,4 +34,4 @@ George 不上课时（他非常享受上课），我带他参观达姆施塔特�
 
 **GEORGE V. NEVILLE-NEIL** 出于兴趣和生计从事网络与操作系统代码工作，也教授与编程相关的各类课程。他的兴趣领域包括代码探秘、操作系统、网络和时间协议。他与 Marshall Kirk McKusick 和 Robert N. M. Watson 合著了《FreeBSD 操作系统设计与实现》。十余年来，他以 Kode Vicious 之名撰写专栏。他在马萨诸塞州波士顿的东北大学获得计算机科学学士学位，是 ACM、USENIX 协会和 IEEE 的会员。他热爱骑行和旅行，现居纽约市。
 
-**BENEDICT REUSCHLING** 于 2009 年加入 FreeBSD 项目。2010 年获得完整文档提交权限后，他积极指导他人成为 FreeBSD 提交者。他是 BSD 认证小组的监考人，并于 2015 年加入 FreeBSD 基金会，现任副总裁。Benedict 拥有计算机科学理学硕士学位，在德国达姆施塔特应用科学大学教授面向软件开发者的 UNIX 课程。
+**BENEDICT REUSCHLING** 于 2009 年加入 FreeBSD 项目。2010 年获得完整文档提交权限后，他积极指导他人成为 FreeBSD 提交者。他是 BSD 认证小组的监考人，并于 2015 年加入 FreeBSD 基金会，现任副总裁。Benedict 拥有计算机科学理学硕士学位，在德国达姆施塔特应用技术大学教授面向软件开发者的 UNIX 课程。

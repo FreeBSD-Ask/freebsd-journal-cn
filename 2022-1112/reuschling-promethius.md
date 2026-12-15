@@ -172,4 +172,4 @@ Prometheus 会检查主机是否可达。我们在 **prometheus.yml** 文件中�
 
 ---
 
-**Benedict Reuschling** 是 **FreeBSD** 项目的文档提交者，并担任 **文档工程团队** 成员。他曾两次当选 **FreeBSD 核心团队** 成员。目前，他在德国达姆施塔特应用科技大学（University of Applied Sciences, Darmstadt）管理一个 **大数据集群**，并为本科生教授 **“Unix for Developers”** 课程。此外，Benedict 还是每周播出的 **bsdnow.tv** 播客的主持人之一。
+**Benedict Reuschling** 是 **FreeBSD** 项目的文档提交者，并担任 **文档工程团队** 成员。他曾两次当选 **FreeBSD 核心团队** 成员。目前，他在德国达姆施塔特应用技术大学（University of Applied Sciences, Darmstadt）管理一个 **大数据集群**，并为本科生教授 **“Unix for Developers”** 课程。此外，Benedict 还是每周播出的 **bsdnow.tv** 播客的主持人之一。

@@ -39,4 +39,4 @@ done
 
 ---
 
-**Benedict Reuschling** 于 2009 年加入 FreeBSD 项目。2010 年获得文档提交权限后，他开始积极指导他人成为 FreeBSD 提交者。他是 BSD 认证组的监考人，2015 年加入 FreeBSD 基金会，目前担任副主席。Benedict 拥有计算机科学理学硕士学位，在德国达姆施塔特应用科学大学讲授面向软件开发者的 UNIX 课程。
+**Benedict Reuschling** 于 2009 年加入 FreeBSD 项目。2010 年获得文档提交权限后，他开始积极指导他人成为 FreeBSD 提交者。他是 BSD 认证组的监考人，2015 年加入 FreeBSD 基金会，目前担任副主席。Benedict 拥有计算机科学理学硕士学位，在德国达姆施塔特应用技术大学讲授面向软件开发者的 UNIX 课程。

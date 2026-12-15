@@ -226,4 +226,4 @@
 
 ---
 
-**Benedict Reuschling** 是 FreeBSD 项目的文档提交者，同时是 **文档工程团队** 的成员。他曾连任两届 **FreeBSD 核心团队** 成员，并在德国达姆施塔特应用科技大学 **管理一个大数据集群**。此外，他还为本科生教授《Unix for Developers》课程，并担任 **BSDNow.tv** 周播客的联合主持人。
+**Benedict Reuschling** 是 FreeBSD 项目的文档提交者，同时是 **文档工程团队** 的成员。他曾连任两届 **FreeBSD 核心团队** 成员，并在德国达姆施塔特应用技术大学 **管理一个大数据集群**。此外，他还为本科生教授《Unix for Developers》课程，并担任 **BSDNow.tv** 周播客的联合主持人。
