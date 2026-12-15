@@ -355,7 +355,7 @@
 * [用 Git 更新 FreeBSD](2021-0708/updating-freebsd-from-git.md)
 * [FreeBSD 的新面孔](2021-0708/julyaugust-new-faces.md)
 * [想给你的桌面加点佐料？](2021-0708/practical-ports.md)
-* [书评：《Absolute FreeBSD》（第 3 版）](2021-0708/julyaugust-book-review.md)
+* [Michael W. Lucas《Absolute FreeBSD》（第 3 版）：一位学者的书评](2021-0708/julyaugust-book-review.md)
 * [读者来信](2021-0708/we-get-letters.md)
 
 ## 2021-0506 安全

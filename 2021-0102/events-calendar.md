@@ -3,7 +3,7 @@
 - 原文链接：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2021/03/Events-Calendar.pdf)
 - 作者：**Anne Dickison**
 
-截至 2021 年 3 月的 BSD 活动。请将未在此处列出的任何 FreeBSD 相关活动或对 FreeBSD 用户有意义的活动详情发送至 <freebsd-doc@FreeBSD.org>。
+截至 2021 年 3 月的 BSD 活动。如果有未在此处列出的 FreeBSD 相关活动，或对 FreeBSD 用户有意义的活动，请将详情发送至 <freebsd-doc@FreeBSD.org>。
 
 如果你的日程管理软件支持 iCalendar 格式，可订阅 FreeBSD 活动日历，其中包含此处列出的所有活动。
 

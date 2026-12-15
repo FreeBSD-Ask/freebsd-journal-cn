@@ -3,7 +3,7 @@
 - 原文链接：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2021/07/Events-Calendar.pdf)
 - 作者：**ANNE DICKISON**
 
-截至 2021 年 9 月的 BSD 活动。请将未在此处列出的任何 FreeBSD 相关活动或对 FreeBSD 用户有意义的活动详情发送至 <freebsd-doc@FreeBSD.org>。
+截至 2021 年 9 月的 BSD 活动。如果有未在此处列出的 FreeBSD 相关活动，或对 FreeBSD 用户有意义的活动，请将详情发送至 <freebsd-doc@FreeBSD.org>。
 
 ## USENIX ATC ’21
 
@@ -39,6 +39,6 @@ FreeBSD Fridays 将于 7 月重新启动。往期 FreeBSD Fridays 内容可在�
 
 <https://wiki.freebsd.org/OfficeHours>
 
-加入 FreeBSD 社区成员参加 FreeBSD Office Hours。从综合问答到基于主题的演示和教程，Office Hours 是解答你 FreeBSD 相关问题的好去处。
+与 FreeBSD 社区成员一起参加 FreeBSD Office Hours。从综合问答到基于主题的演示和教程，Office Hours 是解答你 FreeBSD 相关问题的好去处。
 
 往期内容可在 FreeBSD YouTube 频道查看。
