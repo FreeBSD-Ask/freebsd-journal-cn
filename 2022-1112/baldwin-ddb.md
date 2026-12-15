@@ -204,9 +204,9 @@ DDB 命令表包含一组命令。可以通过在现有表中定义特殊命令�
 清单 8 显示了这些命令的一些示例输出。
 
 ```c
-/* 保存“demo *”命令的列表。*/
+/* 保存 "demo *" 命令的列表。*/
 static struct db_command_table db_demo_table = LIST_HEAD_INITIALIZER(db_demo_table);
-/* 定义了“demo”顶级命令。 */
+/* 定义了 "demo" 顶级命令。 */
 _DB_SET(_cmd, demo, NULL, db_cmd_table, 0, &db_demo_table);
 _DB_FUNC(_demo, one, db_demo_one_cmd, db_demo_table, 0, NULL)
 {

@@ -130,7 +130,7 @@ Device(AHC0) {
     dma-coherent;
     bus-width = <8>;
     /*
-     * 在 HS 模式下不稳定 —— PHY 需要“进一步校准”，因此添加“slow-mode”，并禁用 SDR104、SDR50 和 DDR50 模式。
+     * 在 HS 模式下不稳定 —— PHY 需要进一步校准，因此添加 "slow-mode"，并禁用 SDR104、SDR50 和 DDR50 模式。
     */
     marvell,xenon-phy-slow-mode;
     no-1-8-v;

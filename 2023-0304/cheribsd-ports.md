@@ -41,7 +41,7 @@ $ ./cheribuild.py --include-dependencies run-morello-purecap
 
 虽然很多开源项目已移植到 CHERI【注 23】，但许多关键的应用程序仍无法编译为使用 CHERI 能力。例如，网络浏览器是非常复杂的软件，有大量的依赖项。
 
-为了提供一个全功能的开发平台，CheriBSD 允许运行适应 CHERI 的应用程序和为 CHERI 扩展的 CPU（例如，Morello 的 Armv8-A）基线架构编译的应用程序。与现有软件的兼容性对于 CHERI 项目来说至关重要，它允许为 CHERI 逐步调整软件，而不是要求从头开始重新实现应用程序。FreeBSD 作为 CheriBSD 的基础系统，为传统软件和 CHERI 感知软件提供了运行时环境。然而，要为多个运行时环境提供第三方软件，CheriBSD 仍有一些从 FreeBSD 继承来的挑战。
+为了提供一个全功能的开发平台，CheriBSD 允许运行适应 CHERI 的应用程序和为 CHERI 扩展的 CPU（例如，Morello 的 Armv8-A）基线架构编译的应用程序。与现有软件的兼容性对于 CHERI 项目来说至关重要，它允许为 CHERI 逐步调整软件，而不是要求从头开始重新实现应用程序。FreeBSD 作为 CheriBSD 的基本系统，为传统软件和 CHERI 感知软件提供了运行时环境。然而，要为多个运行时环境提供第三方软件，CheriBSD 仍有一些从 FreeBSD 继承来的挑战。
 
 ## 多 ABI 支持
 

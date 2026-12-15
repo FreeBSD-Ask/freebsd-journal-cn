@@ -43,7 +43,7 @@ FreeBSD 项目中广泛使用的测试是 `buildworld`。这是个不错的测�
 
 ```sh
 #!/bin/sh
-# 出现过 “panic: not suspended thread 0xc674c870”。
+# 出现过 "panic: not suspended thread 0xc674c870"。
 for i in `find /proc ! -type d`; do
     dd if=$i of=/dev/null > /dev/null 2>&1
     dd if=/dev/random of=$i > /dev/null 2>&1
