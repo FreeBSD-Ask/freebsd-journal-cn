@@ -3,7 +3,7 @@
 - 原文：[FreeBSD Desktop Distributions](https://freebsdfoundation.org/wp-content/uploads/2020/07/FreeBSD-Guides-FreeBSD-Desktop-Distrobutions.pdf)
 - 作者：**DREW GURKOWSKI**
 
-**FreeBSD 桌面发行版** 将 FreeBSD 操作系统带入了一个新方向，同时仍依赖于 FreeBSD 强大而稳定的基本操作系统。从集成的桌面环境、便携式 USB 系统到数据恢复工具，FreeBSD 已广泛应用于各种开源项目。
+**FreeBSD 桌面发行版** 将 FreeBSD 操作系统带向了新方向，同时仍依赖于 FreeBSD 强大而稳定的基本操作系统。从集成的桌面环境、便携式 USB 系统到数据恢复工具，FreeBSD 已广泛应用于各种开源项目。
 
 ## FuryBSD
 
@@ -160,7 +160,7 @@
 - 提供大量支持，用于将操作系统作为测试环境。
 - 在提供一系列应用程序的同时，保持小巧。
 - 自动硬件检测和设置。
-- 由于启动过程，可以用于数据恢复。
+- 启动过程使其可用于数据恢复。
 - 小型开发团队，具备更统一的愿景。
 - 使用 USB Live，可将更改保存到便携系统。
 
@@ -171,7 +171,7 @@
 - 专注于易于使用、引导式计算体验。
 - 创新的桌面功能。
 - 2020 年 3 月创建了新的社区论坛。
-- 由于大小和实时 USB 设置，具有极高的便携性。
+- 体积小，采用实时 USB 设置，便携性极佳。
 
 ---
 

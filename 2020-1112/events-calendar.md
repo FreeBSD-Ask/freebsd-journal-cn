@@ -6,7 +6,7 @@
 
 - 作者：**ANNE DICKISON**
 
-如未在此处列出的 FreeBSD 相关活动或对 FreeBSD 用户有意义的活动，请将详情发送至 <freebsd-doc@FreeBSD.org>。
+如有未在此处列出的 FreeBSD 相关活动，或对 FreeBSD 用户有意义的活动，请将详情发送至 <freebsd-doc@FreeBSD.org>。
 
 使用支持 iCalendar 格式的日程管理软件的用户可订阅 FreeBSD 活动日历，其中包含此处列出的所有活动。
 
