@@ -112,9 +112,9 @@ NYI 成立于 1996 年，总部位于华尔街核心地带。其核心服务包�
 [^1]: “Managed services,”最后修改于 2013 年 8 月 1 日，<https://en.wikipedia.org/wiki/Managed_services>。
 [^2]: “Symantec Internet Security Threat Report: Trends for July–December ’07,”2008 年 4 月，第 29 页。
 [^3]: “PF: Firewall Redundancy with CARP and pfsync,”最后修改于 2013 年 5 月 1 日，<https://www.openbsd.org/faq/pf/carp.html>。
-[^4]: 图 1 改编自 “Firewall Failover with pfsync and CARP,”访问于 2013 年 8 月 14 日，<https://www.countersiege.com/doc/pfsync-carp/>。
-[^5]: 图 2 改编自 “Firewall Failover with pfsync and CARP,”访问于 2013 年 8 月 14 日，<https://www.countersiege.com/doc/pfsync-carp/>。
-[^6]: 图 3 改编自 “HAProxy,”访问于 2013 年 8 月 14 日，<https://haproxy.1wt.eu/>。
-[^7]: 图 4 改编自 “Big data meets big storage,”访问于 2013 年 8 月 14 日，<https://arstechnica.com/business/2011/05/isilon-overview/2/>。
+[^4]: 图 1 改编自“Firewall Failover with pfsync and CARP,”访问于 2013 年 8 月 14 日，<https://www.countersiege.com/doc/pfsync-carp/>。
+[^5]: 图 2 改编自“Firewall Failover with pfsync and CARP,”访问于 2013 年 8 月 14 日，<https://www.countersiege.com/doc/pfsync-carp/>。
+[^6]: 图 3 改编自“HAProxy,”访问于 2013 年 8 月 14 日，<https://haproxy.1wt.eu/>。
+[^7]: 图 4 改编自“Big data meets big storage,”访问于 2013 年 8 月 14 日，<https://arstechnica.com/business/2011/05/isilon-overview/2/>。
 [^8]: “FreeBSD jail,”最后修改于 2013 年 6 月 8 日，<https://en.wikipedia.org/wiki/FreeBSD_jail>。
 [^9]: 最早广泛使用的 TCP/IP 实现来自 BSD。

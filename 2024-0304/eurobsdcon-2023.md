@@ -33,7 +33,7 @@
 
 接着 Sergio Carlavilla Delgado 展示了他正在做的新项目网站，并请大家反馈。活动后约一个月，一个更成熟的首页通过邮件列表发布，看到它的进展以及它与现有网站的差距，实在令人振奋。
 
-基金会合作伙伴与研究主管 Greg Wallace 主持了一场 SWOT（优势、劣势、机会、威胁）讨论，同样碰撞出大量想法。全部罗列于此篇幅过长，Greg 已整理成文档，可在 <https://wiki.freebsd.org/DevSummit/202309> 查阅（向下找到 “community SWOT” 一行，附有 PDF）。
+基金会合作伙伴与研究主管 Greg Wallace 主持了一场 SWOT（优势、劣势、机会、威胁）讨论，同样碰撞出大量想法。全部罗列于此篇幅过长，Greg 已整理成文档，可在 <https://wiki.freebsd.org/DevSummit/202309> 查阅（向下找到“community SWOT”一行，附有 PDF）。
 
 之后是一场意外的演讲：Jordan Hubbard 出现。如果我没记错，他“碰巧”在科英布拉附近待了几天（这真能信吗？）。我记得那既是对项目历史的精彩勾勒，也聚焦于他从自身角度（他在 NVIDIA 工作）看当前要紧的事，以及他认为 FreeBSD 应当积极拥抱的方向。我只记了几笔，恐怕难以还原其精彩，大意如下：AI 如今就是“那个”市场，正如当年的网络与移动。AI 中任何有意义的工作都无法在单块 GPU 上完成，更不可能在单个节点上完成。因此通信速度至上。CPU 与 GPU、CPU 与 DPU 之间的直接通信必须由内核支持。UCX（见 openucx.org）是 Infiniband verbs 的后继。此外，AI 推理将发生在边缘。
 

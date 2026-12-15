@@ -14,7 +14,7 @@
 
 **1972 · Unix 代码改用 C**：Dennis Ritchie 觉得他们需要一种面向 UNIX 的高级汇编器，语句能对应两三条指令，由此开发出 C 语言。UNIX 第四研究版用 C 重写，从此可移植，永久改变了操作系统的历史。
 
-**1974 · Unix 走进加州大学伯克利分校**：1974 年，加州大学伯克利分校的 Bob Fabry 教授从 AT&T 取得 UNIX 源码许可。他 1973 年在 ACM 操作系统原理研讨会上见过 UNIX 4，很想把它引入学校。计算机系统研究组开始修改和改进 AT&T Research Unix，并把改版称为 “Berkeley Unix” 或 “BSD”。
+**1974 · Unix 走进加州大学伯克利分校**：1974 年，加州大学伯克利分校的 Bob Fabry 教授从 AT&T 取得 UNIX 源码许可。他 1973 年在 ACM 操作系统原理研讨会上见过 UNIX 4，很想把它引入学校。计算机系统研究组开始修改和改进 AT&T Research Unix，并把改版称为“Berkeley Unix”或“BSD”。
 
 **1978 · 1BSD 发布**：Berkeley Software Distribution（1BSD）基于 UNIX 创建。1BSD 是 Version 6 Unix 的附加组件，本身并非完整的操作系统。这一版约发行了 30 份。
 
@@ -30,7 +30,7 @@
 
 **1993 · FreeBSD 诞生**：386BSD 的开发进展缓慢，在一段无人过问之后，一群 386BSD 用户决定另起炉灶创建 FreeBSD，以便让操作系统持续更新。第一个版本于 1993 年 11 月发布。
 
-**1994 · FreeBSD Ports**：FreeBSD Ports 与软件包集合为用户和管理员提供了简单的软件安装方式。Ports 集合如今收录 34,000 多个 Port；它始于 1994 年，Jordan Hubbard 把为软件包安装套件 “Makefile” 配套的“Port make 宏”提交进 FreeBSD CVS 仓库。
+**1994 · FreeBSD Ports**：FreeBSD Ports 与软件包集合为用户和管理员提供了简单的软件安装方式。Ports 集合如今收录 34,000 多个 Port；它始于 1994 年，Jordan Hubbard 把为软件包安装套件“Makefile”配套的“Port make 宏”提交进 FreeBSD CVS 仓库。
 
 **1994 · ipfw**：ipfirewall 包过滤器随 FreeBSD 2.0-RELEASE 引入，“首个匹配”式防火墙自此成为 FreeBSD 的标配。ipfw 还曾作为 Mac OS X 的内置防火墙。
 
@@ -44,7 +44,7 @@
 
 **1999 · 首届 BSD 会议**：第一届 FreeBSD 会议 FreeBSDCon'99 在加州伯克利举行，来自世界各地的 300 多名开发者与用户参加，是操作系统普及度与影响力的重要里程碑。
 
-**2000 · FreeBSD Jail**：Jail 机制于 2000 年初出现，是操作系统级虚拟化的一种实现，允许把一套 FreeBSD 系统划分成若干独立的小系统或 “Jail”。这让系统管理员在保障安全、优化 FreeBSD 系统方面有了更大的施展空间。
+**2000 · FreeBSD Jail**：Jail 机制于 2000 年初出现，是操作系统级虚拟化的一种实现，允许把一套 FreeBSD 系统划分成若干独立的小系统或“Jail”。这让系统管理员在保障安全、优化 FreeBSD 系统方面有了更大的施展空间。
 
 **2000 · FreeBSD 4.0-RELEASE**：2000 年 3 月 14 日宣布，带来一大批新特性与工具：基于 KAME 代码的早期 IPv6 支持与 IPsec、OpenSSH、accept() 过滤器，以及带基本 802.11b WiFi 支持的 wi(4)。
 
@@ -96,7 +96,7 @@
 
 **2016 · FreeBSD 11.0-RELEASE**：2016 年 10 月 10 日宣布，包含无线网络的诸多改进和 UDP-lite 的整合；最重要的是加入 aarch64（arm64）支持，最初列为 tier-2 架构。
 
-**2018 · 首届“FreeBSD Day”**：“FreeBSD Day” 是每年的庆祝活动，纪念 FreeBSD 的开创性与持续影响。
+**2018 · 首届“FreeBSD Day”**：“FreeBSD Day”是每年的庆祝活动，纪念 FreeBSD 的开创性与持续影响。
 
 **2018 · FreeBSD 12.0-RELEASE**：2018 年 12 月 11 日发布，改进了对 AMD CPU 的支持，并大幅升级现代显卡支持。RISC-V 这一开放指令集架构也在支持之列。
 

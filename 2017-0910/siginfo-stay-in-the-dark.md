@@ -19,7 +19,7 @@ dd 命令是另一个可能长时间运行的例子。这里我们为虚拟机�
 
 ![ping 与 tcpdump 的 SIGINFO 输出](../png/2017-0910/siginfo-stay-in-the-dark-03.png)
 
-要在 shell 脚本里实现 SIGINFO 功能，必须写一个信号处理例程，在收到信号时调用相应函数。下面是一个简单的 Bourne shell 脚本，它回显 “Hello from SIGINFO”：
+要在 shell 脚本里实现 SIGINFO 功能，必须写一个信号处理例程，在收到信号时调用相应函数。下面是一个简单的 Bourne shell 脚本，它回显“Hello from SIGINFO”：
 
 ```sh
 #!/bin/sh
