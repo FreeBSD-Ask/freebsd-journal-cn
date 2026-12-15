@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文：[Letter from the Foundation](https://freebsdfoundation.org/wp-content/uploads/2022/07/foundation_letter.pdf)
+- 原文：[Letter from the Foundation](https://freebsdfoundation.org/wp-content/uploads/2022/08/JulyAugust_foundation_letter.pdf)
 - 作者：**John Baldwin**
 
 ## 欢迎阅读《FreeBSD 期刊》七/八月刊！

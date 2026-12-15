@@ -1,5 +1,7 @@
 # 活动日历
 
+- 原文：[2026 Events Calendar](https://freebsdfoundation.org/our-work/journal/browser-based-edition/laptop-desktop/2026-events-calendar-2)
+
 - 作者：**Anne Dickison**
 
 本文列出了截至 2026 年 6 月的 BSD 相关活动。如有任何未在此列出的 FreeBSD 相关活动或对 FreeBSD 用户感兴趣的活动，请发送至 <freebsd-doc@FreeBSD.org>。

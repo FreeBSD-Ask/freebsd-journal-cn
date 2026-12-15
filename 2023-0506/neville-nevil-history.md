@@ -1,6 +1,6 @@
 # 《FreeBSD Journal》简史
 
-- 原文：[A Brief History of the FreeBSD Journal](https://freebsdfoundation.org/wp-content/uploads/2023/06/A-Brief-History-of-the-FreeBSD-Journal.pdf)
+- 原文：[A Brief History of the FreeBSD Journal](https://freebsdfoundation.org/wp-content/uploads/2023/06/neville-neil-history.pdf)
 - 作者：**George V. Neville-Neil**
 
 2013 年 5 月，一年一度的北美开发者大会在渥太华大学召开，好几百名开发者从各地赶来。教程、演讲，再沿着渥太华 ByWard Market 边走边找吃的——这些就是大会安排的部分内容。前两晚住在招待所，一间大屋子的底层，一群人聚在一起，聊着自己正忙的那些子系统里的门道。

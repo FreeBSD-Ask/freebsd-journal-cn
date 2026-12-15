@@ -2,7 +2,7 @@
 
 ![image](../png/2023-0910/wazuh-and-mitre-caldera-1.png)
 
-- 原文链接：<https://freebsdfoundation.org/wp-content/uploads/2023/11/Cardenas.pdf>
+- 原文：[Wazuh and MITRE Caldera Using FreeBSD Jails](https://freebsdfoundation.org/our-work/journal/browser-based-edition/13099/wazuh-and-mitre-caldera-using-freebsd-jails)
 - 作者：**ALONSO CÁRDENAS**
 - 译者：Canvis-Me & ChatGPT
 

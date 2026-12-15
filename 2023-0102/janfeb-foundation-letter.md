@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文：[Letter from the Foundation](https://freebsdfoundation.org/our-work/journal/browser-based-edition/building-a-freebsd-web-server/foundation-letter/)
+- 原文：[Letter from the Foundation](https://freebsdfoundation.org/wp-content/uploads/2023/02/JanFeb_foundation_letter.pdf)
 - 作者：**John Baldwin**
 
 欢迎阅读 1/2 月刊。本期文章涉及多个主题，帮助大家用 FreeBSD 部署 Web 应用。Drew Gurkowski 介绍如何用 ZFS 管理存储。Roller Angel 讲述如何在 Jail 之上搭建虚拟测试实验室。最后，Thomas Munro 深入探讨 PostgreSQL 与 ZFS 之间的交互。

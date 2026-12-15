@@ -1,5 +1,7 @@
 # 基金会来信
 
+- 原文：[Letter from The Foundation](https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/letter-from-the-foundation-2)
+
 亲爱的读者：
 
 欢迎阅读 2024 年 5/6 月刊！写下这篇文字时，我正在收听社区成员的 FreeBSD Day 直播。听大家讲述各自与 FreeBSD 结缘的故事、如何使用或贡献 FreeBSD，以及 FreeBSD 世界里有什么让他们兴奋，都很有意思。最打动人的是他们对 FreeBSD 的热爱与激情。本期作者在项目中的资历各异，有刚参加完 GSoC 的年轻人，也有在 FreeBSD 浸淫数十年的老手。虽然经验深浅不同，他们都在自己熟悉的领域分享知识与热忱。

@@ -1,6 +1,6 @@
 # 2020 年终更新
 
-- 原文：[FreeBSD Foundation Year-end Update](https://freebsdfoundation.org/wp-content/uploads/2021/01/dec_nov2020.pdf)
+- 原文：[FreeBSD Foundation Year-end Update](https://freebsdfoundation.org/wp-content/uploads/2021/01/Year-Update.pdf)
 - 作者：**Deb Goodkin**
 
 在我任内，基金会经历过几个艰难的年份，但 2020 无疑拔得头筹。运营一家非营利机构本身就够难。不过我可以毫不夸张地说，在疫情期间运营一家靠捐赠驱动、唯一使命是支持一个自由开源计算机操作系统的非营利机构，极其困难！话虽如此，过去一年我们为帮助 FreeBSD 成为你所依赖的安全、可靠、高性能操作系统所做的一切，让我再自豪不过。

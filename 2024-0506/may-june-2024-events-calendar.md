@@ -1,5 +1,7 @@
 # 活动日历
 
+- 原文：[May/June 2024 Events Calendar](https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/may-june-2024-events-calendar)
+
 - 作者：**Anne Dickison**
 
 截至 2024 年 10 月的 BSD 活动。如需提交此处未列出的 FreeBSD 相关活动，或 FreeBSD 用户感兴趣的活动信息，请发送至 <freebsd-doc@FreeBSD.org>。

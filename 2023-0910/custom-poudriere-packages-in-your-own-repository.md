@@ -2,7 +2,7 @@
 
 ![image](../png/2023-0910/custom-poudriere-packages-1.png)
 
-- 原文链接：<https://freebsdfoundation.org/wp-content/uploads/2023/11/reushling_poudrier.pdf>
+- 原文：[Custom Poudriere Packages in Your Own Repository](https://freebsdfoundation.org/our-work/journal/browser-based-edition/13099/custom-poudriere-packages-in-your-own-repository)
 - 作者：**BENEDICT REUSCHLING**
 - 译者：Canvis-Me & ChatGPT
 

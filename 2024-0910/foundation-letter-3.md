@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文链接：[Letter from the Foundation](https://freebsdfoundation.org/our-work/journal/browser-based-edition/kernel-development/letter-from-the-foundation/)
+- 原文：[Foundation Letter](https://freebsdfoundation.org/our-work/journal/browser-based-edition/kernel-development/foundation-letter-3)
 - 作者：**Anne Dickison、John Baldwin**
 
 欢迎阅读 9/10 月刊的《FreeBSD 期刊》。本期是内核开发专题，收录的文章涵盖把 VPP 移植到 FreeBSD、FreeBSD 上的 Valgrind、字符设备驱动程序三部分教程的第一部分等话题，更多精彩还在后头！

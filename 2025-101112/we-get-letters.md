@@ -1,5 +1,7 @@
 # 读者来信
 
+- 原文：[We Get Letters](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/we-get-letters-6)
+
 - 作者：**Michael W Lucas**
 
 ![mailbox graphic](../png/2025-101112/we-get-letters-01.png)

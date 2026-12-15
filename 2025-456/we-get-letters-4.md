@@ -1,5 +1,7 @@
 # 读者来信
 
+- 原文：[We Get Letters](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking-3/we-get-letters-4)
+
 - 作者：**Michael W Lucas**
 
 ![邮箱插图](../png/2025-456/we-get-letters-4-01.png)

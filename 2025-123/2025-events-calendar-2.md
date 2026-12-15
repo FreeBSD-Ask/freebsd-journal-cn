@@ -1,5 +1,7 @@
 # 活动日历
 
+- 原文：[2025 Events Calendar](https://freebsdfoundation.org/our-work/journal/browser-based-edition/downstreams/2025-events-calendar-2)
+
 - 作者：**Anne Dickison**
 
 截至 2025 年 9 月的 BSD 活动。如有任何 FreeBSD 相关活动，或对 FreeBSD 用户有益却未在此列出的活动，请将详情发送至 <freebsd-doc@FreeBSD.org>。

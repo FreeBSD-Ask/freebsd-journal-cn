@@ -2,7 +2,7 @@
 
 ![image](../png/2023-0910/pep-517-python-packagings-new-world-order-1.png)
 
-- 原文链接：<https://freebsdfoundation.org/wp-content/uploads/2023/11/li_python.pdf>
+- 原文：[PEP 517: Python Packaging’s New World Order](https://freebsdfoundation.org/our-work/journal/browser-based-edition/13099/pep-517-python-packagings-new-world-order)
 - 作者：**CHARLIE LI**
 - 译者：Canvis-Me & ChatGPT
 
