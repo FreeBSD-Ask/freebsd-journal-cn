@@ -5,7 +5,7 @@
 
 Vagrant（<https://www.vagrantup.com/>）是一个命令行工具，用于构建和管理可移植的开发环境，例如虚拟机（VM）。它能轻松创建、启动、部署和销毁 VM。它常被用作在笔记本等设备上搭建开发和测试环境的工具。
 
-Vagrant 让你能以自动化且可复现的方式搭建这些环境，最终提升生产力，并让你能与他人分享这些自动化环境。Vagrant 用 Ruby（<https://www.ruby-lang.org/>）编写，是一个跨平台工具，可在 Mac OS、Windows、Linux 和 FreeBSD 上轻松运行。通过支持多种管理程序——包括 VirtualBox、VMWare、Bhyve（需做一些工作）——以及云托管——如 Amazon AWS、谷歌 Cloud Compute、Azure 等——Vagrant 提供了很大的灵活性。在部署或初始 VM 设置方面，它支持多种工具，如 Ansible、Chef、Puppet、Salt，甚至 shell 脚本。Hypervisor 和 provisioner 的支持由插件提供，因此最终用户可以轻松为特定的 provider 或 provisioner 开发插件。已有许多插件可用（<https://github.com/mitchellh/vagrant/wiki/Available-Vagrant-Plugins>）。
+Vagrant 让你能以自动化且可复现的方式搭建这些环境，最终提升生产力，并让你能与他人分享这些自动化环境。Vagrant 用 Ruby（<https://www.ruby-lang.org/>）编写，是一个跨平台工具，可在 Mac OS、Windows、Linux 和 FreeBSD 上轻松运行。通过支持多种管理程序——包括 VirtualBox、VMWare、Bhyve（需做一些工作）——以及云托管——如 Amazon AWS、谷歌 Cloud Compute、Azure 等——Vagrant 提供了很大的灵活性。在部署或初始 VM 设置方面，它支持多种工具，如 Ansible、Chef、Puppet、Salt，甚至 shell 脚本。管理程序和 provisioner 的支持由插件提供，因此最终用户可以轻松为特定的 provider 或 provisioner 开发插件。已有许多插件可用（<https://github.com/mitchellh/vagrant/wiki/Available-Vagrant-Plugins>）。
 
 ## 为什么用 Vagrant？
 
@@ -15,7 +15,7 @@ Vagrant 一般由软件开发者或测试者使用，对运维人员也有用，
 
 ## 如何获取 Vagrant
 
-在 FreeBSD 上，可以使用 `pkg install vagrant` 命令安装 Vagrant。这会安装 Vagrant 及其所有依赖。你还需要安装一个管理程序。出于本文目的，我将演示 VirtualBox 和 Bhyve 两种管理程序。在 FreeBSD 上安装 VirtualBox，使用 `pkg install virtualbox-ose`。请务必遵循列出的关于系统设置的说明。
+在 FreeBSD 上，可以使用 `pkg install vagrant` 命令安装 Vagrant。这会安装 Vagrant 及其所有依赖。你还需要安装一个管理程序。出于本文目的，我将演示 VirtualBox 和 Bhyve 两种管理程序。在 FreeBSD 上安装 VirtualBox，使用 `pkg install virtualbox-ose`。请务必遵循列出的系统设置说明。
 
 ## Vagrant 项目的组成
 
@@ -27,7 +27,7 @@ vagrant box add hashicorp/precise64
 
 可以用 `vagrant box list` 列出缓存的 box。
 
-第二个主要组件是 Vagrantfile。这个文件列出你的 Vagrant 项目中有哪些 VM 以及如何设置这些 VM。Vagrantfile 用 Ruby 编写，但编辑它不需要深入的 Ruby 知识，它被设计得很简单。关于 Vagrantfile 的更多信息见 <https://www.vagrantup.com/docs/vagrantfile/>。Vagrantfile 还用于向 Vagrant 标记你项目的根目录在哪里。这有助于 Vagrant 找到 Vagrantfile 中可能用相对路径引用的其他文件。
+第二个主要组件是 Vagrantfile。这个文件列出你的 Vagrant 项目中有哪些 VM 以及如何设置这些 VM。Vagrantfile 用 Ruby 编写，但编辑它不需要深入的 Ruby 知识，它设计得很简单。关于 Vagrantfile 的更多信息见 <https://www.vagrantup.com/docs/vagrantfile/>。Vagrantfile 还用来告诉 Vagrant 你项目的根目录在哪里。这有助于 Vagrant 找到 Vagrantfile 中可能用相对路径引用的其他文件。
 
 ## 设置项目
 
@@ -70,7 +70,7 @@ config.vm.provision "shell", inline: <<-SHELL
 SHELL
 ```
 
-下次运行 `vagrant up` 或 `vagrant provision` 时，Vagrant 会运行 `apt-get` 命令安装 Apache Web 服务器。关于 provision 的更多信息见 <https://www.vagrantup.com/docs/getting-started/provisioning.html>。Vagrant 的一个有趣功能是同步文件夹功能。它会在宿主操作系统和客户操作系统之间同步文件，例如让你更容易地编辑要在 VM 中构建或运行的代码。VM 有一个默认网络连接，允许通过 ssh 连接到 VM。你可以按需在任何额外端口上向 VM 添加额外的端口转发。
+下次运行 `vagrant up` 或 `vagrant provision` 时，Vagrant 会运行 `apt-get` 命令安装 Apache Web 服务器。关于 provision 的更多信息见 <https://www.vagrantup.com/docs/getting-started/provisioning.html>。Vagrant 有一个有趣的功能：同步文件夹。它会在宿主操作系统和客户操作系统之间同步文件，例如让你更容易地编辑要在 VM 中构建或运行的代码。VM 有一个默认网络连接，允许通过 ssh 连接到 VM。你可以按需在任何额外端口上向 VM 添加额外的端口转发。
 
 ## 创建新的 Vagrant 项目
 
@@ -88,13 +88,13 @@ vagrant init freebsd/FreeBSD-11.0-RELEASE-p1
 config.vm.guest = :freebsd
 ```
 
-此外，由于 FreeBSD box 中的一个 bug（已有修复即将提交），你需要在新 Vagrantfile 中添加以下行：
+此外，由于 FreeBSD box 中的一个 bug（修复已就绪，即将提交），你需要在新 Vagrantfile 中添加以下行：
 
 ```sh
 config.vm.base_mac = "080027FC8C33"
 ```
 
-为避免首次启动时出现启动超时——因为系统在首次启动时会执行首次启动更新——我们需要在 Vagrantfile 中添加以下行：
+为避免首次启动时出现启动超时——因为系统首次启动时会执行更新——我们需要在 Vagrantfile 中添加以下行：
 
 ```sh
 config.vm.boot_timeout = 3600
@@ -224,7 +224,7 @@ end
 
 ## 现有项目
 
-Vagrant 最强大的能力之一来自用自动化创建 box 和 Vagrantfile 并与他人分享。我们来看一些现有项目。注意这些示例是使用 VirtualBox 管理程序测试的。
+Vagrant 最强大的能力之一，是自动化创建 box 和 Vagrantfile 并与他人分享。我们来看一些现有项目。注意这些示例是使用 VirtualBox 管理程序测试的。
 
 ### Minio
 
@@ -283,7 +283,7 @@ sudo mount_glusterfs server1:/gv0 /mnt
 
 ### Poudriere
 
-最后，对任何对 FreeBSD Ports 开发感兴趣的人而言可能特别有用：有一套 Vagrantfile 和 Ansible 脚本，可以搭建一个完整的 poudriere 开发环境。它包括一个完整的 Ports 树用于 Ports 开发，以及多个 jail 用于测试构建。注意，由于 jail 构建过程和 Ports 树检出，这一个的 provision 时间会明显更长，也需要更多磁盘空间。
+最后，对 FreeBSD Ports 开发感兴趣的人可能特别有用：有一套 Vagrantfile 和 Ansible 脚本，可以搭建一个完整的 poudriere 开发环境。它包括一个完整的 Ports 树用于 Ports 开发，以及多个 jail 用于测试构建。注意，由于 jail 构建过程和 Ports 树检出，这一套的 provision 时间会明显更长，也需要更多磁盘空间。
 
 ```sh
 mkdir poudriere_vagrant

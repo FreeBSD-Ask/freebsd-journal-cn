@@ -4,7 +4,7 @@
 
 FreeBSD 是通用操作系统，其目标之一是为用户提供安全环境。为实现该目标，FreeBSD 引入了 Capsicum 框架。FreeBSD 社区每天都在改进它，本文将回顾 Capsicum 在过去一年的变化。
 
-Capsicum 框架提供进程间的严格隔离。进程进入 capability 模式（沙箱）后，无法访问任何全局命名空间。进程可以通过 **cap_enter(1)** 系统调用进入该状态。Capsicum 与其他流行的沙箱框架不同之处在于，Capsicum 关注进程的 capability，而非过滤系统调用。在 Capsicum 中，文件描述符代表 capability。文件描述符非常适合充当 capability，因为可以复制（**dup(2)**）、通过 Unix 域套接字发送给其他进程，或撤销（**close(2)**）。
+Capsicum 框架提供进程间的严格隔离。进程进入 capability 模式（沙箱）后，无法访问任何全局命名空间。进程可以通过 **cap_enter(2)** 系统调用进入该状态。Capsicum 与其他流行的沙箱框架不同之处在于，Capsicum 关注进程的 capability，而非过滤系统调用。在 Capsicum 中，文件描述符代表 capability。文件描述符非常适合充当 capability，因为可以复制（**dup(2)**）、通过 Unix 域套接字发送给其他进程，或撤销（**close(2)**）。
 
 框架的另一组件是 capability 权限。这些权限让我们能进一步限制 capability（文件描述符）。通过 **cap_rights_limit(2)** 系统调用，可将描述符限制为只读（`CAP_READ`）或可写（`CAP_WRITE`）。即使文件描述符能在文件中重新定位偏移量（`CAP_SEEK`），也可限制其 capability。Capsicum 允许精确定义描述符的用途。目前有超过 50 种 capability。
 

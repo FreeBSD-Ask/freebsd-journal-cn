@@ -9,7 +9,7 @@
 
 （<https://svnweb.freebsd.org/changeset/base/309124>）
 
-此提交最激动人心的部分是它把 lld 引入了基本系统，这对 LLVM 项目而言是重要里程碑。这是首个能链接真实世界大型用户态程序的版本，包括 LLVM/Clang/LLD 自身。事实上，它已能用于产出 FreeBSD 分发的大部分用户态程序。
+此提交最激动人心的部分是它把 lld 引入了基本系统，这对 LLVM 项目而言是重要里程碑。这是首个能链接真实世界大型用户态程序的版本，包括 LLVM/Clang/LLD 自身。事实上，它已能用于产出 FreeBSD 发行版的大部分用户态程序。
 
 ## 支持 Ingenic XBurst JZ4780 与 X1000 系统级芯片
 
@@ -21,7 +21,7 @@ Ingenic Semiconductor 设计基于 MIPS 指令集的 CPU 微架构。此次提�
 
 （<https://svnweb.freebsd.org/changeset/base/308432>）
 
-我们看到越来越多应用开始利用 Capsicum——一个轻量级 OS 能力与沙箱框架。近期一次提交为 echo、sleep、basename、dc、dirname、fold、getopt、locate、logname、printenv 和 yes 添加了 Capsicum 支持，因为这些用户态工具只与 stdio 交互。
+我们看到越来越多应用开始利用 Capsicum——轻量级 OS 能力与沙箱框架。近期一次提交为 echo、sleep、basename、dc、dirname、fold、getopt、locate、logname、printenv 和 yes 添加了 Capsicum 支持，因为这些用户态工具只与 stdio 交互。
 
 ## 新增 WITH_LLD_AS_LD 构建开关
 
@@ -39,7 +39,7 @@ r285050 修复了 pw 在断电时可能导致 **/etc/passwd** 或 **/etc/group**
 
 （<https://svnweb.freebsd.org/changeset/base/308980>）
 
-该 pager 因其构造方式，为 page-in 实现了聚簇。具体而言，buildworld 负载显示 READ RPC 从 39k 降至 24k。未观察到实际或 CPU 时间变化。
+该 pager 的构造方式使 page-in 得以聚簇。具体而言，buildworld 负载显示 READ RPC 从 39k 降至 24k。未观察到实际或 CPU 时间变化。
 
 ## Concurrency Kit 加入基本系统
 

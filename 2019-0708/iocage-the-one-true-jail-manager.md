@@ -62,14 +62,14 @@ Jail 从宿主机复制 **/etc/resolv.conf**。用 `iocage set` 命令更改设�
 
 ### 创建 Jail 和设置参数
 
-你可以创建没有主机名或 IP 地址的 Jail，但 iocage 会给它分配随机的 UUID 而不是有用的名字，而且这个 Jail 不会有网络访问。用 `-n` 指定 Jail 名，同时设置参数 `ip4_addr` 或 `ip6_addr` 给它网络。用 `-r` 选择发行版。
+你可以创建没有主机名或 IP 地址的 Jail，但 iocage 会给它分配随机的 UUID 而不是有用的名字，而且这个 Jail 不会有网络访问。用 `-n` 指定 Jail 名，同时设置参数 `ip4_addr` 或 `ip6_addr` 来为它指定网络。用 `-r` 选择发行版。
 
 ```sh
 # iocage create -n wwww1 ip4_addr="203.0.113.234" -r 11.2-RELEASE
 wwww1 successfully created!
 ```
 
-iocage 为 Jail ZFS 克隆所选的发行版。这让创建 Jail 非常快，但新 Jail 看起来小得有欺骗性。如果你预期这个 Jail 会用很久，可以加上标志 `-T` 做厚 Jail。用 `iocage rename` 更改 Jail 名。
+iocage 会把选定的发行版 ZFS 克隆给 Jail。这让创建 Jail 非常快，但新 Jail 看起来小得有欺骗性。如果你预期这个 Jail 会用很久，可以加上标志 `-T` 做厚 Jail。用 `iocage rename` 更改 Jail 名。
 
 ```sh
 # iocage create -n wwww1 ip4_addr="203.0.113.234" -r 11.2-RELEASE
@@ -184,7 +184,7 @@ These pkgs will be installed:
 …
 ```
 
-如果你还没有插件的底层发行版，iocage 会获取它，安装软件包和任何配置文件，并用给定的 IP 地址配置。用插件省去了我折腾让软件跑起来的基础工作的麻烦。我可能得为我的古怪本地环境配置它，但那是我自己的问题。
+如果你还没有插件的底层发行版，iocage 会获取它，安装软件包和任何配置文件，并用给定的 IP 地址配置好。用插件省去了我折腾让软件跑起来的基础工作的麻烦。我可能得为我的古怪本地环境配置它，但那是我自己的问题。
 
 虽然这应该足以让你开始用 iocage，但它还有各种我们没涉及的功能。基础 Jail、ZFS 委托等等都可以在 iocage 里用。用上几天后，你就会明白为什么 iocage 是真正的 Jail 管理器。 •
 

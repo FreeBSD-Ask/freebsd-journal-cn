@@ -7,7 +7,7 @@ Prometheus 由 SoundCloud 的软件工程师于 2012 年创建，是一个监控
 
 ## Prometheus 入门
 
-虽然使用 Go 的构建工具（`go get`）已经能很方便地安装 Prometheus，FreeBSD Ports 套件中也提供了打包版本。安装该软件包的一个好处是它附带了 **rc(8)** 脚本，让我们可以方便地以守护进程方式运行。运行以下命令后，Prometheus 应该就能启动运行：
+虽然使用 Go 的构建工具（`go get`）已经能很方便地安装 Prometheus，FreeBSD Ports 集合中也提供了打包版本。安装该软件包的一个好处是它附带了 **rc(8)** 脚本，让我们可以方便地以守护进程方式运行。运行以下命令后，Prometheus 应该就能启动运行：
 
 ```sh
 $ pkg install prometheus
@@ -21,11 +21,11 @@ $ sudo /usr/local/etc/rc.d/prometheus forcestart
 Starting prometheus.
 ```
 
-默认情况下，Prometheus 会在 9090 端口绑定一个 HTTP 服务器。如果我们用浏览器访问该服务器，会看到一个页面，可以浏览 Prometheus 中存储的数据。由于我们刚启动这个实例，能探索的数据当然不多。让我们暂时先把这个页面放一边，进入“targets”页面（见下方两张截图）。
+默认情况下，Prometheus 会在 9090 端口上绑定一个 HTTP 服务器。如果我们用浏览器访问该服务器，会看到一个页面，可以浏览 Prometheus 中存储的数据。由于我们刚启动这个实例，能探索的数据当然不多。让我们暂时先把这个页面放一边，进入“targets”页面（见下方两张截图）。
 
 targets 页面向我们展示了 Prometheus 正在监控哪些端点，并且已经透露出一些有趣的信息。这个 Prometheus 实例被配置为监控自身。Prometheus 是一种白盒监控系统，这意味着它能存储由目标自身报告的指标，而不仅仅是测量外部可见的因素（例如 TCP 和 HTTP 健康检查）。通过点击最左侧列中的 HTTP 链接，我们可以查看 Prometheus 服务器生成的原始指标：与 Go 运行时的垃圾回收、线程、HTTP 处理以及指标存储相关的统计信息（见右图）。
 
-Prometheus 通过网络提供指标的格式相当简单。每个指标占据 HTTP 响应中的一行，具有一个 64 位浮点数值。每个指标由一个名称和花括号内一组可选的标签（键值对）唯一标识。标签允许一个程序返回同名但内容不同的多个指标。例如，Web 服务器可以用标签为每个注册的虚拟主机或每个 HTTP 错误码类别返回 HTTP 统计信息（例如，仅返回 **<www.freebsd.org>** 的 HTTP 200 类响应的延迟）。
+Prometheus 通过网络提供指标的格式相当简单。每个指标占据 HTTP 响应中的一行，是一个 64 位浮点数值。每个指标由一个名称和花括号内一组可选的标签（键值对）唯一标识。标签允许一个程序返回同名但内容不同的多个指标。例如，Web 服务器可以用标签为每个注册的虚拟主机或每个 HTTP 错误码类别返回 HTTP 统计信息（例如，仅返回 **<www.freebsd.org>** 的 HTTP 200 类响应的延迟）。
 
 为了区分由不同目标返回的同名指标，Prometheus 在摄入数据时会附加额外的标签，例如 `job` 和 `instance`。这些标签包含能唯一标识端点的值。这些标签的值会显示在 Prometheus 的 targets 页面上。在 Kumina，我们利用这一机制附加与我们环境相关的自定义标签，例如物理位置（数据中心名称）、系统所有者（客户名称）和支持合同（7×24 小时或仅办公时间）。这些标签随后可作为查询和告警条件的一部分。
 
@@ -190,7 +190,7 @@ datacenter:unbound_queries:rate5m =
 
 它还会为全局 Prometheus 实例生成一个配置文件，使其从所有本地实例抓取 `datacenter:unbound_queries:rate5m`，这样 Grafana 就可以访问它们。
 
-在 Kumina，我们目前正将所有现有的 Prometheus 和 Grafana 配置迁移到基于 Promenade 之上，这也是 Promenade 的设计仍在调整以满足我们需求的原因。我们计划在代码稳定后立即在我们公司的 GitHub 页面（<https://github.com/kumina>）发布，敬请关注！
+在 Kumina，我们目前正把所有现有的 Prometheus 和 Grafana 配置迁移到 Promenade 上，这也是 Promenade 的设计仍在调整以满足我们需求的原因。我们计划在代码稳定后立即在我们公司的 GitHub 页面（<https://github.com/kumina>）发布，敬请关注！
 
 ## 结语
 

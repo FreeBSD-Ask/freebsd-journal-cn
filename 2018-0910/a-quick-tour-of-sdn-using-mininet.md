@@ -10,7 +10,7 @@
 
 ## Mininet
 
-Mininet 是相当知名的基于 SDN 的网络模拟器，因与 OpenFlow（SDN 黎明时期的网络控制协议）的关联而普及。它最近也被加入到了 Ports 中。以此为契机，这里以 SDN 入门的形式快速介绍 Mininet。
+Mininet 是相当知名的基于 SDN 的网络模拟器，因与 OpenFlow（SDN 黎明时期的网络控制协议）的关联而普及。它最近也已加入 Ports。以此为契机，这里以 SDN 入门的形式快速介绍 Mininet。
 
 开始之前：Mininet 依赖 VIMAGE 来模拟网络主机，因此希望跟随操作的读者需要一台支持 VIMAGE 的主机。移植版的 Mininet 也不支持原版的全部功能，目前仍在开发中。它在清理时也比较激进，所以最好不要在用于托管其他 jail 或 Open vSwitch 实例的机器上运行。
 
@@ -102,7 +102,7 @@ torus 也接受两个值，linear 接受一个。
 
 ## 用 Mininet 编写脚本
 
-Mininet 也可作为 Python 库集合，用于编写实验脚本。需要注意的是，这些示例脚本保持原始形式（很可能无法在 FreeBSD 上运行），包中包含几个示例脚本，演示如何创建自定义拓扑、网络组件和实验。与其他附带示例的应用程序一样，它们应该位于 **/usr/local/share/examples/mininet/** 下。但作为小示例，以下脚本定义了类似于 `mn` 默认拓扑的自定义拓扑，使用主机 h1 ping h2 的地址，然后退出：
+Mininet 也可作为 Python 库集合，用于编写实验脚本。需要注意的是，这些示例脚本保持原始形式（很可能无法在 FreeBSD 上运行），包中包含几个示例脚本，演示如何创建自定义拓扑、网络组件和实验。与其他附带示例的应用程序一样，它们应该位于 **/usr/local/share/examples/mininet/** 下。但作为小示例，以下脚本定义了类似于 `mn` 默认拓扑的自定义拓扑，用主机 h1 去 ping h2 的地址，然后退出：
 
 ```python
 from mininet.topo import Topo

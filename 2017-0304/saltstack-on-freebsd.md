@@ -9,13 +9,13 @@
 
 SaltStack 也为大规模部署而设计。这主要归功于其采用发布-订阅消息模型的架构决策——Master 不必为每个受管节点单独构造配置指令，而是可以在客户端（Salt 术语中称 Minion）订阅的频道上广播指令，由 Minion 自行判断该指令是否适用于自己。通过 pub/sub 方式的通信也是加密的，并支持用户可配置的密钥轮换。
 
-SaltStack 还实现了一个对大型部署有益的功能，即所谓的事件驱动基础设施（Event-Driven Infrastructure，EDI）。它允许 Salt 客户端对本地系统状态的变化、或 SaltStack 自身外部的事件作出反应。这对于容量根据整体系统负载动态管理的云基础设施而言是个受欢迎的功能。本文旨在作为入门指南，将快速浏览 SaltStack 的架构，说明开始使用它的门槛其实相当低。我们还将通过一个在 FreeBSD 上配置 Redis 服务器的真实示例，最后指出一些值得读者自行深入探索的有趣功能。
+SaltStack 还提供了一个对大型部署有益的功能，即所谓的事件驱动基础设施（Event-Driven Infrastructure，EDI）。它允许 Salt 客户端对本地系统状态的变化、或 SaltStack 自身外部的事件作出反应。这对于容量根据整体系统负载动态管理的云基础设施而言是个受欢迎的功能。本文旨在作为入门指南，将快速浏览 SaltStack 的架构，说明开始使用它的门槛其实相当低。我们还将通过一个在 FreeBSD 上配置 Redis 服务器的真实示例，最后指出一些值得读者自行深入探索的有趣功能。
 
 ## 架构概览
 
 SaltStack 的架构相对直观，但得益于若干设计决策，它实际上相当可扩展，也易于按特定环境的需要定制。SaltStack 集群中的主节点称为 Master，客户端系统称为 Minion。Master 负责为 Minion 发布消息。Master 还通过接受 Minion 的初始密钥、并跟踪 Minion 自动轮换的新密钥，来管理谁是某集群的有效成员。
 
-在 Master/Minion 通信方面，SaltStack 使用 ZeroMQ 作为其 pub/sub 消息队列的基础。SaltStack 还有 Grain 的概念，类似于 Puppet 中的 Facter，用于存储系统变量，如操作系统名称、可用核心数以及某 Minion 的主 IP 地址。这在开发模板时非常有用，后文将予以展示。SaltStack 还有 Pillar 的概念，用于存储用户自定义变量，如文件路径甚至密码。SaltStack 中的模板通过 Jinja 实现，可用于在配置中插入逻辑。它们通常会同时利用 Grains 和 Pillars，从而带来更大的灵活性和更简洁的配置指令。
+在 Master/Minion 通信方面，SaltStack 使用 ZeroMQ 作为其 pub/sub 消息队列的基础。SaltStack 还有 Grain 的概念，类似于 Puppet 中的 Facter，用于存储系统变量，如操作系统名称、可用核心数以及某 Minion 的主 IP 地址。这在开发模板时非常有用，后文将展示。SaltStack 还有 Pillar 的概念，用于存储用户自定义变量，如文件路径甚至密码。SaltStack 中的模板通过 Jinja 实现，可用于在配置中插入逻辑。它们通常会同时利用 Grains 和 Pillars，从而带来更大的灵活性和更简洁的配置指令。
 
 ## 准备主机以使用 SaltStack
 
@@ -67,7 +67,7 @@ Summary
 
 ## 熟悉 SaltStack 命令
 
-上述命令在 Master 上调用时，以所有主机名匹配 `test*` 正则的已配置 Minion 为目标。你可以用 `grains.items` 替代 `grains.get` 查看给定节点的所有可用键值对。能在状态配置文件中嵌入模板和逻辑很强大；但 SaltStack 也允许你对文件资源使用模板，接下来就讲这个。
+上述命令在 Master 上调用时，以所有主机名匹配 `test*` 正则的已配置 Minion 为目标。你可以用 `grains.items` 替代 `grains.get` 查看给定节点的所有可用键值对。在状态配置文件中嵌入模板和逻辑非常强大；但 SaltStack 也允许你对文件资源使用模板，接下来就讲这个。
 
 ```sh
 $ sudo salt 'test*' grains.get os
@@ -110,7 +110,7 @@ SaltStack statefile 遵循标准 YAML 语法和层级规则。在上面的示例
 {% endif %}
 ```
 
-这个示例 statefile 中嵌入了 Jinja 模板代码，在我们的场景中，它判断我们运行所在的主机是否为 FreeBSD，若是，就把 `motd_freebsd` 文件以指定的属主和权限应用到主机。执行该 statefile 的 Minion 会搜索其 grain 库存，检查 `os` 键的值是否匹配 FreeBSD。如果匹配，就把 FreeBSD motd 文件复制到 **/etc/motd**，并确保其属主和权限。你也可以通过 SaltStack CLI 与 Grains 交互：
+这个示例 statefile 中嵌入了 Jinja 模板代码，在我们的场景中，它判断我们运行所在的主机是否为 FreeBSD，若是，就把 `motd_freebsd` 文件以指定的属主和权限应用到主机。执行该 statefile 的 Minion 会搜索其 grain 库存，检查 `os` 键的值是否匹配 FreeBSD。如果匹配，就把 FreeBSD motd 文件复制到 **/etc/motd**，并确保其属主和权限正确。你也可以通过 SaltStack CLI 与 Grains 交互：
 
 ## 环境隔离小插曲
 

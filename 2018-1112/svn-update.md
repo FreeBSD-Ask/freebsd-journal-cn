@@ -69,7 +69,7 @@ cap_fileargs 是一个 Casper 服务，帮助沙箱化需要访问文件系统�
 
 <https://svnweb.freebsd.org/changeset/base/340832>
 
-移除设备必须是 ACPI 方法电池才能作为电池受支持的要求。现在要求设备位于 battery devclass 中，并实现 get_status 和 get_info 函数。这允许非 ACPI 方法电池受支持。
+移除设备必须是 ACPI 方法电池才能作为电池受支持的要求。现在要求设备位于 battery devclass 中，并实现 get_status 和 get_info 函数。这也让非 ACPI 方法电池得到支持。
 
 ## 允许将本地内核模块作为内核构建的一部分构建
 

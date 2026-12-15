@@ -2,7 +2,7 @@
 
 - 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2019/09/Letter-From-the-Foundation.pdf)
 
-## 34 期与计数
+## 34 期，未完待续
 
 作者：**JOHN BALDWIN**
 

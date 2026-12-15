@@ -49,15 +49,15 @@ OpenZFS 项目正在开发一个不同的、跨所有支持平台的通用 TRIM/
 
 Solaris 及其衍生系统拥有 zones，以及基于 FreeBSD jail 概念发展的先进容器技术。这意味着从一开始，ZFS 就与 zones 实现了高级集成，当 ZFS 移植到 FreeBSD 时，这些特性随之而来，并被改造以适应 FreeBSD 的 jail。Linux 没有与 jail 或 zones 直接对应的机制，因此目前在 Linux 容器中没有 ZFS 支持。
 
-在 FreeBSD 中，可以将一个数据集（ZFS 文件系统）标记为“jailed”。一旦设置了此标志，该文件系统将无法在宿主系统（在 Solaris 术语中为 Global Zone）上挂载，这是一个安全特性。被委派给容器的数据集的挂载点相对于容器的根目录。若一个挂载点为 **/etc** 的 jailed 数据集被挂载在宿主系统上，可能修改 root 密码或其他配置，使容器中的用户能够控制宿主上的文件内容。
+在 FreeBSD 中，可以将一个数据集（ZFS 文件系统）标记为“jailed”。一旦设置了此标志，该文件系统将无法在宿主系统（在 Solaris 术语中为 Global Zone）上挂载，这是一个安全特性。被委派给容器的数据集的挂载点相对于容器的根目录。若一个挂载点为 **/etc** 的 jailed 数据集被挂载在宿主系统上，容器中的用户就可能修改 root 密码或其他配置，从而控制宿主上的文件内容。
 
-只要文件系统设置了 jailed 属性，可以使用 `zfs jail` 命令将该数据集及其子数据集委派给特定的 jail。如果激活了参数 `allow.mount_zfs`，容器内的 root 对该数据集及其子数据集拥有完整控制权限，除了 jailed 属性和诸如配额等限制。这允许容器内的 root 创建和管理新的数据集、快照以及 ZFS 的所有其他功能。容器内的 root 甚至可以利用常规 ZFS 委派功能，进一步将命令和属性的访问权限委派给该 jail 中的普通用户。这种灵活性使得高并发多租户管理变得相对容易。
+只要文件系统设置了 jailed 属性，就可以使用 `zfs jail` 命令将该数据集及其子数据集委派给特定的 jail。如果激活了参数 `allow.mount_zfs`，容器内的 root 对该数据集及其子数据集拥有完整控制权限，除了 jailed 属性和诸如配额等限制。这允许容器内的 root 创建和管理新的数据集、快照以及 ZFS 的所有其他功能。容器内的 root 甚至可以利用常规 ZFS 委派功能，进一步将命令和属性的访问权限委派给该 jail 中的普通用户。这种灵活性使得高并发多租户管理变得相对容易。
 
 在 ScaleEngine，我们利用这些特性允许客户通过 SSH 访问其视频存储，并通过 jail 将其隔离在不受信任的容器中，仅能访问自己的文件。用户委派和容器委派让我们能够无需特权访问即可远程复制客户数据，同时隔离客户数据，又确保他们对自己的文件有完全访问权限。
 
 ## 许可协议
 
-当 Sun Microsystems 将 ZFS 作为 OpenSolaris 的一部分发布时，采用了 CDDL（Common Development and Distribution License，通用开发与分发许可证，第 1.0 版）。CDDL 来源于 Mozilla 公共许可证（MPL），试图在 GPL（强制性、传染性）与 BSD 许可证（宽松型）之间取得中间立场。
+当 Sun Microsystems 将 ZFS 作为 OpenSolaris 的一部分发布时，ZFS 采用了 CDDL（Common Development and Distribution License，通用开发与分发许可证，第 1.0 版）。CDDL 来源于 Mozilla 公共许可证（MPL），试图在 GPL（强制性、传染性）与 BSD 许可证（宽松型）之间取得中间立场。
 
 GPL 授权的代码必须始终保持 GPL 授权，任何衍生或组合作品，无论是源代码、二进制还是其他形式，都必须遵循 GPL。BSD 许可证对代码使用没有限制，只要求源代码中的版权声明不得删除，并可在其他许可证下重分发。相比之下，CDDL 授权的源代码必须保持 CDDL 授权，但由其生成的二进制文件可以由创作者以任意方式授权，只要修改后的源代码仍以 CDDL 形式提供。CDDL 授权的文件可以与其他许可证（开源或专有）授权的文件组合使用。
 
@@ -71,7 +71,7 @@ Ubuntu 项目对此有不同看法：“zfs.ko 作为一个独立的文件系统
 
 ## 总结
 
-如果数据完整性对你很重要，OpenZFS 是唯一值得信赖的开源解决方案。而运行 OpenZFS 的最佳平台是 FreeBSD。利用 FreeBSD 提供的完整生态系统，包括功能、工具、应用和解决方案，使其成为服务器和存储的领先选择。
+如果数据完整性对你很重要，OpenZFS 是唯一值得信赖的开源解决方案。而运行 OpenZFS 的最佳平台是 FreeBSD。FreeBSD 提供完整的生态系统，包括功能、工具、应用和解决方案，使其成为服务器和存储的领先选择。
 
 如果你想深入了解 ZFS 以及如何将其高级功能应用于存储挑战，可以在你喜欢的零售商处或访问 [www.zfsbook.com](http://www.zfsbook.com) 购买《FreeBSD Mastery: ZFS》和《FreeBSD Mastery: Advanced ZFS》。
 

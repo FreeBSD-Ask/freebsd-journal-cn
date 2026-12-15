@@ -3,7 +3,7 @@
 - 原文：[Hadoop on FreeBSD with ZFS Tutorial](https://freebsdfoundation.org/wp-content/uploads/2018/08/hadoop-of-FreeBSD-with-ZFS.pdf)
 - 作者：**Benedict Reuschling**
 
-Hadoop 是开源的分布式框架，使用 map-reduce 编程范式将大型计算任务分解为更小的片段。这些片段随后分发到集群中的所有节点（map 步骤），参与的 datanode 并行计算问题的部分。在 reduce 步骤中，收集这些部分结果并计算最终结果。结果存储在 Hadoop 分布式文件系统（HDFS）中。由称为 namenode 的主节点协调。Hadoop 由许多组件组成，可以在商用硬件上运行，无需大量资源。参与集群的节点越多，并且问题可以用 map-reduce 表示，性能就比在单节点上运行计算更好。Hadoop 主要用 Java 编写，旨在提供足够的冗余，允许节点故障，同时维持计算集群正常运行。围绕 Hadoop 发展出丰富的附加软件生态系统，这使得为大数据应用搭建 Hadoop 机器集群成为困难任务。
+Hadoop 是开源的分布式框架，使用 map-reduce 编程范式将大型计算任务分解为更小的片段。这些片段随后分发到集群中的所有节点（map 步骤），由参与的 datanode 并行计算问题的各个部分。在 reduce 步骤中，收集这些部分结果并计算最终结果。结果存储在 Hadoop 分布式文件系统（HDFS）中。整个过程由称为 namenode 的主节点协调。Hadoop 由许多组件组成，可以在商用硬件上运行，无需大量资源。只要问题能用 map-reduce 表示，参与的节点越多，性能就比在单节点上运行更好。Hadoop 主要用 Java 编写，旨在提供足够的冗余，允许节点故障，同时维持计算集群正常运行。围绕 Hadoop 发展出丰富的附加软件生态系统，这使得为大数据应用搭建 Hadoop 机器集群成为一项困难的任务。
 
 本文提供脚本教程，使用 Ansible playbook 从基础开始构建集群。手动安装和配置节点增多时很快变得繁琐，因此自动化安装为 BSD 系统管理员减轻了一些负担。
 
@@ -13,7 +13,7 @@ Hadoop 是开源的分布式框架，使用 map-reduce 编程范式将大型计�
 
 本教程使用三台 FreeBSD 11.2 机器，可以是物理机或虚拟机。其他较旧的 BSD 版本只要支持近期版本的 Java/OpenJDK，也应该能工作。使用 OpenZFS 即可，如果 OpenZFS 不可用，常规目录也可以。一台机器将作为主节点（称为 namenode），另外两台作为计算节点（Hadoop 术语中的 datanode）。它们需要能够在网络上相互连接。此外，必须有一套 Ansible 环境供 playbook 工作。这涉及包含三台机器的清单文件，以及目标机器上必需的软件（python 2.7 或更高版本），供 Ansible 向其发送命令。
 
-注意，此 playbook 不使用 FreeBSD 的 Port/package Hadoop 默认路径。这样，在 Port 更新之前就可以使用更高版本的 Hadoop。默认的 FreeBSD 路径在需要时可以轻松替换。本教程中介绍的配置文件只包含使基本 Hadoop 设置运行所需的最少部分。FreeBSD Port/package 包含的示例配置文件有比最初需要更多的配置选项。然而，Port 是一旦集群搭建完成，扩展和学习 Hadoop 集群的绝佳资源。
+注意，此 playbook 不使用 FreeBSD 的 Port/package Hadoop 默认路径。这样，在 Port 更新之前就可以使用更高版本的 Hadoop。默认的 FreeBSD 路径在需要时可以轻松替换。本教程中介绍的配置文件只包含使基本 Hadoop 设置运行所需的最少部分。FreeBSD Port/package 包含的示例配置文件，其配置选项比最初需要的多。然而，Port 是一旦集群搭建完成，扩展和学习 Hadoop 集群的绝佳资源。
 
 不熟悉 Ansible 的读者应该能够抽象出设置步骤，要么用不同的配置管理系统（puppet、chef、saltstack）实现，要么手动执行步骤。
 
@@ -136,7 +136,7 @@ hadoop:*:31707:31707:hadoop User:/home/hadoop:/usr/local/bin/bash
     key: "{{ lookup('file', './{{hdp_keyname}}.pub') }}"
 ```
 
-公钥和私钥必须放在 Hadoop 用户主目录下的 `.ssh` 中。由于已为密钥定义了变量，因此很容易提供公钥（`.pub` 扩展名）和私钥（无扩展名），而无需在此任务中拼出其真实名称。此外，通过设置适当的模式和所有权保护密钥，以便除 Hadoop 外无人能访问它。
+公钥和私钥必须放在 Hadoop 用户主目录下的 `.ssh` 中。由于已为密钥定义了变量，因此很容易提供公钥（`.pub` 扩展名）和私钥（无扩展名），而无需在此任务中拼出其真实名称。此外，通过设置适当的模式和所有权来保护密钥，使除 Hadoop 外无人能访问它。
 
 ```ini
 - name: "Copy public and private key to {{hdp}}'s .ssh directory"
@@ -172,7 +172,7 @@ SSH 在此之后显式重启，因为 playbook 很快就要使用 Hadoop SSH 登
           state: restarted
 ```
 
-下一个任务涉及从节点收集 SSH 密钥信息，以便 Hadoop 不必在建立首次连接时确认目标系统的主机密钥。我们需要能够本地 ssh 到主节点本身，因此必须将 0.0.0.0、localhost、每台机器的 IP 地址、主 IP 地址（这样客户端节点就知道它，无需额外任务）添加到 `.ssh/known_hosts`。这就是 `ssh-keyscan` 在此任务步骤中所做的。变量 `{{workers}}` 稍后将在命令行中提供，包含所有将作为 datanode 运行 map-reduce 作业的机器。（当然，当机器数量静态且不变时，这些也可以放在 `vars.yml` 中。）
+下一个任务涉及从各节点收集 SSH 密钥信息，以便 Hadoop 不必在建立首次连接时确认目标系统的主机密钥。我们需要能够本地 ssh 到主节点本身，因此必须将 0.0.0.0、localhost、每台机器的 IP 地址、主 IP 地址（这样客户端节点就知道它，无需额外任务）添加到 `.ssh/known_hosts`。这就是 `ssh-keyscan` 在此任务步骤中所做的。变量 `{{workers}}` 稍后将在命令行中提供，包含所有将作为 datanode 运行 map-reduce 作业的机器。（当然，当机器数量静态且不变时，这些也可以放在 `vars.yml` 中。）
 
 ```sh
       - name: "Scan SSH Keys"
@@ -223,7 +223,7 @@ export HADOOP_OPTS="$HADOOP_OPTS -Djava.library.path=$HADOOP_HOME/lib/native"
 
 ## 部署 Hadoop 配置文件
 
-是时候部署构成 Hadoop 发行版的文件了。它基本上是可以解压到任何目录的 tarball，因为它主要包含 JAR 和配置文件。这样，Hadoop 可以轻松作为整体复制，因为该目录包含运行 Hadoop 所需的一切。这些文件可以从 Hadoop 网页下载（<http://hadoop.apache.org/releases.html>）。有许多支持的版本不断发展，意味着将有新版本定期发布。该页面底部列出了每个版本修复了多少 bug。与听起来相反，无需跟上 Hadoop 项目设定的节奏，如果需要，旧版本的 Hadoop 可以运行多年。本文选择了相当新的版本（2.9.0）。请确保选择二进制发行版来下载，因为从源码构建 Hadoop 需要额外时间。文件名为 `hadoop-2.9.0.tar.gz`，名称将在 playbook 中使用 `vars.yml` 文件中的定义再次构造。Ansible 的 `unarchive` 模块负责在远程机器上将 tarball 解压到 `{{hdp_destdir}}`，即 **/usr/local/hadoop2.9.0**。将版本包含在目录/数据集名称中，便于并排安装不同版本的 Hadoop 测试。
+是时候部署构成 Hadoop 发行版的文件了。它基本上是可以解压到任何目录的 tarball，因为它主要包含 JAR 和配置文件。这样，Hadoop 可以轻松作为整体复制，因为该目录包含运行 Hadoop 所需的一切。这些文件可以从 Hadoop 网页下载（<http://hadoop.apache.org/releases.html>）。有许多支持的版本不断发展，意味着将有新版本定期发布。该页面底部列出了每个版本修复了多少 bug。与听起来相反，无需跟上 Hadoop 项目设定的节奏，如果需要，旧版本的 Hadoop 可以运行多年。本文选择了相当新的版本（2.9.0）。请确保选择二进制发行版来下载，因为从源码构建 Hadoop 需要额外时间。文件名为 `hadoop-2.9.0.tar.gz`，名称将在 playbook 中使用 `vars.yml` 文件中的定义再次构造。Ansible 的 `unarchive` 模块负责在远程机器上将 tarball 解压到 `{{hdp_destdir}}`，即 **/usr/local/hadoop2.9.0**。将版本包含在目录/数据集名称中，便于并排安装不同版本的 Hadoop 进行测试。
 
 ```ini
 - name: "Unpack Hadoop {{hdp_ver}}"
@@ -237,7 +237,7 @@ export HADOOP_OPTS="$HADOOP_OPTS -Djava.library.path=$HADOOP_HOME/lib/native"
 
 ## Hadoop 核心配置
 
-是时候编辑随 Hadoop 附带的一组配置文件了。初学者理解哪个文件需要更改可能会不知所措。不幸的是，Hadoop 网站没有很好地解释完全分布式 Hadoop 集群需要更改哪些文件。根据我们的经验，Hadoop 网站上的文档不完整，即使严格遵循，结果也不是能正常工作的 Hadoop 集群。经过大量试错，作者确定了在 FreeBSD 上创建功能完整的 map-reduce 集群（底层为 HDFS）所需的重要文件。
+是时候编辑随 Hadoop 附带的一组配置文件了。初学者可能会不知所措，不知道要改哪个文件。不幸的是，Hadoop 网站没有很好地解释完全分布式 Hadoop 集群需要更改哪些文件。根据我们的经验，Hadoop 网站上的文档不完整，即使严格遵循，结果也不是能正常工作的 Hadoop 集群。经过大量试错，作者确定了在 FreeBSD 上创建功能完整的 map-reduce 集群（底层为 HDFS）所需的重要文件。
 
 在其核心，4 个文件构成此集群的站点特定配置部分，命名为 `*-site.xml`。需要更改它们，它们都位于 Hadoop 发行版的配置目录中。在本教程中，该路径为 **/usr/local/hadoop2.9.0/etc/hadoop/**，包含 `core-site.xml`、`yarn-site.xml`、`hdfs-site.xml` 和 `mapred-site.xml`。
 
@@ -375,7 +375,7 @@ export HADOOP_OPTS="$HADOOP_OPTS -Djava.library.path=$HADOOP_HOME/lib/native"
 
 **mapred-site.xml 模板**
 
-playbook 中的以下任务负责把它们放在正确的位置，并用 `vars.yml` 定义文件中的变量正确替换。（特别是在这一点上，拥有集中的 Ansible 变量文件变得非常宝贵，因为这些文件中的拼写错误和错误会给调试已经复杂的分布式系统（如 Hadoop）带来很多头痛。）
+playbook 中的以下任务负责把它们放在正确的位置，并用 `vars.yml` 中定义的变量正确替换其中的占位符。（特别是在这一点上，拥有集中的 Ansible 变量文件变得非常宝贵，因为这些文件中的拼写错误和错误会给调试已经复杂的分布式系统（如 Hadoop）带来很多头痛。）
 
 ```ini
      - name: "Templating *-site.xml files for the node"
@@ -403,7 +403,7 @@ playbook 中的以下任务负责把它们放在正确的位置，并用 `vars.y
        with_items: "{{ workers }}"
 ```
 
-既然对安装做了一堆文件更改，我们需要确保文件仍然归 Hadoop 所有，而不是运行 Ansible 脚本的用户。最后一个任务递归地设置所有权和组到 Hadoop 用户，作用于 playbook 迄今为止触及的文件和目录。
+既然对安装做了一堆文件更改，我们需要确保文件仍然归 Hadoop 所有，而不是运行 Ansible 脚本的用户。最后一个任务递归地将所有权和属组设置为 Hadoop 用户，作用于 playbook 迄今为止触及的文件和目录。
 
 ```ini
      - name: "Give ownership to {{hdp}}"
@@ -429,13 +429,13 @@ playbook 中的以下任务负责把它们放在正确的位置，并用 `vars.y
 
 ## 启动 Hadoop 和第一个 Map-reduce 作业
 
-运行 playbook 后，部署中没有错误，是时候登录 namenode 主机并切换到 Hadoop 用户（使用设置的密码）。第一个测试是验证该用户可以登录到每个 datanode1 和 datanode2，而不会被提示确认主机密钥或提供密码。如果登录时没有出现这些，那么可以启动 Hadoop 服务。第一步是使用 `hdfs namenode` 命令格式化分布式文件系统（Hadoop 的路径在 `.bashrc` 文件中，因此省略了 `hdfs` 可执行文件的完整路径）：
+运行 playbook 后，部署中没有错误，是时候登录 namenode 主机并切换到 Hadoop 用户（使用设置的密码）。第一个测试是验证该用户可以登录到每个 datanode1 和 datanode2，而不会被提示确认主机密钥或提供密码。如果登录时没有出现这些提示，那么可以启动 Hadoop 服务。第一步是使用 `hdfs namenode` 命令格式化分布式文件系统（Hadoop 的路径在 `.bashrc` 文件中，因此省略了 `hdfs` 可执行文件的完整路径）：
 
 ```sh
 hadoop@namenode$ hdfs namenode -format
 ```
 
-几条初始化消息会滚动过去，但最后应该没有错误。小心运行此命令第二次。每次都会生成唯一的 ID，用于识别该 HDFS 并与其他区分开来。不幸的是，格式化只在主节点上完成，而不是在所有其他集群节点上。因此，第二次运行它会混淆 datanode，因为它们仍然保留旧的 ID。解决方案是清除 `{{hdp_data_dir}}` 和 `{{hdp_tmp}}` 中定义的目录中的任何先前内容，在 datanode 和 namenode 上都要做。
+几条初始化消息会滚动过去，但最后应该没有错误。小心不要第二次运行此命令。每次都会生成唯一的 ID，用于识别该 HDFS 并与其他区分开来。不幸的是，格式化只在主节点上完成，而不是在所有其他集群节点上。因此，第二次运行它会混淆 datanode，因为它们仍然保留旧的 ID。解决方案是清除 `{{hdp_data_dir}}` 和 `{{hdp_tmp}}` 中定义的目录中的任何先前内容，在 datanode 和 namenode 上都要做。
 
 接下来，必须按顺序启动构成 Hadoop 系统的所有服务。以下命令将负责此操作：
 

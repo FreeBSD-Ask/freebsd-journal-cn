@@ -7,7 +7,7 @@
 
 ## Java 究竟是什么
 
-Java 是一种通用的面向对象编程语言，由 Sun Microsystems 开发，于 1996 年首次发布。它的主要口号是“一次编写，到处运行”，让开发者能够编写 Java 代码、编译为字节码，并在任何具备 Java 运行时的操作系统上执行。因此，某人可以在 Windows 上编写代码，却在 FreeBSD 或 GNU/Linux 服务器上执行。多年下来，Java 已变得极其流行，是编写服务端应用以及 Android 应用的可靠选择。
+Java 是一种通用的面向对象编程语言，由 Sun Microsystems 开发，于 1996 年首次发布。它的主要口号是“一次编写，到处运行”，让开发者能够编写 Java 代码、编译为字节码，并在任何具备 Java 运行时的操作系统上执行。因此，你可以在 Windows 上编写代码，却在 FreeBSD 或 GNU/Linux 服务器上执行。多年下来，Java 已变得极其流行，是编写服务端应用以及 Android 应用的可靠选择。
 
 ## FreeBSD 平台上的 Java
 
@@ -44,7 +44,7 @@ IntelliJ 是一款优秀的 IDE，以二进制包提供，采用 Apache 2.0 许�
 pkg install intellij
 ```
 
-该 IDE 的开发者 Jetbrains 还提供名为 IntelliJ Ultimate 的商业（付费）版本，功能更多。对所有实用目的而言，社区版已足够。
+该 IDE 的开发者 Jetbrains 还提供名为 IntelliJ Ultimate 的商业（付费）版本，功能更多。就实际用途而言，社区版已足够。
 
 **Netbeans**
 
@@ -56,7 +56,7 @@ pkg install netbeans
 
 **Eclipse**
 
-Eclipse 是另一款流行 IDE，采用 Eclipse Public License 提供，同样以预构建包形式提供。使用以下命令安装：
+Eclipse 是另一款流行 IDE，以 Eclipse Public License 发布，同样以预构建包形式提供。使用以下命令安装：
 
 ```sh
 pkg install eclipse

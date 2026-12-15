@@ -17,7 +17,7 @@
 
 - **2018Q1**
 
-从存储池中移除多余 VDEV 的能力。位于 stripe（非冗余）或镜像 VDEV 上的数据可以“迁移”，移动到将保留的设备上，从而允许选定的 VDEV 从存储池中移除。这通过间接表实现：从被移除设备上来的块范围被重映射到另一个设备。此功能不适用于 RAID-Z VDEV，目前也不计划支持。
+从存储池中移除多余 VDEV 的能力。位于 stripe（非冗余）或镜像 VDEV 上的数据可以“迁移”，移动到将保留的设备上，从而允许选定的 VDEV 从存储池中移除。这通过间接表实现：来自被移除设备的块范围被重映射到另一个设备。此功能不适用于 RAID-Z VDEV，目前也不计划支持。
 
 ## ZFS RAID-Z 扩容
 
@@ -35,13 +35,13 @@
 
 - **调查中**
 
-自适应压缩功能仍在初步调查中，但若实现，ZFS 将根据等待压缩和写入的脏数据量，在数据写入时自动调整压缩比上下浮动。系统空闲时，可分配更多 CPU 时间压缩数据；但当压缩吞吐量跟不上写入需求时，压缩级别会降低以避免成为瓶颈。
+自适应压缩功能仍在初步调查中，但若实现，ZFS 将根据等待压缩和写入的脏数据量，在数据写入时自动调高或调低压缩比。系统空闲时，可分配更多 CPU 时间压缩数据；但当压缩吞吐量跟不上写入需求时，压缩级别会降低以避免成为瓶颈。
 
 ## FreeBSD ZFS 备件与故障管理
 
 - **2019Q1**
 
-对 FreeBSD 从 ZFS 启动方式的改进，使其更贴近 ZFS 最初的设计。这些更改将消除对 `freebsd-boot` 分区的需求，并允许分区表由 ZFS 而非 GEOM 创建，从而使 `zfsd` 和 ZFS 故障管理框架能自动将替换设备附加到存储池并开始重建（resilver）操作，而无需管理员介入。
+改进 FreeBSD 从 ZFS 启动的方式，使其更贴近 ZFS 最初的设计。这些更改将消除对 `freebsd-boot` 分区的需求，并允许分区表由 ZFS 而非 GEOM 创建，从而使 `zfsd` 和 ZFS 故障管理框架能自动将替换设备附加到存储池并开始重建（resilver）操作，而无需管理员介入。
 
 目前只有当整个设备专用于 ZFS 且没有分区表时才可能如此。要从该设备启动，必须存在 `freebsd-boot` 或 EFI ESP 分区。在 ZFS 最初设计中，有一块区域专用于存储遗留 BIOS 引导代码，但在 FreeBSD 下仅当硬盘以 MBR 分区时才使用它。在其他 ZFS 实现中，如果整块硬盘用于 ZFS，会创建一个基本分区表，将整个设备标记为单个 ZFS 分区。ZFS 移植到 FreeBSD 时，标志 `whole_disk` 被字面理解，ZFS 直接使用原始硬盘。通过对上游已提议的、在 ZFS whole_disk 布局中创建 EFI 分区的增强，加上一些小的更改，FreeBSD 也能以同样方式工作。这意味着热备盘和故障后更换的硬盘可以自动标记、分区并加入存储池，无需像现在这样需要人工介入。
 
@@ -95,4 +95,4 @@ OpenZFS 自 2010 年与 OpenSolaris 分道扬镳、2013 年正式成立 OpenZFS 
 
 ---
 
-**ALLAN JUDE** 是 ScaleEngine Inc.（一家视频流内容分发网络）的运营副总裁，他在其中广泛使用 FreeBSD 上的 ZFS。Allan 是 FreeBSD src 和 doc committer，于 2016 年夏当选 FreeBSD 核心团队成员。他也是每周视频播客 BSDNow.tv（与 Benedict Reuschling 主持）的主持人，并与 Michael W Lucas 合著了 FreeBSD Mastery: ZFS 和 FreeBSD Mastery: Advanced ZFS。
+**ALLAN JUDE** 是 ScaleEngine Inc.（一家视频流内容分发网络）的运营副总裁，他在其中广泛使用 FreeBSD 上的 ZFS。Allan 是 FreeBSD src 和 doc 的提交者，于 2016 年夏当选 FreeBSD 核心团队成员。他也是每周视频播客 BSDNow.tv（与 Benedict Reuschling 主持）的主持人，并与 Michael W Lucas 合著了 FreeBSD Mastery: ZFS 和 FreeBSD Mastery: Advanced ZFS。

@@ -11,7 +11,7 @@
 
 <https://svnweb.freebsd.org/changeset/base/335569>
 
-通常 pf 规则预期做两件事之一：通过流量或阻止它。阻止可以是静默的——“drop”，或大声的——“return”、“return-rst”、“return-icmp”。然而还有第三类通过 pf 的流量：匹配“pass”规则但在应用规则时失败的数据包。这发生在重定向表为空或 src node 或状态创建失败时。这样的规则总是静默失败，不通知发送者。此更改还允许用户配置这种行为，以便 pf 在这些情况下返回错误数据包。
+通常 pf 规则预期做两件事之一：放行流量或阻止它。阻止可以是静默的——“drop”，或大声的——“return”、“return-rst”、“return-icmp”。然而还有第三类通过 pf 的流量：匹配“pass”规则但在应用规则时失败的数据包。这发生在重定向表为空或 src node 或状态创建失败时。这样的规则总是静默失败，不通知发送者。此更改还允许用户配置这种行为，以便 pf 在这些情况下返回错误数据包。
 
 ## 引入 arm64 linuxulator 存根
 
@@ -77,7 +77,7 @@ bhyve NVMe 设备仿真的初始工作由 GSoC 学生 Shunsuke Mie 完成，并�
 
 <https://svnweb.freebsd.org/changeset/base/337497>
 
-有时 less 就是 more，现在它在 base 中是一致的。
+有时 less 就是 more，现在它在基本系统中是一致的。
 
 ---
 

@@ -55,11 +55,11 @@ ioctl(s, SIOCS80211, &ireq)
 
 ## 内核命令路由到 net80211(4)
 
-继续之前有两点简要说明：首先，在高层面上，BSD 内核的运作方式类似 IP 路由器，它在内核中路由执行，沿途填充相关数据值，直到执行到达目标处理函数。以下说明将展示内核如何识别系统调用类型、判断它针对接口卡、判断接口卡类型，最后为将来执行排队一个任务。
+继续之前有两点简要说明：首先，在高层面上，BSD 内核的运作方式类似 IP 路由器，它在内核中路由执行，沿途填充相关数据值，直到执行到达目标处理函数。以下说明将展示内核如何识别系统调用类型、判断它针对接口卡、判断接口卡类型，最后将一个任务排队等待将来执行。
 
 其次，BSD 内核使用一种常见模式：模板方法调用一系列函数指针。确切的函数指针有条件地填充，使代码保持一致结构而具体实现可能不同。这种方式效果很好，但如果你只是从头阅读代码，追踪执行路径会很困难。遇到困难时，我通常使用 illumos 的 OpenGrok（<http://src.illumos.org/source/>）或 **dtrace(1)**。
 
-让我们简要偏离到 **dtrace(1)**。Solaris 的动态追踪工具导入到 FreeBSD，用于实时监控内核或进程。它有助于理解操作系统的行为，省去了 **printf(3)** 式调试的麻烦。我在编写本指南时使用 **dtrace(1)** 来识别内核在执行什么、函数参数以及任意时刻的栈追踪。例如，如果我想监控 `ifioctl` 函数，可以运行：
+让我们简要偏离到 **dtrace(1)**。它是从 Solaris 引入的动态追踪工具，用于实时监控内核或进程。它有助于理解操作系统的行为，省去了 **printf(3)** 式调试的麻烦。我在编写本指南时使用 **dtrace(1)** 来识别内核在执行什么、函数参数以及任意时刻的栈追踪。例如，如果我想监控 `ifioctl` 函数，可以运行：
 
 ```sh
 # dtrace -n '
@@ -79,11 +79,11 @@ ioctl(s, SIOCS80211, &ireq)
 
 在 FreeBSD 上，`sys_ioctl` 执行输入验证并格式化接收的数据，然后调用 `kern_ioctl`，后者判断 **ioctl(2)** 操作的文件描述符类型、套接字的能力，并相应分配函数指针 `fo_ioctl`。（NetBSD 和 OpenBSD 没有 `kern_ioctl`，`sys_ioctl` 直接调用 `fo_ioctl`。）我们的文件描述符对应一个接口，所以 FreeBSD 将 `fo_ioctl` 分配为指向 `ifioctl` 的函数指针，`ifioctl` 处理接口层 **ioctl(2)** 调用。该函数位于 **/usr/src/sys/net/if.c**。
 
-`ifioctl` 负责所有类型的接口：以太网、WiFi、**epair(4)** 等。`ifioctl` 以基于参数 `cmd` 的 switch 条件开始。这检查命令是否可由 **net80211(4)** 处理而无需跳入驱动，比如创建克隆接口或更新 MTU。快速的 **dtrace(2)** 探针显示参数 `cmd` 为 `SIOCS80211`，不满足任何 switch 条件，因此执行跳到底部。函数继续并调用 `ifp->if_ioctl`，对于 WiFi，这是指向 `ieee80211_ioctl` 的函数指针，位于 **/usr/src/sys/net80211/ieee80211_ioctl.c**。
+`ifioctl` 负责所有类型的接口：以太网、WiFi、**epair(4)** 等。`ifioctl` 以基于参数 `cmd` 的 switch 条件开始。这检查命令是否可由 **net80211(4)** 处理而无需跳入驱动，比如创建克隆接口或更新 MTU。快速的 **dtrace(1)** 探针显示参数 `cmd` 为 `SIOCS80211`，不满足任何 switch 条件，因此执行跳到底部。函数继续并调用 `ifp->if_ioctl`，对于 WiFi，这是指向 `ieee80211_ioctl` 的函数指针，位于 **/usr/src/sys/net80211/ieee80211_ioctl.c**。
 
 `ieee80211_ioctl` 包含另一个 switch-case。`cmd` 设为 `SIOCS80211` 时，执行匹配关联的 case 并调用 `ieee80211_ioctl_set80211`，位于 **/usr/src/sys/net80211/ieee80211_ioctl.c**。
 
-`ieee80211_ioctl_set80211` 还有另一个 switch-case，有几十个条件。`ireq->i_type` 由 **lib80211(3)** 设为 `IEEE80211_IOC_CHANNEL`，因此将匹配关联的 case 并执行 `ieee80211_ioctl_setchannel`。该函数的要点是判断输入信道是否有效，或内核是否需要设置其他值。它最终调用 `setcurchan`，后者做两件事：首先判断信道有效性及是否需设置附加值；其次运行 `ieee80211_runtask`，这是线程级的最终调用 `taskqueue_enqueue`。
+`ieee80211_ioctl_set80211` 还有另一个 switch-case，有几十个条件。`ireq->i_type` 由 **lib80211(3)** 设为 `IEEE80211_IOC_CHANNEL`，因此将匹配关联的 case 并执行 `ieee80211_ioctl_setchannel`。该函数的要点是判断输入信道是否有效，或内核是否需要设置其他值。它最终调用 `setcurchan`，后者做两件事：首先判断信道有效性及是否需设置附加值；其次运行 `ieee80211_runtask`，最终在线程级调用 `taskqueue_enqueue`。
 
 ## 内核：任务执行
 
@@ -103,7 +103,7 @@ ioctl(s, SIOCS80211, &ireq)
 
 **rtwn(9)** 的细节超出本文范围，但值得讨论驱动如何与硬件通信。softc 结构是维护设备运行时变量、状态和方法实现的 struct。按惯例，每个驱动的 softc 实例称为 `sc`。你可能会想，`ieee80211com` 提供方法函数指针，为何还需要另一个。这是因为 `ieee80211com` 的方法指向命令处理函数，不一定是设备例程。设备驱动可能有自己内部的方法不属于 `ieee80211com`。此外，softc 结构可处理设备版本间的细微差异。**rtwn(9)** 的 softc 结构名为 `rtwn_softc`，位于 **/usr/src/sys/dev/rtwn/if_rtwnvar.h**。
 
-驱动如何向设备发送数据？**rtwn(9)** 使用 `rtwn_write_[1|2|4]` 和 `rtwn_read_[1|2|4]` 方法实际发送或接收字节、字或双字。`rtwn_read_1` 是指向 `sc_read_1` 方法的指针。驱动在初始化时将 `sc_read` 类函数分配给 `rtwn_usb_read_*` 和 `rtwn_usb_write_*` 方法，或 `rtwn_pci_read_*` 和 `rtwn_pci_write_*`。上述函数类是对 PCI 和 USB 总线的抽象。对于 PCI，这些函数调用最终调用 `bus_space_read_*` 和 `bus_space_write_*`，它们属于 PCI 子系统。对于 USB，驱动将调用 `usbd_do_request_flags`，属于 USB 子系统。编写良好的驱动应抽象这些总线特定层，为你提供干净的各种数据大小的读写方法。顺带一提，FreeBSD 早就该有一个 SDIO 栈，这对树莓派、Chromebook 和其他嵌入式设备是重大障碍。不过我跑题了……
+驱动如何向设备发送数据？**rtwn(9)** 使用 `rtwn_write_[1|2|4]` 和 `rtwn_read_[1|2|4]` 方法实际发送或接收字节、字或双字。`rtwn_read_1` 是指向 `sc_read_1` 方法的指针。驱动在初始化时将 `sc_read` 类函数分配给 `rtwn_usb_read_*` 和 `rtwn_usb_write_*` 方法，或 `rtwn_pci_read_*` 和 `rtwn_pci_write_*`。上述函数类是对 PCI 和 USB 总线的抽象。对于 PCI，这些函数最终调用 `bus_space_read_*` 和 `bus_space_write_*`，它们属于 PCI 子系统。对于 USB，驱动将调用 `usbd_do_request_flags`，属于 USB 子系统。编写良好的驱动应抽象这些总线特定层，为你提供干净的各种数据大小的读写方法。顺带一提，FreeBSD 早就该有 SDIO 栈，这对树莓派、Chromebook 和其他嵌入式设备是重大障碍。不过我跑题了……
 
 举例来说，驱动用以下行启用硬件中断：
 
@@ -121,4 +121,4 @@ rtwn_write_4(sc, R92C_HIMR, R92C_INT_ENABLE)
 
 ---
 
-**FARHAN KHAN** 2012 年毕业于乔治梅森大学，主修应用信息技术安全。他目前担任 McAfee Security 的高级安全工程师。他自视为 IPv6 布道者、热心的程序员，并希望为 FreeBSD 项目做出贡献。
+**FARHAN KHAN** 2012 年毕业于乔治梅森大学，主修应用信息技术安全。他目前担任 McAfee Security 的高级安全工程师。他自视为 IPv6 布道者、热心的程序员，并希望为 FreeBSD 项目出力。

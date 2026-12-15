@@ -7,13 +7,13 @@
 
 ## 总体目标
 
-pNFS 服务将读/写操作与所有其他 NFSv4.1 操作分离。希望是这种分离允许配置的 pNFS 服务超过单个 NFS 服务器的存储容量和/或 I/O 带宽限制。对于 pNFS 服务，NFS 服务器成为元数据服务器（MDS），处理除 I/O 操作外的所有操作。还有其他服务器配置为数据服务器（DSs），只处理 I/O 操作。
+pNFS 服务将读/写操作与所有其他 NFSv4.1 操作分离。这种分离有望让配置好的 pNFS 服务突破单个 NFS 服务器的存储容量和/或 I/O 带宽限制。对于 pNFS 服务，NFS 服务器成为元数据服务器（MDS），处理除 I/O 操作外的所有操作。还有其他服务器配置为数据服务器（DSs），只处理 I/O 操作。
 
-可以在 DSs 中配置镜像，这样 MDS 文件的数据文件将镜像在两个或更多 DSs 上。使用此功能时，DS 故障不会停止 pNFS 服务，并且故障的 DS 可以在修复后恢复，同时 pNFS 服务继续运行。虽然双向镜像是常态，但可以设置最多四个或 DSs 数量（取较小者）的镜像级别。镜像级别指的是在不同 DSs 上保留多少份数据文件。FreeBSD MDS 仍然是单点故障，就像普通 NFS 服务器一样。
+可以在 DSs 中配置镜像，这样 MDS 文件的数据文件将镜像在两个或更多 DSs 上。使用此功能时，DS 故障不会停止 pNFS 服务，并且故障的 DS 可以在修复后恢复，同时 pNFS 服务继续运行。虽然双向镜像是常态，但镜像级别最高可设为 4 与 DSs 数量中的较小者。镜像级别指的是在不同 DSs 上保留多少份数据文件。FreeBSD MDS 仍然是单点故障，就像普通 NFS 服务器一样。
 
 ## Plan B 概览
 
-Plan B pNFS 服务由单个 MDS 和 K 个 DSs 组成，全部是 FreeBSD 12 系统。客户端将像挂载普通 NFS 服务器一样挂载 MDS。创建文件时，MDS 创建一个与普通 NFS 服务器创建的相同的文件树，不同之处在于所有常规（VREG）文件都为空。因此，如果直接在 MDS 服务器上（而不是通过 NFS 挂载）查看 MDS 上导出的树，所有文件大小都为 0。这些文件中的每一个还将具有系统属性名称空间中的两个扩展属性：
+Plan B pNFS 服务由单个 MDS 和 K 个 DSs 组成，全部是 FreeBSD 12 系统。客户端将像挂载普通 NFS 服务器一样挂载 MDS。创建文件时，MDS 创建的文件树与普通 NFS 服务器相同，不同之处在于所有常规（VREG）文件都为空。因此，如果直接在 MDS 服务器上（而不是通过 NFS 挂载）查看 MDS 上导出的树，所有文件大小都为 0。这些文件中的每一个还将具有系统属性命名空间中的两个扩展属性：
 
 pnfsd.dsfile——此扩展属性存储 MDS 在 DS(s) 上查找此文件的数据文件所需的信息。
 
@@ -39,7 +39,7 @@ MDS 向知道如何为非镜像 DS 情况执行 pNFS 的 NFSv4.1 客户端生成
 
 虽然我不认为这是一个实际的生产设置，但对于测试，你可以为所有 DSs 使用单个系统，该系统也可以用作客户端，只需两台系统就能测试。对于测试，可以在 DS 系统上创建多个 DS，但必须为此 DS 系统上的每个附加 DS 分配一个别名 IP 地址，并使用这些单独的别名地址挂载附加的 DSs。换句话说，每个 IP 地址只允许一个 DS 挂载。挂载还必须为每个 DS 使用单独的导出目录来存储数据文件。
 
-pNFS 服务位于 FreeBSD-current 中，将在 FreeBSD 12 发布时包含在其中。在 FreeBSD 12 发布之前，可以用 FreeBSD-current 快照发行版测试。
+pNFS 服务已进入 FreeBSD-current，并将随 FreeBSD 12 发布。在 FreeBSD 12 发布之前，可以用 FreeBSD-current 快照发行版测试。
 
 ## 设置使用 Plan B 的 FreeBSD pNFS 服务器
 
@@ -85,7 +85,7 @@ pNFS 服务位于 FreeBSD-current 中，将在 FreeBSD 12 发布时包含在其�
    nfsv4-data3:/  /data3   nfsrw,nfsv4,minorversion=1,soft,retrans=2  0      0
 ```
 
-并且 **/data0**、**/data1**、**/data2** 和 **/data3** 目录需要在 MDS 上创建用于挂载 DS 数据文件。注意，`soft,retrans=2` 通常不用于 NFSv4 挂载，但这是一个例外，因为 DS 上不执行状态操作。这样做允许对 DS 的代理操作失败，并在发生时禁用失败的 DS。
+并且 **/data0**、**/data1**、**/data2** 和 **/data3** 目录需要在 MDS 上创建，用于挂载 DS 数据文件。注意，`soft,retrans=2` 通常不用于 NFSv4 挂载，但这是一个例外，因为 DS 上不执行状态操作。这样做允许对 DS 的代理操作失败，并在发生时禁用失败的 DS。
 
 在 DSs 上，你需要 mkdir 并将 **/DSstore** 目录导出到 MDS 和客户端。**/etc/exports** 行可能如下所示：
 
@@ -263,7 +263,7 @@ nfsv4-data2 现已被标记为禁用，并为所有使用 nfsv4-data2 的布局�
 
 （使用 `sh` shell 搜索仍指定 nfsv4-data2 的任何文件。）
 
-上述命令输出任何文件名都需要执行 `pnfsdsfile -r` 命令。现在，我们可以在修复 nfsv4-data2 后安全地将其重新上线。对于本练习，我们只需进入 nfsv4-data2 上的 **/DSstore** 并清理它：
+上述命令输出的任何文件都需要执行 `pnfsdsfile -r` 命令。现在，我们可以在修复 nfsv4-data2 后安全地将其重新上线。对于本练习，我们只需进入 nfsv4-data2 上的 **/DSstore** 并清理它：
 
 ```sh
 # cd /DSstore
@@ -400,7 +400,7 @@ Linux 客户端目前有一个支持“松散耦合”变体但无法正确处�
 
 RFC-5661: Network File System (NFS) Version 4 Minor Version 1 Protocol, ISSN: 2070-1721.
 
-flexible file 布局目前是互联网草案，但应很快作为 RFC 发布。希望本文发表之前。如果没有，这里是草案：
+flexible file 布局目前是互联网草案，但应很快作为 RFC 发布，希望能在本文发表之前。如果没有，这里是草案：
 
 Parallel NFS (pNFS) Flexible File Layout draft-ietf-nfsv4-flex-files-19.txt.
 

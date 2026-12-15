@@ -12,7 +12,7 @@
 
 ---
 
-**Alexandru Elisei** 正在 University Politehnica of Bucharest 攻读计算机科学学士学位。他对计算机和开源软件充满热情，并为多个开源项目做出过贡献，包括 Moodle 和 Gentoo。
+**Alexandru Elisei** 正在 University Politehnica of Bucharest 攻读计算机科学学士学位。他对计算机和开源软件充满热情，并为多个开源项目出过力，包括 Moodle 和 Gentoo。
 
 ---
 
@@ -20,7 +20,7 @@ AsiaBSDCon 2018 是我第一次参加 BSD 会议，太棒了。我遇到了很�
 
 我到达东京的第二天，参加了 bhyvecon，一个 BSD 用户谈论 bhyve（FreeBSD 的管理程序）的会议。因为我工作的项目与 bhyve 相关，我知道那将是发现新事物以及与 bhyve 用户见面和交谈的绝佳机会。确实是一次有趣的经历。
 
-我参加了两天的论文演讲。看到这么多人为 BSD 产品开发如此有趣的功能并谈论新功能和项目想法，令人惊叹。我有机会展示我为“bhyve 的 Save and Restore 功能”项目所做的工作，这是 University POLITEHNICA of Bucharest 的一个进行中的项目。这个特定功能允许你快照 bhyve 客户机并在未来恢复保存的状态——这是迈向实时迁移功能的重要第一步。在 AsiaBSDCon2018 我展示了“bhyve 的 Save and Restore 功能”项目的两个新功能。第一个与保存和恢复虚拟设备状态有关，第二个与保存和恢复 AMD CPU 的虚拟机 CPU 状态有关。
+我参加了两天的论文演讲。看到这么多人为 BSD 产品开发如此有趣的功能并谈论新功能和项目想法，令人惊叹。我有机会展示我为“bhyve 的 Save and Restore 功能”项目所做的工作，这是 University POLITEHNICA of Bucharest 的一个进行中的项目。这个特定功能允许你快照 bhyve 客户机并在未来恢复保存的状态——这是迈向实时迁移功能的重要第一步。在 AsiaBSDCon 2018 上我展示了“bhyve 的 Save and Restore 功能”项目的两个新功能。第一个与保存和恢复虚拟设备状态有关，第二个与保存和恢复 AMD CPU 的虚拟机 CPU 状态有关。
 
 我发现很有趣的是，会议上有些使用类 BSD 操作系统的项目代表，你可以与他们的开发者互动。我非常喜欢的一个项目是用树莓派上的 FreeBSD 控制玩具车。
 

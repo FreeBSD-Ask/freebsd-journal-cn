@@ -12,7 +12,7 @@
 
 1994 年我回到美国时，仍想在笔记本上跑 BSD，那时 FreeBSD 2 已经发布。当时 FreeBSD 是在 Intel 硬件上运行最佳的 BSD，因为 FreeBSD 关注的是商品硬件（也就是 Intel 处理器）上的“如磐石般稳固的性能”。我从一个朋友那里买了一台二手 Winbook 笔记本，装上了 FreeBSD 2.2.2，并从此一直在笔记本上运行 FreeBSD，距离第一次安装 NetBSD 0.8 已近 25 年。
 
-因此，作为一名长期在笔记本上运行 FreeBSD 的老兵，我可以断言：现在是从未有过的在笔记本上运行 FreeBSD 的最佳时机。
+因此，作为一名长期在笔记本上运行 FreeBSD 的老兵，我可以断言：现在是在笔记本上运行 FreeBSD 的最佳时机，前所未有。
 
 **George Neville-Neil**
 

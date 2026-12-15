@@ -39,7 +39,7 @@ FreeBSD 自 386BSD patchkit 起就支持磁带。最初的 FreeBSD SCSI 层由 J
 
 **sa(4)** 驱动支持从旧式 SCSI-1 9-track 磁带机到最新的 Fibre Channel 连接 IBM TS1155 磁带机等各类磁带机。它包含现代密度支持，使用 **mt(1)** 的 `getdensity` 子命令。你可以用该命令询问现代磁带机它支持哪些磁带盒及哪些格式。这对于 IBM TS（以及现在的 LTO）磁带机非常有用，因为一盒磁带可以有多种不同容量的可用格式。
 
-**sa(4)** 驱动还支持 unmapped I/O。Unmapped I/O 缓冲区是用户态缓冲区，不映射到内核的虚拟地址空间，而是直接翻译为物理页，再传输到 FC/SAS/SCSI 控制器固件进行 DMA。将用户缓冲区映射到内核虚拟地址空间在现代多核机器上会因 TLB（Translation Lookaside Buffer）shootdown 而变慢——更新每个核心的缓存需要 shootdown。Unmapped I/O 允许内核不需要触碰的数据不经映射穿过内核，避免 TLB shootdown。大量 I/O 活动下，避免 TLB shootdown 能显著提升性能。
+**sa(4)** 驱动还支持 unmapped I/O。Unmapped I/O 缓冲区是用户态缓冲区，不映射到内核的虚拟地址空间，而是直接翻译为物理页，再传输到 FC/SAS/SCSI 控制器固件进行 DMA。将用户缓冲区映射到内核虚拟地址空间在现代多核机器上会因 TLB（Translation Lookaside Buffer）shootdown 而变慢——更新每个核心的 TLB 需要 shootdown。Unmapped I/O 允许内核不需要触碰的数据不经映射穿过内核，避免 TLB shootdown。大量 I/O 活动下，避免 TLB shootdown 能显著提升性能。
 
 ## 处理磁带库
 
@@ -171,7 +171,7 @@ FreeBSD 自带几个原生与磁带交互的工具：
 - **tar(1)** 不仅是分发源代码的工具。它代表 Tape ARchive，tar 变体从 UNIX Version 7 起就存在。如果你需要快速将一组文件发送到磁带，**tar(1)** 能做到，且磁带应可在几乎任何 Unix 系统上读取。
 - **dump(8)** 是备份 UFS 文件系统的系统工具，它也与磁带交互。Dump 会保留文件系统的完整元数据，是完整备份的绝佳工具。你也可以用 **dump(8)** 做增量备份。
 - **dd(1)** 也知道如何与磁带交互。如果你只想从磁带复制块，可以用 **dd(1)**。例如：`dd if=/dev/nsa0 of=my_tape_image bs=128k`。dd 会读取直到遇到文件标记。遇到文件标记后，可再次运行 dd 从磁带拉取块。
-- **camdd(8)** 知道如何与磁带交互。我编写它作为 dd 的更快、多线程版本，并作为使用异步 **pass(4)** 驱动接口的示例。它的特性之一是可以与磁带交互。例如：`camdd -i pass=da5,bs=128k,depth=8 -o file=/dev/nsa0,bs=128k`。这会通过 **pass(4)** 驱动一次向磁盘 da(5) 发出 8 个 128KiB 读取，然后（非常重要！）按顺序将这些块逐一写入磁带。
+- **camdd(8)** 知道如何与磁带交互。我编写它作为 dd 的更快、多线程版本，并作为使用异步 **pass(4)** 驱动接口的示例。它的特性之一是可以与磁带交互。例如：`camdd -i pass=da5,bs=128k,depth=8 -o file=/dev/nsa0,bs=128k`。这会通过 **pass(4)** 驱动一次向磁盘 da5 发出 8 个 128KiB 读取，然后（非常重要！）按顺序将这些块逐一写入磁带。
 
 ## LTFS
 

@@ -3,13 +3,13 @@
 - 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2017/10/svn-Update.pdf)
 - 作者：**STEVEN KREUZER**
 
-本期主题是 FreeBSD vs. Linux，因此我想回顾一下过去几个月 LinuxKPI 子系统的若干改动，应该会比较有趣。该项目最初于 2016 年 5 月宣布，旨在不必再把 Linux KMS 和 DRM 驱动的改动逐个移植到 FreeBSD。思路是引入一组垫片（shim）作为兼容层，让这些驱动只需极少改动即可运行，从而更易于跟上游开发，并大幅缩小 FreeBSD 代码与 Linux 原始代码之间的差异。此外，它还加快了 FreeBSD 集成新改动的速度——对于在尖端硬件上运行 FreeBSD 的人来说，这无疑是个好消息。
+本期主题是 FreeBSD vs. Linux，因此我想回顾一下过去几个月 LinuxKPI 子系统的若干改动，应该会比较有趣。该项目最初于 2016 年 5 月宣布，旨在不必再把 Linux KMS 和 DRM 驱动的改动逐个移植到 FreeBSD。思路是引入一组垫片（shim）作为兼容层，让这些驱动只需极少改动即可运行，从而更易于跟随上游开发，并大幅缩小 FreeBSD 代码与 Linux 原始代码之间的差异。此外，它还加快了 FreeBSD 集成新改动的速度——对于在尖端硬件上运行 FreeBSD 的人来说，这无疑是个好消息。
 
 - 在 LinuxKPI 中正确实现 `poll_wait()`。此举防止在不安全的上下文中直接使用 `linux_poll_wakeup()` 函数，从而避免可能导致 use-after-free 的问题。<https://svnweb.freebsd.org/changeset/base/323349>
 
 - 修复 LinuxKPI 中使用 `ip6_find_dev()` 时的 IPv6 scope ID 问题。<https://svnweb.freebsd.org/changeset/base/323351>
 
-- 在 LinuxKPI 的 `linux_fget()` 中增加更多健全性检查。此举防止返回指向非 LinuxKPI 创建的文件描述符的指针。<https://svnweb.freebsd.org/changeset/base/323347>
+- 在 LinuxKPI 的 `linux_fget()` 中增加更多健全性检查。此举防止该函数返回指向非 LinuxKPI 创建的文件描述符的指针。<https://svnweb.freebsd.org/changeset/base/323347>
 
 - 移除 ibcore 中对 LinuxKPI 文件结构的不安全访问。`selwakeup()` 现在由 `wake_up()` 系列函数完成。<https://svnweb.freebsd.org/changeset/base/323350>
 

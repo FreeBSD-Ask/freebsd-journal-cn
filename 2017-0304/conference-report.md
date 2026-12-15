@@ -25,7 +25,7 @@ FOSDEM（Free and Open Source Software Developers’ European Meeting，自由�
 
 对我而言，这次开发者峰会提供了一个与 Sevan Janiyan 面对面接受指导的好机会。我们讨论了如何将手册页从 HEAD 合并到 **stable/11**，过程中遇到了一些合并未正确完成、产生意外结果的问题。Sevan 次日找到另一位更熟悉 Subversion 内部的提交者继续跟进。看来我们触发了一个罕见 bug，目前已构建测试场景作进一步调查。所幸找到了一个临时的本地变通方案，Sevan 得以继续他的工作。
 
-上下午的茶歇让峰会参会者得以就着咖啡和当地糕点继续讨论。咖啡因储备得到补充后，我们回到各自的工作，或继续打磨 GSoC 的点子。当晚的峰会晚宴让计划次日参加 FOSDEM 的人也加入进来，大家就着食物和比利时啤酒聊起各种 BSD 相关话题。一位特别嘉宾是 Groff——那只 BSD 山羊，陪同它的是 Peter Hessler，他向我们讲述了过去几个月二位的行踪（你可以在 Twitter 上关注：<https://twitter.com/GroffTheBSDGoat>）。
+上下午的茶歇让峰会参会者得以就着咖啡和当地糕点继续讨论。咖啡因储备得到补充后，我们回到各自的工作，或继续打磨 GSoC 的点子。当晚的峰会晚宴让计划次日参加 FOSDEM 的人也加入进来，大家就着食物和比利时啤酒聊起各种 BSD 相关话题。一位特别嘉宾是 Groff——那只 BSD 山羊，陪同它的是 Peter Hessler，他向我们讲述了过去几个月他们俩的行踪（你可以在 Twitter 上关注：<https://twitter.com/GroffTheBSDGoat>）。
 
 ## FOSDEM 现场
 
