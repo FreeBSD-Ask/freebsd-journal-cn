@@ -95,15 +95,15 @@
   
 ## 2024-1112 虚拟化
 
-* [活动日历](2024-1112/events-calendar.md)
-* [字符设备驱动程序教程（第二部分）](2024-1112/zifu.md)
-* [面向 Linux 和 Windows 用户的 bhyve](2024-1112/bhyce.md)
-* [Xen 与 FreeBSD](2024-1112/xen.md)
-* [Wifibox：一种嵌入式虚拟化无线路由器](2024-1112/wifibox.md)
-* [嵌入式 FreeBSD：Fabric——起步阶段](2024-1112/qianrushi.md)
-* [DGP：一种新的数据包控制方法](2024-1112/dgp.md)
-* [会议报告：我在都柏林的 EuroBSDCon 体验](2024-1112/hui.md)
-* [读者来信](2024-1112/we-get-letters.md)
+* [活动日历](2024-1112/2025-events-calendar.md)
+* [字符设备驱动程序教程（第二部分）](2024-1112/character-device-driver-tutorial-part-2.md)
+* [面向 Linux 和 Windows 用户的 bhyve](2024-1112/bhyve-for-the-linux-and-windows-users.md)
+* [Xen 与 FreeBSD](2024-1112/xen-and-freebsd.md)
+* [Wifibox：一种嵌入式虚拟化无线路由器](2024-1112/wifibox-an-embedded-virtualized-wireless-router.md)
+* [嵌入式 FreeBSD：Fabric——起步阶段](2024-1112/embedded-freebsd-fabric-baby-steps.md)
+* [DGP：一种新的数据包控制方法](2024-1112/dynamic-goodput-pacing-a-new-approach-to-packet-pacing.md)
+* [会议报告：我在都柏林的 EuroBSDCon 体验](2024-1112/conference-report-my-eurobsdcon-experience-in-dublin.md)
+* [读者来信](2024-1112/we-get-letters-nov-dec-2024.md)
 
 ## 2024-0910 内核开发
 
@@ -147,6 +147,7 @@
 
 ## 2024-0304 开发工作流与集成
 
+* [EuroBSDCon 2023](2024-0304/eurobsdcon-2023.md)
 * [基金会来信](2024-0304/letter-from-the-foundation.md)
 * [活动日历](2024-0304/march-april-2024-events-calendar.md)
 * [FreeBSD 内核开发工作流程](2024-0304/freebsd-kernel-development-workflow.md)
@@ -158,25 +159,25 @@
 
 ## 2024-0102 网络（十周年）
 
-* [基金会来信](2024-0102/letter-from-the-foundation.md)
-* [活动日历](2024-0102/events-calendar.md)
-* [FreeBSD 中的 RACK 栈和替代 TCP 栈](2024-0102/rack-he-freebsd-ke-yong-de-tcp-dui-zhan.md)
-* [FreeBSD 14 中有关 TCP 的更新](2024-0102/freebsd-14-you-guan-tcp-de-geng-xin.md)
-* [if_ovpn 还是 OpenVPN](2024-0102/ifovpn-hai-shi-openvpn.md)
-* [SR-IOV 已成为 FreeBSD 的重要功能](2024-0102/sriov-yi-cheng-wei-freebsd-zhong-zhong-yao-de-gong-neng.md)
-* [FreeBSD 接口 API（IfAPI）](2024-0102/freebsd-jie-kou-apiifapi.md)
-* [BATMAN：更优的移动 Ad-hoc 网络方案](2024-0102/batman-geng-jia-de-ke-yi-dong-adhoc-wang-luo-fang-shi.md)
-* [配置自己的 VPN——基于 FreeBSD、Wireguard、IPv6 和广告拦截](2024-0102/zhi-zuo-zi-ji-de-vpn-nei-zhi-freebsdwireguardipv6-he-guang-gao-lan-jie.md)
-* [实用 Port：使用 Zabbix 监控主机](2024-0102/shi-yong-ruan-jian-shi-yong-zabbix-jian-kong-zhu-ji.md)
+* [基金会来信](2024-0102/letter-from-the-foundation-3.md)
+* [活动日历](2024-0102/2024-events-calendar.md)
+* [FreeBSD 中的 RACK 栈和替代 TCP 栈](2024-0102/rack-and-alternate-tcp-stacks-for-freebsd.md)
+* [FreeBSD 14 中有关 TCP 的更新](2024-0102/updates-on-tcp-in-freebsd-14.md)
+* [if_ovpn 还是 OpenVPN](2024-0102/if_ovpn-or-openvpn.md)
+* [SR-IOV 已成为 FreeBSD 的重要功能](2024-0102/sr-iov-is-a-first-class-freebsd-feature.md)
+* [FreeBSD 接口 API（IfAPI）](2024-0102/freebsd-interface-api-ifapi.md)
+* [BATMAN：更优的移动 Ad-hoc 网络方案](2024-0102/batman-the-better-approach-to-mobile-ad-hoc-networks.md)
+* [配置自己的 VPN——基于 FreeBSD、Wireguard、IPv6 和广告拦截](2024-0102/make-your-own-vpn-freebsd-wireguard-ipv6-and-ad-blocking-included.md)
+* [实用 Port：使用 Zabbix 监控主机](2024-0102/practical-ports-monitor-your-hosts-with-zabbix.md)
 
 ## 2023-1112 FreeBSD 14.0
 
-* [基金会来信](2023-1112/letter-from-the-foundation.md)
+* [基金会来信](2023-1112/foundation-letter.md)
 * [活动日历](2023-1112/events-calendar.md)
-* [LinuxBoot：从 Linux 启动 FreeBSD](2023-1112/linuxboot-cong-linux-qi-dong-freebsd.md)
-* [FreeBSD 容器镜像](2023-1112/freebsd-rong-qi-jing-xiang.md)
-* [现在用 Webhook 触发我](2023-1112/xian-zai-yong-webhooks-chu-fa-wo.md)
-* [新的 Ports 提交者：Joel Bodenmann (<jbo@freebsd.org>)](2023-1112/xin-de-port-ti-jiao-zhe-oel-bodenmann-jbofreebsd.org.md)
+* [LinuxBoot：从 Linux 启动 FreeBSD](2023-1112/linuxboot-booting-freebsd-from-linux.md)
+* [FreeBSD 容器镜像](2023-1112/freebsd-container-images.md)
+* [现在用 Webhook 触发我](2023-1112/kick-me-now-with-webhooks.md)
+* [新的 Ports 提交者：Joel Bodenmann (<jbo@freebsd.org>)](2023-1112/new-ports-committer-joel-bodenmann.md)
 * [读者来信](2023-1112/we-get-letters.md)
 
 ## 2023-0910 Port 与软件包
