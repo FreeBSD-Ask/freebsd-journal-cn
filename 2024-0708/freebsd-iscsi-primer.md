@@ -34,7 +34,7 @@ zfs create -o volmode=dev -V 50G tank/wblock0
 
 在创建卷时，可以根据工作负载的需求调整属性 `volblocksize`。自 14.1-RELEASE 以降，`volblocksize` 默认为 16K，这对大多数工作负载来说是一个合理的平衡。
 
-接下来，创建一个仅允许 root 读/写的文件 `/etc/ctl.conf`。此文件包含密钥，因此必须确保其他用户和组没有读/写该文件的权限。下面是我们将添加的内容，用于提供发起方的存储位置：
+接下来，创建一个仅允许 root 读/写的文件 **/etc/ctl.conf**。此文件包含密钥，因此必须确保其他用户和组没有读/写该文件的权限。下面是我们将添加的内容，用于提供发起方的存储位置：
 
 ```ini
 auth-group ag0 {
@@ -152,7 +152,7 @@ LUN Backend     Size (Blocks)   BS Serial Number     Device ID
   1 block            13107200  4096 MYSERIAL0001   MYDEVID0001
 ```
 
-接下来，配置你的 FreeBSD 发起方。你需要创建配置文件 `/etc/iscsi.conf`。此文件包含机密信息，因此也需要显式设置为仅 root 可读写：
+接下来，配置你的 FreeBSD 发起方。你需要创建配置文件 **/etc/iscsi.conf**。此文件包含机密信息，因此也需要显式设置为仅 root 可读写：
 
 ```ini
 fblock0         {

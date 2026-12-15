@@ -750,7 +750,7 @@ root@jailhost:~ #
 
 ```
 
-> **注意**：通过将 `/dev/bpf` 暴露给 VNET jail，可以像此处 VM 那样用 DHCP 配置 jail 的 IP 地址。在 **iocage(8)** 中启用 `dhcp` 属性即可轻松实现。
+> **注意**：通过将 **/dev/bpf** 暴露给 VNET jail，可以像此处 VM 那样用 DHCP 配置 jail 的 IP 地址。在 **iocage(8)** 中启用 `dhcp` 属性即可轻松实现。
 
 ### 阻止 VNET Jail/VM 之间的流量
 

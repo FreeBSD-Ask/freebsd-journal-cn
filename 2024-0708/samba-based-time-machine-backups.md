@@ -27,7 +27,7 @@
 # pkg install samba419
 ```
 
-接下来，我们为 ZFS 配置备份存储。在我的例子中，我有一个专门的池，命名为 `backup`，并挂载在目录 `/backup`。我为时间机器创建了一个单独的数据集，并设置了配额和保留空间，因为我还在其中存储其他数据，并且希望为这些文件保留一定的空间。
+接下来，我们为 ZFS 配置备份存储。在我的例子中，我有一个专门的池，命名为 `backup`，并挂载在目录 **/backup**。我为时间机器创建了一个单独的数据集，并设置了配额和保留空间，因为我还在其中存储其他数据，并且希望为这些文件保留一定的空间。
 
 ```sh
 # zfs create -o quota=1.5T -o reservation=1.5T backup/timemachine
@@ -40,7 +40,7 @@
 # zfs create -o refquota=500g -o refreservation=500g backup/timemachine/tim
 ```
 
-他们两人都永远无法登录到我的备份服务器（他们也不在乎），但他们仍然需要在系统上拥有一个用户来挂载时间机器的存储。我为他们两人都运行了 `adduser`，不给他们家目录（`/var/empty`），也不给他们 shell 访问权限（`/usr/sbin/nologin`）。
+他们两人都永远无法登录到我的备份服务器（他们也不在乎），但他们仍然需要在系统上拥有一个用户来挂载时间机器的存储。我为他们两人都运行了 `adduser`，不给他们家目录（**/var/empty**），也不给他们 shell 访问权限（**/usr/sbin/nologin**）。
 
 运行命令 `chmod` 和 `chown` 来保护他们的数据集挂载点，防止外部窥探。
 
@@ -60,7 +60,7 @@ chown -R tammy /backup/timemachine/tammy
 
 ### Avahi 配置
 
-到此为止，所需的软件已经安装完毕——简单易行。接下来，我们需要创建两个配置文件，一个是时间机器服务的配置，另一个是 Samba 配置。时间机器服务通过 Avahi 运行——不是来自《马达加斯加》的狐猴，而是这个软件。Avahi 是一款 Zeroconf 网络实现，允许程序在本地网络中发布和发现服务（比如我们的时间机器）。配置文件采用 XML 格式，位于 `/usr/local/etc/avahi/services/timemachine.service`（如果该文件不存在，需要创建），文件内容如下：
+到此为止，所需的软件已经安装完毕——简单易行。接下来，我们需要创建两个配置文件，一个是时间机器服务的配置，另一个是 Samba 配置。时间机器服务通过 Avahi 运行——不是来自《马达加斯加》的狐猴，而是这个软件。Avahi 是一款 Zeroconf 网络实现，允许程序在本地网络中发布和发现服务（比如我们的时间机器）。配置文件采用 XML 格式，位于 **/usr/local/etc/avahi/services/timemachine.service**（如果该文件不存在，需要创建），文件内容如下：
 
 ```xml
 <?xml version="1.0" standalone='no'?>
@@ -90,7 +90,7 @@ chown -R tammy /backup/timemachine/tammy
 
 Samba 是 SMB 协议的开源实现，已经有 32 年历史。最初，它的主要目的是实现 Unix 系统与 Windows 之间的兼容性。随着 Windows 添加了更多附加功能，Samba 也加入了 Active Directory（AD，活动目录）集成、域控制器等功能。由于此设置中不涉及任何 Windows 系统（你能听到松了一口气的声音），我们在这里使用 Samba 的文件共享功能来代替 AFP。
 
-Samba 的配置文件位于 `/usr/local/etc/smb4.conf`，内容如下：
+Samba 的配置文件位于 **/usr/local/etc/smb4.conf**，内容如下：
 
 ```ini
 [global]

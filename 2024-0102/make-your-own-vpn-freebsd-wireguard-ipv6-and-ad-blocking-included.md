@@ -95,7 +95,7 @@ wg
 
 对于 Spamhaus 列表，继续创建 FreeBSD 脚本。
 
-### 创建脚本 `/usr/local/sbin/spamhaus.sh`
+### 创建脚本 **/usr/local/sbin/spamhaus.sh**
 
 ```sh
 #!/bin/sh
@@ -178,7 +178,7 @@ pkg install unbound
 
 不久前，我找到了某脚本并稍作修改。我不记得从哪里获取的，所以只是将脚本贴在这里，不引用原作者。
 
-### 创建更新 Unbound 广告拦截的脚本 `/usr/local/sbin/unbound-adhosts.sh`
+### 创建更新 Unbound 广告拦截的脚本 **/usr/local/sbin/unbound-adhosts.sh**
 
 ```sh
 #!/bin/sh

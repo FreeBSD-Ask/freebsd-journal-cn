@@ -81,7 +81,7 @@ EOF
 # ifconfig em0 -tso -lro
 ```
 
-为了避免每次重启后都需要禁用这些功能，可以将其添加到系统的 `/etc/rc.conf` 文件中：
+为了避免每次重启后都需要禁用这些功能，可以将其添加到系统的 **/etc/rc.conf** 文件中：
 
 ```sh
 # ifconfig_em0_ipv6="inet6 2403:5812:73e6:3::9:0 prefixlen 64 -tso -lro"

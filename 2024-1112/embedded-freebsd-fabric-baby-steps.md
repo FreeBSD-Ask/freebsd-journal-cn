@@ -100,7 +100,7 @@ create_clock -add -name sys_clk_pin -period 8.00 \
 
 现在，你应该能看到 LEDs 按二进制计数闪烁。
 
-好了，在结束本期专栏之前，谈谈最后一件事。看看如何从 FreeBSD 中编程 FPGA。事实证明，这很简单。有一个 `/dev/devcfg` 设备，最初是为了让你直接将 bit 文件 `cat` 到该设备上，但我认为它的功能并未完全实现。有一个简单的 C 程序 `xbin2bit`，它有自己的 [`git 仓库`](https://github.com/christopher-bowman/xbin2bit)。如果你有 root 权限（默认情况下 `/dev/devcfg` 是 root 所有），你可以直接运行它并传递你的 bit 文件：
+好了，在结束本期专栏之前，谈谈最后一件事。看看如何从 FreeBSD 中编程 FPGA。事实证明，这很简单。有一个 **/dev/devcfg** 设备，最初是为了让你直接将 bit 文件 `cat` 到该设备上，但我认为它的功能并未完全实现。有一个简单的 C 程序 `xbin2bit`，它有自己的 [`git 仓库`](https://github.com/christopher-bowman/xbin2bit)。如果你有 root 权限（默认情况下 **/dev/devcfg** 是 root 所有），你可以直接运行它并传递你的 bit 文件：
 
 ```sh
 # xbin2bit blinky.bit
