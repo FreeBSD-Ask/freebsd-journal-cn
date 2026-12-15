@@ -1,9 +1,7 @@
 # OpenZFS 加密功能登陆 FreeBSD
 
 - 原文：[OpenZFS Encryption Arrives on FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/07/OpenZFS-Encryption-Arrives-on-FreeBSD.pdf)
-
-OpenZFS
-GELI
+- 作者：**Allan Jude、Kyle Kneisl**
 
 OpenZFS on FreeBSD 新增的特性中，包含一个精巧的实现：在数据集层面采用行业标准加密。这意味着此前由 GELI 主导的 FreeBSD 存储加密生态迎来了新的竞争者：OpenZFS “原生加密”。本文从技术和可用性两个角度比较它与 GELI 的异同，帮助你判断哪种加密方案更适合自己（剧透：多数情况下是新方案）。
 
@@ -16,8 +14,6 @@ GELI 一段时间以来是 FreeBSD 主要的本地全盘加密系统。GELI 使�
 FreeBSD 引导代码中集成了 GELI，因此只有一个小型 freebsd-boot 分区保持未加密，其中仅含足够代码用于提示输入 GELI 密钥口令、解密引导分区，并从底层 ZFS（或 UFS）文件系统读取引导加载程序或内核。这意味着整个文件系统（连同相关驱动器上每一字节数据）都被加密，只有那小块启动代码除外。
 
 只要系统管理员正确实施，GELI 使用强加密、强模式、在数据密钥过度使用前轮换，并在实现中贯彻众多现代安全实践要素。因此 GELI 现在和将来都是在所有关键领域遵循最佳实践的安全加密实现。
-
-OpenZFS 加密功能登陆 FreeBSD
 
 常规块指针
 
