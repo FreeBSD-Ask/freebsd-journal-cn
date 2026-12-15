@@ -1,6 +1,6 @@
 # 展望未来
 
-- 原文链接：[Looking To The Future](https://freebsdfoundation.org/wp-content/uploads/2021/05/Looking-to-the-Future.pdf)
+- 原文：[Looking To The Future](https://freebsdfoundation.org/wp-content/uploads/2021/05/Looking-to-the-Future.pdf)
 - 作者：**JOHN BALDWIN**
 
 FreeBSD 13.0 版本为用户提供了新功能，并优化了新贡献的工作流程。自 2018 年 12 月发布 12.0 版本以来，FreeBSD 贡献者一直在忙于修复漏洞，添加新特性。此外，FreeBSD 开发者也进一步明确了愿景，专注于 FreeBSD 未来的用户。以下是 13.0 版本中的一些变化的简要列表，详细列表请参阅发布说明。

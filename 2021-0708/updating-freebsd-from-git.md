@@ -1,6 +1,6 @@
 # 用 Git 更新 FreeBSD
 
-- 原文链接：[Updating FreeBSD from Git](https://freebsdfoundation.org/wp-content/uploads/2021/08/Updating-FreeBSD-From-Git.pdf)
+- 原文：[Updating FreeBSD from Git](https://freebsdfoundation.org/wp-content/uploads/2021/08/Updating-FreeBSD-From-Git.pdf)
 - 作者：**DREW GURKOWSKI**
 
 随着 FreeBSD 正在从 Subversion 迁移到 Git，更新 FreeBSD 源代码的系统也进行了相应的调整。本指南将介绍如何从 Git 获取源代码、如何更新它们以及如何进行源代码的二分查找。它旨在为一般用户提供新的操作机制的入门。

@@ -1,5 +1,6 @@
 # 读者来信
 
+- 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2022/01/We-Get-Letter-Nov.Dec-2021.pdf)
 - 作者：**Michael W Lucas**
 
 亲爱的“本刊最差专栏作家”：

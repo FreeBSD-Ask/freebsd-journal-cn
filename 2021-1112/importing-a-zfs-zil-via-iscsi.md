@@ -1,6 +1,6 @@
 # 通过 iSCSI 导入 ZFS ZIL——不要在工作中这样做——就像我做的那样
 
-- 原文链接：[Importing a ZFS ZIL via iSCSI: Don’t do this at work — like I did](https://freebsdfoundation.org/wp-content/uploads/2022/01/Importing-a-ZFS-ZIL-via-iSCSI.pdf)
+- 原文：[Importing a ZFS ZIL via iSCSI: Don’t do this at work — like I did](https://freebsdfoundation.org/wp-content/uploads/2022/01/Importing-a-ZFS-ZIL-via-iSCSI.pdf)
 - 作者：**BENEDICT REUSCHLING**
 
 ---

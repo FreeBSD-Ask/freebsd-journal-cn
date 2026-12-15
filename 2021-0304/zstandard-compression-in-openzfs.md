@@ -1,6 +1,6 @@
 # OpenZFS 中的 Zstandard 压缩
 
-- 原文链接：[Zstandard Compression in OpenZFS](https://freebsdfoundation.org/wp-content/uploads/2021/05/Zstandard-Compression-in-OpenZFS.pdf)
+- 原文：[Zstandard Compression in OpenZFS](https://freebsdfoundation.org/wp-content/uploads/2021/05/Zstandard-Compression-in-OpenZFS.pdf)
 - 作者：**ALLAN JUDE**
 
 ZFS 是高度先进的文件系统，具有集成的卷管理器，于 2007 年加入 FreeBSD，并成为 FreeBSD 的重要组成部分。ZFS 内置透明且可调节的压缩功能，能在存储数据之前无缝压缩，并在返回给应用程序使用之前解压。由于压缩由 ZFS 管理，应用程序无需关心压缩过程。文件系统压缩不仅节省空间，而且在许多情况下，甚至可以通过减少需要存储或检索的数据总量来降低读写延迟。

@@ -1,6 +1,6 @@
 # 使用 TLS 改善 NFS 安全性
 
-- 原文链接：[Using TLS to improve NFS Security](https://freebsdfoundation.org/wp-content/uploads/2021/07/Using-TLS-to-Improve-NFS-Security.pdf)
+- 原文：[Using TLS to improve NFS Security](https://freebsdfoundation.org/wp-content/uploads/2021/07/Using-TLS-to-Improve-NFS-Security.pdf)
 - 作者：**RICK MACKLEM**
 
 传统上，NFS 提供的安全性非常有限，主要基于客户端的 IP 地址/DNS 主机名，并通过 **exports(5)** 配置。这种方式可以通过 IP 地址欺骗来绕过，且对于没有固定、众所周知的 IP 地址或 DNS 主机名的移动客户端来说根本无法使用。此外，所有数据通常以明文在网络上传输，因此容易被嗅探。

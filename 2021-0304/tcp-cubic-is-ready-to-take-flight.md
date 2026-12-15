@@ -1,6 +1,6 @@
 # TCP Cubic 准备起飞
 
-- 原文链接：[TCP Cubic is Ready to Take Flight](https://freebsdfoundation.org/wp-content/uploads/2021/05/TCP-Cubic-is-Ready-to-Take-Flight.pdf)
+- 原文：[TCP Cubic is Ready to Take Flight](https://freebsdfoundation.org/wp-content/uploads/2021/05/TCP-Cubic-is-Ready-to-Take-Flight.pdf)
 - 作者：**RICHARD SCHEFFENEGGER**
 
 随着 FreeBSD 13.0 的发布，cc_cubic 可加载拥塞控制模块获得了许多改进。TCP Cubic 最初由 Lawrence Stewart 在斯威本科技大学高级互联网架构中心工作期间实现，基于最终成为 RFC8312 的早期草案。如今，TCP Cubic 已成为事实标准拥塞控制机制。

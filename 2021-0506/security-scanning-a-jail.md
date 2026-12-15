@@ -1,6 +1,6 @@
 # 对 Jail 进行安全扫描
 
-- 原文链接：[Security Scanning a Jail](https://freebsdfoundation.org/wp-content/uploads/2021/07/Security-Scanning-a-Jail.pdf)
+- 原文：[Security Scanning a Jail](https://freebsdfoundation.org/wp-content/uploads/2021/07/Security-Scanning-a-Jail.pdf)
 - 作者：**BENEDICT REUSCHLING**
 
 本专栏介绍了 FreeBSD 中有用、独特或值得了解的 Ports 和软件包。Ports 扩展了基本系统的功能，确保你能完成某些任务，又或者，只是让你会心一笑。跟随我们一起探索，也许你会发现一些新鲜的东西。

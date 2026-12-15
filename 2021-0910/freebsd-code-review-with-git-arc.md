@@ -1,6 +1,6 @@
 # FreeBSD 代码审查与 git-arc
 
-- 原文链接：[FreeBSD Code Review with git-arc](https://freebsdfoundation.org/wp-content/uploads/2021/11/FreeBSD-Code-Review-with-git-arc.pdf)
+- 原文：[FreeBSD Code Review with git-arc](https://freebsdfoundation.org/wp-content/uploads/2021/11/FreeBSD-Code-Review-with-git-arc.pdf)
 - 作者：**JOHN BALDWIN**
 
 FreeBSD 项目在 [https://reviews.freebsd.org](https://reviews.freebsd.org) 使用 Phabricator 的 Differential 应用作为代码审查工具。Phabricator 本身提供了多个应用来支持软件开发，但 FreeBSD 项目仅使用代码审查工具。用户和开发者可以通过直接在 Web 应用中粘贴 diff，或使用命令行工具 arc（可通过软件包或 Port 安装 [devel/arcanist](https://www.freshports.org/devel/arcanist)）来上传变更以供审查。arc 可以从命令行上传 git 分支中的提交，并且还能修改已审查提交的提交日志，以便将其推送到公共代码库。

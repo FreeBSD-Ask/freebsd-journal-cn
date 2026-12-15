@@ -1,6 +1,6 @@
 # 活动日历
 
-- 原文链接：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2021/07/Events-Calendar.pdf)
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2021/07/Events-Calendar.pdf)
 - 作者：**ANNE DICKISON**
 
 截至 2021 年 9 月的 BSD 活动。如果有未在此处列出的 FreeBSD 相关活动，或对 FreeBSD 用户有意义的活动，请将详情发送至 <freebsd-doc@FreeBSD.org>。

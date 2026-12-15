@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文链接：[Letter from the Foundation](https://freebsdfoundation.org/our-work/journal/browser-based-edition/storage-2/foundation-letter/)
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2022/01/Foundation-Letter-Nov.Dec-2021.pdf)
 - 作者：**DEB GOODKIN**
 
 我谨代表 FreeBSD 基金会，祝大家假期愉快。

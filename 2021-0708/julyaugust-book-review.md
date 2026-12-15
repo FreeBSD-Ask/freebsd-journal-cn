@@ -1,6 +1,6 @@
 # Michael W. Lucas《Absolute FreeBSD》（第 3 版）：一位学者的书评
 
-- 原文：[Michael W. Lucas's Absolute FreeBSD (3rd Edition): A Scholar's Review](https://freebsdfoundation.org/our-work/journal/browser-based-edition/desktop-wireless/book-review/)
+- 原文：[Book Review](https://freebsdfoundation.org/wp-content/uploads/2021/08/JulyAugust_book_review.pdf)
 - 作者：**Corey J. Stephan**
 
 在《Absolute FreeBSD: The Complete Guide to FreeBSD》（第 3 版）的倒数第二页，Michael Lucas 给出了一个建议：初来乍到的人要想在这个操作系统里找到自己能贡献的位置，最好的办法是回答一个简单问题——“你是做什么的？”我的答案同样简单：像 Lucas 先生一样，我做研究、写作、教非虚构类课程，只不过我是历史学者，而非系统管理员。这么说来，我为《FreeBSD Journal》写的第二篇稿子是一篇书评，评的是 Lucas 这本 617 页的操作系统指南——正是它把形形色色的极客聚到一起，倒也算恰当。

@@ -1,6 +1,6 @@
 # Panfrost 驱动程序
 
-- 原文链接：[The Panfrost Driver](https://freebsdfoundation.org/wp-content/uploads/2021/08/The-Panfrost-Driver.pdf)
+- 原文：[The Panfrost Driver](https://freebsdfoundation.org/wp-content/uploads/2021/08/The-Panfrost-Driver.pdf)
 - 作者：**RUSLAN BUKIN**
 
 成熟的操作系统和面向 arm64 平台的新图形驱动程序使我们能够在高端服务器/桌面系统、研究平台、嵌入式环境，甚至是当前的智能手机/个人设备上运行 FreeBSD。

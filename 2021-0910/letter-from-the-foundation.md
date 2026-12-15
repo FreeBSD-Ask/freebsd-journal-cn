@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文链接：[Letter from the Foundation](https://freebsdfoundation.org/wp-content/uploads/2021/11/Letter-From-The-Foundation.pdf)
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2021/11/Foundation-Letter.pdf)
 - 作者：**DEB GOODKIN**
 
 欢迎阅读 FreeBSD 期刊的 9/10 月刊。秋季对基金会团队意味着许多事：位于科罗拉多州博尔德的基金会总部天气宜人，年末规划启动，当然还有我们的秋季筹款活动拉开帷幕。截至目前，我听到的反馈非常积极，我对今年能达到筹款目标抱有希望。

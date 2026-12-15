@@ -1,6 +1,6 @@
 # 与完美操作系统同行 27 年
 
-- 原文链接：[27 Years with Perfect OS](https://freebsdfoundation.org/wp-content/uploads/2022/01/27-Years-with-the-Perfect-OS.pdf)
+- 原文：[27 Years with Perfect OS](https://freebsdfoundation.org/wp-content/uploads/2022/01/27-Years-with-the-Perfect-OS.pdf)
 - 作者：**PETER CZANIK**
 
 如果你是 FreeBSD 的长期用户，你可能已经知道我所说的一切。而且，事实上，你可能还能补充一些观点。但希望也有一些读者是 Linux 甚至 Windows 用户，能够学到一些新东西！

@@ -1,6 +1,6 @@
 # 内核开发技巧
 
-- 原文链接：[Kernel Development Recipes](https://freebsdfoundation.org/wp-content/uploads/2021/11/Kernel_Development_Recipes.pdf)
+- 原文：[Kernel Development Recipes](https://freebsdfoundation.org/wp-content/uploads/2021/11/Kernel_Development_Recipes.pdf)
 - 作者：**MARK JOHNSTON**
 
 我经常看到类似“如何开始操作系统内核开发？”的问题。这个问题很难给出通用答案，但有一个更简单的方面是，“如何为自己设置一个（高效的）构建和测试内核更改的环境？”换句话说，虽然提交第一个内核补丁是一个重要的里程碑，但一个频繁的贡献者可能会处理多个不同的补丁，测试补丁（可能是从其他开发者那里获得的），通过二分查找找出回归的原因，或者调试内核崩溃。拥有一个能尽量减少等待、避免反复调整配置选项或 shell 脚本的工作流程非常重要。

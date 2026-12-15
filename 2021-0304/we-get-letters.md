@@ -1,6 +1,6 @@
 # 读者来信
 
-- 原文链接：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2021/05/We-Get-Letters.pdf)
+- 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2021/05/We-Get-Letters.pdf)
 - 作者：**MICHAEL W LUCAS**
 
 噢！不可腐蚀的唯一真理之源，

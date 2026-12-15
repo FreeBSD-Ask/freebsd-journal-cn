@@ -2,7 +2,7 @@
 
 这是一些关于举办不同类型社区活动的建议，涵盖了从小型非正式会议到单轨会议的各类活动。
 
-- 原文链接：[Building FreeBSD Communities](https://freebsdfoundation.org/wp-content/uploads/2022/01/Building-FreeBSD-Communities.pdf)
+- 原文：[Building FreeBSD Communities](https://freebsdfoundation.org/wp-content/uploads/2022/01/Building-FreeBSD-Communities.pdf)
 - 作者：**TOM JONES**
 
 FreeBSD 是一个开源社区，当某个功能缺失时，我们有能力自己去添加这个功能。这种能力不仅仅局限于软件，我们也可以将它用于社交活动。

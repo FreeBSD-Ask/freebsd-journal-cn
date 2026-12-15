@@ -1,6 +1,6 @@
 # 会议报告：FreeBSD 供应商峰会
 
-- 原文链接：[Conference Report: FreeBSD Vendor Summit](https://freebsdfoundation.org/wp-content/uploads/2021/05/FreeBSd-Vendor-Summit.pdf)
+- 原文：[Conference Report: FreeBSD Vendor Summit](https://freebsdfoundation.org/wp-content/uploads/2021/05/FreeBSd-Vendor-Summit.pdf)
 - 作者：**ANNE DICKISON**
 
 开发者和供应商峰会是 FreeBSD 社区的核心。它们为面对面的讨论、集体决策和至关重要的 bug 修复提供了急需的途径。FreeBSD 峰会的组织者，包括 FreeBSD 基金会的成员，很快意识到 2020 年的线下活动将无法举行。考虑到这一点，组织者开始筹备 2020 FreeBSD 供应商峰会，这是首次线上举办。该峰会于 2020 年 11 月 11 日至 13 日举行，包含 3 场半天会议，内容涵盖供应商讲座和讨论主题。FreeBSD 期刊编辑委员会主席 John Baldwin 担任了此次活动的主持人。会议不仅有录制，还在 YouTube 现场直播。11 月 11 日星期三，John 首先致欢迎辞，随后 FreeBSD 基金会执行董事 Deb Goodkin 作了工作汇报。接下来是供应商讲座：倍福的 Heiko Wilke、Seagate 的 Muhammad Ahmad 和 ARM 的 Andrew Wafaa。紧接着，Ed Maste 主持了当天的第一场讨论会，讨论了 ARM64 路线图，包括将平台升至一级架构。第一天的议程以 Peter Grehan 和 John Baldwin 主持的 bhyve 讨论会结束。

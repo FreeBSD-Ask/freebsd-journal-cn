@@ -1,6 +1,6 @@
 # 程序员编程杂谈
 
-- 原文链接：[Programmers Programming Potpourri](https://freebsdfoundation.org/wp-content/uploads/2021/11/Programmers_Programming_Potpourri.pdf)
+- 原文：[Programmers Programming Potpourri](https://freebsdfoundation.org/wp-content/uploads/2021/11/Programmers_Programming_Potpourri.pdf)
 - 作者：**BENEDICT REUSCHLING**
 
 ---

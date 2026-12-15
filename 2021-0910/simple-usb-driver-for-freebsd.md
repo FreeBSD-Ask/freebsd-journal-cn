@@ -1,6 +1,6 @@
 # 如何为 FreeBSD 实现简单的 USB 驱动程序
 
-- 原文链接：[How to Implement Simple USB Driver for FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2021/11/Simple_USB_Driver_for_FreeBSD.pdf)
+- 原文：[How to Implement Simple USB Driver for FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2021/11/Simple_USB_Driver_for_FreeBSD.pdf)
 - 作者：**MARIUSZ ZABORSKI**
 
 你是否曾经为你的 FreeBSD 系统购买了新设备，但结果发现某些功能无法正常工作？与其退货，你或许可以不费吹灰之力编写自己的驱动程序。本文将解释如何为 FreeBSD 编写一款简单的 USB 驱动程序。

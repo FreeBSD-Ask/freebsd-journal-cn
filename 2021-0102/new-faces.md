@@ -1,6 +1,6 @@
 # FreeBSD 的新面孔
 
-- 原文链接：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2021/03/New-Faces.pdf)
+- 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2021/03/New-Faces.pdf)
 - 作者：**DRU LAVIGNE**
 
 本栏目旨在聚焦近期获得 commit bit 的贡献者，向 FreeBSD 社区介绍他们。

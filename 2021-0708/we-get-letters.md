@@ -1,5 +1,7 @@
 # 读者来信
 
+- 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2021/08/JulyAugust_letters.pdf)
+
 亲爱的 Michael：
 
 如你所知，KV 是 FreeBSD 和旅行的粉丝。多年来，我换过 Lenovo、Dell、System 76 和一些稀奇古怪的型号。似乎每隔几年，我第一次加载 FreeBSD 时能用或不能用的东西就会变，然后我得追踪所有设备 ID，尝试更新驱动，让 FreeBSD 能成为我笔记本上的日常主力系统。虽然 FreeBSD on Laptops 的 wiki 页面（<https://wiki.freebsd.org/Laptops>）相当详细，但我一直希望看到一场“FreeBSD 笔记本评测”，尽管我承认有些时候我只想开枪打烂我的笔记本。你一定有些建议给我和读者，讲讲如何挑选一台笔记本，让它作为你与 FreeBSD 一切事务的主要接口。哪些品牌一直靠谱？X11 之类的能用吗？FreeBSD 会吃掉我的电池吗，因为它已经吃掉了我的大脑？网络和 Wi-Fi 呢？一定有办法切这块蛋糕，让我和其他人既能拥有它，又能吃掉它！

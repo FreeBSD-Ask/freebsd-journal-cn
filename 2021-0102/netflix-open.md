@@ -1,6 +1,6 @@
 # Netflix Open Connect
 
-- 原文链接：[Netflix Open Connect](https://freebsdfoundation.org/wp-content/uploads/2021/03/Netflix-Open.pdf)
+- 原文：[Netflix Open Connect](https://freebsdfoundation.org/wp-content/uploads/2021/03/Netflix-Open.pdf)
 - 作者：**GREG WALLACE**
 
 ## 概述

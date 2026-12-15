@@ -1,6 +1,6 @@
 # FreeBSD 13.0 中有新加载器吗？
 
-- 原文链接：[Is There a New Loader in FreeBSD 13.0?](https://freebsdfoundation.org/wp-content/uploads/2021/05/Is-There-a-New-Loader-in-FreeBSD-13.0.pdf)
+- 原文：[Is There a New Loader in FreeBSD 13.0?](https://freebsdfoundation.org/wp-content/uploads/2021/05/Is-There-a-New-Loader-in-FreeBSD-13.0.pdf)
 - 作者：**TOOMAS SOOME**
 
 简短的回答是“不是，仍然是那个熟悉的加载程序。”但我们正在努力使它更友好并支持更多的功能。
