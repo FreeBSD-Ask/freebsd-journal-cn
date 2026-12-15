@@ -8,6 +8,9 @@
   - 校名统一：德国应用科学型高校（h_da、FH Münster）三种混用译名统一为“应用技术大学”（44 处 / 41 篇），`AGENTS.md` 术语节补入规则；芬兰 Metropolia 保留既有“应用科学大学”
   - 逐句复核 8 篇高风险技术文（对照 `en/` 原文）：SYN 段处理（SACK 允许选项统一、补“如下一节所述”等 6 处）、静态 pacing（7 处，含 New Reno 阶段表述、“它认为已丢失的”、PRR“每两个入站确认发送一个分段”等语义校正）、ZFS 最佳实践（`warm spare` 误译“热备件”改为“温备件”）、OpenZFS 加密（清掉页面残留标题与拼版词、补作者行）、CheriBSD Ports（删重复导语、补“在……情况下”、更正 `<UTILITY>_CMD` 变量语序、统一 ELF 注释）、CHERI 调试、ZFS 原生加密、S0ix 三篇逐句核对无事实性问题；`D57137` 链接联网核实确为 **ppp(8)** 该处修复
   - 表格：cheribsd-ports 表 1 因括注改全角后列宽变化，按 MD060 重算分隔行
+  - 补遗（en 源修复）：篇幅审计发现 25 个 `en/` 文件实为整期 PDF 全文却被当作单篇归档（如 `2022-0304/wipcft.md` 存的是整本 3/4 月刊）。按 `script/catalog.tsv` 逐篇重新取源：PDF 类 15 篇重新下载单篇 PDF 并抽取（校验 `%%EOF`、页数与可读文本），网页类 10 篇走 articles API 取正文；旧文件备份至 `script/en-recovery/whole-issue/`。修复后 `en/` 与中文仍为 702:702，最低篇幅比由 0.01 升至 0.44（其余低值均为代码块占比高所致）
+  - 复核追加：2016-0304 CHERI 篇（改动统计表 11 行、256 位能力布局、DE4/EdgeRouter、三篇论文标题均与原文一致）、2024-1112 Xen 篇（Linux 3.0/2012、Xen 4.19、MISRA 18 指令 182 规则中的 7/113、Secret Free Xen、Cirrus CI 2021 均核对一致）；Xen 篇修 `small footprint` 直译“体积”3 处、`CPU pinning` 补译
+  - 结构对齐：`writing-effective-bug-reports` 两节由 H2 降回原文的 H3（内容未缺）
   - 终检：markdownlint 全库 708 篇 0 问题；CJK 与英文/数字间缺空格 0 违例；SUMMARY 705 条引用无缺失，H1 与 SUMMARY 标题一致（`mu-lu.md` 为 CI 生成，按设计不同）
 
 - 2026.12.15
