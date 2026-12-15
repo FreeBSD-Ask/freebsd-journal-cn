@@ -9,11 +9,9 @@
 
 CHERI 是一个硬件/软件/语义联合设计项目，旨在提高现有和未来硬件-软件栈实现的安全性。来自谷歌和微软的最新研究表明，他们产品中大约 70% 的漏洞与内存安全问题有关。CHERI 不仅能阻止大多数这类漏洞被利用，还能对软件进行分区，从而减轻已被成功利用、但维护者尚不知情的漏洞（例如第三方软件依赖中的后门）带来的影响。
 
-随着 Arm Morello 平台的发布，CHERI 的生态系统迅速扩大。
-
 直到 2022 年，CHERI 项目主要由剑桥大学、SRI International 和他们的合作伙伴开发，包括微软、谷歌和 Arm。随着 Arm Morello 平台的发布，CHERI 生态系统迅速扩大，这是 CHERI 第一个面向大众的硬件实现。2022 年 1 月，Arm 开始向公司、学术和政府机构运送第一批（大约一千块）Morello 开发板。为了给 Morello 用户提供友好的工作环境，**CheriBSD**——基于 FreeBSD 的操作系统，适配 Arm Morello 和 CHERI-RISC-V——需要在 Morello 发布之前拥有一套基础设施，用于构建和分发兼容 CHERI 的第三方软件。如今，有几十所大学、政府研究实验室和公司在 Morello 平台上使用 CheriBSD，并且每天都依赖这套基础设施。
 
-这篇文章介绍了我们没有 CHERI 硬件支持，只能借助 QEMU 用户模式、FreeBSD Ports 和 Poudriere 为 CheriBSD 构建第三方软件包的历程。文章在讨论软件包构建基础设施实施细节的同时，也总结了我们的各项决定和修改，最终构建出约 24,000 个 AArch64 软件包和约 9,000 个支持 CHERI 的软件包。
+这篇文章介绍了我们在没有 CHERI 硬件支持、只能借助 QEMU 用户模式、FreeBSD Ports 和 Poudriere 的情况下为 CheriBSD 构建第三方软件包的历程。文章在讨论软件包构建基础设施实施细节的同时，也总结了我们的各项决定和修改，最终构建出约 24,000 个 AArch64 软件包和约 9,000 个支持 CHERI 的软件包。
 
 ## CHERI 硬件-软件栈
 
@@ -83,7 +81,7 @@ pkg+http://pkg.FreeBSD.org/FreeBSD:14:amd64/latest
 
 这种方法可以灵活修改 CheriBSD 开发分支，并向使用该分支不同版本的用户提供软件包库。至于发布版本，我们不会在一个版本中做任何会破坏 ABI 的改动，因为这会严重破坏用户的工作环境，并需要重新编译所有的用户代码。
 
-我们扩展了 CheriBSD 中的 csu 代码，将 `__CheriBSD_version` 计数器包含在为特定分支编译的每个程序的额外 `NT_CHERIBSD_ABI_TAG` ELF 备注中。pkg64 和 pkg64c 在建立指向软件包仓库的 URL 时，不再使用 `NT_FREEBSD_ABI_TAG`，而是使用 `NT_CHERIBSD_ABI_TAG`。
+我们扩展了 CheriBSD 中的 csu 代码，将 `__CheriBSD_version` 计数器包含在为特定分支编译的每个程序的额外 `NT_CHERIBSD_ABI_TAG` ELF 注释中。pkg64 和 pkg64c 在建立指向软件包仓库的 URL 时，不再使用 `NT_FREEBSD_ABI_TAG`，而是使用 `NT_CHERIBSD_ABI_TAG`。
 
 例如，在一台运行 CheriBSD 22.12 的 Morello 主机上，URL：
 
@@ -199,7 +197,7 @@ $ ./cheribuild.py run-user-shell-riscv64-purecap
 
 如果设置了这个选项，则认为某个 Port 对于 ${ABI} 来说已损坏。
 
-我们还修改了 autoreconf、cmake、meson、ninja 和 python 支持，以允许我们用 <UTILITY>_CMD **make(1)** 变量为混合 ABI 构建工具指定自定义命令，例如 CMAKE_CMD。
+我们还修改了 autoreconf、cmake、meson、ninja 和 python 支持，以允许我们用 **make(1)** 变量 `<UTILITY>_CMD` 为混合 ABI 构建工具指定自定义命令，例如 `CMAKE_CMD`。
 
 ### Poudriere
 
@@ -316,6 +314,6 @@ CheriBSD 是成熟的研究操作系统，可用于为利用 CHERI 提供的新�
     <https://www.gov.uk/government/publications/competition-cheri-within-defence-and-security>
 28. Digital Security by Design. Funded Projects. <https://www.dsbd.tech/whos-involved/funded-projects/>
 
- -----
+---
 
 **KONRAD WITASZCZYK** 是剑桥大学的研究助理和博士生，从事 CHERI 项目。他拥有亚捷隆大学的理论计算机科学学士学位和哥本哈根大学的计算机科学硕士学位，自 2013 年以来一直在研究 FreeBSD 及其安全相关机制，包括在 Fudo Security 工作。他的博士论文研究 CheriBSD 内核的分区策略，因此也涉及 FreeBSD 内核的分区策略。
