@@ -1,74 +1,58 @@
 # SVN 动态
 
-- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2014/05/svn-Update.pdf)
+- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2014/03/svn-Update.pdf)
 - 作者：**Glen Barber**
 
-又到了一年中的这个时候——FreeBSD 发布工程团队已启动 9.3-RELEASE 的发布周期。本期 SVN 动态涵盖了 9.3-RELEASE 中可期待的内容和 FreeBSD 源码树中其他活跃分支的亮点。
+FreeBSD 10.0 终于正式发布，开发者们已经着手下一批必将出现在未来版本中的出色特性。
 
-## bhyve 的 ZFS 引导支持
+## Casper 守护进程 r258838
 
-head@r262331（<http://svnweb.freebsd.org/base?view=revision&revision=r262331>）
+Casper 守护进程由 Pawel Jakub Dawidek 开发，建立在 Capsicum 与 Capabilities 安全技术之上。在 FreeBSD 基金会与谷歌开源项目办公室的共同赞助下，**casperd(8)** 提供了一套易用的接口，让能力沙箱内的组件能够访问系统服务。
 
-**bhyve(8)** 管理程序现已支持从 ZFS 数据集引导虚拟机，从而支持纯“root on ZFS”的虚拟机。在此变更之前，只能从 UFS 文件系统引导。
+Capsicum 是一个沙箱框架，扩展了 POSIX API，提供两种系统调用接口——能力模式（capability mode）与能力（capabilities）。能力模式限制进程访问文件系统等全局命名空间；能力则限制可对文件描述符执行的操作。
 
-## **urndis(4)** 支持
+**casperd(8)** 为原本无法访问外部资源的沙箱组件提供宿主服务。DNS 解析就是一个例子：沙箱组件被禁止向任意目标发送 UDP 数据包，因此解析请求会通过一个专用的、非沙箱进程代理转发。
 
-stable/9@r262362（<http://svnweb.freebsd.org/base?view=revision&revision=r262362>）
+若干应用已加入 Capsicum 支持，得以利用组件沙箱与 **casperd(8)** 接口带来的安全收益，例如 **dhclient(8)**、**ping(8)**、**tcpdump(8)** 和 **auditdist(8)**。更多应用的 Capsicum 支持正在推进中。
 
-**urndis(4)** 驱动已加入 stable/9。该驱动最初在 head/ 中提供（修订 r261541、r261543 和 r261544），通过 Remote NDIS 提供以太网接入，使手机和平板等移动设备能够通过 USB 网络共享提供网络接入。**urndis(4)** 驱动自修订 r262363 起在 stable/10 中也可用。**urndis(4)** 驱动应支持任何 USB RNDIS 提供方，例如 Android 设备上的那些。**urndis(4)** 驱动从 OpenBSD 移植而来。
+自修订 r259581 起，**casperd(8)** 在 FreeBSD-CURRENT 中默认启用。
 
-## ext4 文件系统支持
+## VT 系统控制台 r259016
 
-stable/9@r262564（<http://svnweb.freebsd.org/base?view=revision&revision=r262564>）
+VT 系统控制台由 Aleksandr Rybalko 在 FreeBSD 基金会赞助下开发，已提交至 FreeBSD-CURRENT。vt 驱动又称“Newcons”，用于替代 **sc(4)** 控制台驱动，带来一系列增强：从 UTF-8 字体支持，到让运行 X11 并启用内核模式设置（简称“KMS”）的用户能够从 X11 切回控制台。
 
-**ext2fs(5)** 代码已更新，启用了 ext4 文件系统的只读模式支持。挂载只读 ext4 文件系统的支持在 head/ 中通过修订 r262346 加入。只读 ext4 文件系统支持自修订 r262563 起在 stable/10 中也可用。
+当初 FreeBSD 为 Intel 与 Radeon HD 显卡加入 KMS 支持时，X 一旦启动就无法切回控制台，原因是 **sc(4)** 驱动缺少 KMS 支持，某些情况下只能重启系统才能恢复图形输出。vt 驱动恢复了在 X11 会话与控制台之间切换的能力。
 
-## BIND 发布更新
+VT 还为系统控制台带来 UTF-8 支持。目前支持拉丁与西里尔字体，更多字体的支持工作正在进行中。
 
-stable/9@r262706（<http://svnweb.freebsd.org/base?view=revision&revision=r262706>）
+想测试新的 vt 控制台驱动，可试用 head/ 中新增的（临时）内核配置文件“VT”。该配置在内核 GENERIC 的基础上加入必要选项，以新驱动替代 **sc(4)**。
 
-stable/9 基本系统中的 BIND DNS 服务器已更新至 9.9.5 版本。此次软件更新的发行说明可在此查阅：<https://lists.isc.org/pipermail/bind-announce/2014-January/000896.html>。
+另一种方式是在全新安装的 FreeBSD 上测试新驱动：近期的快照构建已为 amd64 与 i386 架构单独生成启用了 VT 的安装镜像。这些镜像位于：
 
-## **pkg(8)** 引导签名验证
+<http://ftp.FreeBSD.org/pub/FreeBSD/snapshots/ISO-IMAGES/>
 
-stable/9@r263038（<http://svnweb.freebsd.org/base?view=revision&revision=r263038>）
+（“svn update”专栏作者还想说明，本文正是在一台使用 VT 驱动的 FreeBSD-CURRENT 笔记本上写成的。）
 
-最初在 10.0-RELEASE 中提供的 **pkg(8)** 引导签名验证代码已合并到 stable/9。有了这一变更，当管理员执行 `pkg bootstrap` 命令时，下载的 **pkg(8)** 二进制发行版将对照基本系统中直接包含的可用密钥验证，这为那些不希望构建 `ports-mgmt/pkg` 这个 Port 来安装 **pkg(8)** 软件包管理工具的管理员提供了巨大的安全益处。
+## DragonFly 邮件代理导入 r262282
 
-## Radeon KMS 驱动支持
+DragonFly Mail Agent（DMA）是一款轻量级邮件传输代理，适用于这样的部署：需要投递系统邮件（例如每日 periodic 输出），但系统本身不应接收邮件。
 
-stable/9@r263170（<http://svnweb.freebsd.org/base?view=revision&revision=r263170>）
+除了 NULLMAILER 功能，DMA 还支持 TLS/SSL 与远程 SMTP 认证。
 
-Radeon KMS 驱动已从 head/ 合并。它支持内核模式设置（Kernel Mode Setting，KMS），类似于较新主板上 Intel KMS 驱动所提供的功能。该驱动利用较新 Xorg 驱动（如 xf86-video-ati）中的特性。
+## 32 位 bhyve 支持 r261504
 
-## VT 驱动合并
+在此变更之前，bhyve 不支持运行 32 位 FreeBSD 实例。得益于 John Baldwin 的一系列改动，现在可以在 bhyve 中同时运行 amd64 与 i386 虚拟机。
 
-stable/9@r263817（<http://svnweb.freebsd.org/base?view=revision&revision=r263817>）
+## Netmap 更新 r261909
 
-新的系统控制台驱动 VT（又称“NewCons”）已从 head/ 合并到 stable/9。VT 驱动作为 **sc(4)** 控制台驱动的替代品，提供了一系列增强功能，从 UTF-8 字体支持，到让运行 X11 并启用内核模式设置（简称“KMS”）的用户能够从 X11 切换回控制台。VT 驱动自修订 r262861 起在 stable/10 中也可用。
+除大量 bug 修复与性能改进外，本次 netmap 更新提供了双向阻塞 I/O，同时每秒可处理超过一亿个数据包。此外还加入了 bhyve 所需的 kqueue 支持，以及 VALE 交换机的分段卸载，这对虚拟机之间的通信很有用。
 
-VT 驱动由 Aleksandr Rybalko 在 FreeBSD 基金会赞助下开发。
+## 新增“onifconsole” r260913
 
-## FreeBSD/arm 发布版支持
+**ttys(5)** 文件新增了一个标志——“onifconsole”。当该 tty 是活动内核控制台时，这个新标志等同于“on”（启用串口控制台），否则默认为“off”。
 
-stable/10@r264106（<http://svnweb.freebsd.org/base?view=revision&revision=r264106>）
-
-将 FreeBSD/arm 镜像构建纳入发布流程的初始支持已合并到 stable/10。这一变更使 FreeBSD 发布工程团队能够发布可通过 **dd(1)** 工具写入 SD 卡的 ARM 镜像。目前支持 BeagleBone Black、树莓派、PandaBoard、WandBoard Quad 和 ZedBoard。
-
-FreeBSD/arm 镜像构建支持在 head/ 中通过修订 r262810 加入，并使用由 Tim Kientzle 编写的 Crochet 作为后端构建系统。head/ 和 stable/10 分支每周发布镜像，可在 FreeBSD FTP 镜像获取：
-
-<ftp://ftp.FreeBSD.org/pub/FreeBSD/snapshots/ISO-IMAGES/arm/armv6/>
-
-此项工作由 Glen Barber 在 FreeBSD 基金会赞助下完成。
-
-## 压缩的发布 ISO 发行
-
-stable/9@r264246（<http://svnweb.freebsd.org/base?view=revision&revision=r264246>）
-
-作为发布构建流程的一部分，使用 **xz(1)** 压缩的安装镜像现可提供，从而缩短具备 **xz(1)** 解压工具的用户的整体 ISO 下载时间。就当前而言，未压缩镜像仍会保留可用，因此没有 **xz(1)** 解压工具的用户不必担心。
-
-压缩镜像支持最初在 head/ 中通过修订 r264027 加入，并合并到 stable/10（修订 r264245）。
+这对嵌入式系统尤其有用：这类系统可能有一个或多个可用串口，或者使用 IPMI SoL（串口 over LAN）连接，而“默认”tty 可能不同。
 
 ---
 
-**Glen Barber** 作为爱好者，自 2007 年左右深度参与 FreeBSD 项目。此后他参与过各种职能，最近的职务使他得以专注于项目中的系统管理和发布工程。Glen 居住在美国宾夕法尼亚州。
+**Glen Barber** 作为业余爱好者，约在 2007 年开始深度参与 FreeBSD 项目。此后他承担过多种角色，最近的职位让他能够专注于系统管理和项目中的发布工程。Glen 居住在美国宾夕法尼亚州。
