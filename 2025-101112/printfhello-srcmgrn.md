@@ -1,6 +1,6 @@
 # printf("Hello, srcmgr\n");
 
-- 原文：[printf(“Hello, srcmgr\n”);](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/freebsd-and-google-summer-of-code-2025/)
+- 原文：[printf("Hello, srcmgr\n");](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-15-0/printfhello-srcmgrn)
 - 作者：**Mark Johnston**
 
 FreeBSD 的开发者和 DevSummit（开发者峰会）的与会者可能对新成立不久的 srcmgr（“源代码管理”）团队有所耳闻。不过，自 srcmgr 开始定期召开会议已有约一年时间，现在似乎是向更广大社区介绍我们的好时机。

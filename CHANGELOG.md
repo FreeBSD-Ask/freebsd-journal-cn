@@ -17,6 +17,9 @@
   - 格式：中文引号两侧多余空格全库归一（39 篇 / 119 行）；2025-456 读者来信问答三行补空行，避免渲染成一段
   - 大会报道复核：CCCamp 2023、SCaLE20X、EuroBSDCon 2022、FOSDEM 2025 四篇逐句对照无误；补齐 3 处悬空指代的目标链接（Roller Angel 工作坊文本 `github.com/possnfiffer/bsd-pw`、开发者峰会 HackMD 页面、FOSDEM 2021 与 APRICOT 2021 官网），移除 1 处无目标可指的“（见此）”；新增链接除 hackmd.io 本机不可达外均返回 200
   - 原文行复核：702 篇逐条比对 catalog，637 条 https（网页/PDF）+ 65 条 http 翻页链接全部一致，0 偏差
+  - 头部统一：12 篇原本写作 `- 原文：<裸链接>` 的补上英文标题并改为标准 `[标题](链接)`；其中 8 篇同时把“作者”与“原文”的顺序及空行改为统一格式（原文在上、作者在下、相邻两行）
+  - 读者来信复核：2022-1112、2023-0506、2023-0708 三篇对照原文；修正 2023-0506 段落错序（“我就是在那儿学会 Perl”一段被挪到 ZX80 介绍之前，造成指代悬空，已按原文顺序重排），修正 2023-0708 “容器的品牌”误译（`their brand for containers` 指 iocage 对容器的品牌化叫法）
+  - 错链修正：`2025-101112/printfhello-srcmgrn.md` 的原文行错指到同期的 GSoC 文章，改为其自身 URL（实测 200）；catalog 中 2022-0304 `wipcft.pdf` 的标题由上游索引误抓的 `WPT/CFT:mkjail` 更正为 `WIP/CFT: Lumina Desktop Calls for Developers`
   - 终检：markdownlint 全库 708 篇 0 问题；CJK 与英文/数字间缺空格 0 违例；SUMMARY 705 条引用无缺失，H1 与 SUMMARY 标题一致（`mu-lu.md` 为 CI 生成，按设计不同）
 
 - 2026.12.15
