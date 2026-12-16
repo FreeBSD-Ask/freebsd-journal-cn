@@ -67,7 +67,7 @@ jobs:
             libpango-1.0-0 \
             libpangoft2-1.0-0 \
             libpangocairo-1.0-0
-          pip install weasyprint mistune pygments EbookLib beautifulsoup4
+          pip install weasyprint mistune pygments EbookLib beautifulsoup4 python-docx
 
       # ================= PDF 生成部分 =================
       - name: 生成 PDF 文档
