@@ -56,4 +56,6 @@
 
 如果你对如何在会议上更好地推广 FreeBSD 有想法，请给我发邮件（[thj@freebsd.org](mailto:thj@freebsd.org)），我们可以开始讨论如何向开源社区推介 FreeBSD。
 
-Tom Jones 是 FreeBSD committer，致力于让网络栈保持快速。
+---
+
+**Tom Jones** 是 FreeBSD committer，致力于让网络栈保持快速。

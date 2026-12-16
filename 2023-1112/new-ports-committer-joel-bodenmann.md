@@ -48,4 +48,4 @@ FreeBSD 以其稳定性和连贯性而闻名。FreeBSD 不会因为旧的系统�
 
 ---
 
- **Tom Jones** 是 FreeBSD 提交者，专注于保持网络堆栈快速运行。
+**Tom Jones** 是 FreeBSD 提交者，专注于保持网络堆栈快速运行。
