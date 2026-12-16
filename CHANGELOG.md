@@ -12,6 +12,9 @@
   - 复核追加：2016-0304 CHERI 篇（改动统计表 11 行、256 位能力布局、DE4/EdgeRouter、三篇论文标题均与原文一致）、2024-1112 Xen 篇（Linux 3.0/2012、Xen 4.19、MISRA 18 指令 182 规则中的 7/113、Secret Free Xen、Cirrus CI 2021 均核对一致）；Xen 篇修 `small footprint` 直译“体积”3 处、`CPU pinning` 补译
   - 结构对齐：`writing-effective-bug-reports` 两节由 H2 降回原文的 H3（内容未缺）
   - 修复源回验：用新取的 4 封基金会来信、Lumina 篇、Can't Git Enough 篇逐句对照，确认译文与单篇原文一致；顺带修正 2024-0910 来信 `Deputy Director` 误译“副执行董事”为“副主任”，补译 2023-0910 来信漏掉的标题“A New Release is On the Way!”
+  - 二次补遗（404 源）：全库排查 “Page not found” 页，发现 4 个 en 源实际是 404 页——2021-0910 活动日历、2022-0708 与 2022-0910 基金会来信、2022-1112 活动日历。前三篇按 catalog 正确 PDF 重下重抽；2022-1112 日历的官方 `events.pdf` 为纯图片无文本层，改从该期整期 PDF 第 68 页取文本，并校验与中文逐条一致
+  - catalog 纠错：2020-1112 `Foundation Letter` 行原指向只有版权页的 `Foundation-Letter.pdf`（正文不在此文件），改为 `dec_nov2020.pdf`（信件在 PDF 第 3 页），中文原文行同步对齐
+  - 格式：中文引号两侧多余空格全库归一（39 篇 / 119 行）；2025-456 读者来信问答三行补空行，避免渲染成一段
   - 终检：markdownlint 全库 708 篇 0 问题；CJK 与英文/数字间缺空格 0 违例；SUMMARY 705 条引用无缺失，H1 与 SUMMARY 标题一致（`mu-lu.md` 为 CI 生成，按设计不同）
 
 - 2026.12.15

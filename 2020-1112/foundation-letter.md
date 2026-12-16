@@ -1,6 +1,6 @@
 # 基金会来信
 
-- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2021/01/Foundation-Letter.pdf)
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2021/01/dec_nov2020.pdf)
 
 ## 新年祝福
 
