@@ -28,6 +28,7 @@ jobs:
           path: freebsd-journal-cn
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
+          fetch-tags: true
 
       - name: 检出 gitbook-pdf-export 工具
         uses: actions/checkout@v7
