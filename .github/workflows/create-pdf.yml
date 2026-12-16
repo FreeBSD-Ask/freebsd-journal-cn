@@ -89,7 +89,10 @@ jobs:
         run: |
           timedatectl
           git fetch --tags --force
-          PREVIOUS_TAG=$(git describe --tags --abbrev=0)
+          PREVIOUS_TAG=$(git describe --tags --abbrev=0 2>/dev/null || true)
+          if [ -z "$PREVIOUS_TAG" ]; then
+            PREVIOUS_TAG=$(git rev-list --max-parents=0 HEAD | tail -1)
+          fi
           echo "PREVIOUS_TAG=$PREVIOUS_TAG" >> $GITHUB_ENV
 
       - name: 创建 Git 标签
