@@ -115,7 +115,7 @@ CheriBSD/Morello 软件包构建基础设施包括：本地机器发起构建，
 
 图 1 展示了上述组件的概况。根据 `poudriere-remote.sh` 的命令，FreeBSD/amd64 和 FreeBSD/arm64 主机会创建 Poudriere jail、Ports 树，并分别在 CheriBSD/aarch64c 和 CheriBSD/aarch64 jail 中构建 Ports 树。CheriBSD/aarch64c jail 使用 QEMU 用户模式执行为 CheriABI 编译的程序，而为 amd64 架构编译的工具链实用程序则以原生方式执行。同样地，CheriBSD/aarch64 jail 也是以原生方式执行所有程序，因为它们是为 arm64 编译的。目前没有任何 Port 需要那种部分使用 CHERI 能力、又必须在构建时执行的混合 ABI 编译时依赖项。因此，混合 ABI 包不需要 QEMU 用户模式。下面几节将更详细地描述构建基础设施组件。
 
-![图 1](../2023-0304/2.1.png)
+![图 1](../png/2023-0304/cheribsd-ports-01.png)
 
 **图 1: CheriBSD 的软件包构建过程**
 
@@ -237,11 +237,11 @@ $ pkg64c install cheri-desktop
 $ pkg64 install cheri-desktop-hybrid-extras
 ```
 
-![图 2](../2023-0304/2.2.png)
+![图 2](../png/2023-0304/cheribsd-ports-02.png)
 
 **图 2：运行 CheriBSD 的 Arm Morello 开发板**
 
-![图 3](../2023-0304/2.3.png)
+![图 3](../png/2023-0304/cheribsd-ports-03.png)
 
 **图 3：内存安全的 Morello 桌面环境（CheriBSD, KDE Plasma, Wayland）【注 3】**
 

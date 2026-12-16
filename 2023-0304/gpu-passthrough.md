@@ -24,7 +24,7 @@ TwinCAT 运行时是所有 Beckhoff 工控机的共同基础，自然，TwinCAT 
 
 图 1 显示了该系统的结构：
 
-![图 1](../2023-0304/1.png)
+![图 1](../png/2023-0304/gpu-passthrough-01.png)
 
 图 1：TwinCAT 在 FreeBSD 上的集成
 
@@ -58,7 +58,7 @@ bhyve 托管的虚拟机也受益于 OpenZFS，它是 TwinCAT/BSD 上的默认�
 
 bhyve 已集成到 TwinCAT/BSD 中，因此可以配置图 2 所示的系统设置：
 
-![图 2](../2023-0304/2.png)
+![图 2](../png/2023-0304/gpu-passthrough-02.png)
 
 图 2：TwinCAT/BSD 上的虚拟机配置示例
 
