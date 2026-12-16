@@ -15,6 +15,8 @@
   - 二次补遗（404 源）：全库排查 “Page not found” 页，发现 4 个 en 源实际是 404 页——2021-0910 活动日历、2022-0708 与 2022-0910 基金会来信、2022-1112 活动日历。前三篇按 catalog 正确 PDF 重下重抽；2022-1112 日历的官方 `events.pdf` 为纯图片无文本层，改从该期整期 PDF 第 68 页取文本，并校验与中文逐条一致
   - catalog 纠错：2020-1112 `Foundation Letter` 行原指向只有版权页的 `Foundation-Letter.pdf`（正文不在此文件），改为 `dec_nov2020.pdf`（信件在 PDF 第 3 页），中文原文行同步对齐
   - 格式：中文引号两侧多余空格全库归一（39 篇 / 119 行）；2025-456 读者来信问答三行补空行，避免渲染成一段
+  - 大会报道复核：CCCamp 2023、SCaLE20X、EuroBSDCon 2022、FOSDEM 2025 四篇逐句对照无误；补齐 3 处悬空指代的目标链接（Roller Angel 工作坊文本 `github.com/possnfiffer/bsd-pw`、开发者峰会 HackMD 页面、FOSDEM 2021 与 APRICOT 2021 官网），移除 1 处无目标可指的“（见此）”；新增链接除 hackmd.io 本机不可达外均返回 200
+  - 原文行复核：702 篇逐条比对 catalog，637 条 https（网页/PDF）+ 65 条 http 翻页链接全部一致，0 偏差
   - 终检：markdownlint 全库 708 篇 0 问题；CJK 与英文/数字间缺空格 0 违例；SUMMARY 705 条引用无缺失，H1 与 SUMMARY 标题一致（`mu-lu.md` 为 CI 生成，按设计不同）
 
 - 2026.12.15
