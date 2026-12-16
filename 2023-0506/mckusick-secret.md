@@ -1,6 +1,6 @@
 # FreeBSD 30 周年：成功的秘诀
 
-- 原文：<https://freebsdfoundation.org/wp-content/uploads/2023/06/mckusick_secret.pdf>
+- 原文：[FreeBSD at 30 Years: Its Secrets to Success](https://freebsdfoundation.org/wp-content/uploads/2023/06/mckusick_secret.pdf)
 - 作者：**Marshall Kirk McKusick**
 
 - 译者：一木

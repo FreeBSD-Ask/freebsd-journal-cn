@@ -1,8 +1,7 @@
 # rdist
 
+- 原文：[rdist](https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/rdist/)
 - 作者：**Cy Schubert**
-
-- 原文：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/rdist/>
 
 ## 什么是 rdist？
 

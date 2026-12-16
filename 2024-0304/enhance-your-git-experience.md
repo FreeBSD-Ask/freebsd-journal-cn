@@ -1,8 +1,7 @@
 # 提升 Git 使用体验
 
+- 原文：[Enhance Your Git Experience](https://freebsdfoundation.org/our-work/journal/browser-based-edition/development-workflow-and-ci/enhance-your-git-experience/)
 - 作者：**BENEDICT REUSCHLING**
-
-- 原文：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/development-workflow-and-ci/enhance-your-git-experience/>
 
 版本控制历史悠久。掌握某种检索某个特定版本文件的方法，是我们旅程的开端。毕竟，这就是备份软件的用途。有些人把版本控制系统（VCS）这么用，但这仅是皮毛。VCS 真正有价值的地方，是能够审查文件的历史变更。与其他人共同使用，可使重要项目文件与所有人保持同步，blame、diff、分支和合并等功能也变得更加重要。这些功能使一个群体能够在值得共享的东西（文本、源代码、配置文件等）上协作。大量纳入上述文件的大型项目，如果缺乏围绕 VCS 构建的复杂工具，维护起来将过于繁琐。版本控制系统来了又去，无论是商业供应商还是开源提供商。其中许多实现了用户所确立的基本功能，引入一套全新术语和复杂工具往往会被视为推广障碍。
 

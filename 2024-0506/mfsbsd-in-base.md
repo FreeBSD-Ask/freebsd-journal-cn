@@ -1,8 +1,7 @@
 # 基本系统中的 mfsBSD
 
-- 作者：**SOOBIN RHO**
-
 - 原文：[mfsBSD in Base](https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/mfsbsd-in-base/)
+- 作者：**SOOBIN RHO**
 
 ![mfsBSD 文章配图](../png/2024-0506/mfsbsd-in-base-1.png)
 

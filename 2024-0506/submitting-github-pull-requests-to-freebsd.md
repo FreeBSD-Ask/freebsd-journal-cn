@@ -1,8 +1,7 @@
 # 在 GitHub 上向 FreeBSD 提交 PR
 
+- 原文：[Submitting GitHub Pull Requests to FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/submitting-github-pull-requests-to-freebsd/)
 - 作者：**WARNER LOSH**
-
-- 原文：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/configuration-management-2/submitting-github-pull-requests-to-freebsd/>
 
 为了让人们更易贡献，FreeBSD 项目最近开始支持 GitHub 上的拉取请求（pull request，PR）。我们发现，靠缺陷跟踪器 Bugzilla 接收补丁，许多有用的贡献会被忽视，搁置至过期。因此我们建议贡献者首选 GitHub PR 提交修改，仅把 Bug 放在 Bugzilla。虽然 Phabricator 对开发人员很有用，但我们也发现，在 Phabricator 极易遗漏外部贡献者的更改。除非你和直接让你用 Phabricator 的 FreeBSD 开发人员一起工作，否则请改用 GitHub。GitHub PR 更易跟踪和处理，并且更广泛的开源社区对此更为熟悉。我们希望决策更快、更少的更改被放弃，并为所有人提供更佳的体验。
 

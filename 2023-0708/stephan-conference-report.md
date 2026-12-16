@@ -1,6 +1,6 @@
 # 会议报告：C 与 BSD 正如拉丁语与我们——一位神学家的旅程
 
-- 原文：<https://freebsdfoundation.org/wp-content/uploads/2023/08/stephan_conference_report.pdf>
+- 原文：[Conference Report: C is to BSD What Latin is to Us](https://freebsdfoundation.org/wp-content/uploads/2023/08/stephan_conference_report.pdf)
 - 作者：**COREY STEPHAN**
 - 译者：ykla & ChatGPT
 

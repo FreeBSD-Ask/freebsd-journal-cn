@@ -1,6 +1,6 @@
 # FreeBSD 在日本：回忆之旅与今日之实
 
-- 原文：<https://freebsdfoundation.org/wp-content/uploads/2023/06/sato_japan.pdf>
+- 原文：[FreeBSD in Japan: A Trip Down Memory Lane and Today’s Reality](https://freebsdfoundation.org/wp-content/uploads/2023/06/sato_japan.pdf)
 - 作者：**佐藤広生**
 
 - 译者：颜曾一

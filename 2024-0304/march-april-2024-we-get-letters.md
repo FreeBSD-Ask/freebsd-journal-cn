@@ -1,8 +1,7 @@
 # 读者来信
 
+- 原文：[March/April 2024 We Get Letters](https://freebsdfoundation.org/our-work/journal/browser-based-edition/development-workflow-and-ci/march-april-2024-we-get-letters)
 - 作者：**Michael W Lucas**
-
-- 原文：<https://freebsdfoundation.org/our-work/journal/browser-based-edition/development-workflow-and-ci/march-april-2024-we-get-letters>
 
 ![FreeBSD mailbox](../png/2024-0304/march-april-2024-we-get-letters-1.png)
 

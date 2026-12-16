@@ -1,6 +1,6 @@
 # 抒怀之旅：与 Doug Rabson 的访谈
 
-- 原文：<https://freebsdfoundation.org/wp-content/uploads/2023/08/jones_interview.pdf>
+- 原文：[Recollections: An Interview with Doug Rabson](https://freebsdfoundation.org/wp-content/uploads/2023/08/jones_interview.pdf)
 - 作者：**TOM JONES**
 
 - 译者：ykla & ChatGPT
