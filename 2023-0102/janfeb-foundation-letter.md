@@ -12,4 +12,7 @@
 一如既往，我们乐于听到读者的声音，无论当面还是邮件。如果你有反馈、对未来文章主题的建议，或有兴趣撰稿，请发邮件至 [maurer.jim@gmail.com](mailto:maurer.jim@gmail.com)。
 
 **John Baldwin**
+
 《FreeBSD 期刊》编辑委员会主席
+
+——《FreeBSD 期刊》，2023 年 1/2 月

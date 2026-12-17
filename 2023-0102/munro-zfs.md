@@ -48,7 +48,7 @@ PostgreSQL 的 `full_page_writes` 设置默认为开启，而 ZFS 用户通常�
 
 我们已经看到 `full_page_writes=off` 如何提高写事务的性能，并且 ZFS 使其变得安全。不幸的是，对于复制和崩溃恢复，也可能会有负面的性能影响。这两项活动都涉及恢复，意味着它们需要重放日志。虽然全页面图像在写入时会导致性能下降，但在恢复重放时却起到了优化作用。我们不需要执行可能会阻塞恢复串行处理循环的随机同步读取，因为页面的内容已经在我们良好的顺序日志中，并且在此之后它已被缓存。
 
-PostgreSQL 15 包含了部分解决方案：它会提前查看日志，找到即将被读取的页面，并发出 `POSIX_FADV_WILLNEED` 提示，以生成可配置程度的 I/O 并发性（这是一种简易的异步 I/O）。截至本文撰写时，FreeBSD 忽略这一提示，但 OpenZFS 的未来版本希望能将其连接到 FreeBSD 的 VFS（OpenZFS 拉取请求 [#13958](https://github.com/openzfs/zfs/pull/13958)）（**译者注：截至 2025/1/31 仍未合并**）。最终，这应该会被真正的异步 I/O 子系统取代，该子系统正在开发中，并计划用于 PostgreSQL 的未来版本。
+PostgreSQL 15 提供了部分解决方案：它会提前查看日志，找到即将被读取的页面，并发出 `POSIX_FADV_WILLNEED` 提示，以生成可配置程度的 I/O 并发性（这是一种简易的异步 I/O）。截至本文撰写时，FreeBSD 忽略这一提示，但 OpenZFS 的未来版本希望能将其连接到 FreeBSD 的 VFS（OpenZFS 拉取请求 [#13958](https://github.com/openzfs/zfs/pull/13958)）（**译者注：截至 2025/1/31 仍未合并**）。最终，这应该会被真正的异步 I/O 子系统取代，该子系统正在开发中，并计划用于 PostgreSQL 的未来版本。
 
 一些研究人员在 illumos 的 ZFS 上大规模部署 PostgreSQL，他们研究了 `full_page_writes=off` 对恢复期 I/O 停顿的影响。他们开发了名为 `pg_prefaulter` 的工具作为解决方法。研究人员发现，由于可预测的 I/O 停顿，他们的流式复制无法跟上主服务器的速度。由于大多数大规模使用 PostgreSQL 的用户甚至无法设置 `full_page_writes=off`，他们可能处于独特的位置来观察到这种效应。如果遇到此问题，`pg_prefaulter` 可能是解决方案，直到内置预取功能可用为止。
 

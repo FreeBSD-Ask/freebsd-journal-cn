@@ -35,7 +35,7 @@ FreeBSD 对 TSO 和 LRO 提供了出色的支持，但缺少类似 GSO 和 GRO �
 
 **TJ：** 你希望如何获得反馈？
 
-**JB：** 目前通过电子邮件直接给我反馈是最好的方式。将来某个时候，我会在 net@/arch@ 上发起一个公开的 RFC 线程，到时那里就是反馈的最佳去处。希望测试或审查补丁的人可以在 <https://github.com/freebsd/freebsd-src/compare/main...bsdjhb:freebsd:cxgbe_batching> 找到它们。
+**JB：** 目前通过电子邮件直接给我反馈是最好的方式。将来某个时候，我会在 net@ 和/或 arch@ 上发起一个公开的 RFC 线程，到时那里就是反馈的最佳去处。希望测试或审查补丁的人可以在 <https://github.com/freebsd/freebsd-src/compare/main...bsdjhb:freebsd:cxgbe_batching> 找到它们。
 
 从 John 的回答来看，目前还不清楚应该在哪些地方看到这些好处。iperf3 的测量结果不能模拟非常忙碌的服务器的工作负载。要让 Packet Batching 在 FreeBSD 中真正带来好处，可能需要测试和调整更多的工作负载。通过下载 John 的 github 分支并用你的网络流量做实验，你可以帮助确立 FreeBSD 中的新接收优化。
 

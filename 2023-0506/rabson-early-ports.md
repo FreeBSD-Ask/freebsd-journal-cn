@@ -2,7 +2,6 @@
 
 - 原文：[Early FreeBSD Ports](https://freebsdfoundation.org/wp-content/uploads/2023/06/rabson_early_ports.pdf)
 - 作者：**DOUG RABSON**
-
 - 译者：basebyte
 
 自诞生之初，FreeBSD 便专注于为 i386 架构提供稳固的支持。PC 平台普遍易得且相对廉价，将现有资源集中于此有助于使 FreeBSD 在 i386 上保持稳定和高性能。但是，几年后，我们决定扩大支持范围；第一个目标是 DEC 的 Alpha 平台，因为它是 64 位架构，是个不错的选择。几年之后，我们又增加了对 IA-64 的支持，当时 Intel 将其定位为 i386 的继任者。
