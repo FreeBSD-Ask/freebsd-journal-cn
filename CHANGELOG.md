@@ -1,6 +1,11 @@
 # 编辑日志
 
 - 2026.12.18
+  - 三审三校（2022-0708 期 11 篇）：
+    - `angel-workshop`：清理正文加粗滥用（用户组、SCaLE 活动名、人名、软件名、Jail/iocage/MWL.io 等 20 余处改为普通文字或反引号），保留路径 **/etc/resolv.conf**、**/etc/rc.conf**、**/etc/wpa_supplicant.conf** 与作者名
+    - `reuschling-teaching-unix`：清理正文加粗滥用（课程名、发行版名、回车键、shell/bootloader 等、bio 内团队名），修正 4 处内容（「全都算，也全都不算」还原 All of them and none；indoctrination 由「填鸭」改为「灌输」；Shell 脚本编程 I 补「重点讲解」；`gpart` ID 与重启时序两处补全）
+    - `wip-cft-sockets`：清理标识符/函数名加粗（改为反引号），`**read(2)**`、`**syslog(3)**` 手册页引用保留加粗；裸 URL 改为尖括号自动链接
+    - `advocating-for-freebsd`：清理社交账号、频道、播客名加粗
   - 逐篇三轮第 2 段（2014-0102 后两篇）：
     - `getting-started-with-freebsd-on-beaglebone-black`：修复 5 个代码块中的 PDF 换行断裂与丢失行（U-Boot SPL 标题行合并、`reading bbubldr` 误粘 `@8f246240`、ubldr 输出块缺 `Consoles`/`Compatible API signature` 两行并断行、内核启动块断行、mount root 块断词）；散文经三轮复核无需改动
     - `implementing-system-control-nodes-sysctl`：修正 2 处表达（「处理器还可用于读写现有变量之外的其他用途」改为「除了读写现有变量，还能提供其他行为」；删除「一个第四个数字」的量词冗余）；技术内容、示例 1-8 与表 1-4 逐项核对无误
