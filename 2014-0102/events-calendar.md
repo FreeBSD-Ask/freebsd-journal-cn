@@ -33,7 +33,7 @@ NYC BSD 用户组（NYCBUG）将再次在纽约举办为期一天的会议。地
 
 <http://www.socallinuxexpo.org/scale12x>
 
-第 12 届南加州 Linux 博览会（SCALE）将在洛杉矶机场希尔顿酒店举行。这是对 BSD 友好的活动，将包括关于 PC-BSD 和 FreeNAS 的演讲，展区内设有 FreeBSD 展位。活动还将在 2 月 23 日举办 BSDA 认证考试。会议注册费为 60 美元。
+第 12 届南加州 Linux 博览会（SCALE）将在洛杉矶机场希尔顿酒店举行。这是对 BSD 友好的活动，将包括 PC-BSD 和 FreeNAS 的演讲，展区内设有 FreeBSD 展位。活动还将在 2 月 23 日举办 BSDA 认证考试。会议注册费为 60 美元。
 
 ## AsiaBSDCon
 

@@ -6,6 +6,8 @@
   - 子代理误改回退：`2024-0102/sr-iov`、`2024-0506/practical-ports-developing-custom-ansible-modules`、`2024-0304/freebsd-kernel-development-workflow`、`2024-0506/mfsbsd-in-base`、`2023-0708/pizzamiglio`（误删图形标注编号 (1)-(28) 与图片说明）五篇被误改的代码块/编号全部恢复原状；`2025-456/embedded-freebsd-custom-hardware` 恢复被误译的字符串字面量 `"matched ssd"`
   - 修正 `MITRE ATT&CK©` → `®`（依英文原文）
   - 终检：markdownlint 120 个改动文件 0 问题
+  - 代码块修复专项（经用户批准）：`2024-0506/mfsbsd-in-base` 代码块因 PDF 转换丢失换行，四处粘连（`releasemake`、`release/ls -lh`、`bs=1Mreboot`、`distmount`/`freebsd-distcp`/`bsdinstall`）已逐行还原；另加 `script/scan_codeblocks.py` 高精度扫描，确认全库仅此一处
+  - 逐篇三轮启动（第 1 段：2014-0102 前三篇）：`clang-in-10` 修正 3 处（`bug ports` 误译、语序「对全局可见」、长定语）、`events-calendar` 修正 1 处（「关于」冗余）、`freebsd-and-commercial-workloads-managed-services-at-nyi` 修正 1 处（「通过……得到解决」被动）；三篇均完成三轮 + 一轮复查，图片与脚注核对无误
 
 - 2026.12.16
   - 分支收尾：`retranslate/full-project-2026-12` 合并进 `main` 并推送，远端与本地分支删除；仓库内散落的 5 张 `2023-0304/*.png` 移入 `png/2023-0304/` 并更新引用，二进制仅保留 `png/` 下的文章配图
