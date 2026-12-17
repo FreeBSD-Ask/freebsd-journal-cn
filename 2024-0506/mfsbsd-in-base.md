@@ -14,10 +14,12 @@ mfsBSD 的不同之处在于，它是完全运行于内存的 FreeBSD 实例—�
 ```sh
 # 正在审查将 mfsBSD 集成到基本系统的补丁集，可在以下网址查看：
 # https://reviews.freebsd.org/D41705
-cd /usr/src/releasemake mfsbsd-se.img
+cd /usr/src/release
+make mfsbsd-se.img
 # 此处 se 指 mfsBSD 特别版本（special edition），它包含
 # dist 文件（即 base.txz 和 kernel.txz），bsdinstall 需要这些文件
-cd /usr/obj/usr/src/${ARCH}/release/ls -lh
+cd /usr/obj/usr/src/${ARCH}/release/
+ls -lh
 ```
 
 然后，将 mfsBSD 写入磁盘设备：
@@ -25,15 +27,19 @@ cd /usr/obj/usr/src/${ARCH}/release/ls -lh
 ```sh
 # 把 mfsBSD 安装到你的目标磁盘设备上
 # 把 ada0 换成你自己的目标磁盘设备
-dd if=./mfsbsd-se.img of=/dev/ada0 bs=1Mreboot
+dd if=./mfsbsd-se.img of=/dev/ada0 bs=1M
+reboot
 ```
 
 启动到 mfsBSD，然后执行 bsdinstall：
 
 ```sh
 # 复制特别版本（special edition）的 dist 文件，以便 bsdinstall 用于安装。
-mkdir /mnt/distmount /dev/ada0p3 /mnt/dist
-mkdir /usr/freebsd-distcp /mnt/dist/<version>/*.txz /usr/freebsd-dist/bsdinstall
+mkdir /mnt/dist
+mount /dev/ada0p3 /mnt/dist
+mkdir /usr/freebsd-dist
+cp /mnt/dist/<version>/*.txz /usr/freebsd-dist/
+bsdinstall
 ```
 
 mfsBSD 能够把整个 FreeBSD 系统都加载到内存。加载完成后，就可以对原始磁盘任意修改，因为现有的 mfsBSD 文件都运行在内存中。正如 Matuška 在其白皮书（2009 年）中所述，“mfsBSD 是个工具集，能创建基于 mfsroot 的小巧但功能完备的 FreeBSD 发行版，将所有文件存储在内存中。”②
