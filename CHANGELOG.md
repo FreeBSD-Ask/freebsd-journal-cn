@@ -1,5 +1,11 @@
 # 编辑日志
 
+- 2026.12.18
+  - 逐篇三轮第 2 段（2014-0102 后两篇）：
+    - `getting-started-with-freebsd-on-beaglebone-black`：修复 5 个代码块中的 PDF 换行断裂与丢失行（U-Boot SPL 标题行合并、`reading bbubldr` 误粘 `@8f246240`、ubldr 输出块缺 `Consoles`/`Compatible API signature` 两行并断行、内核启动块断行、mount root 块断词）；散文经三轮复核无需改动
+    - `implementing-system-control-nodes-sysctl`：修正 2 处表达（「处理器还可用于读写现有变量之外的其他用途」改为「除了读写现有变量，还能提供其他行为」；删除「一个第四个数字」的量词冗余）；技术内容、示例 1-8 与表 1-4 逐项核对无误
+  - 终检：两篇 markdownlint 0 问题
+
 - 2026.12.17
   - 术语统一：全项目 `Ports 集合` 15 处改为 `Ports`（含专名 CloudABI Ports、freebsd-timeline 等处逐个核对）；`AGENTS.md` 术语表同步修订，明确不再使用 `Ports 集合` 写法，并新增「Port 作前置定语调整为 Port xx」「描述第三方软件倾向用第三方软件」两条规则
   - 欧化汉语定向复核（2014-2026）：清理万能动词 + 抽象名词（做出贡献/进行分析/进行测试/加以支持/做出调整等）约 60 处；修正倒装句与主语缺失（如「在……领域，都做出了贡献」「除了提供的 lldb-server 外，还支持……」补出主语）约 30 处；清理「地」字副词冗余（成功地/有效地/缓慢地等）10 处；`一个/一名` 表身份滥用 1 处

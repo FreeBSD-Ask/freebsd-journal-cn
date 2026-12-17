@@ -142,8 +142,7 @@ BBB 的电源芯片会记住启动开关状态，因此它会继续从 micro-SD 
 当 TI Sitara 芯片首次初始化时，它无法访问主内存。因此，第一个启动阶段必须能装进 128K 的片内内存。
 
 ```sh
-U-Boot SPL 2013.04
-(Aug 03 2013 - 21:27:30)
+U-Boot SPL 2013.04 (Aug 03 2013 - 21:27:30)
 OMAP SD/MMC: 0
 reading bb-uboot.img
 reading bb-uboot.img
@@ -156,11 +155,10 @@ U-Boot 提供一个名为 SPL 的小程序，TI Sitara 芯片从名为“MLO”�
 U-Boot 是 GPL 许可的引导加载器，支持多种硬件。尽管最初为 Linux 开发，U-Boot 稳健的硬件支持、可脚本化和活跃的社区使其也成为引导 FreeBSD 的好选择。
 
 ```sh
-U-Boot 2013.04 (Aug 03 2013 -
-21:27:30)
+U-Boot 2013.04 (Aug 03 2013 - 21:27:30)
 ... other messages ...
 reading bb-uEnv.txt
-reading bbubldr @8f246240
+reading bbubldr
 240468 bytes read in 33 ms (6.9 MiB/s)
 reading bboneblk.dtb
 14210 bytes read in 7 ms (1.9 MiB/s)
@@ -186,22 +184,21 @@ U-Boot 初始化时会检查当前运行的硬件，然后将对应的 DTB 文�
 U-Boot 对 BBB 硬件了如指掌并知道如何初始化，但对 FreeBSD 内核和模块一无所知。因此 BBB 使用 U-Boot 加载“ubldr”。它本质上与用于在 i386/amd64 上引导 FreeBSD 的“BTX loader”相同，只是做了若干修改以适配 U-Boot 而非 PC BIOS（因此得名“ubldr”，即“U-Boot 兼容 LoaDeR”）。
 
 ```sh
-Card did not respond to voltage
-select!
+Consoles: U-Boot console
+Compatible API signature found @8f246240
+Card did not respond to voltage select!
 Number of U-Boot devices: 2
-FreeBSD/armv6 U-Boot loader, Revision
-1.2
-(root@fci386.localdomain, Fri Aug 16
-12:59:51 PDT 2013)
+FreeBSD/armv6 U-Boot loader, Revision 1.2
+(root@fci386.localdomain, Fri Aug 16 12:59:51 PDT 2013)
 DRAM: 256MB
 Device: disk
 Loading /boot/defaults/loader.conf
-/boot/kernel/kernel
-data=0x449864+0x17d3c8
-syms=[0x4+0x82890+0x4+0x4ec85]
-Hit [Enter] to boot immediately, or
-any other key for command prompt.
+/boot/kernel/kernel data=0x449864+0x17d3c8 syms=[0x4+0x82890+0x4+0x4ec85]
+Hit [Enter] to boot immediately, or any other key for command prompt.
 Booting [/boot/kernel/kernel]...
+Using DTB provided by U-Boot.
+Kernel entry at 0x80200100...
+Kernel args: (null)
 ```
 
 ### 5. 加载 loader.rc、loader.conf
@@ -230,18 +227,11 @@ Kernel args: (null)
 ```sh
 KDB: debugger backends: ddb
 KDB: current backend: ddb
-Copyright (c) 1992-2013 The FreeBSD
-Project.
-Copyright (c) 1979, 1980, 1983, 1986,
-1988, 1989, 1991, 1992, 1993, 1994
-The Regents of the University
-of California. All rights reserved.
-FreeBSD is a registered trademark of
-The FreeBSD Foundation.
-FreeBSD 10.0-CURRENT #0 r254265: Fri
-Aug 16 12:58:43 PDT 2013
-root@fci386.localdomain:/usr/..../src/
-sys/BEAGLEBONE arm
+Copyright (c) 1992-2013 The FreeBSD Project.
+Copyright (c) 1979, 1980, 1983, 1986, 1988, 1989, 1991, 1992, 1993, 1994 The Regents of the University of California. All rights reserved.
+FreeBSD is a registered trademark of The FreeBSD Foundation.
+FreeBSD 10.0-CURRENT #0 r254265: Fri Aug 16 12:58:43 PDT 2013
+root@fci386.localdomain:/usr/..../src/ sys/BEAGLEBONE arm
 ```
 
 内核随后使用设备树数据识别每个需要初始化的系统。
@@ -251,11 +241,8 @@ sys/BEAGLEBONE arm
 FreeBSD 内核完成所有初始化后，挂载根文件系统，以便从 SD 文件系统加载第一批程序。以下是内核打印的最后几条消息：
 
 ```sh
-Trying to mount root from
-ufs:/dev/mmcsd0s2a [rw,noatime]...
-warning: no time-of-day clock regis-
-tered, system time will not be set
-accurately
+Trying to mount root from ufs:/dev/mmcsd0s2a [rw,noatime]...
+warning: no time-of-day clock registered, system time will not be set accurately
 ```
 
 （此处的警告是预期的，因为 BBB 没有电池供电的 RTC。）
