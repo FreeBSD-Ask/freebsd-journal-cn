@@ -9,33 +9,33 @@ DTrace 是 FreeBSD 内置的软件跟踪框架，允许用户实时检查和修�
 
 ## DTrace 概述
 
-操作系统是极其复杂的软件，包含众多组件。单一的跟踪系统若试图支持几乎整个操作系统的跟踪，可能会因其复杂性而变得难以管理。为了解决这一问题并支持未来的扩展，DTrace 引入了 **provider（提供者）** 的概念。
+操作系统是极其复杂的软件，包含众多组件。单一的跟踪系统若试图支持几乎整个操作系统的跟踪，可能会因其复杂性而变得难以管理。为了解决这一问题并支持未来的扩展，DTrace 引入了 provider（提供者）的概念。
 
-在 FreeBSD 中，**provider** 默认作为内核模块（kernel module）运行，并负责实现特定操作系统组件的跟踪功能。它们提供 **DTrace probes（探测点）**，即操作系统代码中的命名位置，可通过用 **D** 语言编写的可脚本化例程动态跟踪。
+在 FreeBSD 中，provider 默认作为内核模块运行，并负责实现特定操作系统组件的跟踪功能。它们提供 DTrace 探测点（probe），即操作系统代码中的命名位置，可通过用 D 语言编写的可脚本化例程动态跟踪。
 
-FreeBSD 自带的一些示例 **provider** 包括：
+FreeBSD 自带的一些示例 provider 包括：
 
-- **函数边界跟踪提供者（fbt.ko）**：负责跟踪 **内核函数** 的入口和退出点。
-- **性能分析提供者（profile.ko）**：提供基于脚本指定的固定时间间隔触发的探测点。
-- **PID 提供者（fasttrap.ko）**：类似于 fbt，但适用于 **用户进程及其链接的库**。
-- **其他多种 provider**。
+- 函数边界跟踪提供者（fbt.ko）：负责跟踪内核函数的入口和退出点。
+- 性能分析提供者（profile.ko）：提供基于脚本指定的固定时间间隔触发的探测点。
+- PID 提供者（fasttrap.ko）：类似于 fbt，但适用于用户进程及其链接的库。
+- 其他多种 provider。
 
 虽然深入了解 DTrace 并非理解本文的必要前提，但希望深入学习 DTrace 的读者可以参考以下资料：
 
-1. **用户指南**
-2. **DTrace 规范**
-3. **FreeBSD 手册页面** ³
-4. **DTrace 白皮书** ⁴
-5. **DTrace 书籍** ⁵
-6. **FreeBSD Wiki 页面（包括一些 DTrace 单行命令示例 ⁶）**。
+1. 用户指南
+2. DTrace 规范
+3. FreeBSD 手册页面 ³
+4. DTrace 白皮书 ⁴
+5. DTrace 书籍 ⁵
+6. FreeBSD Wiki 页面（包括一些 DTrace 单行命令示例 ⁶）。
 
 此外，以往的 FreeBSD 期刊也曾多次发表关于 DTrace 的相关文章 ⁷⁸⁹。
 
 ## 简单示例
 
-**DTrace 探测点** 由 **provider:module:function:name** **四元组** 指定。其中的每个字段可以使用通配符匹配多个值，或留空表示“匹配所有”。
+探测点由 `provider:module:function:name` 四元组指定。其中的每个字段可以使用通配符匹配多个值，或留空表示“匹配所有”。
 
-下面是一个简单的 DTrace **监视脚本（snooper script）**，用于检测 **用户正在运行的程序**。我们在执行时使用选项 `-x quiet`，以避免 DTrace 输出额外的信息。
+下面是一个简单的 DTrace 监视脚本（snooper script），用于检测用户正在运行的程序。我们在执行时使用选项 `-x quiet`，以避免 DTrace 输出额外的信息。
 
 ```sh
 # dtrace -x quiet -n 'proc:::exec { printf("user = %u, gid = %u: %s\n", uid, gid,
@@ -53,11 +53,11 @@ user = 1001, gid = 1001: /sbin/sysctl
 user = 1001, gid = 1001: /bin/ls
 ```
 
-正如我们所看到的，**D 语言** 在语法上与 **C 语言** 非常相似，但也有一些特定的特殊语法形式。与 C 语言不同，D 语言 **不支持循环**，因此任何形式的循环都必须 **手动展开**。
+正如我们所看到的，D 语言在语法上与 C 语言非常相似，但也有一些特定的特殊语法形式。与 C 语言不同，D 语言不支持循环，因此任何形式的循环都必须手动展开。
 
-在上面的示例中，我们可以通过 **`uid`** 和 **`gid`** 这两个内置变量来访问用户 ID 和组 ID。
+在上面的示例中，我们可以通过 `uid` 和 `gid` 这两个内置变量来访问用户 ID 和组 ID。
 
-此外，DTrace 还支持以多种方式 **聚合** 跟踪结果。例如，我们可以统计 **每个程序执行的系统调用次数**。
+此外，DTrace 还支持以多种方式聚合跟踪结果。例如，我们可以统计每个程序执行的系统调用次数。
 
 ```sh
 # dtrace -n 'syscall:::entry { @syscall_agg[execname, pid] = count(); }'
@@ -75,13 +75,13 @@ dtrace: description 'syscall:::entry ' matched 1148 probes
  ls                                                    46569            35755
 ```
 
-在变量前使用 **`@`** 作为前缀，会将其定义为 **聚合变量**。 `@syscall_agg` 用两个键索引，不过也可以继续添加更多的键。 `@syscall_agg` 的聚合输出应解读为：
+在变量前使用 `@` 作为前缀，会将其定义为聚合变量。`@syscall_agg` 用两个键索引，不过也可以继续添加更多的键。`@syscall_agg` 的聚合输出应解读为：
 
 ```c
 execname                                              pid            count
 ```
 
-我们的最后一个示例涉及 **堆栈追踪**。DTrace 允许用户使用 **`stack()`** 和 **`ustack()`** 例程分别收集 **内核** 和 **用户空间** 的堆栈追踪。此外，DTrace 还可以用 **语言特定的堆栈展开器** 来扩展。例如，**`jstack()`** 操作可以为用户提供 Java 程序的可读 **回溯信息**。在我们的示例中，我们将重点关注 **`stack()`**：
+我们的最后一个示例涉及堆栈追踪。DTrace 允许用户使用 `stack()` 和 `ustack()` 例程分别收集内核和用户空间的堆栈追踪。此外，DTrace 还可以用语言特定的堆栈展开器来扩展。例如，`jstack()` 操作可以为用户提供 Java 程序的可读回溯信息。在我们的示例中，我们将重点关注 `stack()`：
 
 ```c
 # dtrace -x quiet -n 'io:::start { @[stack()] = count(); }'
@@ -119,23 +119,23 @@ execname                                              pid            count
                1
 ```
 
-这个 D 脚本统计了 **所有导致块设备 I/O 的内核堆栈追踪**。
+这个 D 脚本统计了所有导致块设备 I/O 的内核堆栈追踪。
 
-在此脚本中，我们省略了 **聚合名称**，因为它只包含一个聚合，并且 **键** 是 `stack()`——这是一个 DTrace 内置操作，返回一个 **程序计数器数组**，在打印结果时会解析为符号。
+在此脚本中，我们省略了聚合名称，因为它只包含一个聚合，并且键是 `stack()`——这是一个 DTrace 内置操作，返回一个程序计数器数组，在打印结果时会解析为符号。
 
-此外，DTrace 还可以使用 **profile** 提供者收集 **CPU 上的堆栈追踪**，从而支持 **生成火焰图（Flame Graphs）**。
+此外，DTrace 还可以使用 profile 提供者收集 CPU 上的堆栈追踪，从而支持生成火焰图（Flame Graphs）。
 
 ## 新进展
 
 ### dwatch
 
-新工具 **dwatch** 由 **Devin Teske（<dteske@freebsd.org>）** 开发，并在 **FreeBSD 11.2** 中上游合并。 **dwatch** 使得 DTrace 在常见使用场景下比 `dtrace` 命令行工具更易用。回到我们之前的 **进程监视** 示例，用户只需运行：
+新工具 dwatch 由 Devin Teske（<dteske@freebsd.org>）开发，并在 FreeBSD 11.2 中上游合并。dwatch 使得 DTrace 在常见使用场景下比 `dtrace` 命令行工具更易用。回到我们之前的进程监视示例，用户只需运行：
 
 ```sh
 # dwatch execve
 ```
 
-即可获得 **比之前的简单监视器更丰富的信息**，且输出经过 **良好过滤**。
+即可获得比之前的简单监视器更丰富的信息，且输出经过良好过滤。
 
 ```sh
 # dwatch execve
@@ -153,21 +153,21 @@ bin:/usr/sbin:/usr/bin /etc/rc.d/sendmail onestop
 2022 Nov 24 18:47:09 1001.1001 sh[46924]: /sbin/sysctl -n -q kern.boottrace.enabled
 ```
 
-此外，**dwatch** 支持按 **jail**、用户组、进程等多种条件过滤，即便是经验丰富的 **DTrace** 用户也值得学习这款工具。演讲《All along the dwatch tower》介绍了 **dwatch** 并详细讲解了其功能。此外，**FreeBSD** 的 **dwatch(1)** 手册页也提供了许多优秀的示例，适合感兴趣的用户尝试。
+此外，dwatch 支持按 Jail、用户组、进程等多种条件过滤，即便是经验丰富的 DTrace 用户也值得学习这款工具。演讲《All along the dwatch tower》介绍了 dwatch 并详细讲解了其功能。此外，FreeBSD 的 **dwatch(1)** 手册页也提供了许多优秀的示例，适合感兴趣的用户尝试。
 
 ## CTFv3
 
-**紧凑 C 类型格式（CTF）** 是一种用于在 **FreeBSD ELF** 二进制文件中编码 **C** 类型信息的格式。它使 **DTrace** 能够了解目标二进制文件（进程或内核）的 **C** 类型布局，以便用户编写的脚本可以引用和探索这些类型。
+紧凑 C 类型格式（CTF）是一种用于在 FreeBSD ELF 二进制文件中编码 C 类型信息的格式。它使 DTrace 能够了解目标二进制文件（进程或内核）的 C 类型布局，以便用户编写的脚本可以引用和探索这些类型。
 
-过去，由于 **CTFv2** 的实现方式，**DTrace** 在单个二进制文件中最多仅支持 **2^15** 种 **C** 类型。这一限制导致了 **FreeBSD** 中许多与 **DTrace** 相关的错误报告。今年 **3 月**，**Mark Johnston（<markj@freebsd.org>）** 提交了相关更改，使 **DTrace** 切换为 **CTFv3**，这不仅提高了 **DTrace** 可处理的 **C** 类型数量，同时还扩展了 **CTF** 的其他多个限制。
+过去，由于 CTFv2 的实现方式，DTrace 在单个二进制文件中最多仅支持 2^15 种 C 类型。这一限制导致了 FreeBSD 中许多与 DTrace 相关的错误报告。今年 3 月，Mark Johnston（<markj@freebsd.org>）提交了相关更改，使 DTrace 切换为 CTFv3，这不仅提高了 DTrace 可处理的 C 类型数量，同时还扩展了 CTF 的其他多个限制。
 
 ## kinst —— 用于指令级跟踪的全新 DTrace 提供程序
 
-在 2022 年谷歌编程之夏（GSoC）中，**Christos Margiolis（<christos@freebsd.org>）** 在 **Mark Johnston（<markj@freebsd.org>）** 的指导下完成了一个项目，并将 **指令级跟踪（Instruction-level Tracing）** 功能合并到 **FreeBSD**。实现该功能的提供程序被称为 **kinst**。
+在 2022 年谷歌编程之夏（GSoC）中，Christos Margiolis（<christos@freebsd.org>）在 Mark Johnston（<markj@freebsd.org>）的指导下完成了一个项目，并将指令级跟踪（Instruction-level Tracing）功能合并到 FreeBSD。实现该功能的提供程序被称为 kinst。
 
-**kinst** 复用了 **fbt** 机制的部分内容，并扩展了它，使其能够在 **内核函数的任意位置** 插桩（Instrumentation），而不仅仅是入口和出口点。对于熟悉 **内核开发** 的读者而言，**kinst** 在分析某些分支的调用栈时所带来的潜力不言而喻。因此，**kinst** 可以帮助更快地发现 **FreeBSD** 中的 **bug** 及 **性能问题**。
+kinst 复用了 fbt 机制的部分内容，并扩展了它，使其能够在内核函数的任意位置插桩（instrumentation），而不仅仅是入口和出口点。对于熟悉内核开发的读者而言，kinst 在分析某些分支的调用栈时所带来的潜力不言而喻。因此，kinst 可以帮助更快地发现 FreeBSD 中的 bug 及性能问题。
 
-以下是一个类似 **C 语言** 伪代码的示例场景：
+以下是一个类似 C 语言伪代码的示例场景：
 
 ```c
 if (__predict_false(rarely_true)) {
@@ -177,7 +177,7 @@ return (get_from_cache());
 }
 ```
 
-在这个示例中，我们聚焦于 **FreeBSD** 内核中的一个特定函数，其行为类似于此。该函数的简化版如下：
+在这个示例中，我们聚焦于 FreeBSD 内核中的一个特定函数，其行为类似于此。该函数的简化版如下：
 
 ```c
 void
@@ -201,7 +201,7 @@ slowpath_noirq:
 }
 ```
 
-可以立即注意到有两个慢路径：`slowpath_unlocked` 和 `slowpath_noirq`。在这两个慢路径中，分别调用了 `spinlock_exit()` 或 `thread_lock_flags_()`，而 `_mtx_release_lock_quick()` 则只是在 amd64 上执行原子比较和交换指令。为了使用 `kinst` 来识别最终进入慢路径的调用堆栈，我们首先需要以某种方式反汇编该函数。一种可能的方法是在 **FreeBSD** 中使用 **kgdb**（通过 `pkg install gdb` 安装）：
+可以立即注意到有两个慢路径：`slowpath_unlocked` 和 `slowpath_noirq`。在这两个慢路径中，分别调用了 `spinlock_exit()` 或 `thread_lock_flags_()`，而 `_mtx_release_lock_quick()` 则只是在 amd64 上执行原子比较和交换指令。为了使用 `kinst` 来识别最终进入慢路径的调用堆栈，我们首先需要以某种方式反汇编该函数。一种可能的方法是在 FreeBSD 中使用 kgdb（通过 `pkg install gdb` 安装）：
 
 ```c
 # kgdb
@@ -247,7 +247,7 @@ kinst 对 FreeBSD 上的 DTrace 生态系统也有其他影响。历史上，用
 
 ### DTrace 和 eBPF – 比较
 
-Mateusz Piotrowski (<0mp@FreeBSD.org>) 一直在研究 FreeBSD 上 DTrace 的性能分析，以及它与 Linux 上 eBPF 的比较。今年，他在 EuroBSDcon 2022 上展示了部分结果。这项工作可能会得出有趣的结果，可以作为进一步优化 DTrace 的基础。这将使在性能关键的系统上启用插桩时的干扰更小。
+Mateusz Piotrowski（<0mp@FreeBSD.org>）一直在研究 FreeBSD 上 DTrace 的性能分析，以及它与 Linux 上 eBPF 的比较。今年，他在 EuroBSDCon 2022 上展示了部分结果。这项工作可能会得出有趣的结果，可以作为进一步优化 DTrace 的基础。这将使在性能关键的系统上启用插桩时的干扰更小。
 
 ### HyperTrace
 

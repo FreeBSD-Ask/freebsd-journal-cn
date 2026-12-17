@@ -17,7 +17,7 @@
 
 EuroBSDCon 的第一天以 Frank Karlitschek 那场非常有趣的主题演讲开始。接下来，我参加了 Taylor R Campbell 的演讲《How I learned to stop worrying and yank the USB》（《我是如何学会停止担心和拔掉 USB 的》），他在演讲中讲述了在 NetBSD 中破坏又修复 USB 热插拔的许多有趣方式，以及如何以相当简洁的方式修复这些问题。我需要同步本地代码库中的一两个分支，于是我去参加了 Brooks 讲解如何在 FreeBSD 中添加系统调用的讲座，因为我对这个话题已有相当了解。尽管如此，讲座中仍充满了关于其他 ABI 和兼容性问题的有趣小细节。
 
-当天我参加的最后两场讲座是 Mateusz 关于衡量追踪性能开销的演讲和 Allan 关于 ZFS 扩展的演讲。在我从事操作系统工作的这些年里，我并没有花很多时间追踪，但我仍然对 dtrace 和 ebpf 在实际场景中执行追踪时的开销比较感兴趣。我原本想参加 Ken 关于 OpenBSD 文件系统块的讲座，却沉浸在走廊的社交活动中。
+当天我参加的最后两场讲座是 Mateusz 关于衡量追踪性能开销的演讲和 Allan 关于 ZFS 扩展的演讲。在我从事操作系统工作的这些年里，我并没有花很多时间追踪，但我仍然对 DTrace 和 eBPF 在实际场景中执行追踪时的开销比较感兴趣。我原本想参加 Ken 关于 OpenBSD 文件系统块的讲座，却沉浸在走廊的社交活动中。
 
 ![EuroBSDCon 2022 会场场景](../png/2022-1112/evans-conference-report-02.png)
 

@@ -83,7 +83,7 @@ IID 的长度为 64 位，因此需要填充两个八位字节。IID 中间的�
 
 启用后，SLAAC 将配置两个地址：
 
-```SH
+```sh
 # ifconfig vlan84
 vlan84 : flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
           options=80003<RXCSUM,TXCSUM,LINKSTATE>

@@ -38,9 +38,10 @@ kern.cp_times: 1080959 3035 954019 4354 515101995 1062132 2823 815176 1143
 ## activitymonitor.sh
 
 这将我们引向 `activitymonitor.sh`，不按常规出牌的创作，违背了所有良好的规范，却能在网页浏览器中提供简单的图表。`activitymonitor.sh` 是单一的 shell 脚本，包含三个部分：
-• 由 `inetd` 运行的脚本。
-• 一个基本的 HTML 页面。
-• 一些 JavaScript 用于更新实时页面。
+
+- 由 `inetd` 运行的脚本。
+- 一个基本的 HTML 页面。
+- 一些 JavaScript 用于更新实时页面。
 
 `inetd` 是互联网服务运行器。`inetd` 的完整历史和功能略微超出了本文的范围，但它用于在主机太小、无法在内存中保持服务等待时按需启动应用程序。`inetd` 负责监听流量。当接收到连接或数据报（对于基于 UDP 的协议）时，`inetd` 启动内建处理程序或指定的程序。该程序从网络连接的标准输入读取。所有写入标准输出的内容将通过网络发送。这是非常简单的接口，但足够强大，可以实现纯文本的服务器协议。
 
@@ -119,15 +120,15 @@ pagecount=$(sysctl -n vm.stats.vm.v_page_count)
  printf '{"system":%s, "memory":%s, "ps":%s,
  "vmstat":%s, "netstat":%s}'"$system"
  "$memory" "$psout" "$vmstatout" "$netstatout"
-fi
-exit # 不要继续进入网页
+fi # 不要继续进入网页
+exit
 ```
 
 脚本收集的第一组信息来自支持 libxo 的 FreeBSD 工具。Libxo 是 FreeBSD 非常强大的特性——支持的基本系统工具可以原生输出 JSON 格式的数据。我们获取了 `ps`、`vmstat` 和 `netstat` 的输出。这使我们能够显示进程、虚拟内存系统信息以及网络统计信息，如接口速率。脚本中的第二组信息直接来自 sysctl 接口。目前，我们获取了 `kern.cp_time(s)`、CPU 数量、主机名、负载平均值和内存的基本统计信息。每项信息都必须通过 `printf` 手动打包成 JSON 对象。所有这些信息最终构建为 JSON 对象，并在简单的响应头之后由脚本打印出来。`inetd` 然后将其反馈到连接的套接字，并作为 HTTP 响应的主体返回给客户端。
 
 ### 基本网页
 
-`activitymonitor.sh` 脚本在内部嵌入了小型网页，当没有请求数据 URL 时，它会返回这个页面。页面包含头部、一些画布供 JavaScript 绘制图表，以及用于显示 `top` 风格进程列表的 `pre` 块。它还嵌入了让所有功能得以实现的 JavaScript。HTML 页面（和 JavaScript）被追加到脚本的末尾，并用 ‘INDEX START’ 标签标记。`activitymonitor.sh` 在自身中搜索该标签，并将标签后的所有内容作为要交付的内容，使用 `sed` 截取。
+`activitymonitor.sh` 脚本在内部嵌入了小型网页，当没有请求数据 URL 时，它会返回这个页面。页面包含头部、一些画布供 JavaScript 绘制图表，以及用于显示 `top` 风格进程列表的 `pre` 块。它还嵌入了让所有功能得以实现的 JavaScript。HTML 页面（和 JavaScript）被追加到脚本的末尾，并用 “INDEX START” 标签标记。`activitymonitor.sh` 在自身中搜索该标签，并将标签后的所有内容作为要交付的内容，使用 `sed` 截取。
 
 ## 一些 JavaScript
 
@@ -137,7 +138,7 @@ JavaScript 执行所有繁重的任务，包括从数据中解析信息并提供
 
 `activitymonitor.sh` 是有趣的小项目，渐渐超出我的预期，几乎成为了可用的工具。CPU 绘图帮助我理解了 FreeBSD 调度器非常积极地在 CPU 之间移动进程，并帮助我制定了测量策略来考虑这一点。尽管是有趣的项目，但它并不适合在现实世界中使用。相反，它展示了 FreeBSD 基本系统中工具的组合能力。除了 `sysctl`，我们使用的所有工具都原生输出 JSON 格式，并可供强大的用户界面语言调用。这种对 JSON 的原生支持让标准工具的输出更易使用，并且让自动化能够轻松处理人类使用的数据。它让我们能够用机器可读的方式构建系统，使用我们在屏幕上读取的同样数据。这是超越传统 UNIX 接口的小增强，但极其强大。
 
-可在此获取 `activitymonitor.sh`。需要类似以下的 `inetd` 配置：
+`activitymonitor.sh` 现已可获取。需要类似以下的 `inetd` 配置：
 
 ```sh
 http-alt stream tcp nowait tj /home/tj/code/activitymonitor.sh
