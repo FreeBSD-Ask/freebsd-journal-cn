@@ -13,6 +13,8 @@
 
 线上
 
+<https://wiki.freebsd.org/DevSummit/202211>
+
 欢迎参加 2022 年 11 月线上 FreeBSD 供应商峰会。活动为线上半天会议。除供应商演讲外，我们还设有讨论环节和独立的 hallway track。供应商峰会由 FreeBSD 基金会赞助。
 
 ## FOSDEM 2023
@@ -21,10 +23,14 @@
 
 比利时布鲁塞尔
 
+<https://fosdem.org/2023/>
+
 FOSDEM 是由志愿者组织的为期两天的活动，旨在推动自由和开源软件的广泛应用。活动为开源和自由软件开发者提供相聚、交流想法、协作的平台。FOSDEM 以高度开发者导向著称，汇聚来自世界各地的 8000 多名开发者。
 
 ## FreeBSD Office Hours
 
+<https://wiki.freebsd.org/OfficeHours>
+
 与 FreeBSD 社区成员一起参加 FreeBSD Office Hours。从一般问答到基于主题的演示和教程，Office Hours 是获取 FreeBSD 相关问题答案的好途径。
 
-往期节目可在 FreeBSD YouTube 频道观看。
+往期节目可在 FreeBSD YouTube 频道观看：<https://www.youtube.com/c/FreeBSDProject>。
