@@ -72,8 +72,7 @@ ip4_addr="DHCP"
 此外，也可以直接通过命令行参数指定选项，而无需使用配置文件：
 
 ```sh
-cbsd jcreate jname=myjail1 ver=13.0 baserw=0 pkglist="misc/mc
-shells/bash" astart=0 ip4_addr="DHCP"
+cbsd jcreate jname=myjail1 ver=13.0 baserw=0 pkglist="misc/mc shells/bash" astart=0 ip4_addr="DHCP"
 ```
 
 配置文件和命令行参数可以结合使用：
@@ -251,17 +250,12 @@ env H_PORT=9999 cbsd forms module=redis jname=jail1 inter=0
 
 除了 Redis，[这里](https://github.com/cbsd) 还有其他服务配置模板：命名为 `modules-forms-XXXX` 的仓库。例如，尝试使用以下模板：
 
-• modules-forms-memcached
-
-• modules-forms-mysql
-
-• modules-forms-grafana
-
-• modules-forms-rabbitmq
-
-• modules-forms-postgresql
-
-• modules-forms-elasticsearch
+- modules-forms-memcached
+- modules-forms-mysql
+- modules-forms-grafana
+- modules-forms-rabbitmq
+- modules-forms-postgresql
+- modules-forms-elasticsearch
 
 注意：尽管传统上 1 个服务对应 1 个容器，但对于 CBSD forms，你可以将多个模板应用于同一个环境，从而一次性获得所有服务。
 
@@ -269,13 +263,10 @@ env H_PORT=9999 cbsd forms module=redis jname=jail1 inter=0
 
 Puppet 模块（或任何其他类似系统）中的参数，99% 的情况下都采用值参数的形式，通常以 YAML 格式参数化。为了方便用户，CBSD 提供 TUI 界面来处理基本表单，在这个界面中，与 HTML 表单类似，可以存在以下元素：
 
-• 单选按钮（布尔类型的值为 true/false、yes/no）；
-
-• 复选框元素；
-
-• 已知特定值的下拉菜单；
-
-• 用于用户输入的自定义输入框；
+- 单选按钮（布尔类型的值为 true/false、yes/no）；
+- 复选框元素；
+- 已知特定值的下拉菜单；
+- 用于用户输入的自定义输入框；
 
 为了让参数保持通用，CBSD forms 使用 [SQLite3](https://www.sqlite.org/index.html) 数据库，它是一种描述参数输入、存储输入值的表单。记录（写入）格式是通用的，既适用于 TUI 对话框的自动生成（CBSD forms），也适用于 WEB/HTML 表单（[ClonOS](https://clonos.convectix.com/)），如下例所示。下面使用 CBSD forms 所需的格式创建 SQLite3 数据库：
 

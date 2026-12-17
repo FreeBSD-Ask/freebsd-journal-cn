@@ -16,6 +16,12 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2022-0102 期 10 篇）：
+    - `cbsd-part-1-production`：`cbsd jcreate` 命令补回 PDF 折行；两组 `•` 项目符号改为 markdown 列表
+    - `janfeb-letters`：删除两个引号之间的多余空格
+    - `mingrone-revised`：还原 `git clone` 命令的 PDF 折行
+    - `reuschling-practical-ports`：`Youtube` 统一为 `YouTube`
+    - `conferencereports`、`contributing-to-the-freebsd-ports-collection`、`events-calendar`、`letter-from-the-foundation`、`porting-openbsds-pf-syncookie-code-to-freebsds-pf`、`wipcft-mkjail`：三轮逐句复核无问题（EuroBSDCon 注册数与工具、Xpdf 补丁与 PR 261376/D33984、pf syncookie 提交哈希与 12.3/13.1 版本、mkjail 链接与作者信息逐项核对一致）
   - 三审三校（2022-0304 期 8 篇）：
     - `acpi-support-for-embedded-controllers`：清理正文加粗滥用（架构名、ACPICA、ECAM、SMCCC、XHCI/AHCI、清单号等 40 余处），仅保留图题、清单题与作者名；还原清单 1 中 2 处 PDF 行合并（`})` 与 `Name(_CRS...)`、`)` 与 `Interrupt(...)`）
     - `events-calendar-1`：补齐英文源给出的 4 条活动链接（BSDCan、开发者峰会、SCaLE 19x、Office Hours，均联网核实 200/301）

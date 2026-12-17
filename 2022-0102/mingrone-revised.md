@@ -45,8 +45,7 @@ zfs create zroot/usr/home/ashish/freebsd/ports
 当然，将 **zroot/usr/home/ashish/freebsd/ports** 替换为你的数据集布局。现在克隆仓库。你正在下载整个仓库，它包括超过 30,000 个 Ports 和 28 年的历史，因此这个过程会花费一些时间。
 
 ```sh
-git clone -o freebsd --config remote.freebsd.fetch='+refs/notes/*:refs/notes/*'
-https://git.freebsd.org/ports.git ~/freebsd/ports
+git clone -o freebsd --config remote.freebsd.fetch='+refs/notes/*:refs/notes/*' https://git.freebsd.org/ports.git ~/freebsd/ports
 ```
 
 `-o freebsd` 设置默认远程仓库的名称，用于协作（拉取和推送更改）。`--config remote.freebsd.fetch=+refs/notes/*:refs/notes/*` 将 Subversion 修订号添加到转换为 Git 之前提交的注释字段中。克隆完成后，你可以选择创建子 ZFS 数据集，构建 Ports 时存储软件分发文件。
