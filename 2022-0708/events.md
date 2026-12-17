@@ -13,6 +13,8 @@
 
 奥地利维也纳
 
+<https://wiki.freebsd.org/DevSummit/202209>
+
 欢迎参加第一天的演讲与讨论小组，第二天为黑客马拉松。CFP（征稿）已开放。
 
 ## EuroBSDCon 2022
@@ -20,6 +22,8 @@
 2022 年 9 月 15-18 日
 
 奥地利维也纳
+
+<https://2022.eurobsdcon.org>
 
 这场年度大会提供了了解 BSD 世界最新动态的绝佳机会。
 
@@ -37,10 +41,14 @@
 
 美国北卡罗来纳州罗利
 
+<https://2022.allthingsopen.org/>
+
 All Things Open 是美国东海岸规模最大的开源/开放技术/开放网络大会，也是全美规模最大的大会之一。它定期邀请一些世界上最知名的专家，还有几乎所有主要科技公司。FreeBSD 很荣幸成为今年 All Things Open 的媒体合作伙伴。
 
 ## FreeBSD Office Hours
 
+<https://wiki.freebsd.org/OfficeHours>
+
 与 FreeBSD 社区成员一起参加 FreeBSD Office Hours。从一般问答到基于主题的演示和教程，Office Hours 是获取 FreeBSD 相关问题答案的好途径。
 
-往期节目可在 FreeBSD YouTube 频道观看。
+往期节目可在 FreeBSD YouTube 频道观看：<https://www.youtube.com/c/FreeBSDProject>。

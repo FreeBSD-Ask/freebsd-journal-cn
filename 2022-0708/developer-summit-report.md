@@ -3,7 +3,7 @@
 - 原文：[FreeBSD Developer Summit Report](https://freebsdfoundation.org/wp-content/uploads/2022/08/developer_summit_report.pdf)
 - 作者：**Anne Dickison**
 
-每年夏天，FreeBSD 开发者社区的成员及其嘉宾都会聚集在 FreeBSD 开发者峰会上。规划委员会从 2022 年初开始筹备，怀着能将大家 —— 现场见面 —— 两年来首次聚在一起的美好愿望。不幸的是，疫情改变了计划，我们很快意识到又将举行一次虚拟活动。委员会成员共同努力，招募讲者和工作小组，并寻找新的方式让虚拟活动显得更加个性化。首先，增加了一个扩展的走廊环节。通过使用 SpatialChat 虚拟会议服务，参与者可以在虚拟房间里四处游走，与周围的人交谈。我们还将休息时间延长至 30 分钟，以便参与者之间有更多的交流时间。开发者峰会由 FreeBSD 基金会赞助，于 6 月 16 日和 17 日举行。活动全程录制并通过 YouTube 直播。你可以在 [这里](https://youtube.com/playlist?list=PLugwS7L7NMXwVfBq5eDRky450jp7LTRJj) 找到完整的内容和单个讲座。幻灯片可以在 [Wiki](https://wiki.freebsd.org/DevSummit/202206) 上找到。
+每年夏天，FreeBSD 开发者社区的成员及其嘉宾都会聚集在 FreeBSD 开发者峰会上。规划委员会从 2022 年初开始筹备，怀着能将大家 —— 现场见面 —— 两年来首次聚在一起的美好愿望。不幸的是，疫情改变了计划，我们很快意识到又将举行一次虚拟活动。委员会成员共同努力，招募讲者和工作小组，并寻找新的方式让虚拟活动显得更加个性化。首先，增加了一个扩展的走廊环节。通过使用 SpatialChat 虚拟会议服务，参与者可以在虚拟房间里四处游走，与周围的人交谈。我们还将休息时间延长至 30 分钟，以便参与者之间有更多的交流时间。开发者峰会由 FreeBSD 基金会赞助，于 6 月 16 日和 17 日举行。活动全程录制并在 YouTube 直播。完整的内容和单个讲座可以在 [这里](https://youtube.com/playlist?list=PLugwS7L7NMXwVfBq5eDRky450jp7LTRJj) 找到。幻灯片可以在 [Wiki](https://wiki.freebsd.org/DevSummit/202206) 上找到。
 
 第一天以我们规划委员会的领导和长期主持人 John Baldwin 的欢迎致辞拉开帷幕。欢迎之后，FreeBSD 基金会的 Deb Goodkin、Ed Maste 和 Joseph Migrone 更新了基金会的最新动态，介绍了技术路线图的进展，并分享了今年剩余时间大家可以期待的事项。
 
@@ -11,7 +11,7 @@
 
 经过 SpatialChat 平台上又一次热闹的休息环节之后，Ed Maste 和 Warner Losh 主持了一场关于 FreeBSD Pre-commit CI 的圆桌讨论。该环节的目标是解释为什么 Pre-commit CI 对 FreeBSD 很重要，当前的实施情况，并鼓励其他开发者加入正在改进 Pre-commit CI 流程的行列。
 
-接下来是 30 分钟的休息，Pre-commit CI 话题继续在走廊环节中展开。随后，Mark Johnston、Mariusz Zaborski 和 Ed Maste 主持了一个关于 FreeBSD 安全性的面板讨论。会上，他们讨论了 Sec Team 以及随着时间推移发生的一些变化，未来可能会有哪些变化。他们还回顾了如何发现和处理问题，包括已添加到 FreeBSD 的漏洞缓解措施。最后，他们讨论了一些提升安全性的主动措施。
+接下来是 30 分钟的休息，Pre-commit CI 话题继续在走廊环节中展开。随后，Mark Johnston、Mariusz Zaborski 和 Ed Maste 主持了一个关于 FreeBSD 安全性的面板讨论。会上，他们讨论了 Sec Team（安全团队）以及随着时间推移发生的一些变化，未来可能会有哪些变化。他们还回顾了如何发现和处理问题，包括已添加到 FreeBSD 的漏洞缓解措施。最后，他们讨论了一些提升安全性的主动措施。
 
 为了确保按计划进行，接着是 20 分钟的休息。然后我们进入了当天的最后一个环节。开发者和供应商峰会已经转为在线形式，委员会通常将第一天的最后一个环节保留为畅谈 FreeBSD 历史的特别炉边谈话。以往的峰会包括了 Kirk McKusick 和 Warner Losh 的演讲，可以在项目的 YouTube 频道上找到。今年，Jordan Hubbard 加入了我们，讲述了 FreeBSD 的早期历史。这个环节更多是问答环节，而不是正式的演讲，可能是峰会中我最喜欢的部分。Jordan 有很多精彩的故事可以分享，我也很羡慕他能把过去回忆得如此详细。如果你对旧时的 FreeBSD 感兴趣，我强烈推荐观看 Jordan 的演讲。
 
