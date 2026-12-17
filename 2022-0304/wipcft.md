@@ -1,7 +1,7 @@
 # 进行中的工作/征求反馈：Lumina 桌面征集开发人员
 
 - 原文：[WIP/CFT: Lumina Desktop Calls for Developers](https://freebsdfoundation.org/wp-content/uploads/2022/04/wipcft.pdf)
-- 作者：**TOM JONES** 和 **JT PENNINGTON**
+- 作者：**TOM JONES**、**JT PENNINGTON**
 
 在自由桌面（Free Desktop）领域，桌面环境（Desktop Environment）选择丰富多样。从仅包含窗口管理器和一些装饰性工具的极简环境，到 Mate、KDE 和 Gnome 这类可以媲美 macOS 或 Windows 的完整桌面系统，应有尽有。
 
@@ -15,7 +15,7 @@ JT 代表 Lumina 寻求帮助，以推动项目继续向前发展。他设想了
 
 ## 开放项目请求
 
-在 Lumina 官网的博客 [https://lumina-desktop.org/post/2022-02-08/] 中，JT 发布了三个领域的帮助请求：
+在 Lumina 官网的博客 <https://lumina-desktop.org/post/2022-02-08/> 中，JT 发布了三个领域的帮助请求：
 
 - 将构建系统从 Qmake 转移到 Cmake
 - 重写 Lumina 文件管理器
@@ -43,7 +43,7 @@ Lumina 窗口管理器的 2.0 版本不需要引入宏大的新功能，而是�
 
 Lumina 使用 QT 作为其窗口工具包的基础。想要提供帮助，你需要了解（或愿意学习）C++ 和 QT 接口。对于文件管理器和构建系统的改进，还需要分别了解或愿意学习有关 ZFS 和 cmake 的许多复杂细节。
 
-Lumina 及其网站都在 GitHub 上 [github.com/lumina-desktop/lumina]，该项目欢迎以拉取请求的形式提交错误修复和新功能，也欢迎报告问题和提出功能请求。
+Lumina 及其网站都在 GitHub 上 <https://github.com/lumina-desktop/lumina>，该项目欢迎以拉取请求的形式提交错误修复和新功能，也欢迎报告问题和提出功能请求。
 
 Lumina 是 BSD 生态系统中的重要部分，如果你有时间以任何形式贡献，Lumina 项目将很高兴收到你的消息。
 

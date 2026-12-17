@@ -16,6 +16,13 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2022-0304 期 8 篇）：
+    - `acpi-support-for-embedded-controllers`：清理正文加粗滥用（架构名、ACPICA、ECAM、SMCCC、XHCI/AHCI、清单号等 40 余处），仅保留图题、清单题与作者名；还原清单 1 中 2 处 PDF 行合并（`})` 与 `Name(_CRS...)`、`)` 与 `Interrupt(...)`）
+    - `events-calendar-1`：补齐英文源给出的 4 条活动链接（BSDCan、开发者峰会、SCaLE 19x、Office Hours，均联网核实 200/301）
+    - `marchapril-letters`：`Threat or Menace?` 误译「危害」改为「祸害」
+    - `practical-ports`：恢复被改动的配置值 `hostname = "Time Machine"`；`refquota` 句补回「仅为备份分配」
+    - `wipcft`：双作者署名分隔符「和」改为「、」；两处方括号裸 URL 改为尖括号自动链接（Lumina 博客、GitHub 仓库，均 200）
+    - `data-science-on-freebsdarm64`、`freebsd-on-the-pinebook-pro`、`letter-from-the-foundation`：三轮逐句复核无问题（ThunderX2 规格、Pinebook 端口与包版本、arm64 晋升一级架构时间线逐项核对一致）
   - 三审三校（2022-0506 期 9 篇）：
     - `bell-private-cloud`：清理主机名与存储池名的过度加粗（改反引号）、「pull 复制」加粗；还原 5 处代码块 PDF 折行（`$TARGET`、`/tmp/source-snap`、`zfs clone`、`xargs -I%`、`grub-bhyve` 相关），引号改弯引号
     - `hiroki-ipv6`：正文 IPv6 地址与前缀统一为加粗（`fe80::`、`ff02::1/2`、`::1`、`10/8` 等），配置变量与区域标识符保留反引号；补齐正文 11 个脚注上标；项目符号 `•` 改 `-`；还原 3 处代码块折行（`options=` 长行、`debug1: Connecting to`、`::` 两行）
