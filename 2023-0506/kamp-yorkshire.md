@@ -2,7 +2,6 @@
 
 - 原文：[I’m Not from Yorkshire, I Promise!](https://freebsdfoundation.org/wp-content/uploads/2023/06/kamp_yorkshire.pdf)
 - 作者：**POUL HENNING-KAMP**
-
 - 译者：basebyte【】为译者注
 
 我这篇文章的初稿保存在 Unix_from_Yorkshire.txt 中，随着文章变得越来越长，越发像是 UNIX 版本的蒙提·派森“[四个约克郡人](https://juejin.cn/s/monty%20python%20sketch%20four%20yorkshiremen%20script)”小品：
@@ -195,7 +194,7 @@ Walnut Creek CD-ROM 计划在 1994 年 12 月发布 FreeBSD 2.0 版本的 CD-ROM
 
 ## Critter 始终运行 FreeBSD-current 版本
 
-我继续利用我大量的业余时间开发 FreeBSD，并购买了一台 Gateway Handbook/486 笔记本电脑，这样我就可以在每天的“BART”通勤时间里更加高效地工作。那是我拥有的第一台“critter”笔记本电脑，也是我用过最好的一台，但这个名字随后被传承给我之后拥有的十几台笔记本电脑，它们全部运行着 FreeBSD 的-current 版本。
+我继续利用我大量的业余时间开发 FreeBSD，并购买了一台 Gateway Handbook/486 笔记本电脑，这样我就可以在每天的“BART”通勤时间里更加高效地工作。那是我拥有的第一台“critter”笔记本电脑，也是我用过最好的一台，但这个名字随后被传承给我之后拥有的十几台笔记本电脑，它们全部运行着 FreeBSD-current 版本。
 
 1995 年，大家都在买 PC，RAM 价格飙升，而我的“critter”只有 4MB 内存；我注意到 FreeBSD 的内存使用效率并不高。于是我深入研究，并发现在某个地方，“虚拟内存革命”已经超越了 UNIX 系统。
 
@@ -287,7 +286,7 @@ sysinstall 磁盘编辑器向我展示了文件系统和存储设备之间的接
 
 不管怎样，最终在我们同意为 FreeBSD 制定了一套非常简单的规则后，我终于得到了我的选举机会。
 
-在 2000 年秋季的 BSD 大会上，第一届核心团队选举结果正式公布，选出了能干的 9 人核心团队，而“新闻稿”邮件中写着：
+在 2000 年秋季于蒙特雷举行的 BSD 大会上，第一届核心团队选举结果正式公布，选出了能干的 9 人核心团队，而“新闻稿”邮件中写着：
 
 > 离任的核心团队成员 Poul-Henning Kamp 说：“在过去的 8 年里，我为我们在核心团队所取得的成就感到非常自豪。新的核心团队由投票选出，意味着未来项目将对变革更加响应灵活。”
 

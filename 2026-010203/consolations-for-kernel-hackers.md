@@ -55,7 +55,7 @@ return (retval);
 }
 ```
 
-它解析格式字符串，最终变成对 putchar() 的调用。putchar 调用 **cnput_char**，最后我们调用驱动程序调度表进行驱动程序特定的调用。kvprintf 接受一个函数指针，用于实际输出字节。
+它解析格式字符串，最终变成对 putchar() 的调用。putchar 调用 **cnputc**，最后我们调用驱动程序调度表进行驱动程序特定的调用。kvprintf 接受一个函数指针，用于实际输出字节。
 
 ```c
 int

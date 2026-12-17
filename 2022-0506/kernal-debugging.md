@@ -115,7 +115,7 @@ Completed dump from client devvm [10.0.1.157]
 
 ## 动态配置 netdump
 
-netdump 的一个限制是需要在 Panic 之前进行配置。从 FreeBSD 13.0 开始，可以在 Panic 后通过 DDB（内核调试器）配置 netdump。通过 DDB 的 `netdump` 命令即可配置：
+netdump 的一个限制是需要在 Panic 之前配置。从 FreeBSD 13.0 开始，可以在 Panic 后通过 DDB（内核调试器）配置 netdump。通过 DDB 的 `netdump` 命令即可配置：
 
 ```sh
 # sysctl debug.kdb.panic=1

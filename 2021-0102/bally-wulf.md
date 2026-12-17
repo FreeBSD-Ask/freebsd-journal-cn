@@ -55,7 +55,7 @@ BALLY WULFF 的游戏开发人员使用 FreeBSD 工作站，先在工作站上�
 
 ## 目标 6：保持与社区的紧密联系
 
-贴近社区让 BALLY WULFF 既能参与 FreeBSD 的开发，又能与 FreeBSD 开发人员保持联系。例如，BALLY WULFF 旨在将本地 FreeBSD 补丁的数量保持在最低限度。非必要补丁的维护负担根本难以承受。向上游提交补丁能获得额外测试，是非常明智的商业决策，也是回馈 FreeBSD 社区的好方法。然而，大多数情况下，BALLY WULFF 内部开发的 FreeBSD 补丁太过针对特定供应商，不适合纳入 FreeBSD 源代码树。不过，公司确保通过其他方式做出贡献。BALLY WULFF 的开发人员定期参与 FreeBSD 开发者峰会和开源会议，如 FOSDEM 和 EuroBSDcon。2019 年，BALLY WULFF 在公司总部柏林举办了开发者峰会。
+贴近社区让 BALLY WULFF 既能参与 FreeBSD 的开发，又能与 FreeBSD 开发人员保持联系。例如，BALLY WULFF 旨在将本地 FreeBSD 补丁的数量保持在最低限度。非必要补丁的维护负担根本难以承受。向上游提交补丁能获得额外测试，是非常明智的商业决策，也是回馈 FreeBSD 社区的好方法。然而，大多数情况下，BALLY WULFF 内部开发的 FreeBSD 补丁太过针对特定供应商，不适合纳入 FreeBSD 源代码树。不过，公司确保通过其他方式贡献。BALLY WULFF 的开发人员定期参与 FreeBSD 开发者峰会和开源会议，如 FOSDEM 和 EuroBSDcon。2019 年，BALLY WULFF 在公司总部柏林举办了开发者峰会。
 
 ## 总结
 

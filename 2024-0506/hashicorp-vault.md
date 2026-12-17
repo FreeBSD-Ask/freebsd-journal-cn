@@ -51,7 +51,7 @@
 
 本文主要介绍了 Hashicorp Vault，它有一个功能等价的开源分支叫 OpenBao——类似于 Terraform 与 OpenTofu 的许可证分叉。
 
-其他工具也能用，但 [Vault](https://www.vaultproject.io/) 已经被移植到了 FreeBSD，我相信 [OpenBao](https://openbao.org/) 也很快就会被移植（**译者注：目前正在进行审查 <https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=280619>**）。
+其他工具也能用，但 [Vault](https://www.vaultproject.io/) 已经被移植到了 FreeBSD，我相信 [OpenBao](https://openbao.org/) 也很快就会被移植（**译者注：目前还在审查 <https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=280619>**）。
 
 ## Vault 的甜蜜点
 
@@ -61,7 +61,7 @@ Vault（和其他 KMS）并非存储 Webstorm IDE 激活码和护照扫描件的
 
 ## 内部设计
 
-Vault 将所有密钥和信息加密存储在磁盘上。因此，在启动时需要一个主密钥来解锁所有其他密钥。为了避免单一轻量化密钥，Vault 使用 [SSS](https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing)（即 Shamir 的秘密共享）将一个庞大又复杂的密钥分割成单独的秘密，这些秘密可重新组合用以解锁 Vault。在支持 WASM 的现代网页浏览器中试用 [Shamir 示例](https://bakaoh.com/sss-wasm/%5D)。
+Vault 将所有密钥和信息加密存储在磁盘上。因此，在启动时需要一个主密钥来解锁所有其他密钥。为了避免单一轻量化密钥，Vault 使用 [SSS](https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing)（即 Shamir 的秘密共享）将一个庞大又复杂的密钥分割成单独的秘密，这些秘密可重新组合用以解锁 Vault。在支持 WASM 的现代网页浏览器中试用 [Shamir 示例](https://bakaoh.com/sss-wasm/)。
 
 [SSS](https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing) 有着精巧的可配置冗余度——比如仅需 5 把钥匙中的 3 把即可解锁保险柜。因此，你需要 3 位主系统管理员就能解锁它。但如果其中一位不在场，你可以请求你的律师、会计借用他们的钥匙（如需要），以达到你的 3 位法定人数。每位管理员都在本地提交其解锁钥匙，并使用 API 质询来防止单一管理员获取主密钥的所有片段。
 

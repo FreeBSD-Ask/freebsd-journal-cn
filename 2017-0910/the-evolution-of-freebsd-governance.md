@@ -13,7 +13,7 @@
 
 遵循 CSRG 模型，FreeBSD 项目使用 CVS 源代码仓库管理代码。早期版本的唯一分发方式是极慢的 14.4K 拨号调制解调器。随着 FreeBSD 1.0 发布临近，开发者希望能更快地将系统推广到更大用户群。乔丹·哈伯德（Jordan Hubbard）联系了 Walnut Creek CD-ROM，该公司以创建开源软件 CD-ROM 发行版并销售为商业模式。FreeBSD 开发者扩大发行的目标与 Walnut Creek CD-ROM 的商业模式高度契合，因此 Walnut Creek CD-ROM 乐于将 FreeBSD 纳入其发行列表。Walnut Creek CD-ROM 为 FreeBSD 开发者提供了高性能开发机器，用于托管 CVS 仓库并管理其销售的发行版的发布工程。随着 FreeBSD 的受欢迎程度提升，Walnut Creek CD-ROM 还聘请了多名 FreeBSD 开发者全职从事 FreeBSD 工作。
 
-随着 FreeBSD 使用范围扩大，发行版中内置的软件包数量也随之增加。为了防止 FreeBSD 发行版体积过大，创建了 Ports。FreeBSD 基本系统仅包含关键程序和库，而 Ports 集合（目前有超过 25,000 个软件包）可用于补充基本系统以满足系统功能需求。例如，桌面计算机可以从 Ports 安装窗口管理器、网页浏览器和邮件客户端；提供 Web 服务的机器可以安装 Apache 等程序。
+随着 FreeBSD 使用范围扩大，发行版中内置的软件包数量也随之增加。为了防止 FreeBSD 发行版体积过大，创建了 Ports。FreeBSD 基本系统仅包含关键程序和库，而 Ports（目前有超过 25,000 个软件包）可用于补充基本系统以满足系统功能需求。例如，桌面计算机可以从 Ports 安装窗口管理器、网页浏览器和邮件客户端；提供 Web 服务的机器可以安装 Apache 等程序。
 
 最初，所有参与 FreeBSD 的开发者都可以向 CVS 仓库提交代码，但随着开发者数量增加，这种方式已不可行。迁移到 Walnut Creek CD-ROM 后，建立了核心团队负责提交代码并决定谁有权限提交。与此同时，引入 GNATS 追踪缺陷。
 

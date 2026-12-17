@@ -37,7 +37,7 @@ ssd_probe(device_t dev)
 {
 
 
-//   device_printf(dev, "probe of ssd\n");
+//   device_printf(dev, "探测 ssd\n");
      if (!ofw_bus_status_okay(dev))
           return (ENXIO);
 

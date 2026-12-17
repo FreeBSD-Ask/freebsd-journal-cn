@@ -180,7 +180,7 @@ brad@penelope:~> vagrant box destroy FreeBSD/FreeBSD-10.2-RELEASE
 
 ## 总结
 
-本文介绍了 Vagrant，以及如何用它拉起虚拟机进行测试。希望这能为你简化工作流、让软件或基础设施的测试与开发更轻松提供一些思路。更多信息请访问 Vagrant 官网：<http://www.vagrantup.com>。HashiCorp 维护着一个名为 Atlas 的 Vagrant box 仓库，用于测试和运行各种操作系统与配置。官方 FreeBSD Vagrant box 列表可在 Atlas 的 FreeBSD 区块查看：<https://atlas.hashicorp.com/freebsd/>。
+本文介绍了 Vagrant，以及如何用它拉起虚拟机测试。希望这能为你简化工作流、让软件或基础设施的测试与开发更轻松提供一些思路。更多信息请访问 Vagrant 官网：<http://www.vagrantup.com>。HashiCorp 维护着一个名为 Atlas 的 Vagrant box 仓库，用于测试和运行各种操作系统与配置。官方 FreeBSD Vagrant box 列表可在 Atlas 的 FreeBSD 区块查看：<https://atlas.hashicorp.com/freebsd/>。
 
 ---
 

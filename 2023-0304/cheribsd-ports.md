@@ -175,7 +175,7 @@ $ ./cheribuild.py run-user-shell-riscv64-purecap
 
 ## CheriBSD Ports
 
-除了 CHERI/CheriBSD 专用的针对 FreeBSD Ports 集合中软件的补丁之外，我们还引入了额外的 **make(1)** 变量，以允许根据所构建的 ABI 来修改 Port 的构建配置，并允许构建具有混合 ABI 编译时依赖项的 CheriABI 包：
+除了 CHERI/CheriBSD 专用的针对 FreeBSD Ports 中软件的补丁之外，我们还引入了额外的 **make(1)** 变量，以允许根据所构建的 ABI 来修改 Port 的构建配置，并允许构建具有混合 ABI 编译时依赖项的 CheriABI 包：
 
 - `USE_PACKAGE_DEPENDS_REMOTE`；
 

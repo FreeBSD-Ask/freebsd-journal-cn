@@ -41,6 +41,7 @@ VNET Jail 也不完全像宿主机。最常见的接口是 **epair(4)**。你无
 有人知道 EuroBSDCon 的财务状况吗？他们缺大会主席吗？我那位新助手用冲击钻可是一把好手。
 
 想向 Michael 提问？
+
 请发送至 [letters@freebsdjournal.org](mailto:letters@freebsdjournal.org)
 
 尽管 Michael W Lucas（[https://mwl.io](https://mwl.io)）竭尽全力，仍未能说服 FreeBSD 期刊董事会把他从这个专栏里开除。暂时还没有。他最近的著作是 Run Your Own Mail Server 和 Laserblasted。他的下一本书是 Networking for System Administrators 的第二版，详见 [https://mwl.io/n4sa2e](https://mwl.io/n4sa2e)

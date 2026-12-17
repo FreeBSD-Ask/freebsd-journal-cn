@@ -23,7 +23,7 @@ FreeBSD 无疑是最广为人知的类 Unix 操作系统。其主要部署领域
 - SATA
 - 虚拟化网络接口
 
-ARMv8 架构的 FreeBSD 内核通用实现不在本文范围内，仅在涉及 ThunderX 支持工作时才加以讨论。
+ARMv8 架构的 FreeBSD 内核通用实现不在本文范围内，仅在涉及 ThunderX 支持工作时才讨论。
 
 ## 硬件概览
 

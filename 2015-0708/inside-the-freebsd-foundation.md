@@ -61,7 +61,7 @@ FreeBSD 现在可以在 48 个真实的 ARMv8 核心上运行！我们有四名�
 
 ## 教育世界
 
-这是一个大胆的声明，但这就是我们的倡议。我们正在为从初中到研究生级别的学生开设 FreeBSD 课程和研讨会。Robert Watson 和 George Neville-Neil 正在继续开发一门大学水平课程，基于他们与 Kirk McKusick 合著的《FreeBSD 操作系统设计与实现》（第 2 版）。该课程基于 BeagleBone Black 平台上的操作系统跟踪和实验。上一学年 Robert 在剑桥大学成功地将此作为研究生课程教授，今年秋天将再次教授。
+这是一个大胆的声明，但这就是我们的倡议。我们正在为从初中到研究生级别的学生开设 FreeBSD 课程和研讨会。Robert Watson 和 George Neville-Neil 正在继续开发一门大学水平课程，基于他们与 Kirk McKusick 合著的《FreeBSD 操作系统设计与实现》（第 2 版）。该课程基于 BeagleBone Black 平台上的操作系统跟踪和实验。上一学年 Robert 在剑桥大学成功将此作为研究生课程教授，今年秋天将再次教授。
 
 基金会赞助 George 8 月份在剑桥度过一个月，与 Robert 一起完善和扩展开源教学材料，这些材料将在今年夏天晚些时候在线提供。George 还在努力将此课程引入几所美国大学。
 

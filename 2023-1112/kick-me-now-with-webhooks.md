@@ -49,7 +49,7 @@ HTTP 请求的正文可以用共享密钥签名，然后将此签名作为消息
 
 这些函数组合在一起，可对消息是否被篡改提供高完整性校验。它就像内容上的数字封印，确认消息必定来自知道共享密钥的一方。
 
-注意，同时使用 TLS 加密和签名可提供消息的机密性和完整性，但不提供可用性。位置得当的攻击者可以中断或涌入中间网络，消息将在无通知的情况下丢失。
+注意，同时使用 TLS 加密和签名可提供消息的机密性和完整性，但不提供可用性。位置得当的攻击者可以中断或洪泛中间网络，消息将在无通知的情况下丢失。
 
 通常做法是在 webhook 正文中包含时间戳，由于这被 HMAC 签名覆盖，可以缓解时序和重放攻击。
 
@@ -57,7 +57,7 @@ HTTP 请求的正文可以用共享密钥签名，然后将此签名作为消息
 
 ## 动手实践
 
-我们将安装几个辅助包：一个 [webhook 服务器](https://github.com/adnanh/webhook)、知名工具 [curl](https://github.com/skunkwerks/gurl)，以及 gurl——一个让 webhook 签名变得简单的工具。
+我们将安装几个辅助包：一个 [webhook 服务器](https://github.com/adnanh/webhook)、知名工具 [curl](https://curl.se/)，以及 gurl——一个让 webhook 签名变得简单的工具。
 
 ```sh
 $ sudo pkg install -r FreeBSD www/webhook ftp/curl www/gurl

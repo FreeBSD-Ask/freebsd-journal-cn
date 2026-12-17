@@ -292,5 +292,3 @@ VPP 是一款令人印象深刻的软件——解决了兼容性问题后，VPP 
 ---
 
 **Tom Jones** 是 FreeBSD 提交者，致力于保持网络堆栈的高效运行。
-
-![VPP 文章配图](../png/2024-0910/porting-vpp-to-freebsd-basic-usage-graphic.png)

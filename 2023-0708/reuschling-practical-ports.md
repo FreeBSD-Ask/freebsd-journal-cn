@@ -1,8 +1,6 @@
 # 基于 Jail 的广告拦截教程
 
 - 原文：[Practical Ports](https://freebsdfoundation.org/wp-content/uploads/2023/08/reuschling_practical_ports.pdf)
-
-- 原链接：<https://freebsdfoundation.org/wp-content/uploads/2023/08/reuschling_practical_ports.pdf>
 - 作者：**BENEDICT REUSCHLING**
 - 译者：ykla & ChatGPT
 
@@ -374,7 +372,7 @@ users:
 # pkg install apache24
 ```
 
-运行 `refresh` 命令后，我可以运行 htpasswd 工具。查看它的 man 页面，我必须构建类似这样的命令行：
+运行 `refresh` 命令后，我可以运行 htpasswd 工具。查看它的手册页，我必须构建类似这样的命令行：
 
 ```sh
 htpasswd -Bnb adguard BastilleBSD!
@@ -398,7 +396,7 @@ htpasswd -Bnb adguard BastilleBSD!
 
 我在手机上设置后——出于测试目的——稍微浏览了一下网页，就看到仪表板中出现了统计数据。这表明我们的设置正在运行，我们应该将互联网更名为 SnooperNet。几乎所有的网站在某种程度上都会追踪你或显示让你不悦的广告。树莓派能够处理这种负载，我在 `AdGuardHome.yaml` 的参数 `ratelimit` 中微调了连接数。
 
-你可以在 jail 的 **/var/log/adguardhome.log** 目录中找到 AdGuard 为该服务编写的日志。
+你可以在 jail 的 **/var/log/adguardhome.log** 文件中找到 AdGuard 为该服务编写的日志。
 
 ## 总结
 

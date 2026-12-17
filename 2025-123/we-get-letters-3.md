@@ -1,6 +1,7 @@
 # 读者来信
 
 - 原文：[We Get Letters](https://freebsdfoundation.org/our-work/journal/browser-based-edition/downstreams/we-get-letters-3)
+- 作者：**Michael W Lucas**
 
 ![mailbox graphic](../png/2025-123/we-get-letters-3-01.png)
 
@@ -72,6 +73,8 @@ Jordan、Rod Grimes、Nate Williams、Mike Smith 和所有那些人把自己的�
 
 另外：律师事务所邀请你工作时，先联系他们用过的其他承包商打听一下。和律师事务所讨要未付的发票很难。毕竟，他们手底下全是律师。
 
-有问题想问 Michael？发送至 [letters@freebsdjournal.org](mailto:letters@freebsdjournal.org)
+有问题想问 Michael？
+
+发送至 [letters@freebsdjournal.org](mailto:letters@freebsdjournal.org)
 
 Michael W Lucas 是《Absolute FreeBSD》《Run Your Own Mail Server》等太多其他书的作者。他大概又需要调整药物了。再次。了解更多请访问 [https://mwl.io](https://mwl.io)。

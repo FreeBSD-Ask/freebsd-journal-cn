@@ -22,4 +22,4 @@ Hans 善良、好客。我第一次参加 EuroBSDCon 是在 2019 年挪威利勒
 
 Hans，如果你正在阅读这篇文章，请知道我们会思念你。
 
-作者：Drew Gallatin
+作者：**Drew Gallatin**

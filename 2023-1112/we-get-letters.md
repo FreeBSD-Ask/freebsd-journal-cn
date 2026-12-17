@@ -23,8 +23,9 @@
 
 既然如此，你为什么还要为 .0 版本发愁？
 
-**有问题想问 Michael？
-请发送至 <letters@freebsdjournal.org>**
+**有问题想问 Michael？**
+
+请发送至 <letters@freebsdjournal.org>
 
 ---
 

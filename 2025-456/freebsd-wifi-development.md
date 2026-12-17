@@ -194,7 +194,7 @@ wlan2: flags=8802<BROADCAST,SIMPLEX,MULTICAST> metric 0 mtu 1500
 
 ## 使用接口
 
-我之前有点偷懒，FreeBSD 的 WiFi 栈主要由两个部分组成，但很多 WiFi 状态是由两个用户空间程序驱动的，分别是 `wpa_supplicant` 和 `hostapd`。
+我之前撒了个谎，算是吧。FreeBSD 的 WiFi 栈主要由两个部分组成，但很多 WiFi 状态是由两个用户空间程序驱动的，分别是 `wpa_supplicant` 和 `hostapd`。
 
 ### 使用 `wpa_supplicant` 的站点模式
 

@@ -56,6 +56,7 @@ FreeBSD 的 jail 最初被构想为加强版 chroot。如果给那个被锁定�
 祝好运。我对你有信心。
 
 想向 Michael 提问？
+
 请发送至 [letters@freebsdjournal.org](mailto:letters@freebsdjournal.org)
 
 Michael W Lucas 的最新著作包括《Dear Abyss》（本专栏合集）、《Run Your Own Mail Server》和《Apocalypse Moi》。更多见 [https://mwl.io](https://mwl.io)。

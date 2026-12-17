@@ -50,7 +50,7 @@ NetBSD 注意到面板在温重启时会出现故障。他们提供了一个补�
 
 网络连接当然是必需的，但目前内置 Wi-Fi 仍然不受支持。我选择了基于 `rtwn_usb` 芯片组的 Wi-Fi 网卡。你也可以在 M.2 插槽中安装一张 Wi-Fi 网卡（如果你有 PCI 桥扩展）。不过，我自己并没有尝试后者。此外，你的手机也可以通过 USB 共享网络，让 Pinebook Pro 联网。
 
-对于 Wi-Fi 网卡，你需要知道如何通过命令行连接。我建议你直接编辑 **/etc/rc.conf** 进行配置，具体请参考 FreeBSD [手册](https://docs.freebsd.org/en/books/handbook/advanced-networking/#network-wireless)。如果使用手机共享网络，则只需运行 `dhclient ue0` 即可。
+对于 Wi-Fi 网卡，你需要知道如何通过命令行连接。我建议你直接编辑 **/etc/rc.conf** 配置，具体请参考 FreeBSD [手册](https://docs.freebsd.org/en/books/handbook/advanced-networking/#network-wireless)。如果使用手机共享网络，则只需运行 `dhclient ue0` 即可。
 
 ## 如何在 amd64 上交叉编译 FreeBSD 源码
 

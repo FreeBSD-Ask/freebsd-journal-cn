@@ -237,7 +237,7 @@ Icinga Director 让处理 Icinga 2 配置变得轻松。它允许用户通过“
 
 此外，还有一个模块将 Grafana 图形集成到 Icinga Web 2 中，让你能以美观的方式显示检查的性能数据。[https://github.com/Mikesch-mp/icingaweb2-module-grafana]
 
-所有这些附加模块都可作为 FreeBSD Ports/软件包提供。务必研究 Icinga 2 文档，以便有效地监控你的主机和服务。•
+所有这些附加模块都可作为 FreeBSD Ports/软件包提供。务必研究 Icinga 2 文档，以便有效监控你的主机和服务。•
 
 ---
 

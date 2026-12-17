@@ -2,7 +2,6 @@
 
 - 原文：[A Dozen Years of CheriBSD](https://freebsdfoundation.org/wp-content/uploads/2023/06/davis_cambridge.pdf)
 - 作者：**BROOKS DAVIS**
-
 - 译者：ykla
 
 自 2010 年末以来，剑桥大学和 SRI International 的 CHERI 研究项目一直致力于开发、展示，并将提供内存安全性和高效分区功能的体系结构扩展转化为现实世界产品。我们的 CheriBSD 是 FreeBSD 的一个 CHERI 增强分支，是我们工作中最重要的成果之一。把 FreeBSD 适配到 CHERI，不仅指导了我们的体系结构变更，也证明我们的想法在大型现代操作系统的规模上可行。
@@ -11,7 +10,7 @@
 
 CHERI 通过引入一种新的硬件类型，即 CHERI 能力（Capability），扩展了现有体系结构，包括 Armv8-A、MIPS64（已停用）、RISC-V 和 x86_64（正在开发中）。在 CHERI 系统中，所有对内存的访问都是通过 CHERI 能力进行的，可以通过新指令显式访问，也可以通过用于整数参数指令的默认数据能力（DDC）和程序计数器能力（PCC）隐式访问。能力授予对特定范围的（虚拟的，或者偶尔是物理的）内存的访问权限，通过基址和长度来表示，并且可以通过权限进一步限制访问，这些权限被压缩成 128 位的表示（地址占 64 位，元数据占 64 位）。在内存和寄存器中，能力由标签进行保护，当非能力指令修改能力数据或能力指令增加能力授予的访问权限时，标签将被清除。标签与数据分开存储，不能直接操作。
 
-![68 7L@D UVUS4F}2LFFD0ZF](../png/2023-0506/davis-cambridge-1.png)
+![CHERI 128 位能力](../png/2023-0506/davis-cambridge-1.png)
 
 我们最初的 CHERI 工作是作为 DARPA CRASH 项目的一部分，扩展了 MIPS64 体系结构。2014 年，我们开始与 Arm 合作，探索将 CHERI 适配到 Armv8-A 体系结构的可能性。2017 年，我们开始将 CHERI 移植到 RISC-V，这一工作借鉴了我们在 MIPS 方面的经验以及与 Arm 的合作。这一移植工作是作为 DARPA MTO SSITH 项目的一部分进行的。我们与 Arm 的合作在 2019 年公开，宣布了 1.9 亿英镑的“通过设计实现数字安全”（Digital Security by Design）计划，该计划产生了 Morello 体系结构原型，这是一个基于 Neoverse N1 核心的 SoC，用于云平台，如亚马逊网络服务（Amazon Web Services）的 Graviton 节点。
 
@@ -109,7 +108,7 @@ CheriBSD 既是一个正在积极开发的研究成果，也是为数十个甚�
 脚注
 
 1. <https://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/201904-asplos-cheriabi.pdf>
-2. 一些子系统通过直接映射访问用户空间，并对其进行验证，而不直接使用能力。
+2. 一些子系统通过直接映射访问用户空间，并验证它，而不直接使用能力。
 3. <https://github.com/CTSRD-CHERI/cheribsd-ports>
 4. <https://msrc-blog.microsoft.com/2020/10/14/security-analysis-of-cheri-isa/>
 5. 部分匹配“ Sponsored by:.*DARPA ”的行来自于 CADETS 项目，该项目专注于 Dtrace 工作，但绝大部分是与 CHERI 相关的。

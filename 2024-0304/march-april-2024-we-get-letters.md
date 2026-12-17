@@ -36,6 +36,7 @@
 这一回，你说不定还能把计划落地。大概率不行。但你会怀抱希望——而那，本身就是一份礼物。
 
 **有问题想问 Michael？**
+
 请发送至 <letters@freebsdjournal.org>
 
 **Michael W Lucas** 著有多部 BSD 相关书籍和文章。多年来屡有人求，他终于把完整的著作目录放到了 <https://mwl.io>，好让大家更有机会避开他的作品。他还欠尊敬的 Terry Pratchett 一个真诚而衷心的道歉。

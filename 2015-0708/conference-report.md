@@ -21,4 +21,4 @@ Kirk McKusick 的《An Introduction to the Implementation of ZFS》是一场有�
 
 渥太华是一座值得造访的不可思议的城市——历史悠久、文化丰富——我沉浸在它提供的博物馆、艺术馆和美丽的徒步小径之中。尽管我到达时精神疲惫，但回家时满怀兴奋和启发，对未来的 FreeBSD 贡献有许多计划，也非常感激 FreeBSD 基金会给我这次参加第一次（希望是更多次中的第一次）BSDCan 大会的机会。•
 
-**SHONALI BALAKRISHNA** 是 2014 年 FreeBSD 项目的谷歌 Summer of Code 学生，为 BSNMP 项目做出贡献，致力于为 BSNMP 添加 IPv6 支持。她目前是加州大学欧文分校网络系统专业的硕士研究生。Shonali 拥有电信工程学士学位，其本科研究和论文促成了两篇研究论文发表。她目前的研究兴趣位于分布式系统与机器学习的交叉领域，她也希望继续为 FreeBSD 贡献代码。
+**SHONALI BALAKRISHNA** 是 2014 年 FreeBSD 项目的谷歌 Summer of Code 学生，为 BSNMP 项目贡献，致力于为 BSNMP 添加 IPv6 支持。她目前是加州大学欧文分校网络系统专业的硕士研究生。Shonali 拥有电信工程学士学位，其本科研究和论文促成了两篇研究论文发表。她目前的研究兴趣位于分布式系统与机器学习的交叉领域，她也希望继续为 FreeBSD 贡献代码。

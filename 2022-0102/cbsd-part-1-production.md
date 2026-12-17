@@ -94,7 +94,7 @@ cbsd jcreate jconf=<文件路径> ip4_addr="10.0.0.2" runasap=1
 
 谈到这种方法的缺点，存在安全性问题，特别是当使用没有自包含构建脚本（模板）的容器或镜像时。这使得对容器中的软件进行更新变得困难（例如，修复 [0-day](<https://en.wikipedia.org/wiki/Zero-day_(computing)>) 漏洞），并且容易出现后门，这些后门可能是镜像收集者故意或无意留下的。考虑到安装某些软件的复杂性，通常会发现容器中配置的服务是手动放置的，或者丢失了组装说明。
 
-另一个缺点是容器服务配置的复杂性。有些镜像可以通过环境变量配置有限数量的参数，尽管这并不总是足够的。例如动态配置，当需要为 WEB 服务器添加和配置多个虚拟主机（vhost）并在数据库管理系统（DBMS）中设置多个数据库时。对于这样的任务，有专门的软件类别，称为配置管理。该类别中最知名的产品包括 [Ansible](https://www.ansible.com/)、[Chef](https://www.chef.io/)、[Puppet](https://puppet.com/)、[Rex](https://www.rexify.org/) 和 [SaltStack](https://saltproject.io/)。然而，通常它们都针对经典环境进行了优化。CBSD 可以结合配置管理器的全部功能和基于容器的方法，从而获得带有管理服务的容器。CBSD 中使用的模板有两种类型：
+另一个缺点是容器服务配置的复杂性。有些镜像可以通过环境变量配置有限数量的参数，尽管这并不总是足够的。例如动态配置，当需要为 WEB 服务器添加和配置多个虚拟主机（vhost）并在数据库管理系统（DBMS）中设置多个数据库时。对于这样的任务，有专门的软件类别，称为配置管理。该类别中最知名的产品包括 [Ansible](https://www.ansible.com/)、[Chef](https://www.chef.io/)、[Puppet](https://puppet.com/)、[Rex](https://www.rexify.org/) 和 [SaltStack](https://saltproject.io/)。然而，通常它们都针对经典环境优化。CBSD 可以结合配置管理器的全部功能和基于容器的方法，从而获得带有管理服务的容器。CBSD 中使用的模板有两种类型：
 
 - 静态（经典）模板，主要仅包含安装软件。例如 CBSD 的 sambashare 容器模板。
 
@@ -187,7 +187,7 @@ cbsd jcreate jname=jail1 runasap=1
 cbsd forms module=redis jname=jail1
 ```
 
-将出现熟悉的 TUI 界面，显示 Redis 模块的参数，你可以根据需要进行配置：
+将出现熟悉的 TUI 界面，显示 Redis 模块的参数，你可以根据需要配置：
 
 ![Redis 模块参数 TUI 界面](../png/2022-0102/cbsd-part-1-production-03.png)
 

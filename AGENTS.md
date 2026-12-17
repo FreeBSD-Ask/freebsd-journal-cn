@@ -82,7 +82,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### 术语
 
-- `Ports` 保持英文，首字母大写：集合、树、维护者等概念写 "Port"（单数）或 "Ports"（复数/集合），如 "FreeBSD Ports 集合"、"Port 维护者"、"折腾 Port"。仅当指网络端口（TCP/UDP 端口、端口号）时译 "端口"。禁止机械替换。
+- `Ports` 保持英文，首字母大写：集合、树、维护者等概念写 "Port"（单数）或 "Ports"（复数）。**不再使用 "Ports 集合" 这一写法**，需要表达"集合"义时直接写 "Ports"（如 "FreeBSD Ports"）。例："Port 维护者"、"折腾 Port"。仅当指网络端口（TCP/UDP 端口、端口号）时译 "端口"。禁止机械替换。
+- **Port 作前置定语时调整为 "Port xx" 词序**：英文 "the xx Port"（形容词性修饰语 + Port）译作中文时，应写 "Port xx"（如 "Port 维护者"），不写 "xx Port"。注意：动宾结构（"维护 Port""创建 Port"）保持原样，不得改成 "Port 维护"。
+- **描述 Ports/第三方软件的贡献性措辞倾向用 "第三方软件"**：指 FreeBSD Ports 中收录的、由第三方开发的软件时，优先用 "第三方软件" 这一表述；但 "Jail""pkgbase" 等专有名词保持英文。此项需逐个判断语境，禁止批量替换。
 - "Jail" 保持英文（不翻译为 "监狱"、"监牢"）禁止机械替换。
 - `pkgbase` 保持英文不翻译，禁止译为 "打包基系统" 或类似中文。注意区分："pkgbase" 是项目/工具名，保持英文；"packaged base system"（打包基本系统）是概念，可正常翻译。
 - "base system" 统一翻译为 "基本系统"，禁止使用 "基础系统" 或其他变体。禁止机械替换，需逐个确认上下文。

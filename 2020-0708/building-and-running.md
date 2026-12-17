@@ -11,7 +11,7 @@ FreeBSD 是一款开源操作系统，源自加利福尼亚大学伯克利分校
 
 ## 当前 FreeBSD 的用户
 
-今天，FreeBSD 最广泛地用于提供核心互联网支持。FreeBSD 被用来操作根域名服务器、主要的网络托管、路由基础设施，并作为主要商业操作系统的基石。例如，奈飞的内容分发服务器就运行在 FreeBSD 上，这些服务器贡献了全球三分之一的互联网流量；纽约互联网（New York Internet）负责东海岸的许多网络基础设施；BBC 的服务器也主要运行在 FreeBSD 上。Juniper Networks 的路由器和 Network Appliance 的文件服务器都是建立在 FreeBSD 基石上的。FreeBSD 在嵌入式操作系统和设备市场中得到了广泛应用，因为一些公司需要将其知识产权嵌入操作系统中，因此不能使用 Linux，因为 Linux 使用了 GNU 公共许可证（GPL）。我将在本文后续讨论 GPL。
+今天，FreeBSD 最广泛用于提供核心互联网支持。FreeBSD 被用来操作根域名服务器、主要的网络托管、路由基础设施，并作为主要商业操作系统的基石。例如，奈飞的内容分发服务器就运行在 FreeBSD 上，这些服务器贡献了全球三分之一的互联网流量；纽约互联网（New York Internet）负责东海岸的许多网络基础设施；BBC 的服务器也主要运行在 FreeBSD 上。Juniper Networks 的路由器和 Network Appliance 的文件服务器都是建立在 FreeBSD 基石上的。FreeBSD 在嵌入式操作系统和设备市场中得到了广泛应用，因为一些公司需要将其知识产权嵌入操作系统中，因此不能使用 Linux，因为 Linux 使用了 GNU 公共许可证（GPL）。我将在本文后续讨论 GPL。
 
 Verisign 使用 FreeBSD 来处理其关键的互联网名称服务查询。Verisign 使用 FreeBSD、Linux 和商业操作系统，因为他们希望操作系统多样化，以防其中某个操作系统出现零日漏洞。发生零日漏洞时，他们可以关闭受影响的系统而不丧失服务，因为他们的服务必须始终保持在线。他们看重 FreeBSD，因为它足够小众，不太可能成为攻击目标。它足够坚固，破解它比破解其他操作系统更难，而 FreeBSD 的安全性部分源自其代码库变化缓慢。罕为人知的是，FreeBSD 是索尼 PlayStation 4 及之后版本的操作系统。苹果的 Darwin 操作系统（Mac OS X 的基础操作系统）直接源自 FreeBSD。
 

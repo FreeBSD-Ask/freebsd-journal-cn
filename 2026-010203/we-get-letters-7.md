@@ -1,6 +1,13 @@
 # 读者来信
 
 - 原文：[We Get Letters](https://freebsdfoundation.org/our-work/journal/browser-based-edition/laptop-desktop/we-get-letters-7)
+- 作者：**Michael W. Lucas**
+
+亲爱的跑 FreeBSD 比我活得还久的人：
+
+商业操作系统越来越具有侵入性，也越来越盘剥用户。我想要更好的生活。该如何开始使用桌面 BSD？
+
+——避免虚度此生（AWOL）
 
 哦，AWOL，我多汁的夏日孩子，
 
@@ -41,6 +48,7 @@
 从控制台起步，逐步搭建出一个可用的桌面，这教给你的东西会超出你的想象。具体来说，它会教会你：你当初应该去买鸡。
 
 有问题想问 Michael？
+
 发送至 [letters@freebsdjournal.org](mailto:letters@freebsdjournal.org)
 
 ---

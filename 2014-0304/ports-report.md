@@ -11,7 +11,7 @@ Ports 报告是对 Ports 基础设施近期活动、Ports 领域新闻、技巧�
 
 ## FreeBSD Ports 管理团队的变动
 
-2013 年 11 月，团队启动了一个名为 portmgr-lurkers@ 的试点项目。该项目旨在让 porter 有机会了解 portmgr@ 的内部运作，以某种有意义的方式为基础设施做出贡献，并为日后可能加入团队的候选人池打下基础。作为首次启动的一部分，Mathieu Arnold 和 Antoine Brodin 是最先承担这项任务的候选人。他们迎接了工作的挑战，并于 2014 年 1 月成为团队的正式成员。随着两名新成员的加入，我们向 portmgr@ 的两名成员道别。在多年服务之后，Joe Marcus Clarke 和 Ion-Mihai Tetcu 卸下了职责。Joe 是团队中任职最久的成员。在他众多成就中，包括担任 repocopy 的权威来源、在推动 tinderbox 开发以及维护 portlint 方面发挥了关键作用。Ion-Mihai 最初为我们带来了 Ports QAT，它几乎能即时响应有问题的提交——之后他又用其他测试加以增强，例如将所有 Port 安装到非标准 DESTDIR。这些共同努力为 Ports 树的更干净的提交铺平了道路。
+2013 年 11 月，团队启动了一个名为 portmgr-lurkers@ 的试点项目。该项目旨在让 porter 有机会了解 portmgr@ 的内部运作，以某种有意义的方式为基础设施贡献，并为日后可能加入团队的候选人池打下基础。作为首次启动的一部分，Mathieu Arnold 和 Antoine Brodin 是最先承担这项任务的候选人。他们迎接了工作的挑战，并于 2014 年 1 月成为团队的正式成员。随着两名新成员的加入，我们向 portmgr@ 的两名成员道别。在多年服务之后，Joe Marcus Clarke 和 Ion-Mihai Tetcu 卸下了职责。Joe 是团队中任职最久的成员。在他众多成就中，包括担任 repocopy 的权威来源、在推动 tinderbox 开发以及维护 portlint 方面发挥了关键作用。Ion-Mihai 最初为我们带来了 Ports QAT，它几乎能即时响应有问题的提交——之后他又用其他测试增强，例如将所有 Port 安装到非标准 DESTDIR。这些共同努力为 Ports 树的更干净的提交铺平了道路。
 
 ## portmgr@ 提供的增值服务
 

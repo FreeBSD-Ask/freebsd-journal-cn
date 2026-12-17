@@ -188,7 +188,7 @@
 * [基金会来信](2023-0910/foundation-letter-2.md)
 * [活动日历](2023-0910/events-calendar-2.md)
 * [回忆录：与 Warner Losh（@imp）的访谈](2023-0910/recollections-an-interview-with-warner-losh-imp.md)
-* [在你自己的仓库中定制 Poudriere 源](2023-0910/custom-poudriere-packages-in-your-own-repository.md)
+* [在你自己的仓库中定制 Poudriere 软件包](2023-0910/custom-poudriere-packages-in-your-own-repository.md)
 * [Wazuh 和 MITRE Caldera 在 FreeBSD Jail 中的使用](2023-0910/wazuh-and-mitre-caldera-using-freebsd-jails.md)
 * [PEP 517](2023-0910/pep-517-python-packagings-new-world-order.md)
 * [CCCamp 2023 旅行报告](2023-0910/cccamp-2023-trip-report.md)
@@ -202,7 +202,7 @@
 * [在 Firecracker 上的 FreeBSD](2023-0708/percival-firecracker.md)
 * [使用 pot 和 nomad 管理 Jail](2023-0708/pizzamiglio.md)
 * [会议报告：C 与 BSD 正如拉丁语与我们——一位神学家的旅程](2023-0708/stephan-conference-report.md)
-* [抒怀之旅：与 Doug Rabson 的访谈](2023-0708/jones-interview.md)
+* [回忆录：与 Doug Rabson 的访谈](2023-0708/jones-interview.md)
 * [基于 Jail 的广告拦截教程](2023-0708/reuschling-practical-ports.md)
 * [我们收到的来信](2023-0708/julyaugust23-letters.md)
 

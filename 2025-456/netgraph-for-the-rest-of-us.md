@@ -270,6 +270,6 @@ Netgraph 是 FreeBSD 的一大隐藏宝石——一个强大的网络框架，�
 - [FreeBSD 手册：虚拟化](https://docs.freebsd.org/en/books/handbook/virtualization/)
 - [测试征集：Jail 与 bhyve 用户招募](https://callfortesting.org/)
 
---
+---
 
 **Daniel J. Bell** 是 Bell Tower 的创始人，Bell Tower 是一家位于纽约市的混合云服务提供商，专注于云效率、合规监管和基于 ZFS 的高级存储。Daniel 积极参与开源项目并在多场会议上发表演讲，包括 2024 年 BSDCan 大会上关于 ZFS 和 Netgraph 的主题演讲。

@@ -30,7 +30,7 @@
 
 **1993 · FreeBSD 诞生**：386BSD 的开发进展缓慢，在一段无人过问之后，一群 386BSD 用户决定另起炉灶创建 FreeBSD，以便让操作系统持续更新。第一个版本于 1993 年 11 月发布。
 
-**1994 · FreeBSD Ports**：FreeBSD Ports 与软件包集合为用户和管理员提供了简单的软件安装方式。Ports 集合如今收录 34,000 多个 Port；它始于 1994 年，Jordan Hubbard 把为软件包安装套件“Makefile”配套的“Port make 宏”提交进 FreeBSD CVS 仓库。
+**1994 · FreeBSD Ports**：FreeBSD Ports 与软件包集合为用户和管理员提供了简单的软件安装方式。Ports 如今收录 34,000 多个 Port；它始于 1994 年，Jordan Hubbard 把为软件包安装套件“Makefile”配套的“Port make 宏”提交进 FreeBSD CVS 仓库。
 
 **1994 · ipfw**：ipfirewall 包过滤器随 FreeBSD 2.0-RELEASE 引入，“首个匹配”式防火墙自此成为 FreeBSD 的标配。ipfw 还曾作为 Mac OS X 的内置防火墙。
 

@@ -11,7 +11,7 @@
 
 **Rainer:** 我是 Rainer Hurling，成长于德国北部。自从完成学业后，我一直住在德国中部，靠近哥廷根。我从青少年时期起就对计算机产生了浓厚的兴趣。在 1977 年的学校实习中，我初次接触了 Siemens TR 440 主机，这让我对软硬件有了更深入的理解，后来我还使用了一台基于 SC/MP CPU 的自制计算机。1980 年代初，我购买了我的第一台真正的计算机系统——一块来自 Eltec Elektronik（德国美因茨）的 Eurocom II 主板，配有 6809 CPU。随附的来自 TSC 的 FLEX 操作系统包括汇编语言、反汇编器、Pascal、Forth 和 Fortran（当然，还有 Sargon Chess），所有软件都存储在 8 英寸软盘中。1983 年，我又购置了一台 Apple IIe，并主要用 UCSD Pascal 编程。
 
-由于我的第二热爱——自然科学，尤其是森林生态系统，我学习了林业，之后有机会围绕森林保护做博士研究。至今已有近 20 年，我在哥廷根的一个林业研究机构担任森林保护部门的科长和首席科学家。我们与 R 项目（用于统计计算）的多个软件包密切合作，使用 PostgreSQL 数据库和 PostGIS，特别是一些基于地理的软件，如 SAGA GIS、QGIS 和 OpenJUMP。在我们的部门，我是系统推动数据管理和数据分析的人员之一，也是尝试为这些项目做出贡献的人之一。我多年来负责维护 Ports math/saga、graphics/qgis、graphics/openjump 和 databases/mdbtools 等。我的个人目标之一是帮助确保这些基于地理和数学的软件能够在 FreeBSD 上正常运行。
+由于我的第二热爱——自然科学，尤其是森林生态系统，我学习了林业，之后有机会围绕森林保护做博士研究。至今已有近 20 年，我在哥廷根的一个林业研究机构担任森林保护部门的科长和首席科学家。我们与 R 项目（用于统计计算）的多个软件包密切合作，使用 PostgreSQL 数据库和 PostGIS，特别是一些基于地理的软件，如 SAGA GIS、QGIS 和 OpenJUMP。在我们的部门，我是系统推动数据管理和数据分析的人员之一，也是尝试为这些项目贡献的人之一。我多年来负责维护 Ports math/saga、graphics/qgis、graphics/openjump 和 databases/mdbtools 等。我的个人目标之一是帮助确保这些基于地理和数学的软件能够在 FreeBSD 上正常运行。
 
 在个人生活中，我也对天体物理学感兴趣，尝试改进现有的软件，同时还是 astro/astrometry 和 astro/py-ephem 的维护者。自 1981 年以来，我就持有业余无线电执照（DH6BAG）。很高兴看到业余无线电软件在 FreeBSD 上不断发展壮大。
 

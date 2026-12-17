@@ -51,4 +51,4 @@ syslog-ng 以其可移植性而闻名。多年来，所有支持的商业 UNIX �
 
 ---
 
-**PETER CZANIK** 从 1994 年使用 FreeBSD 1.X 版本开始。他是一名工程师，目前在 Balabit（One Identity 业务的一部分）担任开源布道者，Balabit 开发了 syslog-ng。他协助 FreeBSD 和 Linux 发行版维护 syslog-ng 包，关注 bug 跟踪系统，帮助用户，并定期在各种会议上发表关于 sudo 和 syslog-ng 的演讲（如 SCALE、All Things Open、FOSDEM、LOADays 等）。在有限的空闲时间里，他对非 x86 架构感兴趣，并在他的 PPC 或 ARM 机器上工作。
+**PETER CZANIK** 从 1994 年使用 FreeBSD 1.X 版本开始。他是工程师，目前在 Balabit（One Identity 业务的一部分）担任开源布道者，Balabit 开发了 syslog-ng。他协助 FreeBSD 和 Linux 发行版维护 syslog-ng 包，关注 bug 跟踪系统，帮助用户，并定期在各种会议上发表关于 sudo 和 syslog-ng 的演讲（如 SCALE、All Things Open、FOSDEM、LOADays 等）。在有限的空闲时间里，他对非 x86 架构感兴趣，并在他的 PPC 或 ARM 机器上工作。

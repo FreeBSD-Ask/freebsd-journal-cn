@@ -51,7 +51,7 @@ hello.c:1:10: fatal error: 'stdio.h' file not found
 
 安装工具链软件包后，尝试编译我们的简单程序，会发现构建仍失败，因为编译器找不到 `<stdio.h>` 头文件。原因是 FreeBSD Ports 树中的 CloudABI 工具链并不附带任何为 CloudABI 构建的库。它只包含你想在 FreeBSD 系统上运行的开发工具。但别担心，我们无需手动交叉编译任何 CloudABI 核心库。
 
-CloudABI 项目有自己的 Ports 集合，名为 CloudABI Ports。为 CloudABI 单独维护一套 Ports 集合的初衷在于：它让我们不仅能生成 FreeBSD 的软件包，也能生成其他 BSD 与各种 Linux 发行版的软件包。这些软件包含有完全相同的交叉编译二进制与库，但被打包成可由系统原生包管理器安装与升级的形式。即便你的操作系统不运行 CloudABI 可执行文件，也应当能在其上开发 CloudABI 软件。
+CloudABI 项目有自己的 Ports，名为 CloudABI Ports。为 CloudABI 单独维护一套 Ports 的初衷在于：它让我们不仅能生成 FreeBSD 的软件包，也能生成其他 BSD 与各种 Linux 发行版的软件包。这些软件包含有完全相同的交叉编译二进制与库，但被打包成可由系统原生包管理器安装与升级的形式。即便你的操作系统不运行 CloudABI 可执行文件，也应当能在其上开发 CloudABI 软件。
 
 如何把 CloudABI 软件包仓库加入 `pkg` 配置，可在 CloudABI Ports 的 GitHub 页面（<https://github.com/NuxiNL/cloudabi-ports>）找到。这里不展开描述这一过程，免得你照抄那串用于校验软件包的 PEM 文件。添加仓库后，便应能安装 x86_64-unknown-cloudabi-c-runtime 软件包，获得一组 C 编程的基础库，例如 CloudABI 的 C 库。C++ 开发则可安装 x86_64-unknown-cloudabi-cxx-runtime 软件包。
 

@@ -1,5 +1,12 @@
 # 编辑日志
 
+- 2026.12.17
+  - 术语统一：全项目 `Ports 集合` 15 处改为 `Ports`（含专名 CloudABI Ports、freebsd-timeline 等处逐个核对）；`AGENTS.md` 术语表同步修订，明确不再使用 `Ports 集合` 写法，并新增「Port 作前置定语调整为 Port xx」「描述第三方软件倾向用第三方软件」两条规则
+  - 欧化汉语定向复核（2014-2026）：清理万能动词 + 抽象名词（做出贡献/进行分析/进行测试/加以支持/做出调整等）约 60 处；修正倒装句与主语缺失（如「在……领域，都做出了贡献」「除了提供的 lldb-server 外，还支持……」补出主语）约 30 处；清理「地」字副词冗余（成功地/有效地/缓慢地等）10 处；`一个/一名` 表身份滥用 1 处
+  - 子代理误改回退：`2024-0102/sr-iov`、`2024-0506/practical-ports-developing-custom-ansible-modules`、`2024-0304/freebsd-kernel-development-workflow`、`2024-0506/mfsbsd-in-base`、`2023-0708/pizzamiglio`（误删图形标注编号 (1)-(28) 与图片说明）五篇被误改的代码块/编号全部恢复原状；`2025-456/embedded-freebsd-custom-hardware` 恢复被误译的字符串字面量 `"matched ssd"`
+  - 修正 `MITRE ATT&CK©` → `®`（依英文原文）
+  - 终检：markdownlint 120 个改动文件 0 问题
+
 - 2026.12.16
   - 分支收尾：`retranslate/full-project-2026-12` 合并进 `main` 并推送，远端与本地分支删除；仓库内散落的 5 张 `2023-0304/*.png` 移入 `png/2023-0304/` 并更新引用，二进制仅保留 `png/` 下的文章配图
   - CI 更新链路实测与修复：PDF 工作流因 Ubuntu 26.04 移除 `ttf-wqy-*` 包、初始标签重复创建、缺 `python-docx`、无可用 `sinceTag`、以及四级嵌套列表触发 Word 样式缺失而连续失败；已分别改为 `fonts-wqy-*`、先取远端标签、补装 `python-docx`、回退最早标签，并把 `2021-0506/using-tls-to-improve-nfs-security.md` 的四级列表压平为三级

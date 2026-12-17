@@ -2,7 +2,6 @@
 
 - 原文：[FreeBSD and the Early Unix Communities](https://freebsdfoundation.org/wp-content/uploads/2023/06/losh_early_unix.pdf)
 - 作者：**WARNER LOSH**
-
 - 译者：basebyte【】为译者注
 
 FreeBSD 是相互协作、相互帮助的社区，它使用户能够在共同的开放平台上互相帮助，开发出优秀的产品。我们可以把它的根源和生命力追溯到 20 世纪 70 年代中期充满活力的 Unix 用户组。Unix 历史的这一方面常被一笔带过；然而，如果没有这些互惠互利的早期社区，我们就不会有 FreeBSD 的故事，甚至也不会有今天可讲的 Unix 故事。
@@ -11,7 +10,7 @@ FreeBSD 是相互协作、相互帮助的社区，它使用户能够在共同的
 
 ## 不包括电池
 
-Unix 诞生于 20 世纪 70 年代初，作为对 AT&T 研究部门贝尔实验室（Bell Labs）被取消的、运行于废弃硬件上的臭鼬项目（skunk works project）的回应。1973 年召开的 ACM 操作系统原理研讨会（SOSP）上，Ken Thompson 和 Dennis Ritchie 首次发表了关于 Unix 的公开演讲。1974 年 7 月出版的《ACM 通讯》发表了第一篇论文。由于复杂的法律原因，对于任何为非商业用途开发的、与电话无关的技术，AT&T 都只能按复制成本提供。论文发表后，索要 Unix 的请求纷至沓来。
+Unix 诞生于 20 世纪 70 年代初，作为对 AT&T 研究部门贝尔实验室（Bell Labs）被取消的、运行于废弃硬件上的臭鼬项目（skunk works project）的回应。1973 年召开的 ACM 操作系统原理研讨会（SOSP）上，Ken Thompson 和 Dennis Ritchie 首次发表了关于 Unix 的公开演讲。1974 年 7 月出版的《ACM 通讯》发表了第一篇论文。由于复杂的法律原因，对于任何酷炫的、为非商业用途开发的、与电话无关的技术，AT&T 都只能按复制成本提供。论文发表后，索要 Unix 的请求纷至沓来。
 
 ![losh_early_unix-1](../png/2023-0506/losh-early-unix-1.jpg)
 
@@ -31,7 +30,7 @@ AT&T 的法律部门善于保护 Unix 的名称和权利，但却不善于处理
 
 ![losh_early_unix-3](../png/2023-0506/losh-early-unix-3.jpg)
 
-接下来，他们不喜欢 Unix News 这个名字，因为它侵犯了他们的 Unix 商标，所以他们迫使通讯改名为“; login: The Unix Newsletter”。将名称改为副标题似乎是一场没有必要的斗争。
+接下来，他们不喜欢 Unix News 这个名字，因为它侵犯了他们的 Unix 商标，所以他们迫使通讯改名为“;login: The Unix Newsletter”。将名称改为副标题似乎是一场没有必要的斗争。
 
 几年内，英国、澳大利亚和欧洲也出现了其他 Unix 通讯杂志。每份通讯杂志都包含这一法律免责声明。保密要求对 Unix 的早期讨论影响很大，早期发布的 Unix 因此少了很多酷炫特性，尽管大部分方法和概念已在《CACM》杂志的文章中发表。正如你所想象的，这让人们感到不快。
 

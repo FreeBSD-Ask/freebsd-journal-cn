@@ -103,7 +103,7 @@ Linux 的 DCO 驱动开发者则更加勇敢，选择实现了对 TCP 的支持�
 
 在 Linux 上，这通过 netlink 完成，但 `if_ovpn` 的工作在 FreeBSD 的 netlink 实现完成之前就已经完成。由于我仍然在为上次的因果关系违规而接受观察期，我决定使用其他方法。
 
-`if_ovpn` 驱动通过现有的 ioctl 接口路径进行配置。具体来说，就是调用 [`SIOCSDRVSPEC/SIOCGDRVSPEC`](https://www.freebsd.org/cgi/man.cgi?query=ioctl&sektion=2)。
+`if_ovpn` 驱动通过现有的 ioctl 接口路径配置。具体来说，就是调用 [`SIOCSDRVSPEC/SIOCGDRVSPEC`](https://www.freebsd.org/cgi/man.cgi?query=ioctl&sektion=2)。
 
 这些调用将一个 `ifdrv` 结构传递给内核。字段 `ifd_cmd` 用于传递命令，而字段 `ifd_data` 和 `ifd_len` 用于在内核和用户空间之间传递特定于设备的结构。
 
@@ -139,7 +139,7 @@ OpenVPN 会通过 `OVPN_NEW_KEY` 命令安装新密钥。每个密钥都有一�
 
 你可以把 vnet 看作让 Jail 变成拥有自己 IP 栈的虚拟机。
 
-这在 pfSense 的使用场景下不是严格要求的，但它使测试变得简单得多。这样，我们可以在单台机器上进行测试，而不需要任何外部工具（除了 OpenVPN 本身，这点应该很明显）。
+这在 pfSense 的使用场景下不是严格要求的，但它使测试变得简单得多。这样，我们可以在单台机器上测试，而不需要任何外部工具（除了 OpenVPN 本身，这点应该很明显）。
 
 对于有兴趣了解具体操作的人，还有另一篇可能有用的 [FreeBSD 期刊](https://freebsdfoundation.org/our-work/journal/) 文章：《The Automated Testing Framework》⑨，哦等等，我好像知道那个人，Kristof Provost。
 

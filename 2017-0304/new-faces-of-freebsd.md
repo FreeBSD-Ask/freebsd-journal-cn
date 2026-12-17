@@ -13,7 +13,7 @@
 
 ### 你最早是怎么了解到 FreeBSD 的？FreeBSD 哪点吸引你？
 
-**Johannes：** 大学期间我靠做系统管理员（SuSE 和 Debian）赚钱。我对这些系统有些失望，想知道是否有更适合我个人电脑的替代品，于是接触到了 FreeBSD。我最终从零售商那里订购了一张 FreeBSD 6.1 CD，并买了 Greg Lehey 的《The Complete FreeBSD》和 Dru Lavigne 的《BSD Hacks》，这两本书都极为出色。经过一段伴随大量 Ports 重新编译和 X11 崩坏的曲折学习之后，FreeBSD 成了我的主力系统。FreeBSD 过去和现在都让人用得透明顺畅，对开发者非常友好，并附带庞大的 Ports 集合。《手册》对初学者而言是绝佳资源，我也发现社区非常友善且专业。
+**Johannes：** 大学期间我靠做系统管理员（SuSE 和 Debian）赚钱。我对这些系统有些失望，想知道是否有更适合我个人电脑的替代品，于是接触到了 FreeBSD。我最终从零售商那里订购了一张 FreeBSD 6.1 CD，并买了 Greg Lehey 的《The Complete FreeBSD》和 Dru Lavigne 的《BSD Hacks》，这两本书都极为出色。经过一段伴随大量 Ports 重新编译和 X11 崩坏的曲折学习之后，FreeBSD 成了我的主力系统。FreeBSD 过去和现在都让人用得透明顺畅，对开发者非常友好，并附带庞大的 Ports。《手册》对初学者而言是绝佳资源，我也发现社区非常友善且专业。
 
 ### 你是怎么成为提交者的？
 

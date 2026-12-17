@@ -46,6 +46,7 @@
 那么，你对嵌入式系统应该了解什么？如果你摊上一台嵌入式系统，它坏了，就装傻，打电话给技术支持。否则，你会钻进系统里，发现设计师为了所谓的系统稳定犯下了哪些暴行。那不会通向任何美好的地方。
 
 有问题想问 Michael？
+
 发送至 <letters@freebsdjournal.org>
 
 **Michael W Lucas** 是《Absolute FreeBSD》《Dear Abyss》《SSH Mastery》等书的作者。《Networking for System Administrators》的新版刚刚逃出牢笼。<https://mwl.io>

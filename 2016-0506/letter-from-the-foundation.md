@@ -11,7 +11,7 @@ Zbigniew Bodek 和 Wojciech Macek 讨论了 FreeBSD 在 ARMv8 架构的特定实
 
 Steven Kreuzer 在他的 svn 更新专栏中讨论了因 ARM 相关工作而进入 FreeBSD 代码树的所有变更。他接手了这个专栏，显然已驾轻就熟。
 
-Dru Lavigne 采访了 Benedict Reuschling。Benedict 多年来以多种方式为 FreeBSD 做出贡献，如今与 Dru 一同担任 FreeBSD 基金会董事会成员。Benedict 在德国达姆施塔特从事教学工作，热衷于推动 FreeBSD 走进更多课堂。
+Dru Lavigne 采访了 Benedict Reuschling。Benedict 多年来以多种方式为 FreeBSD 贡献，如今与 Dru 一同担任 FreeBSD 基金会董事会成员。Benedict 在德国达姆施塔特从事教学工作，热衷于推动 FreeBSD 走进更多课堂。
 
 最后，无论是邮件还是当面交流，我们都很乐意听到读者的反馈。如果在接下来的会议上遇到编辑委员会的成员——2016 年还有数场会议将举办——请务必告诉我们你对期刊的看法，以及它如何更好地服务 FreeBSD 和更广泛的计算社区。
 

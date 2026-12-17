@@ -6,7 +6,7 @@
 - 作者：**CHARLIE LI**
 - 译者：Canvis-Me & ChatGPT
 
-某一天，在 IRC，bofh@ 在尝试更新一个 Python Port 时遇到问题：源代码不再包含 setup.py 文件。而没有这样的文件，Ports 框架中的 Python 框架就无法工作，没有前进的路。出于好奇，我开始稍作调查，很快就发现了一个全新的打包和分发标准，我们迟早需要支持它。越来越多的软件包领先或效仿，而最终的 Python 3.12 版本将进一步加剧这一问题。我强调“标准”，因为 setup.py 和以前的第三方/附加 Python 软件分发从未被标准化，也从未经过架构设计……
+某一天，在 IRC，bofh@ 在尝试更新一个 Python Port 时遇到问题：源代码不再包含 `setup.py` 文件。而没有这样的文件，Ports 框架中的 Python 框架就无法工作，没有前进的路。出于好奇，我开始稍作调查，很快就发现了一个全新的打包和分发标准，我们迟早需要支持它。越来越多的软件包领先或效仿，而最终的 Python 3.12 版本将进一步加剧这一问题。我强调“标准”，因为 `setup.py` 和以前的第三方/附加 Python 软件分发从未被标准化，也从未经过架构设计……
 
 于是，PEP 517 应运而生，这是一个实际的 Python 包构建和分发的设计和架构，使用了在 PEP 427 中首次标准化的 wheel 包格式。在浏览了所有相关的 Python Enhancement Proposals（PEPs，Python 增强提案）后，我惊呼道，这好多了，得看看如何在 Ports 框架中实现。
 
@@ -62,9 +62,9 @@ USE_PYTHON=        autoplist distutils
 .include <bsd.port.mk>
 ```
 
-有了配置得当的普通 setup.py，Ports 框架会分别对每个 Port 目标执行 setup.py 的 configure、build 和 install 目标。除了 distutils/setuptools 隐式提供的整套结构之外，Python 包并未指定任何构建依赖项。指定了运行时依赖项，而 distutils/setuptools 仅在安装时检查。生成安装元数据，其中包括已安装工件列表，我们稍作修改后用于打包清单。
+有了配置得当的普通 `setup.py`，Ports 框架会分别对每个 Port 目标执行 `setup.py` 的 configure、build 和 install 目标。除了 distutils/setuptools 隐式提供的整套结构之外，Python 包并未指定任何构建依赖项。指定了运行时依赖项，而 distutils/setuptools 仅在安装时检查。生成安装元数据，其中包括已安装工件列表，我们稍作修改后用于打包清单。
 
-这遵循了 C/C++ 项目使用 Makefile 的传统流程。工件安装到阶段目录层次结构中，然后打包起来。
+这遵循了 C/C++ 项目使用 `Makefile` 的传统流程。工件安装到阶段目录层次结构中，然后打包起来。
 
 ## USE_PYTHON=pep517
 
@@ -95,7 +95,7 @@ COMMENT=           Python sample module
 BUILD_DEPENDS=     ${PYTHON_PKGNAMEPREFIX}flit-core>0:devel/py-flit-core@${PY_FLAVOR}
 RUN_DEPENDS=       ${PYTHON_PKGNAMEPREFIX}six>0:devel/py-six@${PY_FLAVOR}
 
->USES=             python
+USES=              python
 USE_PYTHON=        autoplist pep517
 
 .include <bsd.port.mk>
@@ -103,7 +103,7 @@ USE_PYTHON=        autoplist pep517
 
 乍一看，这个 Port 几乎相同。在设计 Port 工作流程时，我们仔细考虑，确保 Python 软件包更新并采用 PEP 517 时转换尽可能无缝。
 
-通过这种方法，setuptools 不再是关注的焦点。相反，隐式构建依赖项是两个独立的 Python 软件包 Ports，即构建前端和集成前端。构建前端解析 pyproject.toml 中的构建特定元数据，以确定构建后端，确保它存在于环境中，并执行它以构建 wheel。在这个例子中，构建后端是 flit-core，并且它被指定为常规构建依赖项。如果构建成功，将生成具有严格格式文件名的 wheel 文件。集成前端引用严格格式的 wheel 文件，检查运行时依赖项，并安装到暂存目录，包括元数据。我们的打包清单来自这个与以前相似的元数据。
+通过这种方法，setuptools 不再是关注的焦点。相反，隐式构建依赖项是两个独立的 Python 软件包 Ports，即构建前端和集成前端。构建前端解析 `pyproject.toml` 中的构建特定元数据，以确定构建后端，确保它存在于环境中，并执行它以构建 wheel。在这个例子中，构建后端是 flit-core，并且它被指定为常规构建依赖项。如果构建成功，将生成具有严格格式文件名的 wheel 文件。集成前端引用严格格式的 wheel 文件，检查运行时依赖项，并安装到暂存目录，包括元数据。我们的打包清单来自这个与以前相似的元数据。
 
 与其他方法相比，显著的省略是独立的配置阶段，它集成到构建阶段中。这允许 Python 软件包选择其项目中最适合的构建后端，无论是 PyPI 中可用的还是其源代码中的自定义后端。
 
@@ -113,7 +113,7 @@ USE_PYTHON=        autoplist pep517
 
 焦点之一是阶段过程中调用的 wheel 文件名。我们可以将整个通配符 wheel 文件名传递给 PEP 517 集成前端，然后就此打住，但这样做浪费了改善 Python 端和 Port 之间元数据一致性的黄金机会。一些 Port 的名称或版本与它们的 Python 软件包元数据对应不上。更糟的是，PyPI 曾出现仿冒名称的恶意软件包。能够根据不一致的元数据提前让 Port 构建失败，这提供了另一种机制：即便在提交前的项目空间中还没有人提供任何补丁，也能保护我们的树免受最隐秘的攻击。
 
-由于 wheel Python 软件包本身切换到了 PEP 517，我们的 setuptools Ports 现在可以依赖于它，而不是相反。这使 USE_PYTHON=distutils 情况下也能构建 wheel，而非沿用原始方法，这不仅能围绕 PEP 517 集成前端统一阶段工作流程，还能在过程中获得相同的元数据完整性检查。
+由于 wheel Python 软件包本身切换到了 PEP 517，我们的 setuptools Ports 现在可以依赖于它，而不是相反。这使 `USE_PYTHON=distutils` 情况下也能构建 wheel，而非沿用原始方法，这不仅能围绕 PEP 517 集成前端统一阶段工作流程，还能在过程中获得相同的元数据完整性检查。
 
 总的来说，这一直是并将继续是一项磨难。更现代的语言包括它们自己的包管理器，主要面向开发人员和隔离的环境，但预计大多数人，包括操作系统级打包者，都会使用它们。至少在 Python 中，一直有某种方式可以至少绕过这种概念，首先是使用 distutils/setuptools，现在是 PEP 517 使事情变得更加清晰。我们仍然需要注意将语言的可接受软件包版本方案映射到我们的标准和总体元数据一致性等问题，但这些问题可以逐渐解决。
 

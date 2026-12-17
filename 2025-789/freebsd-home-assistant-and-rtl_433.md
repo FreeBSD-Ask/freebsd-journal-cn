@@ -110,13 +110,13 @@ image_ext="$IMG_RELEASE_DIR/FreeBSD-$RELEASE_VERSION-arm-armv7-GENERICSD.img"
 if ! [ -f $digest_ext ]; then
     echo "Digest=Initial" > $digest_ext
 fi
-# get the release image checksum and check the existing image
+# 获取发布镜像的校验和，检查现有镜像
 echo "Checking compressed image checksum"
 fetch -o "$IMG_RELEASE_DIR" "$URL_CHECKSUM"
 if ! sha512 -q -c $(cut -f2 -d= $digest) $image; then
    echo "Download compressed image"
    fetch -o "$IMG_RELEASE_DIR" "$URL_IMG"
-   # reset extracted image checksum
+   # 重置解压镜像的校验和
    echo "Digest=Refresh" > $digest_ext
    rm -f $image_ext
 else
@@ -163,7 +163,7 @@ echo $mdisk
 # 将解压后的镜像写入内存盘
 echo "Writing the extracted image to the memory disk"
 dd if=$image_ext of=/dev/$mdisk bs=1m
-# write the bootloader to the memory disk
+# 将引导加载程序写入内存盘
 echo "Writing the bootloader to the memory disk"
 
 if [ -f $BOOTLOADER ]; then
@@ -237,7 +237,7 @@ cp $IMG_MNT_DIR/$TIME_ZONE $IMG_MNT_DIR/etc/localtime
 ```sh
 # 配置用户
 echo "Configuring users on target"
-# change freebsd user password
+# 修改 freebsd 用户密码
 echo "$TARGET_USER_PW" | pw -R $IMG_MNT_DIR mod user freebsd -h 0
 echo "$TARGET_USER_PW" > $IMG_MNT_DIR/"home/freebsd/.pwd"
 

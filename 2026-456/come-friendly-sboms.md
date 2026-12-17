@@ -6,6 +6,8 @@
 
 ### Alice Sowerby
 
+![SBOM](../png/2026-456/come-friendly-sboms-01.jpg)
+
 我本想给本文起名《我如何学会停止担忧并爱上 SBOM》（*How I learned to stop worrying and love the SBOM*），却发现这个美式俏皮话已在该话题上被广泛使用。于是我改用一个更具英伦风味的备选标题，灵感来自约翰·贝杰曼爵士（Sir John Betjeman）脍炙人口的诗作《斯劳》（*[Slough](http://www-cdr.stanford.edu/intuition/Slough.html)*），其首句为“来吧，友好的炸弹，落在斯劳！”。该诗于 1937 年出版，痛惜一战以后伦敦附近一座英国小镇的工业化。
 
 诗中呼唤炸弹摧毁这座小镇，因为在贝杰曼看来，它已败落不堪、无可救药。我希望能借喻一种更乐观的愿景——邀请友好的 SBOM（软件物料清单，Software Bill of Materials）落在代码之上。不是要摧毁代码——我们手头这份伟大的代码遗产有太多值得珍视和守护之处（推倒重来恐怕不可能）——而是要支持它、改进它，让它为全世界所用时更安全。
@@ -104,7 +106,7 @@ SBOM 解决方案的需求如下：
 - FreeBSD 官方发布的二进制镜像必须随附 SBOM。
 - 解决方案必须有完善文档，便于社区使用。
 
-项目自 2025 年 4 月启动，首先评估了现有的 SBOM 标准。最受欢迎的两种开源方案是 [CycloneDX](https://cyclonedx.org/) 和 [SPDX](https://spdx.dev/)。我们最终选择 SPDX，理由在于其流行度、ISO 标准地位以及工具生态。SPDX 在许可证信息处理上也更细致，这对 FreeBSD 这样的开源项目很有利——尽管项目偏好 2 条款 BSD 许可证，但源代码树中包含多种不同许可证下的代码。为提升 SBOM 解决方案的实用性和兼容性，我们还探索了未来将 CycloneDX 格式作为辅助输出加以支持的方式，让终端用户可自行选择使用哪种格式。
+项目自 2025 年 4 月启动，首先评估了现有的 SBOM 标准。最受欢迎的两种开源方案是 [CycloneDX](https://cyclonedx.org/) 和 [SPDX](https://spdx.dev/)。我们最终选择 SPDX，理由在于其流行度、ISO 标准地位以及工具生态。SPDX 在许可证信息处理上也更细致，这对 FreeBSD 这样的开源项目很有利——尽管项目偏好 2 条款 BSD 许可证，但源代码树中包含多种不同许可证下的代码。为提升 SBOM 解决方案的实用性和兼容性，我们还探索了未来将 CycloneDX 格式作为辅助输出支持的方式，让终端用户可自行选择使用哪种格式。
 
 随后，我们着手建立一套可行的方案，为 FreeBSD 基本系统创建 SBOM。
 
@@ -132,7 +134,7 @@ URL 和 Source 字段有助于追溯包的确切来源。在可用时，我们�
 
 下一步是为 FreeBSD 选择正确的 SBOM 构建方式。虽然现有不少优秀的工具可以检查二进制文件并生成 SBOM，但金标准是在构建时生成 SBOM。这样能提供最准确的 SBOM，因此成为我们的目标。我们必须寻找合适的工具来实现这一点。
 
-FreeBSD 项目主要用 C 语言编写，可用于构建 SBOM 工具链的现成工具不如其他语言那么多。不过我们了解到 pkgconf 的新能力——这是一种可以读取和解析 pkg-config 文件（`.pc` 文件）的工具。它与 pkg-config 相关，但支持 `.pc` 文件中用于创建 SBOM 的额外标签。要让 pkgconf 担当此任，我们还需克服几个障碍。首先，pkgconf 并不在基本系统中。虽然它在 FreeBSD Ports 集合中可用，但若要在构建时于基本系统中使用，就必须将其纳入基本系统。其次，pkgconf 虽可通过 bomtool 设施输出 SPDX 2.0，但我们希望使用更新的 SPDX Lite 3.0 标准。第三，基本系统中没有任何组件具备合适的 `.pc` 文件。（少数第三方 contrib 软件包包含 `.pc` 文件，但并未集成到构建系统中。）
+FreeBSD 项目主要用 C 语言编写，可用于构建 SBOM 工具链的现成工具不如其他语言那么多。不过我们了解到 pkgconf 的新能力——这是一种可以读取和解析 pkg-config 文件（`.pc` 文件）的工具。它与 pkg-config 相关，但支持 `.pc` 文件中用于创建 SBOM 的额外标签。要让 pkgconf 担当此任，我们还需克服几个障碍。首先，pkgconf 并不在基本系统中。虽然它在 FreeBSD Ports 中可用，但若要在构建时于基本系统中使用，就必须将其纳入基本系统。其次，pkgconf 虽可通过 bomtool 设施输出 SPDX 2.0，但我们希望使用更新的 SPDX Lite 3.0 标准。第三，基本系统中没有任何组件具备合适的 `.pc` 文件。（少数第三方 contrib 软件包包含 `.pc` 文件，但并未集成到构建系统中。）
 
 因此我们的任务清单是：
 
@@ -190,6 +192,20 @@ OSV 项目旨在解决开源使用者在将 CVE 条目映射到所用包版本�
 本文就写到这里。希望你觉得了解 CRA、SBOM 以及如何利用它们为自己保驾护航是有趣且有用的。
 
 你可以在 FreeBSD 基金会的 GitHub 仓库跟进基金会在为 FreeBSD 项目开发 SBOM 工具链方面的进展，那里有一个名为“CRA Readiness”的项目文件夹，其中包含每月的进展更新。
+
+### 出处
+
+图片：改编自 <https://xkcd.com/2347/>。
+
+SBOM 工具分类法由美国国家电信与信息管理局制定。
+
+SBOM 工具清单来自 awesome-sbom。
+
+### 致谢
+
+技术审校：Tuukka Pasanen、Pierre Pronchery、Ed Maste。
+
+文章灵感来源：Peter Hansteen。
 
 ---
 

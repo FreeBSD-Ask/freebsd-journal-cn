@@ -497,7 +497,7 @@ d3cold_allowed            iommu_group       msi_irqs          resource      srio
 
 在这个列出的目录中，我们看到 `sriov_drivers_autoprobe` 和 `sriov_numvfs`，这是我们在启动时需要设置的属性。其他属性的作用是什么？你可能需要通过搜索引擎来获取答案。
 
-通过 `udev`，我们已经完成了两大步骤中的第一步。它有效地“开启”了硬件的 SR-IOV 能力。接下来，我们需要为网络使用配置 SR-IOV，这是第二步。根据我们使用的网络管理方式，这个过程差异极大。例如，如果你使用的是 `systemd-networkd`，可以像这样进行配置：
+通过 `udev`，我们已经完成了两大步骤中的第一步。它有效地“开启”了硬件的 SR-IOV 能力。接下来，我们需要为网络使用配置 SR-IOV，这是第二步。根据我们使用的网络管理方式，这个过程差异极大。例如，如果你使用的是 `systemd-networkd`，可以像这样配置：
 
 ```sh
 #/etc/systemd/network/21-wired-sriov-p1.network

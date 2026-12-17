@@ -11,7 +11,7 @@ BSDCam 2015 是一年一度的 FreeBSD 开发者峰会，于 2015 年 8 月 17�
 
 超过 50 名 FreeBSD 开发者、剑桥当地的博士生与研究人员、使用（或关注）FreeBSD 的科技公司嘉宾出席了此次开发者峰会。
 
-计算机实验室在研究中广泛使用 FreeBSD，尤其在安全、网络、操作系统、程序分析与计算机体系结构研究方面——这些主题贯穿整个峰会。剑桥也是 ARM Ltd. 的所在地，该公司主导 ARM 架构开发；ARM 在 BSDCam 上派员主持了电源管理与嵌入式架构的会议，并在 ABI、工具链与基于处理器的计数器与追踪等议题中作出贡献。其他参会机构包括 BAE Systems、EMC、FreeBSD 基金会、Netflix、Neville-Neil Consulting、Nuxi、ScaleEngine、SRI International、Tarsnap、得克萨斯大学奥斯汀分校、Wheel Systems 与 Xinuos。
+计算机实验室在研究中广泛使用 FreeBSD，尤其在安全、网络、操作系统、程序分析与计算机体系结构研究方面——这些主题贯穿整个峰会。剑桥也是 ARM Ltd. 的所在地，该公司主导 ARM 架构开发；ARM 在 BSDCam 上派员主持了电源管理与嵌入式架构的会议，并在 ABI、工具链与基于处理器的计数器与追踪等议题中贡献。其他参会机构包括 BAE Systems、EMC、FreeBSD 基金会、Netflix、Neville-Neil Consulting、Nuxi、ScaleEngine、SRI International、Tarsnap、得克萨斯大学奥斯汀分校、Wheel Systems 与 Xinuos。
 
 计算机实验室非常适合举办开发者峰会，有多个设施齐全的会议室，既能容纳全体大会，也能容纳小规模分组讨论。BSDCam 采用“非会议”风格，先就感兴趣的议题做头脑风暴，随后形成议程，整个活动期间多数时段有一到两个并行会议。开发者一直聊到深夜，或在酒吧，或于第二晚在 Xinuos 赞助的 Murray Edwards 学院正式会议晚宴上继续交流。
 
@@ -48,7 +48,7 @@ George Neville-Neil 主持了网络协议栈会议，涉及广泛议题。重点
 
 ## 工具链/LLVM 与 ABI
 
-Ed Maste 主持了工具链与 LLVM 会议，回顾了工具链现状与该领域的持续开发。讨论花了相当时间探讨 LLVM 集成的程度与仍需改进的领域（例如 64 位 MIPS）、LLVM 如今如何促进研究（如 SRI、剑桥、Memorial 与 BAE）——包括通过补丁在 FreeBSD 构建过程中生成 LLVM IR 输出。BSD ELF 工具链的状态也得到讨论——既肯定了其成熟度的巨大提升，也指出了一些持续存在的差距，如对 objcopy 与 objdump 功能的完整支持。LLVM 链接器领域似乎开始向 LLD 收敛，FreeBSD 社区已开始更实质性地贡献。LLDB 移植持续改进，上游 LLDB 正做结构性变更，以更好地支持多操作系统。还讨论了是否继续使用 CTF 用于 DTrace，还是尝试直接使用 DWARF——现状似乎会维持，但 BSD 授权的 CTF 生成工具会很有用。Ports 集合中的 LLVM 支持由 arm64 移植驱动，它只使用 LLVM 而非 gcc——但对 Fortran 等编程语言有影响。
+Ed Maste 主持了工具链与 LLVM 会议，回顾了工具链现状与该领域的持续开发。讨论花了相当时间探讨 LLVM 集成的程度与仍需改进的领域（例如 64 位 MIPS）、LLVM 如今如何促进研究（如 SRI、剑桥、Memorial 与 BAE）——包括通过补丁在 FreeBSD 构建过程中生成 LLVM IR 输出。BSD ELF 工具链的状态也得到讨论——既肯定了其成熟度的巨大提升，也指出了一些持续存在的差距，如对 objcopy 与 objdump 功能的完整支持。LLVM 链接器领域似乎开始向 LLD 收敛，FreeBSD 社区已开始更实质性地贡献。LLDB 移植持续改进，上游 LLDB 正做结构性变更，以更好地支持多操作系统。还讨论了是否继续使用 CTF 用于 DTrace，还是尝试直接使用 DWARF——现状似乎会维持，但 BSD 授权的 CTF 生成工具会很有用。Ports 中的 LLVM 支持由 arm64 移植驱动，它只使用 LLVM 而非 gcc——但对 Fortran 等编程语言有影响。
 
 Allan Jude 与 Johannes Meixner 主持了 ABI 会议，聚焦 Linux 仿真器的当前工作与其他 ABI 兼容性工作。Linuxulator 开发者继续推进对 Centos 6.7（32 位与 64 位）的支持。对 inotify 缺乏支持似乎仍是 Dropbox 等 Ports 的持续阻碍，其他功能缺失影响了谷歌 Hangouts 等工具，也影响 Xilinx 与 Altera FPGA 工具链。Ed Schouten 介绍了他为 Capsicum 设计的系统调用接口 CloudABI，如今已进入 FreeBSD。Brooks Davis 介绍了他为 CHERI 处理器中用户态胖指针设计的系统调用 ABI——CheriABI。
 
