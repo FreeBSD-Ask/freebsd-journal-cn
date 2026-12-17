@@ -4,6 +4,7 @@
   - 逐篇三轮第 2 段（2014-0102 后两篇）：
     - `getting-started-with-freebsd-on-beaglebone-black`：修复 5 个代码块中的 PDF 换行断裂与丢失行（U-Boot SPL 标题行合并、`reading bbubldr` 误粘 `@8f246240`、ubldr 输出块缺 `Consoles`/`Compatible API signature` 两行并断行、内核启动块断行、mount root 块断词）；散文经三轮复核无需改动
     - `implementing-system-control-nodes-sysctl`：修正 2 处表达（「处理器还可用于读写现有变量之外的其他用途」改为「除了读写现有变量，还能提供其他行为」；删除「一个第四个数字」的量词冗余）；技术内容、示例 1-8 与表 1-4 逐项核对无误
+  - 逐篇三轮第 3 段（2014-0102 第 6-8 篇，均无需改动）：`letter-from-the-foundation`、`ports-report`、`svn-update` 三篇三轮逐句复核无问题（编委会/出版信息等 PDF 残留已在旧轮清理，修订号与技术细节核对一致）
   - 终检：两篇 markdownlint 0 问题
 
 - 2026.12.17
