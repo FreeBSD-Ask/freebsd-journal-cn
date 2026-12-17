@@ -7,7 +7,7 @@ Ports 报告是对 Ports 基础设施近期活动、Ports 领域新闻、技巧�
 
 ## 新的 Ports 提交者
 
-当你做出优秀的工作，并不断用高质量的 PR “骚扰”其他提交者时，你可能会被邀请加入 Ports 提交者行列。最近新增的提交者有：Mikolaj Golub，一位扩展了自身职责范围的 FreeBSD 源代码提交者；Bruce Mah，资深 FreeBSD 源代码提交者；以及 FreeBSD 发布工程团队的前成员 Alexey Degtyarev、Jonathan Chu、Thomas Zander、Rodrigo Osorio、Michael Gmelin 和 Kurt Jaeger。我们很高兴将这些新人才全部纳入 Ports 提交者队伍。
+当你做出优秀的工作，并不断用高质量的 PR “骚扰”其他提交者时，你可能会被邀请加入 Ports 提交者行列。最近新增的提交者有：Mikolaj Golub，扩展了自身职责范围的 FreeBSD 源代码提交者；Bruce Mah，资深 FreeBSD 源代码提交者；以及 FreeBSD 发布工程团队的前成员 Alexey Degtyarev、Jonathan Chu、Thomas Zander、Rodrigo Osorio、Michael Gmelin 和 Kurt Jaeger。我们很高兴将这些新人才全部纳入 Ports 提交者队伍。
 
 ## FreeBSD Ports 管理团队的变动
 

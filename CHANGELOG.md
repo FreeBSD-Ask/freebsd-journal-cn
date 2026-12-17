@@ -1,5 +1,12 @@
 # 编辑日志
 
+- 2026.12.18（2014-0304 逐篇三轮第 5 段）
+  - `events-calendar`、`journaled-soft-updates`、`letter-from-the-foundation`：三轮逐句复核无问题（会议日期、16MB/4MB 日志、128 条/4KB、恢复时间 0.9 秒/27 分钟/10 小时/1800 倍等数据逐项核对一致）
+  - `from-1-x-to-11-x-the-ongoing-evolution-of-the-pbi-format`：修正 1 处搭配（「大量复杂度」改「相当大的复杂度」）；英文原文 `LOCABASE` 笔误按上下文正确译为 `LOCALBASE`
+  - `ports-report`：修正 1 处量词不一致（「一位扩展了自身职责范围的……提交者」删「一位」，与并列项及规则 2 统一）
+  - 待核事项（未擅自增补）：`2014-0304/ports-report` 的 en 归档 PDF 第 41 页含「WHAT'S ON THE HORIZON?」pkgng EOL 侧栏（9 月 1 日停用旧 pkg_*），中文译本未收录，是否补译待确认
+  - 终检：五篇 markdownlint 0 问题
+
 - 2026.12.18
   - 三审三校（2022-0708 期 11 篇）：
     - `angel-workshop`：清理正文加粗滥用（用户组、SCaLE 活动名、人名、软件名、Jail/iocage/MWL.io 等 20 余处改为普通文字或反引号），保留路径 **/etc/resolv.conf**、**/etc/rc.conf**、**/etc/wpa_supplicant.conf** 与作者名
