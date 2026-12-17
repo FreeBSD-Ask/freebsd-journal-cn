@@ -67,8 +67,7 @@ zfs set readonly=on zroot/fileshare
 在我的例子中，我只想在特定子网内共享 NFS。你也可以列出用逗号分隔的主机名或 IP 地址。这样，你可以限制只有特定的主机才能挂载这个共享，从而提高一些安全性。
 
 ```sh
-zfs set sharenfs="-network 192.168.0.0 -mask 255.255.255.0
--maproot=user,-alldirs" zroot/fileshare
+zfs set sharenfs="-network 192.168.0.0 -mask 255.255.255.0 -maproot=user,-alldirs" zroot/fileshare
 ```
 
 `maproot=user` 部分定义了，如果用户访问共享并且文件拥有该用户的权限，则服务器会将其映射到相同的本地权限，即使它们在服务器上可能不同。例如，Joe 可能在本地的 uid/gid 是 2000，而在 NFS 服务器上，所有用户的 uid/gid 都从 3000 开始。NFS 服务器会将 Joe 的文件设置为 uid/gid 为 3000，但当 Joe 访问共享时，他会看到本地系统上熟悉的 2000，而不会感到困惑。选项 `-alldirs` 允许在 **/fileshare** 下的任何目录中进行挂载。通过阅读 **exports(5)** 可以了解更多这些及其他选项。

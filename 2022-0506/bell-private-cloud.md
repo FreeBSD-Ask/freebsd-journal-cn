@@ -42,7 +42,7 @@ fs1.waynecorp.gtm2 has address 10.20.20.200
 
 ### 主机配置
 
-除了网络对象名称之外，我们还尽可能地使所有主机的硬件和软件配置保持一致，这样在需要更换某台主机时，就可以迅速替换而无需太多担心。常用的严肃比喻是：我们希望服务器更像牛群而非宠物，这样当某台服务器需要退役时，我们也就不会太在意。虽然具体的 CPU 和内存配置会根据工作负载要求有所不同，但总的原则是：对主要工作数据盘采用固态硬盘镜像，对侧重备份的主机使用机械硬盘的 raidz2 来优化性能。我们还保证 zpool 名称绝对唯一，以增加一层额外的安全保障。例如，一台名为 **host12.bts** 的裸金属服务器，其存储池可能分别命名为 **boot12**、**ssd12** 或 **rust12**，分别表示启动盘、固态盘和机械硬盘存储池。这一做法有效防止了在复制粘贴过程中不慎在错误服务器上覆盖错误数据集的情况。
+除了网络对象名称之外，我们还尽可能地使所有主机的硬件和软件配置保持一致，这样在需要更换某台主机时，就可以迅速替换而无需太多担心。常用的严肃比喻是：我们希望服务器更像牛群而非宠物，这样当某台服务器需要退役时，我们也就不会太在意。虽然具体的 CPU 和内存配置会根据工作负载要求有所不同，但总的原则是：对主要工作数据盘采用固态硬盘镜像，对侧重备份的主机使用机械硬盘的 raidz2 来优化性能。我们还保证 zpool 名称绝对唯一，以增加一层额外的安全保障。例如，一台名为 `host12.bts` 的裸金属服务器，其存储池可能分别命名为 `boot12`、`ssd12` 或 `rust12`，分别表示启动盘、固态盘和机械硬盘存储池。这一做法有效防止了在复制粘贴过程中不慎在错误服务器上覆盖错误数据集的情况。
 
 我们始终使用 FreeBSD 安装器默认的 zpool 根结构，并配备 SSD 启动镜像，同时避免在根存储池上安装客户机。对于数据 zpool，我们会创建几个代表主要主机功能的卷：
 
@@ -62,7 +62,7 @@ fs1.waynecorp.gtm2 has address 10.20.20.200
   - bridge3：客户端 VPN
 
 - **epair 和 tap 设备名称：**
-  我们尽量记录这些名称，但最有效的方法是使用数字来对应它们的最后一个 IPv4 八位组，例如 **epair201** 或 **tap202**。虽然 vm-bhyve、jail jib 命令以及其他工具可以协助管理这些设备，但我们仍然觉得能清楚地知道每个接口对应哪个实例非常有帮助。
+  我们尽量记录这些名称，但最有效的方法是使用数字来对应它们的最后一个 IPv4 八位组，例如 `epair201` 或 `tap202`。虽然 vm-bhyve、jail jib 命令以及其他工具可以协助管理这些设备，但我们仍然觉得能清楚地知道每个接口对应哪个实例非常有帮助。
 
 当然，如果某个异地备份伙伴使用不同的网络基础设施，或在恢复时需要更改 IP 地址，那么这部分预设就需要做相应的调整和记录。我们会定期进行故障演练和恢复测试，以确保能够达到我们的恢复目标。
 
@@ -101,7 +101,7 @@ VOLS="boot02 rust02/vm rust02/jail"
 
 ### 复制（Replication）
 
-由于备份是我们的最后一道防线，我们尽可能遵循最佳安全协议。我们始终使用 **pull 复制**，因为这样可以尽量减少每台服务器的攻击面。例如，我们的专用备份主机完全不对外转发互联网流量。
+由于备份是我们的最后一道防线，我们尽可能遵循最佳安全协议。我们始终使用 pull 复制，因为这样可以尽量减少每台服务器的攻击面。例如，我们的专用备份主机完全不对外转发互联网流量。
 
 为了进一步提高安全性，我们从不直接使用 `root` 账户 SSH 访问备份源服务器。我并不反对使用 `root` 进行复制，但由于 `zfs allow` 可以轻松划分 ZFS 权限，我们更愿意利用它来多一份安心。
 
@@ -143,8 +143,7 @@ REMOTE='ssh -i ~backup/.ssh/id_rsa backup@host05'
 SOURCE='host05data/jail/drive.client'
 TARGET='host10rust/backups/drive.client'
 SOURCESNAP=`eval $REMOTE zfs list -oname -Htsnap -Screation -d1 $SOURCE | head -1`
-eval $REMOTE zfs send -cLR $SOURCE | zfs receive -v -u -x atime -o canmount=noauto
-$TARGET
+eval $REMOTE zfs send -cLR $SOURCE | zfs receive -v -u -x atime -o canmount=noauto $TARGET
 ```
 
 基于上述内容构建我们的脚本后，我们可以以备份用户身份运行后续的复制操作。
@@ -158,10 +157,8 @@ zfs receive $TARGET
 由于日程变动或疏忽，快照难免会偶尔不同步，导致复制失败。为了找出两个数据集之间最新的匹配快照，我们运行一个执行以下操作的脚本：
 
 ```sh
-zfs list -oname -Htsnap -Screation -d1 $SOURCE | awk -F@ '{print $2}' > /tmp/
-source-snap
-zfs list -oname -Htsnap -Screation -d1 $TARGET | awk -F@ '{print $2}' | grep -f /
-tmp/target-snap
+zfs list -oname -Htsnap -Screation -d1 $SOURCE | awk -F@ '{print $2}' > /tmp/source-snap
+zfs list -oname -Htsnap -Screation -d1 $TARGET | awk -F@ '{print $2}' | grep -f /tmp/target-snap
 ```
 
 我们有更强大的自制 awk 复制脚本，负责处理上述所有任务，包括重试和修复损坏的 `-R` 复制（例如，由于恢复过程中存在不同的子快照），以及监控和报告。报告里还充满了表情符号。
@@ -178,7 +175,7 @@ tmp/target-snap
 
 如果一切准备就绪并经过测试，恢复或迁移过程将会非常顺利：
 
-- **如果源系统仍然可用**，先关闭它，执行最后一次快照，并进行最终复制。我们为这些紧急时刻编写了一个专门优化的脚本，以实现最快速的复制，同时避免生成中间快照。详见‘技巧与窍门’部分。
+- **如果源系统仍然可用**，先关闭它，执行最后一次快照，并进行最终复制。我们为这些紧急时刻编写了一个专门优化的脚本，以实现最快速的复制，同时避免生成中间快照。详见“技巧与窍门”部分。
 - **然后，我们复制、移动或克隆快照到生产环境**。对于活跃的客户机，最快捷的方式是直接重命名快照至生产位置，例如：
 
   ```sh
@@ -191,9 +188,8 @@ tmp/target-snap
 我们经常使用 ZFS 克隆来恢复数据，同时它也是测试客户机迭代更改的好方法，例如，在正式升级数据库前先测试。如果克隆实例需要投入生产，我们总会适时执行 `zfs promote`，以避免后续可能出现的依赖问题。在本文开头提到的勒索软件恢复案例中，我们使用了克隆，以确保在恢复快照的时间点之后不会丢失任何正常数据。
 
 ```sh
-zfs rename data1pool/vm/fs.cli/d-drive data1pool/Backup/fs.cli-d-drive-ransom.
-zfs clone data1pool/Recovery/fs.cli-d-drive-ransom@last-night data1pool/vm/fs.cli/
-d-drive
+zfs rename data1pool/vm/fs.cli/d-drive data1pool/Backup/fs.cli-d-drive-ransom
+zfs clone data1pool/Recovery/fs.cli-d-drive-ransom@last-night data1pool/vm/fs.cli/d-drive
 […数小时后…]
 zfs promote data1pool/vm/fs.cli/d-drive
 ```
@@ -212,8 +208,7 @@ zfs promote data1pool/vm/fs.cli/d-drive
 
 ```sh
 VOL='pool/vm/guest.cli'
-zfs list -Hroname $VOL |xargs -n1 -I% sh -c "zfs list -Honame -tsnap -Screation %
-| head -1"
+zfs list -Hroname $VOL |xargs -n1 -I% sh -c "zfs list -Honame -tsnap -Screation % | head -1"
 ```
 
 接下来，我们可以使用上面的输出通过 `nc` 创建网络管道：

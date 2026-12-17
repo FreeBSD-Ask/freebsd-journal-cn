@@ -16,6 +16,13 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2022-0506 期 9 篇）：
+    - `bell-private-cloud`：清理主机名与存储池名的过度加粗（改反引号）、「pull 复制」加粗；还原 5 处代码块 PDF 折行（`$TARGET`、`/tmp/source-snap`、`zfs clone`、`xargs -I%`、`grub-bhyve` 相关），引号改弯引号
+    - `hiroki-ipv6`：正文 IPv6 地址与前缀统一为加粗（`fe80::`、`ff02::1/2`、`::1`、`10/8` 等），配置变量与区域标识符保留反引号；补齐正文 11 个脚注上标；项目符号 `•` 改 `-`；还原 3 处代码块折行（`options=` 长行、`debug1: Connecting to`、`::` 两行）
+    - `kernal-debugging`：`Panic` 统一为小写 `panic`（10 处，依英文原文）；还原代码块 `debug.kdb.panic: 0` 粘连与 2 处 frame 地址折行
+    - `letters`：`Threat or Menace?` 误译「福音」改为「祸害」
+    - `practicalports`：还原 `zfs set sharenfs=` 命令的 PDF 折行
+    - `wipcft-freebsd`：双作者署名分隔符 `&` 改为「、」
   - 三审三校（2022-0708 期 11 篇）：
     - `angel-workshop`：清理正文加粗滥用（用户组、SCaLE 活动名、人名、软件名、Jail/iocage/MWL.io 等 20 余处改为普通文字或反引号），保留路径 **/etc/resolv.conf**、**/etc/rc.conf**、**/etc/wpa_supplicant.conf** 与作者名
     - `reuschling-teaching-unix`：清理正文加粗滥用（课程名、发行版名、回车键、shell/bootloader 等、bio 内团队名），修正 4 处内容（「全都算，也全都不算」还原 All of them and none；indoctrination 由「填鸭」改为「灌输」；Shell 脚本编程 I 补「重点讲解」；`gpart` ID 与重启时序两处补全）

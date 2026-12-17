@@ -1,7 +1,7 @@
 # 进行中的工作/征求反馈：FreeBSD 启动性能
 
 - 原文：[WPT/CFT: FreeBSD Boot Performance](https://freebsdfoundation.org/wp-content/uploads/2022/06/WIPCFT-FreeBSD.pdf)
-- 作者：**TOM JONES & MITCHELL HORNE**
+- 作者：**TOM JONES**、**MITCHELL HORNE**
 
 对我们许多人来说，FreeBSD 系统启动所需的时间主要取决于机器从开机到通过系统固件进入加载程序（loader）所花费的时间。在服务器硬件上，初始化系统并进入加载程序的第一阶段可能需要几分钟。在这种环境中，很难过多操心 FreeBSD 启动过程中的几秒钟。
 
