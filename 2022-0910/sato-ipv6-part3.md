@@ -89,6 +89,7 @@ Hurricane Electric 是一家总部位于加利福尼亚的互联网服务提供�
 之后，虚拟网络就建立起来了。请注意，这个虚拟网络没有连接状态，比如“连接”或“断开”。数据包仅在两个 IPv4 地址之间按需以“IP 数据报”的形式发送。IPv6 数据包会被封装（如图 3 所示），作为 IPv4 数据包发送到 HE 的端点，并在 HE 的网络中解封。虽然 IPv4 数据包可能在互联网的某处丢失，但错误恢复是由上层协议完成的，即 IP 数据报内部的 IPv6 数据包。用于隧道传输的地址通常被称为“外层协议地址”，在此案例中，外层协议是 IPv4。
 
 要检查虚拟网络是否正常工作，你可以发送 IPv6 ping。在示例配置的第二行之后，输入 `ifconfig gif0 up`，然后使用 gif0 自动配置的链路本地地址（LLA⁴）尝试发送 IPv6 ping。
+
 ```sh
 # ifconfig gif0 create
 # ifconfig gif0 tunnel IPV4-CLIENT IPV4-SERVER
