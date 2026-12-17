@@ -3,7 +3,7 @@
 - 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2014/03/svn-Update.pdf)
 - 作者：**Glen Barber**
 
-FreeBSD 10.0 终于正式发布，开发者们已经着手下一批必将出现在未来版本中的出色特性。
+FreeBSD 10.0 终于正式发布，开发者已经着手下一批必将出现在未来版本中的出色特性。
 
 ## Casper 守护进程 r258838
 

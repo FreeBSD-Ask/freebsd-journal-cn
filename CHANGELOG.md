@@ -1,5 +1,13 @@
 # 编辑日志
 
+- 2026.12.18（2014-0304 逐篇三轮第 6 段，全期完成）
+  - `poudriere`：三轮逐句复核无问题（框 1-4 代码块、set/ATOMIC_PACKAGE_REPOSITORY 用法、10 套包集/16 小时等细节一致）
+  - `svn-update`：修正 1 处（「开发者们」→「开发者」，规则 10）；七个修订号 r258838/r259581/r259016/r262282/r261504/r261909/r260913 逐条核对
+  - `this-month-in-freebsd`：修正 3 处（`GSOC` 统一为 `GSoC`；首段「谷歌」出现 3 次违反术语表去重规则，改为首次「谷歌 Summer of Code（GSoC）」、其后「编程之夏」）
+  - `understanding-application-and-system-performance-with-hwpmc4`：修正 1 处（删除冗余「关于」）；194 种事件、CPI 0.44、27527655088/1343590、12263、1642/526 等数据与图 1-11 逐项核对一致
+  - 至此 2014-0304 全期 9 篇逐篇三轮 + 复查完成
+  - 终检：四篇 markdownlint 0 问题
+
 - 2026.12.18（2014-0304 逐篇三轮第 5 段）
   - `events-calendar`、`journaled-soft-updates`、`letter-from-the-foundation`：三轮逐句复核无问题（会议日期、16MB/4MB 日志、128 条/4KB、恢复时间 0.9 秒/27 分钟/10 小时/1800 倍等数据逐项核对一致）
   - `from-1-x-to-11-x-the-ongoing-evolution-of-the-pbi-format`：修正 1 处搭配（「大量复杂度」改「相当大的复杂度」）；英文原文 `LOCABASE` 笔误按上下文正确译为 `LOCALBASE`
