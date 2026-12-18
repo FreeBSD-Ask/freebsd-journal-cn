@@ -16,6 +16,7 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2020-0304 期 9 篇，均无需改动）：`conference-report-scale-18x`、`events-calendar`、`foundation-letter`、`freebsd-foundation-project-development-update-toolchain-modernization`、`fuse-driver-update`、`new-faces-of-freebsd`、`openzfs-encryption-arrives-on-freebsd`、`the-humble-bridge`、`we-get-letters` 三轮逐句复核无问题（`fusefs(5)` 的 `nosuid` 与 37 行 Hello World、GELI 的 AES-256/XTS 与 OpenZFS 2.0 特性标志回退、`netmap(4)` 与 `pmcstat(8)`、`mutex(9)` 等逐项核对一致）；markdownlint 0 问题
   - 三审三校（2020-0506 期 8 篇）：
     - `freebsd-guides-freebsd-desktop-distrobutions`：首段重复文章标题的加粗与多余空格清理
     - `an-interview-with-michael-w-lucas`、`events-calendar`、`freebsd-guides-bulk-ports-management-with-poudriere`、`letter-from-the-foundation`、`new-faces-of-freebsd`、`tls-offload-in-the-kernel`、`we-get-letters`：三轮逐句复核无问题（《Sudo Mastery》第二版与校验和验证、`portsnap fetch`/`extract`/`update`、TLS 记录与 `sendfile()` 工作流图题、RISC-V 与 Axiado 等逐项核对一致）
