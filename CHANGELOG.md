@@ -1,5 +1,14 @@
 # 编辑日志
 
+- 2026.12.18（2015-0102 逐篇三轮第 16 段，5 篇，全期完成）
+  - `a-journey-from-adoption-to-contribution`：三轮逐句复核无问题（Verisign 采用 FreeBSD、邮件列表/会议网络、六个参考链接与两位作者简介）
+  - `svn-update`：三轮逐句复核无问题（mailwrapper/rc/linux/bsdinstall/crypto/vxlan/gre 各节与快照下载信息一致）
+  - `this-month-in-freebsd`：三轮逐句复核无问题（Glen Barber 发布工程五问访谈一致）
+  - `arm64`：三轮逐句复核无问题（ARMv8 规范、arm64 项目、启动环境与内核实现，PDF 启动输出残留已正确剔除）
+  - `getting-involved`：三轮逐句复核无问题（贡献指南、附加资源与作者简介一致）
+  - 至此 2015-0102 全期 11 篇逐篇三轮 + 复查完成
+  - 无需改动，未产生正文提交
+
 - 2026.12.18（2015-0102 逐篇三轮第 15 段，5 篇）
   - `foundation-letter`、`conference-report`、`book-review`、`ports-report`：三轮逐句复核无问题（创刊贺信、meetBSD 报告与演讲者、《FreeBSD 操作系统设计与实现》第 2 版书评、Ports 报告年度数据均与原文一致）
   - 无需改动，未产生正文提交
