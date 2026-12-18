@@ -18,7 +18,7 @@ int copyin(const void * __restrict udaddr, void * _Nonnull __restrict kaddr, siz
 int copyout(const void * _Nonnull __restrict kaddr, void * __restrict udaddr, size_t len);
 ```
 
-**清单** 1. FreeBSD 13.0-RELEASE 中的 copyin() 和 copyout() 函数原型。
+**清单 1. FreeBSD 13.0-RELEASE 中的 copyin() 和 copyout() 函数原型。**
 
 从函数原型中，我们可以识别出潜在的安全问题。复制函数操作的是任意缓冲区。如果缓冲区包含结构体对象，而该结构体字段之间有填充，那么填充部分也会被复制。包含敏感信息的填充泄露通常被称为内核内存泄露或内核内存泄漏。这类漏洞可能导致特权提升。它们并非 FreeBSD 特有，许多操作系统中都可以发现类似问题 [3] [4] [5]，并且已成为广泛的检测 [6] 和缓解 [7] [8] [9] 技术研究的主题。
 
@@ -50,7 +50,7 @@ struct sysentvec {
 }
 ```
 
-**清单** 2. 描述 ABI 特定属性和函数的 sysentvec 结构。
+**清单 2. 描述 ABI 特定属性和函数的 sysentvec 结构。**
 
 ```c
 struct jail_args {
@@ -60,7 +60,7 @@ struct jail_args {
 };
 ```
 
-**清单** 3. 原生 ABI 的 jail 系统调用参数结构。
+**清单 3. 原生 ABI 的 jail 系统调用参数结构。**
 
 ```c
 struct jail {
@@ -76,7 +76,7 @@ struct jail {
 
 ```
 
-**清单** 4. 原生 ABI 的 jail 结构。
+**清单 4. 原生 ABI 的 jail 结构。**
 
 ```c
 int
@@ -94,7 +94,7 @@ sys_jail(struct thread *td, struct jail_args *uap)
 }
 ```
 
-**清单** 5. 原生 ABI 的 jail 系统调用处理程序。
+**清单 5. 原生 ABI 的 jail 系统调用处理程序。**
 
 ## 兼容层
 
@@ -110,7 +110,7 @@ struct freebsd32_jail_args {
 };
 ```
 
-**清单** 6. 32 位 ABI 的 jail 系统调用参数结构。
+**清单 6. 32 位 ABI 的 jail 系统调用参数结构。**
 
 ```c
 struct jail32 {
@@ -125,7 +125,7 @@ struct jail32 {
 };
 ```
 
-**清单** 7. 32 位 ABI 的 jail 结构。
+**清单 7. 32 位 ABI 的 jail 结构。**
 
 ```c
 int
@@ -152,7 +152,7 @@ freebsd32_jail(struct thread *td, struct freebsd32_jail_args *uap)
 }
 ```
 
-**清单** 8. 32 位 ABI 的 jail 系统调用处理程序。
+**清单 8. 32 位 ABI 的 jail 系统调用处理程序。**
 
 ```c
 #define CP(src, dst, fld) do { \
@@ -164,7 +164,7 @@ freebsd32_jail(struct thread *td, struct freebsd32_jail_args *uap)
 } while (0)
 ```
 
-**清单** 9. 32 位 ABI 的 jail 系统调用处理程序使用的辅助宏。
+**清单 9. 32 位 ABI 的 jail 系统调用处理程序使用的辅助宏。**
 
 ## copyinout API
 
@@ -181,7 +181,7 @@ int copyin_foo(const void *uaddr, struct foo *kaddr);
 int copyout_foo(const struct foo *kaddr, const void *uaddr);
 ```
 
-**清单** 10. 类型 foo 的 copyin() 和 copyout() 函数变体
+**清单 10. 类型 foo 的 copyin() 和 copyout() 函数变体。**
 
 ## copyinout 框架
 
@@ -223,7 +223,7 @@ __uaddr_array(len) int * __capability array;
 } __copyinout;
 ```
 
-**清单** 11. 类型 foo 在 copyinout 变更前后的定义。
+**清单 11. 类型 foo 在 copyinout 变更前后的定义。**
 
 为了为不同的 ABI 提供单独的 copy 函数，copyinout 框架实现了 copyinout 表，该表包含特定类型的 copyin() 和 copyout() 函数指针（见 **清单** 12），作为 sysentvec 结构的一部分（见 **清单** 13，与 **清单** 2 对比）。每个 ABI 分配自己的 copyinout 表，并通过 SYSINIT 框架使用 Linker Set 技术动态填充条目 [10]。这些 ABI 的 SYSINIT() 和 SYSUNINIT() 宏调用与生成的 copy 函数一起由代码生成工具生成。这样就能为内核模块生成 copy 函数，并在模块加载和卸载时注册和注销。通过 copyinout 表，copyinout API 可以定义为内核中的宏，这些宏会强制转换指针，并调用与当前运行线程的 ABI 对应的 copyinout 表中的函数（见 **清单** 14）。特定函数的 copyinout 表条目索引是一个全局变量，在 SYSINIT() 调用过程中初始化。例如，类型 foo 及其生成的函数具有关联变量 `copyinout_foo_idx`，该变量可以通过宏 `COPYIN_CALL()` 和 `COPYOUT_CALL()` 间接使用，以确定函数地址并发起调用（见 **清单** 15）。
 
@@ -236,7 +236,7 @@ struct copyinout {
 };
 ```
 
-**清单** 12. 包含特定类型的 copy 函数指针的 copyinout 结构。
+**清单 12. 包含特定类型的 copy 函数指针的 copyinout 结构。**
 
 ```c
 struct sysentvec {
@@ -249,7 +249,7 @@ struct sysentvec {
 }
 ```
 
-**清单** 13. 带有 copyinout 表的 sysentvec 结构。
+**清单 13. 带有 copyinout 表的 sysentvec 结构。**
 
 ```c
 #define THREAD_COPYINOUT(thread, type) \
@@ -268,7 +268,7 @@ struct sysentvec {
  (kaddr, uaddr)
 ```
 
-**清单** 14. 用于 copyinout API 调用的内核宏。
+**清单 14. 用于 copyinout API 调用的内核宏。**
 
 ```c
 #define copyin_foo(uaddr, kaddr) \
@@ -277,7 +277,7 @@ struct sysentvec {
  COPYOUT_CALL(foo, kaddr, uaddr)
 ```
 
-**清单** 15. 类型 foo 的 copyinout API 函数调用宏。
+**清单 15. 类型 foo 的 copyinout API 函数调用宏。**
 
 copyinout 框架的主要部分是用 C++ 编写的代码生成工具，它使用 libclang 库分析代码，遍历头文件输入生成的 Clang AST 树，其中包含所有需要生成 copy 函数的类型定义，并打印 copy 函数的原型、定义或实现（见 **清单** 16）。AST 树可以通过以下命令生成：
 
@@ -297,7 +297,7 @@ $ ./copyinout
 kernel-space-ast
 ```
 
-**清单** 16. copyinout 工具的用法。
+**清单 16. copyinout 工具的用法。**
 
 ```c
 LEAF(native_copyin_foo)
@@ -328,7 +328,7 @@ PTR_S t1, U_PCB_ONFAULT(t0)
 END(native_copyin_foo)
 ```
 
-**清单** 17. 为类型 foo 和原生 ABI（混合 CheriBSD 内核）生成的 copyin() 函数。
+**清单 17. 为类型 foo 和原生 ABI（混合 CheriBSD 内核）生成的 copyin() 函数。**
 
 ## 使用 copyinout API 进行内存复制
 
@@ -347,7 +347,7 @@ struct jail {
 } __copyinout;
 ```
 
-**清单** 18. 对所有 ABI 应用 copyinout 变更后的 jail 结构。
+**清单 18. 对所有 ABI 应用 copyinout 变更后的 jail 结构。**
 
 ```c
 int
@@ -365,7 +365,7 @@ sys_jail(struct thread *td, struct jail_args *uap)
 }
 ```
 
-**清单** 19. 对原生 ABI 应用 copyinout 变更后的 jail 系统调用处理程序。
+**清单 19. 对原生 ABI 应用 copyinout 变更后的 jail 系统调用处理程序。**
 
 ```c
 int
@@ -377,7 +377,7 @@ freebsd32_jail(struct thread *td, struct freebsd32_jail_args *uap)
 }
 ```
 
-**清单** 20. 对 32 位 ABI 应用 copyinout 变更后的 jail 系统调用处理程序。
+**清单 20. 对 32 位 ABI 应用 copyinout 变更后的 jail 系统调用处理程序。**
 
 ## 结论
 

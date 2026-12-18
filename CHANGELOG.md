@@ -16,6 +16,9 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2021-0506 期 8 篇）：
+    - `the-copyinout-framework`：20 处清单图题由 `**清单** N. …` 统一为全库惯例 `**清单 N. …**`（正文内「见 **清单** N」引用保持不动，与全库 23 处写法一致）
+    - `capsicum-case-study-got`、`events-calendar`、`letter-from-the-foundation`、`security-scanning-a-jail`、`seven-ways-to-increase-security-in-a-new-freebsd-installation`、`using-tls-to-improve-nfs-security`、`we-get-letters`：三轮逐句复核无问题（4 个警告与 15 个建议、Umask 027、`su(1)`/`sudo(8)` 对比、`rpc.tlsclntd(8)`/`rpc.tlsservd(8)` 与 AUTH_TLS 等逐项核对一致）
   - 三审三校（2021-0708 期 10 篇）：
     - `a-straight-path-to-the-freebsd-desktop`：清理正文加粗（「不要选择最新的硬件」「硬件支持说明（Hardware Notes）」）
     - `updating-freebsd-from-git`：一组 `•` 项目符号改为 markdown 列表
