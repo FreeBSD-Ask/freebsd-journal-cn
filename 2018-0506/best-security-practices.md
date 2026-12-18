@@ -38,7 +38,7 @@ root: flunkies@mwl.io
 
 ## 更新检查
 
-曾经，给 FreeBSD 应用安全补丁的唯一方法是从源代码构建操作系统。有经验的人可以只构建受影响的部分，避免构建整个树，但对于像 OpenSSL 这样深入各处的软件，但这做法很可疑。但手动应用安全补丁最糟糕的不是构建，而是知道有补丁可用并确定底层问题是否影响你的主机。
+曾经，给 FreeBSD 应用安全补丁的唯一方法是从源代码构建操作系统。有经验的人可以只构建受影响的部分，避免整树构建；但对于像 OpenSSL 这样嵌入各处的软件，这么做很可疑。手动打补丁最糟糕的还不是构建，而是要弄清补丁是否可用、底层问题是否影响你的主机。
 
 **freebsd-update(8)** 程序为大多数 FreeBSD 用户极大地简化了安全补丁。安全补丁和升级只需要简单的命令。最重要的是，**freebsd-update(8)** 会告诉你是否有补丁可用。在 root 的 crontab 中添加一个检查安全更新的作业。
 
@@ -149,4 +149,4 @@ pass in on $ext_if proto icmp
 
 ---
 
-**MICHAEL W LUCAS** 著有多本 FreeBSD 书籍，包括《Absolute FreeBSD》和《FreeBSD Mastery》系列。更多信息见 <www.michaelwlucas.com>。
+**MICHAEL W LUCAS** 著有多本 FreeBSD 书籍，包括《Absolute FreeBSD》和《FreeBSD Mastery》系列。更多信息见 <https://www.michaelwlucas.com>。

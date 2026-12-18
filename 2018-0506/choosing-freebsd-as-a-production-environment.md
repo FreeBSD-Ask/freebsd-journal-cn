@@ -2,7 +2,7 @@
 
 - 原文：[Choosing FreeBSD as a Production Environment](https://freebsdfoundation.org/wp-content/uploads/2018/06/Choosing-FreeBSD-as-a-Production-Environment.pdf)
 
-我领导一个小型开发者团队，在 Accordium APS 编写和运营服务于小（但不断增长的）客户群的软件。以下是关于我们如何最终选择 FreeBSD 作为生产环境以及这一选择的一些优缺点的记述。
+我领导一个小型开发者团队，在 Accordium 编写和运营服务于小（但不断增长的）客户群的软件。以下是关于我们如何最终选择 FreeBSD 作为生产环境以及这一选择的一些优缺点的记述。
 
 ## 我们一开始怎么选了 FreeBSD？
 
@@ -16,7 +16,7 @@
 
 我试图和它共处一段时间。但它不断打破我对计算机如何运行的期望。变化无处不在，再怎么努力也无法让我了解它到底想实现什么。后来我意识到 systemd 试图呈现一个连贯的接口——统一所有基于 Linux 的操作系统——这是一个值得称赞的目标。
 
-我的计算机会不断拒绝关闭，显示神秘消息如“A stop job is running for \< something \>”然后挂在那里。它们会以神秘的错误消息启动，排除故障让我成为在 GitHub 和 Unix Stack Overflow 上翻找的专家。再加上不断的漏洞和项目对此的荒谬回应，我真的想从使用 systemd 的操作系统切换走了。
+我的计算机会不断拒绝关机，挂在那里显示 `A stop job is running for <something>` 之类莫名其妙的提示。它们会以神秘的错误消息启动，排除故障让我成为在 GitHub 和 Unix Stack Overflow 上翻找的专家。再加上不断的漏洞和项目对此的荒谬回应，我真的想从使用 systemd 的操作系统切换走了。
 
 ## 评估 BSD
 

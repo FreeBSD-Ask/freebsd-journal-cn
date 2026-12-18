@@ -1,5 +1,19 @@
 # 编辑日志
 
+- 2026.12.19（三审三校：2018-0506 期 9 篇）
+  - `capsicum-just-apply-me`：3 处 `man 页面`→`手册页`；`proctl(2)`（原文漏字）→ **procctl(2)**；`nv(9)` 引用格式统一
+  - `new-faces-of-freebsd`：`man 页面`→`手册页`；`Dr Dobb’s Journal` 弯撇号改直撇号并补句点；`内核比特`→`内核相关代码`；`工作进度集合`→`我手头还有两百多个 Port 在开发中`
+  - `svn-update`：`amd riscv`（原文漏字）→ `amd64、riscv`；标题 `后读/预读`→`后读与预读`
+  - `events-calendar`：`usemix.org`（原文拼写错误，域名无法解析）改为 `usenix.org`，三次联网核验均 200
+  - `foundation-letter`：2 处（「不是通常的基金会更新」重写、「是其长寿和增长的原因」改「正因…才得以长存并不断壮大」）
+  - `best-security-practices`：修复一处三「但」连用的病句；作者网址补 `https://`
+  - `choosing-freebsd-as-a-production-environment`：正文裸露的 `\< something \>` 改为行内代码 `A stop job is running for <something>`
+  - `protect-your-secrets-with-yubikey`：型号对比表首列左对齐改为全表居中（compact + aligned_delimiter 按 CJK 显示宽度对齐）
+  - `conference-report`：逐段核对无问题
+  - 记录（未改动，上游原文自身不一致）：`choosing-freebsd` 文中人名一处作 `Ahmed Uways Zulkurnain`、两处作 `Ahmad Uways Zulkurnain`；`capsicum` 文中 `sysctl capmode_coredump` 实际应为 `kern.capmode_coredump`
+  - 过程说明：本段曾按用户批准并行派出 4 个子代理，四者均在 15 分钟无进展后被判定卡死并停止，改由主会话串行完成
+  - 终检：本期 markdownlint 0 问题
+
 - 2026.12.18（2015-0506 逐篇三轮第 22 段，3 篇，全期完成）
   - `measure-twice-code-once`：正文 6 处（PTP 依 GB/T 25931—2010 改“精确时间协议”；
     “其次”→“首先”；“配以…经验实例”→“辅以…实践实例”；“32ns”→“32 纳秒”；
