@@ -177,3 +177,7 @@ LLDB 源码树的快照会偶尔导入 FreeBSD-Current。LLDB 尚未默认构建
 FreeBSD 基本系统有一个麻烦：它不包含 Python，因此 LLDB 快照目前构建时不带脚本支持。它仍然可用，但因此一些更有趣、更高级的功能无法使用。我们正在评估不同的方法来解决这个问题，可能将脚本接口迁移到运行时而非编译时选项。这将允许通过简单地安装 Python 软件包或 Port 来启用 LLDB 的所有 Python 功能。
 
 我们预计在不久的将来将 FreeBSD 基本系统中的 Clang 和 LLVM 更新到 3.5 版本。LLDB 将同时更新，然后我们预计将默认启用其构建。
+
+---
+
+**Ed Maste** 负责 FreeBSD 基金会的项目开发，并在剑桥大学计算机实验室担任工程支持职务。他也是当选的 FreeBSD 核心团队成员。除 FreeBSD 和 LLDB 外，他还为 QEMU、Open vSwitch 等多个开源项目做出贡献。他与妻子 Anna 和儿子 Pieter、Daniel 居住在加拿大基奇纳。

@@ -116,3 +116,7 @@ FreeBSD 适合研究的一个特征，是各种工具为系统提供的可见性
 [24] Dennis, J.B. and VanHorn, E.C. “Programming Semantics for Multi-programmed Computations,” Commun. ACM, Vol. 9, No. 3, (1966). Also <http://www.cs.virginia.edu/~evans/cs551/saltzer/>
 
 [25] <https://www.usenix.org/conference/usenix-winter-1993-conference/presentation/nachos-instructional-operating-system>. A reference to its child is: <http://en.wikipedia.org/wiki/Pintos>
+
+---
+
+**George Neville-Neil** 为兴趣也为生计从事网络与操作系统代码开发。他还讲授多门与计算机编程相关的课程。他的专业兴趣包括代码考古、操作系统、网络与安全。他与 Marshall Kirk McKusick、Robert Watson 合著了《FreeBSD 操作系统设计与实现》，并担任 ACM Queue 杂志“Kode Vicious”专栏作家。Neville-Neil 在马萨诸塞州波士顿的东北大学获得计算机科学学士学位。他是 ACM、USENIX 协会和 IEEE 的成员。他热爱骑行与旅行，目前居住在纽约市。

@@ -143,3 +143,7 @@ FreeBSD 中的 PF（以及原始 OpenBSD 中更进一步的版本——出于各
 - Hansteen, Peter N. M. The Hail Mary Cloud and the Lessons Learned（博客文章）。（2013）<http://bsdly.blogspot.com/2013/10/the-hail-mary-cloud-and-lessons-learned.html>
 - FreeBSD Handbook, PF chapter. (1995–2014) <https://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/firewalls-pf.html>
 - The PF man pages **pfctl(8)** **pf.conf(5)**
+
+---
+
+**Peter N. M. Hansteen** 是常驻挪威卑尔根的顾问、作家和系统管理员。自 20 世纪 80 年代中期起，他就一直在摆弄计算机，并在 386BSD 问世前后重新发现了 Unix。近年来他经常以 OpenBSD 和 FreeBSD 主题授课与辅导，撰写过多篇文章和《The Book of PF》（No Starch Press，第 3 版，2014）。在他的博客 <http://bsdly.blogspot.com> 上，他偶尔会吐槽 IT 及相关领域中（缺乏）理性之处。

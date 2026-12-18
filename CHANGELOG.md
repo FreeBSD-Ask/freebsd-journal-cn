@@ -1,5 +1,13 @@
 # 编辑日志
 
+- 2026.12.18（2014-0910 逐篇三轮第 12 段，4 篇长篇，全期完成）
+  - `science-systems-and-freebsd`：正文与 25 条参考文献逐句复核无问题；补译文末作者简介（George Neville-Neil）
+  - `ule`：正文含 3 个等式、CPU 选择条件与日历队列逐句复核无问题；补译两位作者简介及文章出处说明
+  - `why-set-up-pf-on-your-freebsd-systems`：正文含 pf.conf 各代码块与状态跟踪选项逐句复核无问题；补译文末作者简介（Peter N. M. Hansteen）
+  - `lldb`：正文含命令对照表与断点输出逐句复核无问题（修正 PDF 提取的 `ls'`、`Is.c`、`file.line` 等字形伪影）；补译文末作者简介（Ed Maste）
+  - 至此 2014-0910 全期 10 篇逐篇三轮 + 复查完成
+  - 终检：4 篇 markdownlint 0 问题
+
 - 2026.12.18（2014-0910 逐篇三轮第 11 段，6 篇）
   - `conference-report`：正文逐句复核无问题；补译文末作者简介（Daniel Peyrolón）
   - `foundation-letter`：三轮逐句复核无问题
