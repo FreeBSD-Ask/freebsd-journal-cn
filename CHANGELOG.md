@@ -16,6 +16,9 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2020-0708 期 8 篇）：
+    - `we-got-letters`：删除「联邦 hold my beer 协会」中的英文强调加粗
+    - `building-and-running`、`events-calendar`、`foundation-letter`、`freebsd-friday`、`minecraft-server`、`new-faces`、`warner-losh`：三轮逐句复核无问题（`portsnap fetch`/`extract`/`update` 流程、FreeBSD Friday 系列安排、VAX-11/750 与 FreeBSD 1.0 GAMMA 等逐项核对一致）
   - 三审三校（2020-0910 期 12 篇）：
     - `doc-committer`：方括号裸 URL 改为尖括号自动链接（Bugzilla 文档产品页）
     - `freebsd-translator`：删除「**不要** 在」中加粗后的多余空格
