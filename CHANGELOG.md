@@ -1,5 +1,11 @@
 # 编辑日志
 
+- 2026.12.19（三审三校：2017-1112 期，2 篇完成，7 篇待续）
+  - `foundation-letter`：删除版式标题「## 来自董事会的祝福」（与 H1 重复的 PDF 排版元素，同 2018-0304 处理）
+  - `events-calendar`：FOSDEM 2018、AsiaBSDCon 2018、SCALE 16x 三条链接与原文一致
+  - 其余 7 篇（`conference-report`、`monitoring-and-trending-with-prometheus`、`monitoring-zfs`、`new-faces-of-freebsd`、`stddev-it-didnt-happen`、`svn-update`、`what-is-icinga`）已完成结构扫描（无软换行、`•` 残留、`man 页面`；`框 1`–`框 16` 为代码块编号标签，格式一致），逐段内容复核留待后续补做
+  - 终检：本期 markdownlint 0 问题
+
 - 2026.12.19（三审三校：2018-0102 期 8 篇）
   - `tapes-not-dead`：磁带机能力表六列原为左对齐，按表头显示宽度重算分隔行为全表居中（`:----:`、`:------:`），其余数据（TS1155/TS1150/LTO-8/LTO-7/T10000D 容量与速度）与原文一致
   - `a-review-of-storage-multipathing`：核对 MC/S、ALUA 四种状态（Unavailable/Standby/Active-Non-optimized/Active-Optimized/Transitioning）、GEOM MULTIPATH 元数据策略、TrueNAS 双控制器 CTL 代理叙述，无问题
