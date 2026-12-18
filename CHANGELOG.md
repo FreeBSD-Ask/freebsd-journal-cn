@@ -1,5 +1,9 @@
 # 编辑日志
 
+- 2026.12.18（2015-0102 逐篇三轮第 15 段，5 篇）
+  - `foundation-letter`、`conference-report`、`book-review`、`ports-report`：三轮逐句复核无问题（创刊贺信、meetBSD 报告与演讲者、《FreeBSD 操作系统设计与实现》第 2 版书评、Ports 报告年度数据均与原文一致）
+  - 无需改动，未产生正文提交
+
 - 2026.12.18（2014-1112 逐篇三轮第 14 段，4 篇长篇，全期完成）
   - `this-month-in-freebsd`：三轮逐句复核无问题（vt/UEFI/autofs/UDP-Lite/VAAI/bhyve/ARM 板卡/ZFS 各节与原文一致）
   - `pfsense-a-3-hour-tour`：三轮逐句复核无问题（IPsec/strongSwan、出站 NAT、GEOM 镜像、9 张图引用均与原文一致）
