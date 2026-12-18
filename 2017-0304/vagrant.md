@@ -337,7 +337,7 @@ vagrant mutate freebsd/FreeBSD-11.0-RELEASE-p1 bhyve
 vagrant up --provider bhyve
 ```
 
-一如既往，这会在首次启动时执行更新，因此可能需要一些时间。由于更新后自动重启，VM 会关机，Vagrant 会提示 VM 启动失败，但如果重新运行 `vagrant up --provider bhyve` 命令，应该就能正常工作。之后，你可以通过运行 `vagrant provision` 来运行 provision 步骤。然后，就像使用 VirtualBox 时一样，通过 `vagrant ssh` 进入。vagrant-bhyve 插件目前不支持设置端口转发，因此在这种情况下需要手动完成。你可以通过运行 `cu -l /dev/nmdm0B` 命令查看 VM 的控制台。
+一如既往，这会在首次启动时执行更新，因此可能需要一些时间。由于更新后自动重启，VM 会关机，Vagrant 会提示 VM 启动失败，但如果重新运行 `vagrant up --provider bhyve` 命令，应该就能正常工作。之后，你可以通过运行 `vagrant provision` 来运行 provision 步骤。然后，就像使用 VirtualBox 时一样，通过 `vagrant ssh` 进入。vagrant-bhyve 插件目前不支持设置端口转发，因此在这种情况下需要手动完成。你可以通过运行 `cu -l` **/dev/nmdm0B** 命令查看 VM 的控制台。
 
 ## 结语
 

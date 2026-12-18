@@ -25,7 +25,7 @@ SaltStack 的架构相对直观，但得益于若干设计决策，它实际上�
 % sudo pkg install py27-salt
 ```
 
-我们将跳过 salt_master 和 salt_minion 守护进程的配置，因为 SaltStack 文档对此介绍得很充分。配置好两个系统并成功启动 salt_master 守护进程后，就可以启动 salt_minion，它会连接到 Master 并发送初始公钥以待接受。你可以在 Master 上使用 `salt-key` 命令查看并接受密钥：
+我们将跳过 salt_master 和 salt_minion 守护进程的配置，因为 SaltStack 文档对此介绍得很充分。配置好两个系统并成功启动 salt_master 守护进程后，就可以启动 salt_minion，它会连接到 Master 并发送初始公钥以待接受。你可以在 Master 上使用 salt-key 命令查看并接受密钥：
 
 ```sh
 $ sudo salt-key
@@ -47,7 +47,7 @@ Proceed? [n/Y] y
 Key for minion test0.com.puter accepted.
 ```
 
-至此，我们已有一个 Minion 与 Master 安全配对，可以用 SaltStack 内置的一个允许执行任意命令的函数来验证。这里我们指示 Master 发布一条消息，要求所有匹配 `test*` 正则表达式的主机运行 `hostname` 命令。任何匹配该正则的系统都会执行 `cmd.run` 的参数，并将输出发回消息队列供 Master 消费：
+至此，我们已有一个 Minion 与 Master 安全配对，可以用 SaltStack 内置的一个允许执行任意命令的函数来验证。这里我们指示 Master 发布一条消息，要求所有匹配 `test*` 正则表达式的主机运行 hostname 命令。任何匹配该正则的系统都会执行 `cmd.run` 的参数，并将输出发回消息队列供 Master 消费：
 
 ```sh
 $ sudo salt 'test*' cmd.run 'hostname'
