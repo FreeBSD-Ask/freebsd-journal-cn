@@ -16,6 +16,10 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2021-0102 期 9 篇）：
+    - `bally-wulf`：点号格式的 `rc.8` 改为项目规定的 **rc(8)** 加粗格式（2 处）
+    - `practical-ports`：点号格式的 `ps.1` 改为 **ps(1)**
+    - `events-calendar`、`foundation-letter`、`freebsd-for-scholar`、`netflix-open`、`new-faces`、`tarsnaps-freebsd`、`we-get-letters`：三轮逐句复核无问题（AMI 构建 20 分钟、`/mnt` 挂载与 AMI 语义、内核 TLS 架构、Netflix 篇各图题等逐项核对一致）
   - 三审三校（2021-0304 期 10 篇）：
     - `we-get-letters`：书名《$git sync murder》统一为全库惯例《$ git sync murder》
     - `events-calendar`、`freebsd-13-0-tool-chain`、`freebsd-vendor-summit`、`is-there-a-new-loader-in-freebsd-13-0`、`letter-from-the-foundation`、`looking-to-the-future`、`practical-ports-cant-git-enough`、`tcp-cubic-is-ready-to-take-flight`、`zstandard-compression-in-openzfs`：三轮逐句复核无问题（GPLv3 2007、2010 年 6 月导入 Clang、2012 年默认切换、11 月 11-13 日峰会、`INDEX.fonts` 与 `vtfontcvt(8)`、Cubic 的 70% 与 D2xxxx 系列、Zstd 的 127 种算法上限等逐项核对一致）
