@@ -1,5 +1,12 @@
 # 编辑日志
 
+- 2026.12.18（2015-0304 逐篇三轮第 18 段，4 篇）
+  - `this-month`：三轮逐句复核无问题（GSoC 十年数据、commit bit 分布与想法列表一致）
+  - `sgingles-magnetic-recording`：三轮逐句复核无问题；修正 `BPR` → `BPM`（位模式化介质的正确缩写，与同文第 10 行一致；7 张图引用与图片齐全）
+  - `whats-new`：三轮逐句复核无问题（启动环境、更新机制、VAAI 原语、8 张图一致）
+  - `zfs-best-practices`：三轮逐句复核无问题（21 行存储池布局表、磁盘标签、压缩/去重/预留/调优各节数值全部一致）
+  - 终检：改动 1 篇 markdownlint 0 问题
+
 - 2026.12.18（2015-0304 逐篇三轮第 17 段，5 篇）
   - `letter`、`book-review`、`ports-report`、`at-15`、`events`：三轮逐句复核无问题（第八期来信、DNSSEC Mastery 书评、Ports 报告与统计、Justin Gibbs 基金会创立自述、4-8 月 BSD 会议日历均与原文一致）
   - 无需改动，未产生正文提交
