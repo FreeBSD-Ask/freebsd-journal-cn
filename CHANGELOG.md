@@ -1,5 +1,17 @@
 # 编辑日志
 
+- 2026.12.18（三审三校：2018-0910 期 10 篇）
+  - `freebsd-and-processor-trends`：修正 1 处结构性错位——英文中「支持任意数量读取者、每次读获取涉及原子更新」两句属 `rwlock`，中文误并入 `rmlock`，致同段自相矛盾，已移回 `rwlock`；`基元` 统一为 `原语`（全库 20:4）；另修 4 处生硬表达（表读取者获取锁的重复用词、「容易定义的理想」、曲线变平的条件、rmlock 释义）
+  - `svn-update`：GEOM 的 taste-and-attach 误译「尝试验证和附加」改为「探测并附加」；`lib386/biosdisk.c`、`geli/gelidev.c` 路径加粗；`devsw`、`DEVT_DISK`、`open_file`、`disk_devdesc`、`WITH_LOADER_GELI` 等标识符改反引号；`IO` 改 `I/O`；`less is more` 双关语重写
+  - `we-get-letters`：`**Autofs(5)**` 改为小写 `**autofs(5)**`（全库惯例）；修 5 处表达（「双手剑与…的优点」、两处「将」重复、「它很快，当然」、`extfs(5)` 句「虽然…所以」搭配、「我的意思是」漏字）
+  - `tcp-stack-validation-at-netflix`：修 6 处（goodput 释义补「应用」、「包含在名称中的版本号」、「逃离实验室测试」、「向…部署的平滑过渡」、「这些事情…的范式」双重定语）
+  - `new-faces-of-freebsd`：修 5 处（「没有技能在深处改变」、「找到家的感觉」重复句、两处欧化语序、「经历是独特的」）
+  - `a-quick-tour-of-sdn-using-mininet`：修 4 处（「最近也已加入」、示例脚本句重复「示例脚本」、作者行规范为列表项、「坚定的不可知论者」）
+  - `conference-report`：修 3 处（`by factor 2x` 误译「增加了两倍」→「翻了一倍」；作者行规范为列表项；演讲紧张句重写）
+  - `internetworking-in-freebsd`：修 2 处（「位移」改「位置向后挪」；socket(2) 句语序）
+  - `foundation-letter`、`events-calendar`：三轮逐句复核无问题（会议日期、链接、资助说明与原文一致）
+  - 终检：本期 markdownlint 0 问题
+
 - 2026.12.18（2014-0506 逐篇三轮第 9 段，全期完成）
   - `exploring-network-activity-with-dtrace`：三轮逐句复核无问题（九个 DTrace 示例脚本、探测器清单 36492-36503、各段输出数据与原文一致；UDP 脚本注释已译、代码引号为直引号）
   - `tcp-connection-rate-scaling`：三轮逐句复核无问题（C10K、56,000/62,000/69,000/120,000 连接速率、225–450/480–960 Mbits、锁剖析与表格数据一致）

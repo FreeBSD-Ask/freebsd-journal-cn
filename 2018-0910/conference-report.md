@@ -1,10 +1,9 @@
 # 会议报告
 
 - 原文：[Conference Report](https://freebsdfoundation.org/wp-content/uploads/2018/10/Conference-Report.pdf)
+- 作者：**Christian Schwarz**
 
 ## BSDCan 与开发者峰会
-
-作者：**Christian Schwarz**
 
 今年我参加了第一次 BSDCan 会议，此前我享受了过去两届在贝尔格莱德和巴黎举办的 EuroBSDCon。幸运的是，我关于 zrepl 的演讲提案被接受，因此航班和住宿费用得到了资助。
 
@@ -22,9 +21,9 @@ Benedict 和我与 Dru Lavigne 和 Warren Block 协调，从渥太华乘火车�
 
 实际的会议在星期六开始。虽然我错过了 Benno Rice 的主题演讲，但我参加了 Sara Hartse 关于 ZFS 中快速克隆删除的优秀演讲，随后是 Rod Grimes 关于 ZFS send 和 receive 可能的性能改进的演讲（或者说是讨论）。午餐后，我听取了 Brooks Davis 关于 mmap 替代方案的演讲，和 Sean Chittenden 关于由 bhyve / FreeBSD 支持的虚拟私有云的演讲，后者提供了一些洞察，涉及他们不得不修改哪些内核驱动程序和接口以实现超过 30Gbps 隧道网络吞吐量，还有如何更好地集成到他们的控制平面。
 
-第二天以 Matt Ahrens 关于 ZFS 设备移除和 raidz 扩展的演讲开始——两者都是社区中高度期待的功能。随后，我参加了 Stefan Grönke 关于 libiocage 的演讲，这是一个 Python 库，最初作为 iocage 内部的重写，但现在提供了对 jail 的 Pythonic 高层抽象。午餐后，我开始为我下午晚些时候安排的演讲感到紧张，但一旦我克服了最初的心理障碍，演讲、时间安排和现场演示都很顺利，随后观众的评论为我提供了关于 zrepl 未来发展的宝贵反馈。我留下来听取了 Kirk McKusick 关于 FreeBSD 治理演进的演讲，这是对该项目的组织和社会历史、当前结构的一次既有趣又内容丰富的概述。闭幕环节，包括著名的慈善拍卖，为会议的正式部分画上句号，随后人们大规模迁移到 Red Lion，闭幕社交活动在那里举行。
+第二天以 Matt Ahrens 关于 ZFS 设备移除和 raidz 扩展的演讲开始——两者都是社区中高度期待的功能。随后，我参加了 Stefan Grönke 关于 libiocage 的演讲，这是一个 Python 库，最初只是对 iocage 内部实现的重写，如今已提供对 jail 的 Pythonic 高层抽象。午餐后，想到自己的演讲排在下午晚些时候，我开始紧张起来，但一旦跨过最初的心理障碍，演讲、时间安排和现场演示都很顺利，随后观众的评论为我提供了关于 zrepl 未来发展的宝贵反馈。我留下来听取了 Kirk McKusick 关于 FreeBSD 治理演进的演讲，这是对该项目的组织和社会历史、当前结构的一次既有趣又内容丰富的概述。闭幕环节，包括著名的慈善拍卖，为会议的正式部分画上句号，随后人们大规模迁移到 Red Lion，闭幕社交活动在那里举行。
 
-不用说，所有的走廊交流时间和各种社交活动中的对话对我来说与实际会议一样有价值。我遇到了许多非常好的人，学到了很多，我的 FreeBSD 待办事项清单也增加了两倍。我一定会尝试明年再来！
+不用说，所有的走廊交流时间和各种社交活动中的对话对我来说与实际会议一样有价值。我遇到了许多非常好的人，学到了很多，我的 FreeBSD 待办事项清单也翻了一倍。我一定会尝试明年再来！
 
 ---
 
