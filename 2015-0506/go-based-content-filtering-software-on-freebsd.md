@@ -172,6 +172,8 @@ PID USERNAME THR PRI NICE SIZE RES STATE C TIME WCPU COMMAND
 885 squid 1 20 0 70952K 16384K kqread 0 0:00 0.00% squid
 ```
 
+图 1 展示了程序未优化时的内存使用情况，图 2 展示了若干优化后的内存使用情况。
+
 我们实施了若干其他改进，例如学习 URL/域名，从而不必每次都在 HTTP 响应体中检查禁用与加权词组。学习模式特性按以下方式加入：
 
 ```go

@@ -1,5 +1,19 @@
 # 编辑日志
 
+- 2026.12.18（2015-0506 逐篇三轮第 22 段，3 篇，全期完成）
+  - `measure-twice-code-once`：正文 6 处（PTP 依 GB/T 25931—2010 改“精确时间协议”；
+    “其次”→“首先”；“配以…经验实例”→“辅以…实践实例”；“32ns”→“32 纳秒”；
+    “该测什么”→“该测量什么”）；补入原文表 1-7（此前正文引用却缺失，数据取自
+    archive.org 全文 OCR，表 3 标准差按原文保留 11595）
+  - `go-based-content-filtering-software-on-freebsd`：补入漏译的两句图注说明
+    （图 1/图 2 内存使用）；“撰写过关于 Bacula 的文章”→“介绍 Bacula 的文章”；
+    代码块前补空行修 MD031
+  - `how-to-install-bacula-on-freebsd-and-get-your-first-backup-running`：修复 3 处
+    PDF 空格丢失（`bacula-dir -u bacula -g bacula -v -c`、`bsmtp -h localhost -f`、
+    initdb 输出的 `postgres -D`/`pg_ctl -D`/`--auth-local`）；3 处“关于”精简
+  - 至此 2015-0506 全期 12 篇逐篇三轮 + 复查完成
+  - 终检：markdownlint 0 问题
+
 - 2026.12.18（2018-0708 补做：`hadoop-of-freebsd-with-zfs`、`pnfs` 逐段内容复核）
   - `hadoop-of-freebsd-with-zfs`：逐段核对 playbook 变量、`recordsize 1M`、`lz4`、`128MB` HDFS 记录、`fs.defaultFS hdfs://…:9000`、`io.file.buffer.size 131072`、`{{master}}:8025/8030/8050`、`8088/50070/50070` 等参数与原文一致；补 1 处（Puppet/Chef/SaltStack 品牌大小写）
   - `pnfs`：逐段核对 `soft,retrans=2` 例外说明、`vfs.nfsd.default_flexfile`、`vfs.nfsd.pnfsstrictatime`、`vfs.nfsd.flexlinuxhack`、`-maproot=root`、`186`/`274`/`586` 字节示例、`pnfsdskill`/`pnfsdscopymr` 流程一致；补 4 处（`nfsuserd`、`pnfsdsfile` 反引号，`Flexible File` 大小写，文末补注）

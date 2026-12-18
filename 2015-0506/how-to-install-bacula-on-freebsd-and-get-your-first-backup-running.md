@@ -41,9 +41,9 @@ Bacula 组件或概念的词将以加粗、首字母大写的形式呈现。这�
 
 我也是 FreeBSD 上 Bacula Port 的维护者。
 
-我最初为 O’Reilly 撰写过关于 Bacula 的文章。后来我把那篇文章转载到了我的日记里。我为本期 FreeBSD 期刊更新了那篇文章。
+我最初为 O’Reilly 撰写过介绍 Bacula 的文章。后来我把那篇文章转载到了我的日记里。我为本期 FreeBSD 期刊更新了那篇文章。
 
-关于 ZFS，本文其实没有太多有用信息，但写完本文后我发现要涵盖的内容太多，省略 ZFS 的细节是合理的。
+至于 ZFS，本文其实没有太多有用信息，但写完本文后我发现要涵盖的内容太多，省略 ZFS 的细节是合理的。
 
 ### Bacula 简介
 
@@ -134,12 +134,12 @@ copying template1 to template0. . . ok
 copying template1 to postgres. . . ok
 syncing data to disk. . . ok
 WARNING: enabling "trust" authentication for local connections
-You can change this by editing pg_hba.conf or using the option-A, or
--auth-local and-auth-host, the next time you run initdb.
+You can change this by editing pg_hba.conf or using the option -A, or
+--auth-local and --auth-host, the next time you run initdb.
 Success. You can now start the database server using:
-/usr/local/bin/postgres-D /usr/local/pgsql/data
+/usr/local/bin/postgres -D /usr/local/pgsql/data
 or
-/usr/local/bin/pg_ctl-D /usr/local/pgsql/data-l logfile start
+/usr/local/bin/pg_ctl -D /usr/local/pgsql/data -l logfile start
 ```
 
 ```sh
@@ -262,9 +262,9 @@ Catalog {
 
 Messages {
   Name = MyMessages
-  mailcommand = "/usr/local/sbin/bsmtp-h localhost-f
-  \"\(Bacula\)%r\"-s\"Bacula: %t %e of %c %l\" %r"
-  operatorcommand = "/usr/local/sbin/bsmtp-h localhost-f \"\(Bacula\)%r\"
+  mailcommand = "/usr/local/sbin/bsmtp -h localhost -f
+  \"\(Bacula\)%r\" -s \"Bacula: %t %e of %c %l\" %r"
+  operatorcommand = "/usr/local/sbin/bsmtp -h localhost -f \"\(Bacula\)%r\"
   -s \"Bacula: Intervention needed for %j\" %r"
 
   operator = root@localhost = mount
@@ -428,7 +428,7 @@ client-myclient.conf: Password = "the bacula-fd password"
 
 ### FileSet
 
-我们已告诉 Bacula 关于 Client 的信息，接下来要指定我们要备份哪些文件：一个 FileSet。
+我们已告诉 Bacula Client 的信息，接下来要指定我们要备份哪些文件：一个 FileSet。
 
 我把以下内容放入 `filesets.conf`。
 
@@ -1162,7 +1162,7 @@ Only in /usr/local/etc/bacula/: bacula-dir.conf~
 
 ### 但等等！还有更多！很多很多！
 
-你刚刚走过了不少内容。关于 Bacula 有很多要学。有许多配置选项与可能的选择。我喜欢这一点。做事没有唯一正确的方式。你可以挑选。
+你刚刚走过了不少内容。Bacula 的内容还有很多要学。有许多配置选项与可能的选择。我喜欢这一点。做事没有唯一正确的方式。你可以挑选。
 
 我很想很快尝试的是 `bacula-sd` 到 `bacula-sd` 的 Job 复制。我想把一些备份存到远程位置，而不必把磁带运过去。
 
@@ -1189,8 +1189,8 @@ Only in /usr/local/etc/bacula/: bacula-dir.conf~
 `bacula-dir` 通常是最难配置和启动的守护进程。留意 **/var/log/bacula.log** 与 **/var/log/messages**。如果其他方法都失败，尝试直接从命令行启动 `bacula-dir`：
 
 ```sh
-/usr/local/sbin/bacula-dir-u bacula-g bacula-v-c \
-/usr/local/etc/bacula/bacula-dir.conf-f-d10
+/usr/local/sbin/bacula-dir -u bacula -g bacula -v -c \
+/usr/local/etc/bacula/bacula-dir.conf -f -d10
 ```
 
 ### 感谢阅读
