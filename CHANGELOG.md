@@ -1,5 +1,9 @@
 # 编辑日志
 
+- 2026.12.18（2015-0304 逐篇三轮第 17 段，5 篇）
+  - `letter`、`book-review`、`ports-report`、`at-15`、`events`：三轮逐句复核无问题（第八期来信、DNSSEC Mastery 书评、Ports 报告与统计、Justin Gibbs 基金会创立自述、4-8 月 BSD 会议日历均与原文一致）
+  - 无需改动，未产生正文提交
+
 - 2026.12.18（2015-0102 逐篇三轮第 16 段，5 篇，全期完成）
   - `a-journey-from-adoption-to-contribution`：三轮逐句复核无问题（Verisign 采用 FreeBSD、邮件列表/会议网络、六个参考链接与两位作者简介）
   - `svn-update`：三轮逐句复核无问题（mailwrapper/rc/linux/bsdinstall/crypto/vxlan/gre 各节与快照下载信息一致）
