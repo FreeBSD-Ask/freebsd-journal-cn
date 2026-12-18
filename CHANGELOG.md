@@ -1,5 +1,11 @@
 # 编辑日志
 
+- 2026.12.18（2014-0506 逐篇三轮第 8 段，三篇长篇）
+  - `data-distribution-with-dnssec`：三轮逐句复核无问题（SSHFP/TLSA 记录、SHA256 哈希、RFC 6698、DNSSEC 信任链叙述一致）
+  - `ipfw-an-overview`：三轮逐句复核无问题（规则/管道/队列编号体系与示例 5001-5016、30003-30016、40005-40011、NAT/Jail 配置一致）
+  - `kqueue-madness`：三轮逐句复核无问题（kevent 结构、EV_* 标志表、示例代码与原文一致，含原文 `EV_SET` 括号笔误保留）
+  - 终检：三篇 markdownlint 0 问题
+
 - 2026.12.18（补遗 + 2014-0506 逐篇三轮第 7 段）
   - 补遗（经用户批准）：`2014-0304/ports-report` 补入 en PDF 第 41 页「WHAT'S ON THE HORIZON?」侧栏，新增「未来展望」一节：pkgng 支持基础设施将取代旧 `pkg_*`，旧软件定于 2014 年 9 月 1 日停用（EOL），建议先在测试环境试用 `pkg(8)`，并指向 wiki 与本期文章
   - 逐篇三轮第 7 段（2014-0506 五篇短篇）：`events-calendar`、`letter-from-the-foundation`、`ports-report`、`svn-update` 三轮逐句复核无问题（会议日期、$19.99、修订号 r262706/r262331/r262362/r262564/r263038/r263170/r263817/r264106/r264246 等逐条核对）
