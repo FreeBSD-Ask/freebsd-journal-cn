@@ -1,5 +1,28 @@
 # 编辑日志
 
+- 2026.12.18（三审三校：2015-0506 期第 20-21 段，9 篇）
+  - `foundation-letter`：3 处（「不在读博客」→「没在读博客」；删「一名…经历」滥用；
+    「入职谷歌」补「这段经历」使主语完整）
+  - `book-review`：3 处（「现代化」→「现代的」；「避免挫败」→「避免挫败感」；
+    「PF 是一个很好的基础」→「PF 是很好的基础」，去抽象名词前的「一个」）
+  - `conference-report`：3 处（「30 块麦乐鸡块」→「麦乐鸡」；「爆炸的午餐盒」→
+    「便当盒」与同文「便当」一致；「他们的活动数量」→「他们参与的活动数量」；
+    删「一个…迷宫」中的「一个」）
+  - `events-calendar`：1 处（「参与一场关于开源益处的座谈」→「小组讨论」，
+    对应英文 panel）
+  - `svn-update`：修复代码块 6 处损坏（`xz-T`→`xz -T`、`ls-al`→`ls -al`，
+    与原文 `xz -T 1 -k` 等一致）；`ls` 输出权限串 `-rw-r-r-`→`-rw-r--r--`；
+    `misc/compat4x` 由反引号改加粗（路径规则）；表述 3 处（「sysctl(8) 变量」语序、
+    「额外测试 xz 的 -e 标志」、「约从 2007 年起」）
+  - `this-month-in-freebsd`：4 处（GSoC 缩写重复 3 处统一为 GSoC；
+    ATF 全称误译「Automatic」→「Automated」；「资源量也很可观」→「也谈不上可观」，
+    修正语义反转：英文「Not to say that … would be significant」表示资源并非难点；
+    删「一名…起步」滥用）
+  - `freebsd-foundation-updates`：2 处（「USENIX FAST ’15」弯撇号→直撇号；
+    「panel」→「小组讨论」）
+  - `ports-report`、`freebsd-project-grant-proposal-submission`：逐句复核无问题
+  - 终检：markdownlint 0 问题
+
 - 2026.12.18（三审三校：2018-0708 期 9 篇）
   - `freebsd-and-nvm-express`：PDF 转换损伤最重的一篇，合并 14 处硬断行、`•` 项目符号改为列表、补 `### nvme_request 与 nvme_tracker` 子标题；标识符加反引号（`nvme_register_consumer()`、`nvme_sim`、`BIO_READ/WRITE/DELETE`、`struct nvme_command`、`nvme_qpair_process_completions()` 等）；脚注改上标 ¹²³⁴⁵；`%sudo` 补空格、去多余缩进与文末 `•`
   - `svn-update`：12 个条目原为纯文本段落，统一改为 `##` 小标题并把 changeset 链接移到下一行（与其余各期一致）；修 5 处（hpts「推进数据包」→「安排发送节奏」、`down-clocked` 误译「下时钟核心」→「已降频的核心」、DSs 镜像级别表述、unix 套接字争用句、`cron` 间隔句）；补 `kern.cp_time`、`snd_una`、`snd_max`、`aflags`、`SO_REUSEPORT_LB` 反引号

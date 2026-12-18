@@ -37,9 +37,9 @@ FreeBSD 的基础设施始终需要扩充与改进，基金会通过采购所需
 
 引入新人以培育多元化社区、推动 FreeBSD 可持续增长很重要——新想法、新能量、新热情能推动社区积极变化。为了找到这些人、推广 FreeBSD、支持社区，基金会将赞助或参加以下即将举行的活动：BSDCan、渥太华开发者/厂商峰会、OSCON、vBSDCon、womENcourage、EuroBSDCon、剑桥开发者峰会、Grace Hopper、OpenZFS、LISA、湾区开发者/厂商峰会。
 
-基金会很荣幸成为 3 月举行的 AsiaBSDCon 的白金赞助商。五位基金会团队与董事会成员出席了大会，发表演讲/教程，并与 FreeBSD 贡献者交流，分享知识、合作推进项目、了解社区中其他人在做什么。我们还在 USENIX FAST ’15、FOSDEM、SCALE 等几个开源大会上派出 FreeBSD 代表，推广并分享他们对 FreeBSD 的热爱。
+基金会很荣幸成为 3 月举行的 AsiaBSDCon 的白金赞助商。五位基金会团队与董事会成员出席了大会，发表演讲/教程，并与 FreeBSD 贡献者交流，分享知识、合作推进项目、了解社区中其他人在做什么。我们还在 USENIX FAST '15、FOSDEM、SCALE 等几个开源大会上派出 FreeBSD 代表，推广并分享他们对 FreeBSD 的热爱。
 
-我们对 Grace Hopper（得克萨斯州休斯顿）和 2015 年 womENcourage（瑞典乌普萨拉）的赞助，把 FreeBSD 带到了女大学生及其他科技领域女性面前。在 womENcourage 上，一组 FreeBSD 代表将参与一场题为《Open Source as a Career Path》的座谈。
+我们对 Grace Hopper（得克萨斯州休斯顿）和 2015 年 womENcourage（瑞典乌普萨拉）的赞助，把 FreeBSD 带到了女大学生及其他科技领域女性面前。在 womENcourage 上，一组 FreeBSD 代表将参与一场题为《Open Source as a Career Path》的小组讨论。
 
 此外，我们为 FreeBSD 贡献者提供差旅资助，让他们能参加这些活动、与其他 FreeBSD 人面对面协作。要获得差旅资助，FreeBSD 贡献者需提交差旅资助申请，说明某次具体大会对其个人发展和 FreeBSD 的重要性。委员会审议申请，通常在两周内回复。今年我们很高兴为 13 名 FreeBSD 贡献者提供差旅资助，让他们能参加 6 月的 BSDCan。
 
