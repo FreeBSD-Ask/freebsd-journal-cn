@@ -28,6 +28,7 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2019-0102 期 11 篇，均无需改动）：`conference-report`、`download-a-guide-to-getting-started-with-freebsd-on-virtual-and-real-hardware`、`events-calendar`、`freebsd-for-developers`、`getting-started-with-java-development`、`letter-from-the-foundation`、`new-faces-of-freebsd`、`svn-update`、`upstreaming-a-documentation-bugfix`、`we-get-letters`、`writing-manual-pages` 三轮逐句复核无问题（`pkg(8)` 与目录层级、`EINTEGRITY` 与 `mount(8)`/`fsck(8)`、`groff(7)`/`mandoc(1)`/`mdoc(7)` 标记语言说明、RISC-V 的 `copyin(9)`/`copyout(9)` 等逐项核对一致）；markdownlint 0 问题
   - 三审三校（2019-0304 期 9 篇）：
     - `excess-ldap-connection-using-dtrace`：「相关 man 页」改为「相关手册页」
     - `the-automated-testing-framework`：「在 **atf(7)** man 页中有文档」改为「手册页中有文档」
