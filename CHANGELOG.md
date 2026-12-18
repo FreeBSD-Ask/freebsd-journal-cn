@@ -1,5 +1,15 @@
 # 编辑日志
 
+- 2026.12.19（三审三校：2018-0304 期，6 篇完成 + 3 篇结构修复）
+  - `illuminating-the-desktop-paradigm`：`appliance` 误译「专机」（私人飞机）共 3 处改为「专用设备」；`既可选项`→`都是可选项`；`XFCE`→`Xfce`；`其它`→`其他`
+  - `foundation-letter`：删除与 H1 重复的 PDF 版式标题「来自董事会的信」
+  - `book-review`：删除文末 `•`
+  - `conference-report`：删除文末 `•`；5000/651/690/57/33/42/11 等会议数据核对一致
+  - `svn-update`：`1200058`、60k/80k/430k/115KB、50–100KB 等数据核对一致，无改动
+  - `events-calendar`：四条会议链接与原文一致，无改动
+  - `freebsd-laptop-shootout`、`pain-and-suffering-on-the-road-to-resume`、`zfs-2018-and-onward`：删除文末 `•`（PDF 转换残留），逐段内容复核留待后续补做
+  - 终检：本期 markdownlint 0 问题
+
 - 2026.12.19（三审三校：2018-0506 期 9 篇）
   - `capsicum-just-apply-me`：3 处 `man 页面`→`手册页`；`proctl(2)`（原文漏字）→ **procctl(2)**；`nv(9)` 引用格式统一
   - `new-faces-of-freebsd`：`man 页面`→`手册页`；`Dr Dobb’s Journal` 弯撇号改直撇号并补句点；`内核比特`→`内核相关代码`；`工作进度集合`→`我手头还有两百多个 Port 在开发中`

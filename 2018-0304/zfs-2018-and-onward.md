@@ -91,7 +91,7 @@ ZFS 使用称为空间映射（spacemap）的数据结构跟踪硬盘上哪些�
 
 OpenZFS 自 2010 年与 OpenSolaris 分道扬镳、2013 年正式成立 OpenZFS 组织以来，已走过漫长道路。OpenZFS 如今超过 50% 的代码是新增或从原始 OpenSolaris 代码替换而来。OpenZFS 继续引领文件系统发展，且随着更多项目和厂商加入，这一节奏只会加快。
 
-你可以在 OpenZFS Developers Summit 2017 Wiki 页面了解许多这些以及其他最近添加和即将推出的 OpenZFS 特性，其中包含每场演讲的幻灯片和视频：<http://open-zfs.org/wiki/OpenZFS_Developer_Summit_2017>。•
+你可以在 OpenZFS Developers Summit 2017 Wiki 页面了解许多这些以及其他最近添加和即将推出的 OpenZFS 特性，其中包含每场演讲的幻灯片和视频：<http://open-zfs.org/wiki/OpenZFS_Developer_Summit_2017>。
 
 ---
 
