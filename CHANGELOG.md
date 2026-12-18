@@ -85,7 +85,7 @@
   - 终检：本期 markdownlint 0 问题
 
 - 2026.12.18（2015-0304 逐篇三轮第 19 段，1 篇，全期完成）
-  - `build-a-port`：三轮逐句复核无问题（Ports 树结构、示例 1-9、依赖变量、portlint/poudriere 测试流程与作者简介均与原文一致）；修复 PDF 提取损坏的 shar 命令（缺闭合反引号、`\`` 与 `>` 粘连），恢复为 `shar `find sash` > sash.shar`
+  - `build-a-port`：三轮逐句复核无问题（Ports 树结构、示例 1-9、依赖变量、portlint/poudriere 测试流程与作者简介均与原文一致）；修复 PDF 提取损坏的 shar 命令（缺闭合反引号、`` ` `` 与 `>` 粘连），恢复为 ``shar `find sash` > sash.shar``
   - 至此 2015-0304 全期 10 篇逐篇三轮 + 复查完成
   - 终检：markdownlint 0 问题
 
