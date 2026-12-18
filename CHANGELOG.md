@@ -1,5 +1,13 @@
 # 编辑日志
 
+- 2026.12.18（2014-1112 逐篇三轮第 14 段，4 篇长篇，全期完成）
+  - `this-month-in-freebsd`：三轮逐句复核无问题（vt/UEFI/autofs/UDP-Lite/VAAI/bhyve/ARM 板卡/ZFS 各节与原文一致）
+  - `pfsense-a-3-hour-tour`：三轮逐句复核无问题（IPsec/strongSwan、出站 NAT、GEOM 镜像、9 张图引用均与原文一致）
+  - `video-drivers`：三轮逐句复核无问题（内核驱动迁移、DRM/TTM/GEM、PRIME、Mesa/Gallium/udev/Piglit 各节一致）
+  - `no-more-printfs-digging-into-the-kernel-with-dtrace`：三轮逐句复核无问题（D 脚本、Perl 后处理、推测追踪一致；PDF 字形伪影 `Ox%p`、`vn_fullpathl`、`rel`、`self->asgv` 均按技术正确形式呈现）
+  - 至此 2014-1112 全期 10 篇逐篇三轮 + 复查完成
+  - 无需改动，未产生正文提交
+
 - 2026.12.18（2014-1112 逐篇三轮第 13 段，6 篇）
   - `svn-update`、`foundation-letter`、`conference-report`、`ports-report`、`book-review`、`events-calendar`：三轮逐句复核无问题（致谢信、Grace Hopper 大会报告、Ports 报告、HTTPS 权威指南书评、2015 年第一季度会议日历均与原文一致）
   - 无需改动，未产生正文提交
