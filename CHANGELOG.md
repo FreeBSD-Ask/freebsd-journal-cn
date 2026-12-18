@@ -1,5 +1,15 @@
 # 编辑日志
 
+- 2026.12.19（三审三校：2017-0304 期，6 篇完成，4 篇待续）
+  - `puppet-on-freebsd`（子代理）：补译「受支持的」软件包提供者；`pick up an entire directory` 的「捡起」改为「收集」
+  - `saltstack-on-freebsd`（子代理）：裸命令 `salt-key`、`hostname` 去反引号，符合「裸命令不加反引号」规范
+  - `vagrant`（子代理）：`/dev/nmdm0B` 由反引号改为路径加粗，`cu -l` 保留行内代码
+  - `letter-from-the-foundation`：删除期号主题横条「配置管理——从这里开始！」（版式元素，与其他各期来信一致）
+  - `the-configuration-management-pipe-dream`：作者网址补 `https://`
+  - `book-review`、`events-calendar`：ISBN/定价/页数（1,152）、五条会议链接核对一致
+  - `conference-report`、`new-faces-of-freebsd`、`svn-update`、`yes-cfengine-can-manage-that`：结构扫描无问题，逐段复核留待后续
+  - 终检：本期 markdownlint 0 问题
+
 - 2026.12.19（三审三校：2015-0910 期 11 篇，子代理完成）
   - `book-review`：删作者介绍“一名”（规则 2）
   - `cloudabi`：多处理化（确保/再也无法访问…便、指示内核、去“在……中”与被动、删“已/则”、获知、Nuxi 公司定位）
