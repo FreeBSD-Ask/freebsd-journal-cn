@@ -1,5 +1,12 @@
 # 编辑日志
 
+- 2026.12.19（2018-0304 补做：三篇长文逐段复核，全期完成）
+  - `freebsd-laptop-shootout`：逐段核对 Laptops Wiki 各列含义、四款机型配置（XPS 13 的 128G/256G/512G/1T、Galago Pro 32G/QuadHD、T470 与 X270 的 16G/32G）、续航（8–10 h、4 h、14–18 h、12 h）、`scfb`/`vesa`/`drm-next` 与挂起恢复叙述，均与原文一致；修 1 处——代码块 `vfs.zfs.arc_max=4026259968` 末尾混入英文句号（PDF 排版残留），会导致配置值不可直接使用
+  - `pain-and-suffering-on-the-road-to-resume`：核对 APM/ACPI 演进、S0–S5 状态表、`hw.acpi.*` 九个节点默认值、X220 实测值、`shutdown -p`/`halt -p`/`acpiconf -s`、`device_suspend`/`device_resume` 职责、FreeBSD 5.0（i386）与 8.0（amd64）时间点、`i915kms.ko` 规避方法，均一致；仅删除文末 `•`
+  - `zfs-2018-and-onward`：核对各项目季度（2018Q1–Q4、2019Q1）、RAID-Z2 由 6 盘扩至 7 盘、Zstandard 19 级压缩、`freebsd-boot`/`whole_disk`/`zfsd` 叙述、2010 分道与 2013 成立、50% 代码重写，均一致；仅删除文末 `•`
+  - 至此 2018-0304 全期 9 篇完成
+  - 终检：本期 markdownlint 0 问题
+
 - 2026.12.19（三审三校：2018-0304 期，6 篇完成 + 3 篇结构修复）
   - `illuminating-the-desktop-paradigm`：`appliance` 误译「专机」（私人飞机）共 3 处改为「专用设备」；`既可选项`→`都是可选项`；`XFCE`→`Xfce`；`其它`→`其他`
   - `foundation-letter`：删除与 H1 重复的 PDF 版式标题「来自董事会的信」
