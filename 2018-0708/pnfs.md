@@ -9,7 +9,7 @@
 
 pNFS 服务将读/写操作与所有其他 NFSv4.1 操作分离。这种分离有望让配置好的 pNFS 服务突破单个 NFS 服务器的存储容量和/或 I/O 带宽限制。对于 pNFS 服务，NFS 服务器成为元数据服务器（MDS），处理除 I/O 操作外的所有操作。还有其他服务器配置为数据服务器（DSs），只处理 I/O 操作。
 
-可以在 DSs 中配置镜像，这样 MDS 文件的数据文件将镜像在两个或更多 DSs 上。使用此功能时，DS 故障不会停止 pNFS 服务，并且故障的 DS 可以在修复后恢复，同时 pNFS 服务继续运行。虽然双向镜像是常态，但镜像级别最高可设为 4 与 DSs 数量中的较小者。镜像级别指的是在不同 DSs 上保留多少份数据文件。FreeBSD MDS 仍然是单点故障，就像普通 NFS 服务器一样。
+可以在 DSs 中配置镜像，这样 MDS 文件的数据文件将镜像在两个或更多 DSs 上。使用此功能时，DS 故障不会停止 pNFS 服务，并且故障的 DS 可以在修复后恢复，同时 pNFS 服务继续运行。虽然双向镜像是常态，但镜像级别最高可设为 4，或取 DS 的数量，两者取较小者。镜像级别指的是在不同 DSs 上保留多少份数据文件。FreeBSD MDS 仍然是单点故障，就像普通 NFS 服务器一样。
 
 ## Plan B 概览
 
@@ -27,9 +27,9 @@ pnfsd.dsattr——此扩展属性存储文件的 Size、AccessTime、ModifyTime 
 
 对于支持 pNFS 的 NFSv4.1 客户端，FreeBSD 服务器将向客户端返回两条信息，允许它直接对 DS 执行 I/O。
 
-• DeviceInfo——这是相对静态的信息，定义 DS 是什么。FreeBSD 服务器返回的关键信息是 DS 的 IP 地址，对于 Flexible File 布局，它是“紧密耦合”的。有一个“deviceid”用于标识 DeviceInfo，布局通过它引用 DeviceInfo。支持 pNFS 的客户端通过 NFSv4.1 GetDeviceInfo 操作获取此信息。
+- DeviceInfo——这是相对静态的信息，定义 DS 是什么。FreeBSD 服务器返回的关键信息是 DS 的 IP 地址，对于 Flexible File 布局，它是“紧密耦合”的。有一个“deviceid”用于标识 DeviceInfo，布局通过它引用 DeviceInfo。支持 pNFS 的客户端通过 NFSv4.1 GetDeviceInfo 操作获取此信息。
 
-• Layout——这是针对每个文件的，可以在不再有效时由服务器收回。对于 FreeBSD 服务器，支持两种类型的布局，分别称为 File 和 Flexible File 布局。两者都允许客户端通过 NFSv4.1 I/O 操作在 DS 上执行 I/O。Flexible File 布局是较新的变体，允许指定镜像，客户端应向所有镜像执行写操作以保持它们处于一致状态。Flexible File 布局支持两种变体，分别称为“紧密耦合”和“松散耦合”。FreeBSD 服务器始终使用“紧密耦合”变体，客户端使用与在 MDS 上相同的凭据在 DS 上执行 I/O。对于“松散耦合”变体，布局指定一个合成用户/组，客户端使用它在 DS 上执行 I/O。FreeBSD 服务器不做条带化，始终返回整个文件的布局。布局中的关键信息是 Read 与 Read/Write，标识数据文件存储在哪些 DS(s) 上的 deviceid(s)，以及数据文件的文件句柄。支持 pNFS 的客户端通过 NFSv4.1 LayoutGet 操作获取此信息。客户端还可以执行 LayoutReturn 操作返回布局，无论是在使用完毕时，还是在 NFSv4.1 服务器通过 CBLayoutRecall 回调请求返回时。对于 Flexible File 布局，客户端可以在 LayoutReturn 参数中向 MDS 报告在 DS 上执行 I/O 时发生的 I/O 错误。
+- Layout——这是针对每个文件的，可以在不再有效时由服务器收回。对于 FreeBSD 服务器，支持两种类型的布局，分别称为 File 和 Flexible File 布局。两者都允许客户端通过 NFSv4.1 I/O 操作在 DS 上执行 I/O。Flexible File 布局是较新的变体，允许指定镜像，客户端应向所有镜像执行写操作以保持它们处于一致状态。Flexible File 布局支持两种变体，分别称为“紧密耦合”和“松散耦合”。FreeBSD 服务器始终使用“紧密耦合”变体，客户端使用与在 MDS 上相同的凭据在 DS 上执行 I/O。对于“松散耦合”变体，布局指定一个合成用户/组，客户端使用它在 DS 上执行 I/O。FreeBSD 服务器不做条带化，始终返回整个文件的布局。布局中的关键信息是 Read 与 Read/Write，标识数据文件存储在哪些 DS(s) 上的 deviceid(s)，以及数据文件的文件句柄。支持 pNFS 的客户端通过 NFSv4.1 LayoutGet 操作获取此信息。客户端还可以执行 LayoutReturn 操作返回布局，无论是在使用完毕时，还是在 NFSv4.1 服务器通过 CBLayoutRecall 回调请求返回时。对于 Flexible File 布局，客户端可以在 LayoutReturn 参数中向 MDS 报告在 DS 上执行 I/O 时发生的 I/O 错误。
 
 MDS 向知道如何为非镜像 DS 情况执行 pNFS 的 NFSv4.1 客户端生成 File 布局，除非 sysctl `vfs.nfsd.default_flexfile` 设置为非零，在这种情况下生成 Flexible File 布局。
 
@@ -45,11 +45,9 @@ pNFS 服务已进入 FreeBSD-current，并将随 FreeBSD 12 发布。在 FreeBSD
 
 让我们假设有五台 FreeBSD 12 系统，其中四台配置为 DSs，用双向镜像和 AUTH_SYS 做示例。
 
-• MDS，向客户端导出 **/export**。
-  nfsv4-server
+- MDS，向客户端导出 **/export**：`nfsv4-server`
 
-• DSs，将 **/DSstore** 导出到 MDS 和客户端用于存储数据文件。
-  nfsv4-data0、nfsv4-data1、nfsv4-data2 和 nfsv4-data3
+- DSs，将 **/DSstore** 导出到 MDS 和客户端用于存储数据文件：`nfsv4-data0`、`nfsv4-data1`、`nfsv4-data2` 和 `nfsv4-data3`
 
 在 nfsv4-server 上，你需要为客户端导出文件系统树。**/etc/exports** 中的两行可能如下所示：
 
@@ -312,19 +310,19 @@ ds5/207508569ff983350c000000a9730200eec58e800000000000000000
 
 在内核中实现此复制的代码有些复杂。算法的简要描述如下：
 
-• MDS 文件的 vnode 被锁定，阻止 LayoutGet 操作。
-• 通过 nfsdontlist 禁用为文件发出读/写布局，以便在 MDS 文件的 vnode 解锁后它们将被禁用。
-• 设置 nfsrv_recalllist 以便可以召回读/写布局。
-• 解锁 MDS 文件的 vnode，以便客户端可以在完成 LayoutRecall 回调请求的 LayoutReturn 时，为文件执行代理写入、LayoutCommit 和 LayoutReturns。
-• 为所有读/写布局发出 CBLayoutRecall 回调并等待它们返回。（如果 CBLayoutRecall 回调回复 NFSERR_NOMATCHLAYOUT，它们已经消失，无需 LayoutReturn。）
-• 独占锁定 MDS 文件的 vnode。这确保在 DS 文件复制期间没有代理写入正在进行或可以发生。它还阻止 Setattr 操作。
-• 在修复的镜像上创建文件。
-• 从运行中的 DS 复制文件。
-• 将 MDS 文件中的任何 ACL 复制到新的 DS 文件。
-• 将新的 DS 文件的修改时间设置为 MDS 文件的时间。
-• 更新 MDS 文件的扩展属性。
-• 通过删除 nfsdontlist 条目启用发出读/写布局。
-• 解锁 MDS 文件的 vnode，允许操作正常继续，因为它再次被镜像。
+- MDS 文件的 vnode 被锁定，阻止 LayoutGet 操作。
+- 通过 `nfsdontlist` 禁止为文件发出读/写布局，以便在 MDS 文件的 vnode 解锁后它们仍处于禁用状态。
+- 设置 `nfsrv_recalllist`，以便可以召回读/写布局。
+- 解锁 MDS 文件的 vnode，以便客户端可以在完成 LayoutRecall 回调请求的 LayoutReturn 时，为文件执行代理写入、LayoutCommit 和 LayoutReturns。
+- 为所有读/写布局发出 CBLayoutRecall 回调并等待它们返回。（如果 CBLayoutRecall 回调回复 NFSERR_NOMATCHLAYOUT，它们已经消失，无需 LayoutReturn。）
+- 独占锁定 MDS 文件的 vnode。这确保 DS 文件复制期间没有代理写入正在进行，也无法发生。它还会阻止 Setattr 操作。
+- 在修复好的镜像上创建文件。
+- 从运行中的 DS 复制文件。
+- 把 MDS 文件中的任何 ACL 复制到新的 DS 文件。
+- 把新的 DS 文件的修改时间设置为 MDS 文件的时间。
+- 更新 MDS 文件的扩展属性。
+- 通过删除 `nfsdontlist` 条目，恢复发出读/写布局。
+- 解锁 MDS 文件的 vnode，让操作正常继续，因为文件又处于镜像状态。
 
 同样，这必须对所有文件执行，因此 **find(1)** 命令是：
 

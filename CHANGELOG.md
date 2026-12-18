@@ -1,5 +1,16 @@
 # 编辑日志
 
+- 2026.12.18（三审三校：2018-0708 期 9 篇）
+  - `freebsd-and-nvm-express`：PDF 转换损伤最重的一篇，合并 14 处硬断行、`•` 项目符号改为列表、补 `### nvme_request 与 nvme_tracker` 子标题；标识符加反引号（`nvme_register_consumer()`、`nvme_sim`、`BIO_READ/WRITE/DELETE`、`struct nvme_command`、`nvme_qpair_process_completions()` 等）；脚注改上标 ¹²³⁴⁵；`%sudo` 补空格、去多余缩进与文末 `•`
+  - `svn-update`：12 个条目原为纯文本段落，统一改为 `##` 小标题并把 changeset 链接移到下一行（与其余各期一致）；修 5 处（hpts「推进数据包」→「安排发送节奏」、`down-clocked` 误译「下时钟核心」→「已降频的核心」、DSs 镜像级别表述、unix 套接字争用句、`cron` 间隔句）；补 `kern.cp_time`、`snd_una`、`snd_max`、`aflags`、`SO_REUSEPORT_LB` 反引号
+  - `freebsd-in-scientific-computing`：6 个小标题退化为普通段落，恢复为 `##`；`Redhat` 统一 `Red Hat`；修 3 处（「轮换门」→「旋转门」、文末 `•`、Blob 句）
+  - `high-performance-computing-freebsd`：修 7 处（双层「因此」、「完整、连续的集成」→「持续集成」、「HPC 景观」→「格局」、OpenCL 句、`libomp` 审查句、结尾句、文末 `•`）
+  - `we-get-letters`：3 处 `man 页面`→`手册页`；bio 书名补书名号
+  - `events-calendar`：`USENIX Security ‘18` 弯引号改直撇号
+  - `letter-from-the-foundation`：逐段核对无问题
+  - `hadoop-of-freebsd-with-zfs`、`pnfs`：完成 PDF 结构修复（`pnfs` 17 处 `•` 改列表、DS/MDS 主机名并入条目、`nfsdontlist`/`nfsrv_recalllist` 加反引号；`hadoop` 配置管理工具名统一 Puppet/Chef/SaltStack），内容逐段复核留待后续补做
+  - 终检：本期 markdownlint 0 问题
+
 - 2026.12.18（2015-0304 逐篇三轮第 19 段，1 篇，全期完成）
   - `build-a-port`：三轮逐句复核无问题（Ports 树结构、示例 1-9、依赖变量、portlint/poudriere 测试流程与作者简介均与原文一致）；修复 PDF 提取损坏的 shar 命令（缺闭合反引号、`\`` 与 `>` 粘连），恢复为 `shar `find sash` > sash.shar`
   - 至此 2015-0304 全期 10 篇逐篇三轮 + 复查完成

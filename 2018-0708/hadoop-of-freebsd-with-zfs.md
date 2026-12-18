@@ -15,7 +15,7 @@ Hadoop 是开源的分布式框架，使用 map-reduce 编程范式将大型计�
 
 注意，此 playbook 不使用 FreeBSD 的 Port/package Hadoop 默认路径。这样，在 Port 更新之前就可以使用更高版本的 Hadoop。默认的 FreeBSD 路径在需要时可以轻松替换。本教程中介绍的配置文件只包含使基本 Hadoop 设置运行所需的最少部分。FreeBSD Port/package 包含的示例配置文件，其配置选项比最初需要的多。然而，Port 是一旦集群搭建完成，扩展和学习 Hadoop 集群的绝佳资源。
 
-不熟悉 Ansible 的读者应该能够抽象出设置步骤，要么用不同的配置管理系统（puppet、chef、saltstack）实现，要么手动执行步骤。
+不熟悉 Ansible 的读者应该能够抽象出设置步骤，要么改用其他配置管理系统（Puppet、Chef、SaltStack）实现，要么手动执行这些步骤。
 
 ## 定义 Playbook 变量
 

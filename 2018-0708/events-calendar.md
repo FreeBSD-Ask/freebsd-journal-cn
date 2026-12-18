@@ -5,7 +5,7 @@
 
 以下 BSD 相关会议将于 2018 年 8 月和 9 月举行。
 
-## USENIX Security ‘18
+## USENIX Security '18
 
 8 月 15–17 日
 

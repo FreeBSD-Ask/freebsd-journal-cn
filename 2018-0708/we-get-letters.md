@@ -17,9 +17,9 @@ FreeBSD 基金会主席
 
 这是个糟糕的主意。简直糟糕透顶。这是互联网时代。没人读读者来信专栏、建议专栏或类似的东西。我们有 Stack Exchange 和各种让人求助的地方。
 
-FreeBSD 有很多地方可以去寻求具体帮助。系统自带帮助，在 man 页面中。许多类 Unix 操作系统做出了荒谬的决定，将 man 页面单独捆绑，FreeBSD 随系统附带手册。实际上，你无法不安装手册。当然，你可以构建一个不包含手册的 FreeBSD，但要做到这一点需要阅读大量 man 页面。
+FreeBSD 有很多地方可以去寻求具体帮助。系统自带帮助，就在手册页里。许多类 Unix 操作系统做出了荒谬的决定，把手册页单独打包，FreeBSD 则随系统附带手册。实际上，你无法不安装手册。当然，你可以构建一个不包含手册的 FreeBSD，但要做到这一点需要阅读大量手册页。
 
-人们说手册不是教程，他们没错。这就是 FreeBSD 有 Handbook 和大量文章的原因。与 man 页面不同，你可以选择不在 FreeBSD 主机上安装它们。你可以在线浏览所有文档，地址是 <https://docs.freebsd.org>。
+人们说手册不是教程，他们没错。这就是 FreeBSD 有 Handbook 和大量文章的原因。与手册页不同，你可以选择不在 FreeBSD 主机上安装它们。你可以在线浏览所有文档，地址是 <https://docs.freebsd.org>。
 
 新用户可以从 FAQ（Frequently Asked Questions）文件开始，其中包含几十个问题和答案。它涵盖从硬件兼容性到 ZFS 的所有内容，虽然“The FreeBSD Funnies”中的一些段子已经严重过时——如今内存中不再有什么划痕了，1996 年就修复了那个 bug——文档的其余部分坚如磐石。现在看来，我意识到它对新用户多么有用。我仍记得当我理解为什么 **du(1)** 和 **df(1)** 对磁盘空间使用给出不同答案时的那种顿悟感。花一个小时阅读 FAQ 会给新用户带来一次又一次的顿悟。
 
@@ -102,6 +102,6 @@ George，
 
 ---
 
-**Michael W. Lucas** 担任系统管理员超过 20 年。他的最新著作包括 SSH Mastery 第二版、Ed Mastery、Absolute FreeBSD 第三版和《git commit murder》。
+**Michael W. Lucas** 担任系统管理员超过 20 年。他的最新著作包括《SSH Mastery》第二版、《Ed Mastery》、《Absolute FreeBSD》第三版和《git commit murder》。
 
 了解更多，请访问 <https://mwl.io>。

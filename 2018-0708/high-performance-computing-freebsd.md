@@ -29,7 +29,7 @@ HPC 工具——研究者使用的应用，将 FLOPS 转化为知识——由什
 
 OpenMP 主要针对共享内存机器，后来的标准支持加速器 offloading，下面讨论。这是相对简单、基于 pragma 的方法，支持 C/C++ 和 Fortran，通常用于以数据并行方式并行化循环。
 
-目前，如果遇到 `USES=compiler:openmp`，我们的 Ports 树将再次默认使用 Port `lang/gcc`。因此，Ports 通常不会默认启用 OpenMP（包括一些常用的，如 `graphics/ImageMagick`），因此将限于单核。amd64 和 i386 至少有更好的替代方案，即 LLVM 项目自 Intel 最初开源以来的 `libomp` 库。它尚未导入基本系统，但存在较旧库版本的审查。在其有望暂时缺席期间，Ports 系统应使用包含 `libomp` 的 Port `devel/llvm` 之一。已做过多轮集成测试，该功能应该很快就能落地。希望这也会激励其他开发者为其他架构添加必要的 FreeBSD 位，上游支持这些架构。我的测试表明 `libomp` 在 LLVM 中的集成从性能角度看不理想；特别是，LLVM 的向量化器在 OpenMP 的 `simd` pragma 与标准 OpenMP 线程并行化（例如 `parallel for`）一起使用时无法（良好）工作。但当然，次优并行化优于无并行化。
+目前，如果遇到 `USES=compiler:openmp`，我们的 Ports 树同样会默认使用 Port `lang/gcc`。因此 Port 通常不会默认启用 OpenMP（包括 `graphics/ImageMagick` 等常用软件），只能局限于单核运行。amd64 和 i386 至少有更好的替代方案，即 LLVM 项目自 Intel 最初开源以来就有的 `libomp` 库。它尚未导入基本系统，但已有一份针对较旧库版本的审查在等评审。在它有望只是暂时缺席的这段时间里，Ports 系统应改用包含 `libomp` 的某个 `devel/llvm` Port。已做过多轮集成测试，该功能应该很快就能落地。希望这也会激励其他开发者为其他架构添加必要的 FreeBSD 位，上游支持这些架构。我的测试表明 `libomp` 在 LLVM 中的集成从性能角度看不理想；特别是，LLVM 的向量化器在 OpenMP 的 `simd` pragma 与标准 OpenMP 线程并行化（例如 `parallel for`）一起使用时无法（良好）工作。但当然，次优并行化优于无并行化。
 
 另一方面，MPI 通过函数调用操作 MPI 通信库。它具有简单的发送/接收/广播功能以及更高级的操作如归约。MPI 用于基于进程的节点内和节点间并行化，在硬件级别，典型使用快速互连如 InfiniBand。通常，启用 MPI 的软件包使用 `mpicc`/`mpif90` 包装脚本编译，配置底层编译器以查找 MPI 头文件并链接 MPI 库。在 Ports 树中，存在多个 MPI 选择，我们仅受限于底层 Fortran 的编译器工具链。
 
@@ -51,29 +51,29 @@ Port `math/libflame` 最近已更新到最新的开发快照，并配置为公�
 
 ## 在 FreeBSD 上开发与移植
 
-有了语言和库在 FreeBSD 上的总体积极状态，移植 HPC 应用到 FreeBSD 和在其上开发有多难？典型挑战来自非标准 make 系统（通常是 shell 和其他脚本以及 make 文件的组合），Linuxism [8] 的盛行如硬编码系统路径和其他假设，代码通常不符合标准（例如只在特定编译器 [版本] 下编译并产生正确结果），以及我们自己的 BSD-ism 如 `rpath`。除最后一项外，其余都是支持移植的理由：代码库通常改进，潜伏的 bug 会暴露和修复。如果做得正确，移植到 FreeBSD 有切实优势：与任何其他应用一样，更改应上游化、解释和持续维护。同时，我们应考虑减少 BSD-ism 以减轻移植任务。
+有了语言和库在 FreeBSD 上的总体积极状态，移植 HPC 应用到 FreeBSD 和在其上开发有多难？典型挑战来自非标准的 make 系统（通常是 shell 脚本、其他脚本与 make 文件的组合），Linuxism [8] 盛行，如硬编码系统路径和其他假设，代码常常不合标准（例如只在特定编译器版本下才能编译出正确结果），以及我们自己的 BSD-ism，如 `rpath`。除最后一项外，其余都是支持移植的理由：代码库通常改进，潜伏的 bug 会暴露和修复。如果做得正确，移植到 FreeBSD 有切实优势：与任何其他应用一样，更改应上游化、解释和持续维护。同时，我们应考虑减少 BSD-ism 以减轻移植任务。
 
-FreeBSD 上的持续维护或开发很简单。尽管没有用于分析、调试等的商业工具链，基本系统和 Ports 包括优秀的自由替代方案。`dtrace` 和 `hwpmc` 与 `benchmarks/flamegraph` 一起使从用户到内核级别分析应用性能变得简单。`devel/gdb` 和 `lldb` 可能没有与商业替代方案相同级别的图形用户界面支持，但能完成工作。尽管大多数 HPC 代码仍使用 `vi` 或 `emacs` 开发，现代编辑器/IDE 替代品如 `java/eclipse`、`java/netbeans` 和使用 Linuxulator 的 `editors/linux-sublime3` 可用。最近，我发现 `bhyve` 为 HPC 开发者工具包提供了宝贵的补充。无论 bug 是仅出现在特定平台配置上，需要支持特定 Linux 发行版，还是需要完整、连续的集成设置，`bhyve` 为所有这些用例提供出色的解决方案。
+FreeBSD 上的持续维护或开发很简单。尽管没有用于分析、调试等的商业工具链，基本系统和 Ports 包括优秀的自由替代方案。`dtrace` 和 `hwpmc` 与 `benchmarks/flamegraph` 一起使从用户到内核级别分析应用性能变得简单。`devel/gdb` 和 `lldb` 可能没有与商业替代方案相同级别的图形用户界面支持，但能完成工作。尽管大多数 HPC 代码仍使用 `vi` 或 `emacs` 开发，现代编辑器/IDE 替代品如 `java/eclipse`、`java/netbeans` 和使用 Linuxulator 的 `editors/linux-sublime3` 可用。最近，我发现 `bhyve` 为 HPC 开发者工具包提供了宝贵的补充。无论 bug 只出现在特定平台配置上、需要支持特定 Linux 发行版，还是需要完整的持续集成环境，`bhyve` 都能为这些用例提供出色的解决方案。
 
 ## 加速器
 
-可能过去十年 HPC 景观中最具颠覆性的变化是引入加速器到 HPC 主流及其随后渗透到工作站和主流市场。尽管大多数 TOP500 安装仍然不包含加速器，但加速器对 HPC 和工作站应用的重要性怎么强调也不为过。存在各种利用其潜力的方法，最重要的有通过 NVIDIA 的专有 CUDA 语言直接编程、开放替代方案 OpenCL 或通过 OpenMP offloading。
+可能过去十年 HPC 格局中最具颠覆性的变化，是加速器进入 HPC 主流，并随后渗透到工作站和主流市场。尽管大多数 TOP500 安装仍然不包含加速器，但加速器对 HPC 和工作站应用的重要性怎么强调也不为过。存在各种利用其潜力的方法，最重要的有通过 NVIDIA 的专有 CUDA 语言直接编程、开放替代方案 OpenCL 或通过 OpenMP offloading。
 
 这些编程框架都依赖三个基本部分：内核驱动支持、编译器或库，以及运行时环境。通过 FreeBSDDesktop 项目，我们现在可以使用更近期的 AMD 和 Intel GPU 的开放驱动程序。NVIDIA GPU 仍然由 Ports 中的二进制驱动支持。FreeBSD 没有官方 CUDA 支持；但有些人过去曾在 Linux 上编译 CUDA 应用程序并通过 Linuxulator 在 FreeBSD 上运行它们。
 
-我们的 OpenCL 支持处于合理状态：我们包含来自 Mesa 项目的非官方 OpenCL clover 库，用于 AMD GPU。其性能绝对无法竞争，但工作相当可靠。对于 Intel，我们包含其官方 beignet 实现；但 Intel GPU 在计算任务上竞争力较弱。开发 OpenCL 应用程序得到良好支持；我们包含 CPU OpenCL 模拟器 `lang/pocl` 和完整性检查器 `devel/oclgrind`。通过 OpenMP offloading 利用加速器目前不支持，但总体上尚未普及。
+我们的 OpenCL 支持处于合理状态：我们包含来自 Mesa 项目的非官方 OpenCL clover 库，用于 AMD GPU。其性能绝对无法竞争，但工作相当可靠。对于 Intel，我们包含其官方 beignet 实现；但 Intel GPU 在计算任务上竞争力较弱。OpenCL 应用开发得到良好支持；我们包含 CPU OpenCL 模拟器 `lang/pocl` 和完整性检查器 `devel/oclgrind`。通过 OpenMP offloading 利用加速器目前不支持，但总体上尚未普及。
 
 一项重大改进可能是纳入 Radeon Open Compute（ROCm）项目 [9]。它需要一个开放配套内核驱动 `amdkfd`，用于常规开放 `amdgpu` 驱动，并提供以 LLVM 编译器技术为中心的大型开放生态系统，支持 OpenCL 和在 AMD GPU 上的 CUDA 开放竞争者 HIP。FreeBSDDesktop 团队现在积极移植 `amdkfd`，大型 ROCm 栈移植应该比较直接，尽管劳动量较大。
 
 ## 接下来？
 
-最高优先级应该是审查 FLAME 的 BLAS 和 LAPACK 库，并将它们添加为 `blaslapack` 选择器的选项。其次，`libomp` 应通过 `devel/llvm` 成为 amd64 的默认选项。随后，需要稳定这些重大更改，并扩展到非 amd64 架构。在中期，我希望我们将能够让 ROCm 在 FreeBSD 上工作。另一个重要事项是在我们的 `libm` 和来自 LLVM 中正确支持 SIMD/向量化。这些应该已经是有趣的 HPC 平台，供开发者使用。希望从长远来看，我们能够改善 Fortran 情况，使 FreeBSD 成为真正引人注目的 HPC 替代方案。
+最高优先级应该是审查 FLAME 的 BLAS 和 LAPACK 库，并将它们添加为 `blaslapack` 选择器的选项。其次，`libomp` 应通过 `devel/llvm` 成为 amd64 的默认选项。随后，需要稳定这些重大更改，并扩展到非 amd64 架构。在中期，我希望我们将能够让 ROCm 在 FreeBSD 上工作。另一个重要事项是在我们的 `libm` 和来自 LLVM 中正确支持 SIMD/向量化。这些应当足以让 FreeBSD 成为开发者乐于使用的 HPC 平台。希望从长远来看，我们能够改善 Fortran 情况，使 FreeBSD 成为真正引人注目的 HPC 替代方案。
 
 还需要认识到，为 HPC 改进 FreeBSD 不会损害它作为服务器或工作站系统。相反，它很可能对这些用例大有裨益。
 
 ## 致谢
 
-我要向所有 FreeBSD 开发者和用户表达感激之情，是他们让 FreeBSD 成为今天这样的平台。特别地，我要感谢 FreeBSDDesktop 团队和我的导师 Matthew Macy、Niclas Zeising、Steve Wills 和 Rene Ladan。我还要向 BSDTW 会议和组织者表达深深的感谢，本文内容最初作为讲座在那里展示。•
+我要向所有 FreeBSD 开发者和用户表达感激之情，是他们让 FreeBSD 成为今天这样的平台。特别地，我要感谢 FreeBSDDesktop 团队和我的导师 Matthew Macy、Niclas Zeising、Steve Wills 和 Rene Ladan。我还要向 BSDTW 会议和组织者表达深深的感谢，本文内容最初作为讲座在那里展示。
 
 ## 参考列表
 
