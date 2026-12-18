@@ -16,6 +16,9 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2021-0910 期 7 篇）：
+    - `simple-usb-driver-for-freebsd`：修正清单 9 与 12/13 中的 PDF 提取残留——`" ornata "` 字符串内多余空格、`" ornata lock "`、`#define` 与宏名之间缺失空格、`" / dev / ornata0 "` 被拆散的空格
+    - `freebsd-code-review-with-git-arc`、`kernel-development-recipes`、`letter-from-the-foundation`、`programmers-programming-potpourri`、`septoct-events-calendar`、`weve-got-letters`：三轮逐句复核无问题（`tools/tools/git` 路径与 `Stack` 选项卡、822 个模块与 `MODULES_OVERRIDE`、125 万美元目标与 20 万美元进度、各 Port 名称等逐项核对一致）
   - 三审三校（2021-1112 期 8 篇）：
     - `wip-cft-occambsd`：双作者署名分隔符 `&` 改为「、」
     - 补源：`en/2021-1112-storage-2/events-calendar.md` 原归档的是 9/10 月刊日历，已按 catalog 重新下载 `Events-Calendar-Nov.Dec-2021.pdf` 覆盖（含 FOSDEM 2022、SCALE 19x、FreeBSD Fridays、Office Hours）

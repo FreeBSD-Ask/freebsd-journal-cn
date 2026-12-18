@@ -257,7 +257,7 @@ ornata_attach( device_t self )
 	int			unit	= device_get_unit( self );
 	int			error;
 	device_set_usb_desc( self );
-	mtx_init( &sc->sc_mtx, " ornata lock ", NULL, MTX_DEF );
+	mtx_init( &sc->sc_mtx, "ornata lock", NULL, MTX_DEF );
 	error = usb_fifo_attach( uaa->device, sc, &sc->sc_mtx,
 				 &ornata_fifo_methods, &sc->sc_fifo,
 				 unit, -1, uaa->info.bIfaceIndex,
@@ -294,8 +294,7 @@ static device_method_t	ornata_methods[] = {
 	DEVMETHOD_END
 };
 static driver_t		ornata_driver = {
-	.name		= " ornata "
-	,
+	.name		= "ornata",
 	.methods	= ornata_methods,
 	.size		= sizeof(struct ornata_softc)
 };
@@ -370,7 +369,7 @@ struct ornata_color {
 	uint8_t g;
 	uint8_t b;
 };
-#defineORNATA_SET_COLOR _IOW('U', 205, struct ornata_color)
+#define ORNATA_SET_COLOR _IOW('U', 205, struct ornata_color)
 #endif
 ```
 
@@ -413,7 +412,7 @@ ornata_ioctl( struct usb_fifo *fifo, u_long cmd, void *addr, int fflags )
 
 static struct usb_fifo_methods ornata_fifo_methods = {
 	.f_ioctl	= &ornata_ioctl,
-	.basename[0]	= " ornata "
+	.basename[0]	= "ornata"
 };
 ```
 
@@ -425,8 +424,7 @@ static struct usb_fifo_methods ornata_fifo_methods = {
 int
 main( void )
 {
-	int fd = open( " / dev / ornata0 "
-		       , 0 );
+	int fd = open( "/dev/ornata0", 0 );
 	struct ornata_color color;
 	color.r = 0xFF;
 	color.g = 0x00;
