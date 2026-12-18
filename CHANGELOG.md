@@ -1,5 +1,13 @@
 # 编辑日志
 
+- 2026.12.19（三审三校：2018-0102 期 8 篇）
+  - `tapes-not-dead`：磁带机能力表六列原为左对齐，按表头显示宽度重算分隔行为全表居中（`:----:`、`:------:`），其余数据（TS1155/TS1150/LTO-8/LTO-7/T10000D 容量与速度）与原文一致
+  - `a-review-of-storage-multipathing`：核对 MC/S、ALUA 四种状态（Unavailable/Standby/Active-Non-optimized/Active-Optimized/Transitioning）、GEOM MULTIPATH 元数据策略、TrueNAS 双控制器 CTL 代理叙述，无问题
+  - `tracing-ifconfig-commands-from-userspace-to-device-driver`：核对 `lib80211(3)`→`ioctl(2)`→`net80211(4)`→`taskqueue(9)` 路径、`SOCK_DGRAM`、FreeBSD 12.0-CURRENT 表述，无问题
+  - `svn-update`：14 个条目均为 `##` 小标题 + changeset 链接，`BIO_ORDERED`、`newfs msdos` 等标识符格式正确，无问题
+  - `letter-from-the-foundation`、`book-review`、`conference-reports`、`events-calendar`：逐段核对无问题（书评 ISBN/定价/页数、四条会议链接与原文一致）
+  - 终检：本期 markdownlint 0 问题
+
 - 2026.12.19（2018-0304 补做：三篇长文逐段复核，全期完成）
   - `freebsd-laptop-shootout`：逐段核对 Laptops Wiki 各列含义、四款机型配置（XPS 13 的 128G/256G/512G/1T、Galago Pro 32G/QuadHD、T470 与 X270 的 16G/32G）、续航（8–10 h、4 h、14–18 h、12 h）、`scfb`/`vesa`/`drm-next` 与挂起恢复叙述，均与原文一致；修 1 处——代码块 `vfs.zfs.arc_max=4026259968` 末尾混入英文句号（PDF 排版残留），会导致配置值不可直接使用
   - `pain-and-suffering-on-the-road-to-resume`：核对 APM/ACPI 演进、S0–S5 状态表、`hw.acpi.*` 九个节点默认值、X220 实测值、`shutdown -p`/`halt -p`/`acpiconf -s`、`device_suspend`/`device_resume` 职责、FreeBSD 5.0（i386）与 8.0（amd64）时间点、`i915kms.ko` 规避方法，均一致；仅删除文末 `•`
