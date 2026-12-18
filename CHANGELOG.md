@@ -1,5 +1,10 @@
 # 编辑日志
 
+- 2026.12.18（2018-0708 补做：`hadoop-of-freebsd-with-zfs`、`pnfs` 逐段内容复核）
+  - `hadoop-of-freebsd-with-zfs`：逐段核对 playbook 变量、`recordsize 1M`、`lz4`、`128MB` HDFS 记录、`fs.defaultFS hdfs://…:9000`、`io.file.buffer.size 131072`、`{{master}}:8025/8030/8050`、`8088/50070/50070` 等参数与原文一致；补 1 处（Puppet/Chef/SaltStack 品牌大小写）
+  - `pnfs`：逐段核对 `soft,retrans=2` 例外说明、`vfs.nfsd.default_flexfile`、`vfs.nfsd.pnfsstrictatime`、`vfs.nfsd.flexlinuxhack`、`-maproot=root`、`186`/`274`/`586` 字节示例、`pnfsdskill`/`pnfsdscopymr` 流程一致；补 4 处（`nfsuserd`、`pnfsdsfile` 反引号，`Flexible File` 大小写，文末补注）
+  - **发现两处上游原文自身的不一致，未擅自更改，待用户裁定**：① `hadoop` 文中 "yarn-site.xml Template" 下的内容实为 `dfs.*`（属 hdfs-site），"hdfs-site.xml Template" 下为 `mapreduce.job.tracker`（属 mapred-site），疑似 PDF 排版错位或原文笔误；② 两处 `hadoop jar` 示例路径一为 `/usr/local/hadoop2.9.0/…`，另一为 `/usr/local/hadoop-2.9.0/…`，与全文 `hdp_destdir` 定义不一致
+
 - 2026.12.18（三审三校：2015-0506 期第 20-21 段，9 篇）
   - `foundation-letter`：3 处（「不在读博客」→「没在读博客」；删「一名…经历」滥用；
     「入职谷歌」补「这段经历」使主语完整）

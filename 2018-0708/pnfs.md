@@ -67,7 +67,7 @@ pNFS 服务已进入 FreeBSD-current，并将随 FreeBSD 12 发布。在 FreeBSD
        nfsv4-data3 -m 2"
 ```
 
-除非你想运行 nfsuserd 在 uid/gid 号和名称之间映射，否则将以下行放在 **/etc/sysctl.conf** 中：
+除非你想运行 `nfsuserd` 在 uid/gid 号与名称之间做映射，否则请把以下行放进 **/etc/sysctl.conf**：
 
 ```ini
        vfs.nfs.enable_uidtostring=1
@@ -167,7 +167,7 @@ nfsv4-data3
 ds5/207508569ff983350c000000a9730200eec58e800000000000000000
 ```
 
-（pnfsdsfile 命令显示“pnfsd.dsfile”中的内容，除非指定了命令行参数。）
+（`pnfsdsfile` 命令显示 `pnfsd.dsfile` 中的内容，除非指定了命令行参数。）
 
 这告诉你“abc.c”的数据存储在 nfsv4-data2 和 nfsv4-data3 的子目录“ds5”中，文件名为“2075...”。
 
@@ -344,7 +344,7 @@ ds5/207508569ff983350c000000a9730200eec58e800000000000000000
    # pnfsdscopymr -m /data3 /data0 abc.c
 ```
 
-执行此命令后，pnfsdsfile 显示：
+执行此命令后，`pnfsdsfile` 显示：
 
 ```sh
    # pnfsdsfile abc.c
@@ -398,7 +398,7 @@ pNFS 服务设置和管理的更多信息，可参阅文档 <http://people.freeb
 
 RFC-5661: Network File System (NFS) Version 4 Minor Version 1 Protocol, ISSN: 2070-1721.
 
-flexible file 布局目前是互联网草案，但应很快作为 RFC 发布，希望能在本文发表之前。如果没有，这里是草案：
+Flexible File 布局目前还是互联网草案，但应很快作为 RFC 发布，希望能在本文发表之前。如果没有，这里是草案：
 
 Parallel NFS (pNFS) Flexible File Layout draft-ietf-nfsv4-flex-files-19.txt.
 
