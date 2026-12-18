@@ -40,7 +40,7 @@ Provos 等人将 SSH 服务器进程拆分为：
 
 ## 使用系统调用拦截的“沙箱化”
 
-![Figure 1：Generic Software Wrapper Toolkit 和 systrace 的系统调用封装器行为策略](../png/2017-0910/a-comparison-of-unix-sandboxing-techniques-01.png)
+![图 1：Generic Software Wrapper Toolkit 和 systrace 的系统调用封装器行为策略](../png/2017-0910/a-comparison-of-unix-sandboxing-techniques-01.png)
 
 **图 1 Generic Software Wrapper Toolkit 和 systrace 的系统调用封装器行为策略（分别转载自 [FBF00] 和 [Prov03]）。**
 
@@ -60,7 +60,7 @@ Provos 等人将 SSH 服务器进程拆分为：
 
 根本上，系统调用拦截的弱点在于其策略决策（即检查）与这些决策的实际效果不是原子执行的。这不是一个可以通过补丁修复的漏洞，而是该方法的根本性局限；这也是为什么这种方法在当代操作系统中已不再使用（OpenBSD 于去年四月移除了 systrace [Gros16]）。然而，即使系统调用拦截系统已被弃用，其核心概念仍会以不同形式出现在现代沙箱化框架中并带来困扰。
 
-![Figure 2：进入 Linux 安全计算模式最初的“纯”版本](../png/2017-0910/a-comparison-of-unix-sandboxing-techniques-02.png)
+![图 2：进入 Linux 安全计算模式最初的“纯”版本](../png/2017-0910/a-comparison-of-unix-sandboxing-techniques-02.png)
 
 **图 2 进入 Linux 安全计算模式最初的“纯”版本非常简单。只要进程进入 seccomp 模式，就永远无法退出。**
 
@@ -76,7 +76,7 @@ Provos 等人将 SSH 服务器进程拆分为：
 
 为了提供更丰富的计算环境，现代 seccomp(2) 能让程序在上述四个系统调用之外指定自己的安全策略。在新版 seccomp(2) 中，进程可以指定一个程序，在执行每个系统调用前检查其有效性。该程序以 BPF 字节码格式编写。BSD 数据包过滤器（BPF）[MV93]，受到 CMU/Stanford 数据包过滤器（CSPF）的启发，而 CSPF 又受到早期 Xerox Alto 工作 [MRA87] 的启发，是一个解释字节码的虚拟机。BPF 最初设计用于高性能网络处理，允许用户空间进程描述一个过滤器，由内核应用于网络数据包，同时保持内核/用户模式隔离的安全性。
 
-![Figure 3：简单的 seccomp-bpf 过滤器示例](../png/2017-0910/a-comparison-of-unix-sandboxing-techniques-03.png)
+![图 3：简单的 seccomp-bpf 过滤器示例](../png/2017-0910/a-comparison-of-unix-sandboxing-techniques-03.png)
 
 **图 3 一个简单的 seccomp-bpf 过滤器示例，允许 brk(2)、close(2) 和 openat(2) 系统调用继续执行（基于 Bernstein 的示例 [Bern17]）。**
 
@@ -105,7 +105,7 @@ seccomp-bpf 过滤器与其过滤的程序行为紧密相关，因此由应用�
 
 与需要定义 BPF 程序来过滤系统调用不同，pledge(2) 将系统调用按类别分组，例如 **stdio**（包括 read(2)、write(2)、dup(2) 和 clock_getres(2)）和 **rpath**（允许通过 chdir(2)、openat(2) 等进行只读文件系统操作）。可以用空字符串调用 pledge，此时除了 **_exit(2)** 外不允许其他系统调用，但这可能导致进程在 `_start()` 中由 C 启动例程触发的 atexit(3) 代码调用 libc 的 mprotect(2) 时中止。
 
-![Figure 4：使用 pledge(2) 安装系统调用过滤策略](../png/2017-0910/a-comparison-of-unix-sandboxing-techniques-04.png)
+![图 4：使用 pledge(2) 安装系统调用过滤策略](../png/2017-0910/a-comparison-of-unix-sandboxing-techniques-04.png)
 
 **图 4 使用 pledge(2) 安装系统调用过滤策略比使用 seccomp-bpf 简单得多。**
 
@@ -147,7 +147,7 @@ Capsicum 对能力的实现提供了对特定对象的细粒度权限（“权�
 
 ## 通过能力实现沙箱化
 
-![Figure 5：为 bhyve 管理程序添加 Capsicum 支持](../png/2017-0910/a-comparison-of-unix-sandboxing-techniques-05.png)
+![图 5：为 bhyve 管理程序添加 Capsicum 支持](../png/2017-0910/a-comparison-of-unix-sandboxing-techniques-05.png)
 
 **图 5 为 bhyve 管理程序添加 Capsicum 支持只需改动极少量代码：`caph_cache_catpages()` 预先打开一个目录，`caph_limit_std{out,err}()` 限制 stdout 和 stderr 上的权限，`cap_enter()` 进入能力模式。**
 

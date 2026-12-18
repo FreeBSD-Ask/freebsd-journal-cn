@@ -3,8 +3,6 @@
 - 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2017/10/Letter-From-the-Foundation.pdf)
 - 作者：**GEORGE NEVILLE-NEIL**
 
-来自董事会的信
-
 “FreeBSD 不就是个 Linux 发行版吗？”
 
 这是从 Linux 世界来到 FreeBSD 的人常问的问题。本刊读者都知道答案是“不”，但他们也明白这并不是完整的回答。FreeBSD 不仅是另一套代码库，更有着不同的哲学和社区。本期我们将直面这一问题，通过一组文章证明：FreeBSD 不是 Linux 发行版。
