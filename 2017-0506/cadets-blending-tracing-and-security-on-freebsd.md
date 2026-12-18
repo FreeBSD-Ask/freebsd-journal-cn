@@ -78,7 +78,7 @@ DTrace 提供者（provider）使得 DTrace 可以访问一组追踪点。一些
 
 ## 致谢
 
-作者感谢 Ripduman Sohan 对手稿提出的宝贵意见。•
+作者感谢 Ripduman Sohan 对手稿提出的宝贵意见。
 
 ---
 
