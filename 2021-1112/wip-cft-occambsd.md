@@ -1,7 +1,7 @@
 # 进行中的工作/征求反馈：OccamBSD
 
 - 原文：[WIP/CFT:OccamBSD](https://freebsdfoundation.org/wp-content/uploads/2022/01/WIP.CFT-OccamBSD.pdf)
-- 作者：**TOM JONES & MICHAEL DEXTER**
+- 作者：**TOM JONES**、**MICHAEL DEXTER**
 
 ---
 

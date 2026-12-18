@@ -16,6 +16,10 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2021-1112 期 8 篇）：
+    - `wip-cft-occambsd`：双作者署名分隔符 `&` 改为「、」
+    - 补源：`en/2021-1112-storage-2/events-calendar.md` 原归档的是 9/10 月刊日历，已按 catalog 重新下载 `Events-Calendar-Nov.Dec-2021.pdf` 覆盖（含 FOSDEM 2022、SCALE 19x、FreeBSD Fridays、Office Hours）
+    - `27-years-with-the-perfect-os`、`building-freebsd-communities`、`importing-a-zfs-zil-via-iscsi`、`letter-from-the-foundation`、`open-channel-ssd`、`we-get-letters`：三轮逐句复核无问题（486/16 MB/64K 线路、PE 次数 100,000/1,000–3,000/100–300、`zpool remove` 流程、PAM 广告语等逐项核对一致）
   - 三审三校（2022-0102 期 10 篇）：
     - `cbsd-part-1-production`：`cbsd jcreate` 命令补回 PDF 折行；两组 `•` 项目符号改为 markdown 列表
     - `janfeb-letters`：删除两个引号之间的多余空格
