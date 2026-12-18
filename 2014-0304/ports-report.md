@@ -31,6 +31,10 @@ cd /usr/ports; grep -F "`for o in \`pkg_info -qao\` ; \ do echo "|/usr/ports/${o
 
 一旦找出了候选 Port，请做一番研究，看它是否需要更新，并提交问题报告来更新并认领该 Port。更多关于收养 Port 的信息见 <http://www.freebsd.org/doc/en/articles/contributing-ports/adopt-port.html>。Ports 树为你提供了大量提升可用性的软件，但这一切不会自己发生。它是用户驱动的努力，所以请以某种方式参与进来，无论是收养一个 Port，还是为其他 Port 提供补丁。
 
+## 未来展望
+
+pkgng 的支持基础设施已经开发了两年有余，将取代旧的 `pkg_*` 支持。现已决定，所有活跃的 FreeBSD 分支上的旧 `pkg_*` 软件将于 2014 年 9 月 1 日停用（EOL）。建议大家在正式投入使用前，先在自己的测试环境中试用 `pkg(8)`。用不了多久，你就会体会到为 Ports 提供完整二进制更新的好处。即使你更愿意从源码编译，也仍能享受现代打包系统带来的便利。关于 pkgng 的更多信息，可查阅 FreeBSD wiki（<https://wiki.freebsd.org/pkgng>）以及本期相关文章。
+
 - <http://fb.me/portmgr> —— “赞”我们
 - <http://twitter.com/freebsd_portmgr> —— 关注我们
 - <http://blogs.freebsdish.org/portmgr/> —— 我们的博客
