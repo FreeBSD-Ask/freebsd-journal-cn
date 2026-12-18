@@ -16,6 +16,7 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2020-0102 期 9 篇，均无需改动）：`events-calendar`、`foundation-letter`、`freebsd-foundation-report`、`freebsd-in-network-research-and-standardization`、`getting-started-with-freebsd-risc-v`、`interview-with-trenton-schulz`、`jail-vnet-by-examples`、`new-faces-of-freebsd`、`we-get-letters` 三轮逐句复核无问题（RISC-V 的 `CROSS_TOOLCHAIN`/`ROOTDEVNAME`、`vtnet(4)` 与 `vnet(9)`、`epair(4)` 配对语义、`ix(4)` VF 等逐项核对一致）；markdownlint 0 问题
   - 三审三校（2020-0304 期 9 篇，均无需改动）：`conference-report-scale-18x`、`events-calendar`、`foundation-letter`、`freebsd-foundation-project-development-update-toolchain-modernization`、`fuse-driver-update`、`new-faces-of-freebsd`、`openzfs-encryption-arrives-on-freebsd`、`the-humble-bridge`、`we-get-letters` 三轮逐句复核无问题（`fusefs(5)` 的 `nosuid` 与 37 行 Hello World、GELI 的 AES-256/XTS 与 OpenZFS 2.0 特性标志回退、`netmap(4)` 与 `pmcstat(8)`、`mutex(9)` 等逐项核对一致）；markdownlint 0 问题
   - 三审三校（2020-0506 期 8 篇）：
     - `freebsd-guides-freebsd-desktop-distrobutions`：首段重复文章标题的加粗与多余空格清理
