@@ -7,7 +7,7 @@
 
 这是在台北 HackerSpace 举办的首届 PortsCamp，共有 27 名与会者，其中包括 5 名 FreeBSD 提交者：araujo@、lwhsu@、sunpoet@、kevlo@ 和 ijiliao@。活动有一家赞助商 Gandi，慷慨提供了场地、饮品和披萨。我制作了 FreeBSD 贴纸，与所有人分享。
 
-活动安排了两场演讲：第一场由 Gandi 亚洲子公司总经理 Thomas Kuiper 介绍 Gandi 如何在其云平台中使用 FreeBSD。他还向任何想要在 Gandi 的 IaaS 环境中试用 FreeBSD 镜像的人提供了试用账户（Gandi：<http://.www.gandi.net>）。
+活动安排了两场演讲：第一场由 Gandi 亚洲子公司总经理 Thomas Kuiper 介绍 Gandi 如何在其云平台中使用 FreeBSD。他还向任何想要在 Gandi 的 IaaS 环境中试用 FreeBSD 镜像的人提供了试用账户（Gandi：<http://www.gandi.net>）。
 
 我做了第二场演讲，概述 FreeBSD 项目，并讲解如何参与贡献、成为 FreeBSD 提交者。我的演讲幻灯片位于 <http://www.slideshare.net/araujobsd/portscamp-taiwan>。
 

@@ -62,4 +62,4 @@ Thomas A. Limoncelli、Strata R. Chalup 与 Christina J. Hogan 合著的《云�
 
 **作者简介**
 
-**Greg Lehey** 是一名退休的内核黑客。他是 FreeBSD 项目的 committer 与前核心团队成员，曾是 NetBSD 项目的 committer。他是 Vinum 卷管理器的作者。著作包括《Porting UNIX Software》与《The Complete FreeBSD》。
+**Greg Lehey** 是退休的内核黑客。他是 FreeBSD 项目的 committer 与前核心团队成员，曾是 NetBSD 项目的 committer。他是 Vinum 卷管理器的作者。著作包括《Porting UNIX Software》与《The Complete FreeBSD》。

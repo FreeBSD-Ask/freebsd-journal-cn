@@ -1,5 +1,21 @@
 # 编辑日志
 
+- 2026.12.19（三审三校：2015-0910 期 11 篇，子代理完成）
+  - `book-review`：删作者介绍“一名”（规则 2）
+  - `cloudabi`：多处理化（确保/再也无法访问…便、指示内核、去“在……中”与被动、删“已/则”、获知、Nuxi 公司定位）
+  - `freebsd-virtualization-options`：补“那样/且/就”、去“在……中”、OpenZFS 优势句、路径加粗
+  - `improving-memguard-support-for-uma-on-uma`：去“某一/之中/由于”、表格居中、6 图齐全
+  - `this-month-in-freebsd`：Porter's Handbook 弯引号改直引号、补“许可协议”等
+  - `zfs-and-boot-environments`：数据集中 zroot/var/mysql、zroot/var/www 路径加粗
+  - 其余 5 篇复核无问题；markdownlint 0 问题
+
+- 2026.12.19（三审三校：2016-0304 期 11 篇，子代理完成）
+  - `a-brief-history-of-the-bsd-fast-filesystem`：大量欧化汉语（由于/一个/抽象主词/长定语/及/们/之一/在……中/重复/被动/复杂度）
+  - `meeting-report`：URL 修正 `.www.gandi.net` → `www.gandi.net`
+  - `svn-update`：解决+来源搭配不当
+  - `this-month-in-freebsd`：`aio_read(4)` → `aio_read(2)`（系统调用）、去“在……中”
+  - 其余 7 篇复核无问题；markdownlint 0 问题
+
 - 2026.12.19（三审三校：2017-1112 期，2 篇完成，7 篇待续）
   - `foundation-letter`：删除版式标题「## 来自董事会的祝福」（与 H1 重复的 PDF 排版元素，同 2018-0304 处理）
   - `events-calendar`：FOSDEM 2018、AsiaBSDCon 2018、SCALE 16x 三条链接与原文一致

@@ -15,7 +15,7 @@ IBM POWER 架构通过 VMX 和 VSX 指令集提供向量和向量标量运算，
 
 ## Xen Netfront 驱动获得多队列支持
 
-在 Citrix Systems R&D 的持续支持下，FreeBSD 上的 Xen 正在积极开发中，近期一次更新将帮助解决虚拟化环境中性能下降的一个主要来源。除了大规模重构外，netfront 驱动还加入了支持多对 TX/RX 队列的能力。网络负载沉重的客户机将看到显著改善，因为虚拟化 I/O 时最大的成本之一，是如何高效让多个虚拟机安全共享单一设备的访问。（<https://svnweb.freebsd.org/changeset/base/294442>）
+在 Citrix Systems R&D 的持续支持下，FreeBSD 上的 Xen 正在积极开发中，近期一次更新将有助于解决虚拟化环境中性能下降的一个主要来源问题。除了大规模重构外，netfront 驱动还加入了支持多对 TX/RX 队列的能力。网络负载沉重的客户机将看到显著改善，因为虚拟化 I/O 时最大的成本之一，是如何高效让多个虚拟机安全共享单一设备的访问。（<https://svnweb.freebsd.org/changeset/base/294442>）
 
 ## OpenSSH 升级至 7.1p2
 

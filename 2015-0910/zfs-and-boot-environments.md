@@ -145,7 +145,7 @@ zroot/ROOT/install    8K    26.9G  612M   /
 
 FreeBSD 的 MySQL 软件包将数据库文件保存在 **/var/db/mysql**。若回滚到较旧的启动环境，将遭遇数据库回退。PostgreSQL 软件包将文件存放在 **/usr/local/pgsql**。切换启动环境会带走数据。许多 Web 服务器程序将文件塞在 **/usr/local/something**。这样的例子还有很多。
 
-数据库与应用确实需要为它们的数据建立独立的 ZFS 数据集。我创建了 zroot/var/mysql、zroot/var/www 等，并告知应用程序使用这些数据集。这些通过 rc.conf 很容易配置。下面这行 rc.conf 配置让 mysql 软件包将数据放在 **/var/mysql**。
+数据库与应用确实需要为它们的数据建立独立的 ZFS 数据集。我创建了 **zroot/var/mysql**、**zroot/var/www** 等，并告知应用程序使用这些数据集。这些通过 rc.conf 很容易配置。下面这行 rc.conf 配置让 mysql 软件包将数据放在 **/var/mysql**。
 
 ```sh
 mysql_dbdir="/var/mysql"
