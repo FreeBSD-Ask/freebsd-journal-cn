@@ -22,6 +22,10 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2019-0304 期 9 篇）：
+    - `excess-ldap-connection-using-dtrace`：「相关 man 页」改为「相关手册页」
+    - `the-automated-testing-framework`：「在 **atf(7)** man 页中有文档」改为「手册页中有文档」
+    - `conference-report`、`debugging-with-gdb-on-freebsd`、`events-calendar`、`letter-from-the-foundation`、`new-faces-of-freebsd`、`svn-update`、`we-get-letters`：三轮逐句复核无问题（`info proc` 与 `catch syscall`、`ps(1)`/`procstat(1)` 手册链接、ASLR 与 `WITH_PIE=yes`、`/usr/tests` 与 Kyua 等逐项核对一致）
   - 三审三校（2019-0506 期 9 篇）：
     - `svn-update`：「man 页面」改为全库统一的「手册页」
     - `conference-report`、`events-calendar`、`introduction-to-hardware-hacking-on-freebsd`、`letter-from-the-foundation`、`media-servers-on-non-rpi`、`new-faces-of-freebsd`、`running-icinga2-on-the-raspberry-pi3`、`we-get-letters`：三轮逐句复核无问题（BeagleBone Black 的 `umodem`/`/dev/gpiocX`、Plex 与 `minidlna`、`dumpon(8)` 的 `-C chacha`、`/etc/fstab` 中挂载 `/dev/fd` 加速 Python 等逐项核对一致）

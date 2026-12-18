@@ -80,7 +80,7 @@ lib/csu/static/fini_test:dso_handle_test -> passed [0.002s]
 
 编写自己的测试时，实际上要讨论两个不同的话题：如何编写测试的机制，以及测试什么、如何测试的判断。
 
-我们先简要介绍机制，这部分大多在 **atf(7)** man 页中有文档。测试可以用 shell 脚本或 C（或 C++）代码编写——哪种最好取决于测试的内容。通常 shell 版本（`man 3 atf-sh`）最适合测试整个应用程序，而 C/C++ 版本（`man 3 atf-c`、`man 3 atf-c++`）最适合测试库或（内核）API。
+我们先简要介绍机制，这部分大多在 **atf(7)** 手册页中有文档。测试可以用 shell 脚本或 C（或 C++）代码编写——哪种最好取决于测试的内容。通常 shell 版本（`man 3 atf-sh`）最适合测试整个应用程序，而 C/C++ 版本（`man 3 atf-c`、`man 3 atf-c++`）最适合测试库或（内核）API。
 
 atf-sh 测试由 atf-sh 执行，因此首行需要是 `#!/usr/bin/env atf-sh`。不过这由安装代码处理，我们这里无需操心。它们总是包含 `atf_init_test_cases` 函数，列出测试用例。每个测试用例总有 head 和 body，可能还有 cleanup 函数：
 
