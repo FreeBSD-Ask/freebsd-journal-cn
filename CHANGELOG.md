@@ -22,6 +22,9 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2019-0506 期 9 篇）：
+    - `svn-update`：「man 页面」改为全库统一的「手册页」
+    - `conference-report`、`events-calendar`、`introduction-to-hardware-hacking-on-freebsd`、`letter-from-the-foundation`、`media-servers-on-non-rpi`、`new-faces-of-freebsd`、`running-icinga2-on-the-raspberry-pi3`、`we-get-letters`：三轮逐句复核无问题（BeagleBone Black 的 `umodem`/`/dev/gpiocX`、Plex 与 `minidlna`、`dumpon(8)` 的 `-C chacha`、`/etc/fstab` 中挂载 `/dev/fd` 加速 Python 等逐项核对一致）
   - 三审三校（2019-0708 期 8 篇，均无需改动）：`advanced-jail-management-with-ezjail`、`conference-report`、`events-calendar`、`hashicorp-nomad`、`iocage-the-one-true-jail-manager`、`letter-from-the-foundation`、`new-faces-of-freebsd`、`we-get-letters` 三轮逐句复核无问题（`ezjail.conf` 与 `dozer/jails` 数据集、Nomad agent 的 58MB RSS/2% CPU/3MB `/var`、`iocage get/set` 与 `jls(8)`、`kcov(4)` 与 Syzkaller 等逐项核对一致）；markdownlint 0 问题
   - 三审三校（2019-0910 期 8 篇，均无需改动）：`capsicum-update-2019`、`conference-reports`、`configuring-full-disk-encryption`、`events-calendar`、`improving-memory-permissions-in-freebsd`、`interview-with-pawel-dawidek`、`letter-from-the-foundation`、`we-get-letters` 三轮逐句复核无问题（`cap_enter(2)`/`cap_rights_limit(2)` 与 50 余种 capability、`wc(1)`/`head(1)` 的 fileargs 用例、CHERI 相关作者信息等逐项核对一致）；markdownlint 0 问题
   - 三审三校（2019-1112 期 8 篇，均无需改动）：`an-interview-with-kirk-mckusick`、`arranging-your-virtual-network-on-freebsd`、`conference-reports-my-year-of-bsd-conference-talks`、`events-calendar`、`jail-migration`、`letter-from-the-foundation`、`new-faces-of-freebsd`、`we-get-letters` 三轮逐句复核无问题（`security(7)` 手册页引用说明、`/etc/jail.conf`、`epair(4)` 与桥接、`iocage start` 与 `iocage/images` 导出、`poudriere(8)` 与 Cliqz Port 等逐项核对一致）；markdownlint 0 问题
