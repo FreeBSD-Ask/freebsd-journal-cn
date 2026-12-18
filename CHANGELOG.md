@@ -16,6 +16,10 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2020-1112 期 9 篇）：
+    - `practical-ports`：4 处方括号裸 URL 改为尖括号自动链接（`reviews.freebsd.org`、`noping.cc`、`excess.org/speedometer`、`wiki.freebsd.org/WantedPorts`）
+    - `mini-git`：清理正文强调加粗（`rebase`、`重新应用`、`显式`）
+    - `book-review`、`events-calendar`、`foundation-letter`、`kernel-fuzzing`、`online-conference`、`we-get-letters`、`year-update`：三轮逐句复核无问题（syzkaller 与 `kcov(4)`/SanitizerCoverage 机制、`ioctl(2)` 与 `addr2line(1)`、16 周年等逐项核对一致）
   - 三审三校（2021-0102 期 9 篇）：
     - `bally-wulf`：点号格式的 `rc.8` 改为项目规定的 **rc(8)** 加粗格式（2 处）
     - `practical-ports`：点号格式的 `ps.1` 改为 **ps(1)**
