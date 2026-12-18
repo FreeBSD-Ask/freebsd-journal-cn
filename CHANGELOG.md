@@ -16,6 +16,10 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2020-0910 期 12 篇）：
+    - `doc-committer`：方括号裸 URL 改为尖括号自动链接（Bugzilla 文档产品页）
+    - `freebsd-translator`：删除「**不要** 在」中加粗后的多余空格
+    - `articles-for-freebsd-journal`、`code-review`、`events-calendar`、`foundation-letter`、`new-faces`、`summer-of-code`、`warner-losh`、`we-get-letters`、`why-do-you-use-freebsd`、`writing-commit-messages`：三轮逐句复核无问题（`style(9)`、TUHS 与 Unix 文物档案、2013 年编程之夏项目、`ftp(1)` 源码阅读等逐项核对一致）
   - 三审三校（2020-1112 期 9 篇）：
     - `practical-ports`：4 处方括号裸 URL 改为尖括号自动链接（`reviews.freebsd.org`、`noping.cc`、`excess.org/speedometer`、`wiki.freebsd.org/WantedPorts`）
     - `mini-git`：清理正文强调加粗（`rebase`、`重新应用`、`显式`）

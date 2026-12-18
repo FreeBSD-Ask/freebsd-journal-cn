@@ -2,7 +2,7 @@
 
 >**警告**
 >
->本文译者敬告所有读者，**不要** 在没有充分沟通（无论是我们还是 FreeBSD 社区）的情况下翻译任何 FreeBSD 官方文档，避免浪费时间金钱与精力——我看到已经有不少人这样做，据我所知我见过三拨/三个人，他们都无功而返。
+>本文译者敬告所有读者，**不要**在没有充分沟通（无论是我们还是 FreeBSD 社区）的情况下翻译任何 FreeBSD 官方文档，避免浪费时间金钱与精力——我看到已经有不少人这样做，据我所知我见过三拨/三个人，他们都无功而返。
 
 - 原文：[How to Contribute Without Being a Programmer](https://freebsdfoundation.org/wp-content/uploads/2020/11/FreeBSD-Translator.pdf)
 - 作者：**DANILO G. BAIO**
