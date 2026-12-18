@@ -17,7 +17,7 @@
 
 硬件是最重要的部分。真的。我已经不止一次犯过这个错误。我买了 FreeBSD 不支持的硬件。我当时非常想要一款“最强”的 Intel X3000 显卡，它搭载在 Intel G965 主板上。我还想把它与当时非常强大的 Intel Core 2 Quad Q6600 处理器搭配使用。不幸的是，FreeBSD 并不支持那款显卡。它支持所有其他 Intel 显卡，如 GMA 950 和 GMA 3000，但唯独不支持 X3000。这个决定让我不得不进入 Ubuntu Linux 的世界大约一年，而你可能也能想象，那并不是一段愉快的时光。
 
-FreeBSD 硬件的第一条经验法则是：**不要选择最新的硬件**。为了稳妥起见，尽量选择已经上市至少两年的硬件。这样，你就能最大程度地减少遇到不受支持设备的风险。此外，你还应该查阅 FreeBSD 最新版本的 **硬件支持说明（Hardware Notes）**。在撰写本文时，最新版本包括 12.2-RELEASE 和 13.0-RELEASE。以下是相关链接：
+FreeBSD 硬件的第一条经验法则是：不要选择最新的硬件。为了稳妥起见，尽量选择已经上市至少两年的硬件。这样，你就能最大程度地减少遇到不受支持设备的风险。此外，你还应该查阅 FreeBSD 最新版本的硬件支持说明（Hardware Notes）。在撰写本文时，最新版本包括 12.2-RELEASE 和 13.0-RELEASE。以下是相关链接：
 
 - [FreeBSD 13.0-RELEASE 硬件支持](https://www.freebsd.org/releases/13.0R/hardware/)
 - [FreeBSD 12.2-RELEASE 硬件支持](https://www.freebsd.org/releases/12.2R/hardware/)

@@ -16,6 +16,10 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2021-0708 期 10 篇）：
+    - `a-straight-path-to-the-freebsd-desktop`：清理正文加粗（「不要选择最新的硬件」「硬件支持说明（Hardware Notes）」）
+    - `updating-freebsd-from-git`：一组 `•` 项目符号改为 markdown 列表
+    - `events-calendar`、`human-interface-device-hid-support-in-freebsd-13`、`julyaugust-book-review`、`julyaugust-foundation-letter`、`julyaugust-new-faces`、`practical-ports`、`the-panfrost-driver`、`we-get-letters`：三轮逐句复核无问题（活动日期、HID 子系统组件与年份、617 页书评、60 FPS 与 `sys/arm64/iommu` 等逐项核对一致）
   - 三审三校（2021-0910 期 7 篇）：
     - `simple-usb-driver-for-freebsd`：修正清单 9 与 12/13 中的 PDF 提取残留——`" ornata "` 字符串内多余空格、`" ornata lock "`、`#define` 与宏名之间缺失空格、`" / dev / ornata0 "` 被拆散的空格
     - `freebsd-code-review-with-git-arc`、`kernel-development-recipes`、`letter-from-the-foundation`、`programmers-programming-potpourri`、`septoct-events-calendar`、`weve-got-letters`：三轮逐句复核无问题（`tools/tools/git` 路径与 `Stack` 选项卡、822 个模块与 `MODULES_OVERRIDE`、125 万美元目标与 20 万美元进度、各 Port 名称等逐项核对一致）
