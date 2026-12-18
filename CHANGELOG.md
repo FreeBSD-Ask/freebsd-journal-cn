@@ -16,6 +16,9 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2021-0304 期 10 篇）：
+    - `we-get-letters`：书名《$git sync murder》统一为全库惯例《$ git sync murder》
+    - `events-calendar`、`freebsd-13-0-tool-chain`、`freebsd-vendor-summit`、`is-there-a-new-loader-in-freebsd-13-0`、`letter-from-the-foundation`、`looking-to-the-future`、`practical-ports-cant-git-enough`、`tcp-cubic-is-ready-to-take-flight`、`zstandard-compression-in-openzfs`：三轮逐句复核无问题（GPLv3 2007、2010 年 6 月导入 Clang、2012 年默认切换、11 月 11-13 日峰会、`INDEX.fonts` 与 `vtfontcvt(8)`、Cubic 的 70% 与 D2xxxx 系列、Zstd 的 127 种算法上限等逐项核对一致）
   - 三审三校（2021-0506 期 8 篇）：
     - `the-copyinout-framework`：20 处清单图题由 `**清单** N. …` 统一为全库惯例 `**清单 N. …**`（正文内「见 **清单** N」引用保持不动，与全库 23 处写法一致）
     - `capsicum-case-study-got`、`events-calendar`、`letter-from-the-foundation`、`security-scanning-a-jail`、`seven-ways-to-increase-security-in-a-new-freebsd-installation`、`using-tls-to-improve-nfs-security`、`we-get-letters`：三轮逐句复核无问题（4 个警告与 15 个建议、Umask 027、`su(1)`/`sudo(8)` 对比、`rpc.tlsclntd(8)`/`rpc.tlsservd(8)` 与 AUTH_TLS 等逐项核对一致）
