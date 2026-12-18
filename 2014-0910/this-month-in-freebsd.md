@@ -79,3 +79,7 @@ FreeBSD 项目每年会发布若干期状态报告，概述近期的工作进展
 - 测试 Kyua 测试套件和 LLDB 调试器
 
 项目的下一份状态报告将于 2014 年 10 月发布。所有项目状态报告可从 <https://www.freebsd.org/news/status/status.html> 获取。
+
+---
+
+**Dru Lavigne** 是 FreeBSD 基金会董事，BSD 认证小组主席。

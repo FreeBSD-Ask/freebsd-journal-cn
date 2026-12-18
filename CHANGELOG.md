@@ -1,5 +1,14 @@
 # 编辑日志
 
+- 2026.12.18（2014-0910 逐篇三轮第 11 段，6 篇）
+  - `conference-report`：正文逐句复核无问题；补译文末作者简介（Daniel Peyrolón）
+  - `foundation-letter`：三轮逐句复核无问题
+  - `ports-report`：正文逐句复核无问题；补译文末作者简介（Frederic Culot）
+  - `events-calendar`：三轮逐句复核无问题
+  - `svn-update`：正文逐句复核无问题；补译文末作者简介（Glen Barber）
+  - `this-month-in-freebsd`：正文逐句复核无问题；补译文末作者简介（Dru Lavigne）
+  - 终检：4 个改动文件 markdownlint 0 问题
+
 - 2026.12.18（2014-0708 逐篇三轮第 10 段，全期完成）
   - `conference-report`、`events-calendar`、`letter-from-the-foundation`：三轮逐句复核无问题
   - `ports-report`：修正人名笔误 `Tabthorpe` → `Abthorpe`（依据同段上下文）

@@ -16,3 +16,7 @@ EuroBSDcon 是欧洲首屈一指的开源 BSD 操作系统会议，吸引了来�
 有趣的是，在会议最后一天，George Neville-Neil 和 Sean Bruno 成功在 Linilo（一种廉价的嵌入式 MIPS 系统）上启动了 FreeBSD。会议结束时，Atanas Chobanov 发表了关于匿名文档提交的演讲。随后，FreeBSD 基金会抽奖送出一本《FreeBSD 操作系统设计与实现》（第 2 版），谷歌则抽奖送出一台 Chromebook。
 
 明年 EuroBSDcon 将在瑞典斯德哥尔摩举行。如果今年的会议是个参考指标，那么明年绝对值得参加。现在就开始规划吧！
+
+---
+
+**Daniel Peyrolón** 是硕士研究生，研究方向为高性能计算（HPC）。过去两年他还参加了 GSoC 项目，为 FreeBSD 项目编程。
