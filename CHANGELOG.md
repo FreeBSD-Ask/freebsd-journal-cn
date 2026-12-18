@@ -16,6 +16,9 @@
   - 终检：五篇 markdownlint 0 问题
 
 - 2026.12.18
+  - 三审三校（2020-0506 期 8 篇）：
+    - `freebsd-guides-freebsd-desktop-distrobutions`：首段重复文章标题的加粗与多余空格清理
+    - `an-interview-with-michael-w-lucas`、`events-calendar`、`freebsd-guides-bulk-ports-management-with-poudriere`、`letter-from-the-foundation`、`new-faces-of-freebsd`、`tls-offload-in-the-kernel`、`we-get-letters`：三轮逐句复核无问题（《Sudo Mastery》第二版与校验和验证、`portsnap fetch`/`extract`/`update`、TLS 记录与 `sendfile()` 工作流图题、RISC-V 与 Axiado 等逐项核对一致）
   - 三审三校（2020-0708 期 8 篇）：
     - `we-got-letters`：删除「联邦 hold my beer 协会」中的英文强调加粗
     - `building-and-running`、`events-calendar`、`foundation-letter`、`freebsd-friday`、`minecraft-server`、`new-faces`、`warner-losh`：三轮逐句复核无问题（`portsnap fetch`/`extract`/`update` 流程、FreeBSD Friday 系列安排、VAX-11/750 与 FreeBSD 1.0 GAMMA 等逐项核对一致）
