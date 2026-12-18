@@ -1,5 +1,16 @@
 # 编辑日志
 
+- 2026.12.18（2014-0708 逐篇三轮第 10 段，全期完成）
+  - `conference-report`、`events-calendar`、`letter-from-the-foundation`：三轮逐句复核无问题
+  - `ports-report`：修正人名笔误 `Tabthorpe` → `Abthorpe`（依据同段上下文）
+  - `svn-update`：修正 PDF 分栏导致的修订号错配——`stable/9@r266269` 原误挂于 vt(4) 节，经联网核实为 Xen `xenhvm.ko` 的 MFC（2014-05-16），已移至“可加载 Xen 内核模块”节
+  - `this-month-in-freebsd`：三轮逐句复核无问题（Jordan Hubbard 访谈）
+  - `the-use-method`：补译漏译的 `bustop` 示例（基于 PMC、显示总线与互联的工具）
+  - `xen`：按原始 PDF 修正图 2 表——原始表为 4 列（磁盘和网络、中断和定时器、模拟主板、特权指令与页表），中文版多出的“引导过程”列实为末列重复；并修正“模拟主板”列 HVM 与带 PV 驱动程序的 HVM 两行应为 VS 的值
+  - `using-bhyve-for-freebsd-development`、`freebsd-in-the-amazon-ec2-cloud`：三轮逐句复核无问题（示例 6-10 代码块、实例类型表、configinit/Drupal 流程均与原文一致）
+  - 至此 2014-0708 全期 10 篇逐篇三轮 + 复查完成
+  - 终检：改动 3 篇 markdownlint 0 问题
+
 - 2026.12.18（三审三校：2018-0910 期 10 篇）
   - `freebsd-and-processor-trends`：修正 1 处结构性错位——英文中「支持任意数量读取者、每次读获取涉及原子更新」两句属 `rwlock`，中文误并入 `rmlock`，致同段自相矛盾，已移回 `rwlock`；`基元` 统一为 `原语`（全库 20:4）；另修 4 处生硬表达（表读取者获取锁的重复用词、「容易定义的理想」、曲线变平的条件、rmlock 释义）
   - `svn-update`：GEOM 的 taste-and-attach 误译「尝试验证和附加」改为「探测并附加」；`lib386/biosdisk.c`、`geli/gelidev.c` 路径加粗；`devsw`、`DEVT_DISK`、`open_file`、`disk_devdesc`、`WITH_LOADER_GELI` 等标识符改反引号；`IO` 改 `I/O`；`less is more` 双关语重写

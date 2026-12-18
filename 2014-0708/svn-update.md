@@ -31,11 +31,12 @@ FreeBSD 9.3-RELEASE 发布周期已接近尾声。FreeBSD 9.3 基于 FreeBSD 9.2
 ### **vt(4)** 现已纳入 GENERIC 内核
 
 - head/@r268045（<http://svnweb.freebsd.org/changeset/base/268045>）
-- stable/9@r266269（<http://svnweb.freebsd.org/changeset/base/266269>）
 
 **vt(4)** 驱动现已纳入 GENERIC 内核配置。**vt(4)** 驱动是与 KMS（内核模式设置）显卡集成的系统控制台驱动程序。在 **vt(4)** 出现之前，Xorg 环境启动后无法切回系统虚拟终端。此变更新增 **loader(8)** 可调参数 `kern.vty`，当其设为 `vt` 时启用 **vt(4)** 虚拟终端驱动。
 
 ### 可加载 Xen 内核模块
+
+- stable/9@r266269（<http://svnweb.freebsd.org/changeset/base/266269>）
 
 在 FreeBSD 10.0-RELEASE 之前，将 FreeBSD 作为虚拟机客户机运行在 Xen 管理程序上需要对内核配置进行特殊修改。FreeBSD 10.0 原生支持 Xen 环境，无需特殊的内核配置选项。FreeBSD 9.3 也将原生支持作为 Xen 虚拟机运行，方法是随系统附带内核模块 `xenhvm.ko`。
 
