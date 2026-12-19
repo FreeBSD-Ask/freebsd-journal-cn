@@ -1,5 +1,10 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2023-0102 期 9 篇 + 2024-0708 samba 篇）
+  - `2023-0102` 全 9 篇再次逐段校对：munro-zfs 修正 physiological logging 的“简称”误译与 ZFS 记录混杂表述、pg_basebackup 静默启用、范围锁范围；angel-virtuallab 改“充当角色的欧化”“进行有趣的工作”等；dickison-desktop 修“桌面体验的影响”与 daily driver、operating system internals 等译法；goodkin-conference-report 修 bio 主语（基金会迎来第 15 年→她在基金会迎来第 15 年）、career fair 与“背后支持”；jones-wip 修 wish list、benchmark 结论与 github→GitHub；janfeb-letters 修“算不错吧”语气反转、live with 与 accidentally-on-purpose；janfeb-foundation-letter 改“来信→欢迎信”、FOSDEM 重复“刚”；janfeb-events-calendar 改 onramp 句；gurkowski-zfs-guide 改设备名识别句。
+  - `2024-0708/samba-based-time-machine-backups` 完成三审三校（该期最后一篇）：修正“IT 弹性”为“韧性”、灾难“不期而至”误译、mount 说明与 %U 占位符句、Avahi 狐猴笑话误加书名号、tier 表述、fire-and-forget 误译“一键备份”；裸命令 chmod/chown/adduser 去反引号；表头图 alt 改为“实用 Port”。
+  - 至此账本全部条目为“已完成”，markdownlint 0 问题。
+
 - 2026.12.20（补遗复核：2016-0506 期 9 篇）
   - `freebsd-on-cavium-thunderx-system-on-a-chip`：补译整段漏译——ITS「最基本的配置」三项（私有表、命令队列含 GITS_CWRITER、LPI 配置表与挂起表）及「中断映射按设备、按重分发器创建」一段（含 ThunderX 的 Node:ECAM.number、内外 PCIe 单元 ID 差异、CPU 亲和性匹配）；移植阶段列表被合并成 5 项，按英文拆回 6 项（`locore.S` 单列）
   - `bhyve-ata-emulation`：修正两处施事颠倒——PCI ATA 适配器是为 ATA 旧版驱动仿真控制器硬件（原译说成仿真驱动）；传输完成中断由仿真器触发、客户机驱动清除 Start/Stop Bus Master 位（原译说成驱动触发中断）
