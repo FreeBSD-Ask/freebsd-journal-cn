@@ -1,5 +1,17 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2024-0708 期 9 篇）
+  - `july-august-2024-letter-from-the-foundation`：末句改为“深感荣幸与振奋”，Time Machine 统一为“时间机器”，署名补书名号。
+  - `conference-report-bsdcan-2024`：修正 Alex Pshenichkin 拼写、Determinator 括号、会后提问与“明年再来”，作者简介补加粗。
+  - `protecting-data-with-zfs-native-encryption`：合并被折行的 zfs create 命令，修“作为对比”重复、dd 输出句、unload-key 句与书名为《FreeBSD Mastery: Advanced ZFS》。
+  - `july-august-2024-we-get-letters`：calculator 译为“计算员”、glamour 译为“魅惑”、灰烬句与作者简介加粗。
+  - `july-august-2024-events-calendar`：三处“荣任”改为“很荣幸”，“推荐”改“担保”，LAN/WAN 与成功案例表述。
+  - `introduction-to-tcp-large-receive-offload`：修正 stretch acknowledgment、排队与时间戳句、旧压缩方案句、quiesced 与作者简介语法。
+  - `embedded-freebsd-rolling-your-own-images`：卷→期专栏、Ports 树、buildkernel 续行、sysinstall→sysutils、rc.conf DHCP 句、mkdir -p msdos/EFI/BOOT、全角括号。
+  - `nvme-over-fabrics-in-freebsd-2`：块存储、Fibre Channel/RoCE 拼写、capsule completion 译为“完成项”、NQN 与 quiesced 句、恢复 ctl(4)/ctladm(8) 链接。
+  - `freebsd-iscsi-primer`：SAN 供应商句、volblocksize“以降”、LUN 块大小句、完全限定域名、iscsictl L 选项与结尾段；删除代码块行尾空格。
+  - markdownlint 0 问题。
+
 - 2026.12.20（补遗复核：2016-0304 期 11 篇）
   - `a-brief-history-of-the-bsd-fast-filesystem`：补回英文原版「更多信息」段（mckusick.com/history）与「参考资料」[1]–[33] 全部文献（PDF 有 33 条，中文原缺，正文引用编号因此悬空）
   - `cheri-building-a-foundation-for-secure-trusted-computing-bases`：从 PDF 渲染并离线 256 位能力布局图（png/2016-0304/cheri-building-a-foundation-for-secure-trusted-computing-bases-01.png），正文“当前布局为：…”改为“如下图所示”并补 S 位与 1 位 tag；补回「参考资料」9 条与 DARPA 公开发布声明；修“进程范围内存能力”→“进程范围内的内存能力”、`packet` 指针→数据包指针、“我们发现的通用问题已合并”主语错位、“不写代码时”→“不摆弄计算机时”；首次出现补“能力（capability）”
