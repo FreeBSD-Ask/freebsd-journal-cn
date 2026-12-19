@@ -9,8 +9,6 @@
 
 Microsoft 对 FreeBSD 的兴趣源自客户和合作伙伴的反馈。客户希望运行种类繁多的操作系统，包括 Windows、Linux 和 FreeBSD，无论是在本地环境还是在 Azure 公有云中。合作伙伴有相当多基于 FreeBSD 的虚拟设备，因此 Microsoft 自然希望合作伙伴的产品能在 Hyper-V 和 Azure 上运行良好，从而为 Microsoft 的客户提供完整的选择范围。为提供这种操作系统多样性，Microsoft 向相关开源社区贡献力量。具体到 FreeBSD，Microsoft 安排开发者参与代码工作，确保 FreeBSD 在 Hyper-V 和 Azure 上运行出色。
 
-## 起点
-
 FreeBSD 在 Hyper-V/Azure 上的初期工作，是 Microsoft、NetApp 和 Citrix Systems 协作的成果。2011 年底，Microsoft 与 NetApp 和 Citrix Systems 携手，将“enlightened”的 Hyper-V 设备驱动引入 FreeBSD。虽然 Microsoft 编码风格与 FreeBSD 的 **style(9)** 之间存在差异，将这些设备驱动接入 FreeBSD 的 **device(9)** 框架时也面临挑战，但这次协作相当成功：所有主要的“enlightened”Hyper-V 设备驱动，即总线驱动、存储驱动和网络驱动，都开始在 Hyper-V/Azure 上的 FreeBSD 中工作。这也促成了 BSDCan 2012 上关于 FreeBSD on Hyper-V/Azure 的联合演讲：<http://www.bsdcan.org/2012/schedule/events/287.en.html>。在这些“enlightened”设备驱动的初期工作之后，Microsoft 开发者取得了进一步进展，2013 年这些驱动导入到 FreeBSD 主源代码树中。
 
 ## 滚动向前

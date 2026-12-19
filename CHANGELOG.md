@@ -1,5 +1,14 @@
 # 编辑日志
 
+- 2026.12.19（补遗复核：2016-0910 期 4 篇 + 2014-0910 ports-report）
+  - `improving-high-bandwidth-tls-in-the-freebsd-kernel`：图 1、4、7 的 OpenSSL 图注补回英文原题中的“用户空间”（原文 user space OpenSSL），图 1 删去英文原题没有的“（基线）”；首段“TLS 加密对…上…的开销”双层介词拗口，改为“在…上进行高带宽视频服务时的开销”；iovec 一句“初始设置阶段填充，每个页面为 I/O 设置时填充”重复“填充”，合并为“初始设置阶段、每个页面为 I/O 进行设置时填充”
+  - `geli-and-zfs-improvements`：启动环境列表表头声明 NAME/USED/AVAIL/REFER/MOUNTPOINT 五列，数据行漏写 MOUNTPOINT 的 `/`，按英文原表补齐 11 行；AsiaBSDCon 论文链接由反引号包裹改为 `<...>`（三次核验均 200）
+  - `book-review`：作者简介书名《FreeBSD 设备驱动程序开发》属增译，按英文原题与仓库书名惯例改为《FreeBSD Device Drivers》
+  - `running-freebsd-azure`：删去英文原版没有的“## 起点”小节标题（该段在原文仍属“How It Began”）
+  - `new-faces-of-freebsd`：“我不会说我已经形成了什么明显的专长”删去冗余“已经”，改为“我不会说自己形成了什么明显的专长”
+  - `2014-0910/ports-report`：4 处 PDF 提取残留的裸方括号 URL（`[http://…]`）改为合法 `<...>` 链接；其中 blogs.freebsdish.org（全站 404）与 youtu.be（本机网络不可达）两个 URL 按原文保留未改
+  - markdownlint 0 问题
+
 - 2026.12.19（三审三校：2016-1112 期 12 篇，全期完成）
   - `swift-language`：补译遗漏的 `let result = four + six` 示例；两处 error 输出前补回缺失的右花括号，与英文原版 REPL 会话一致
   - `svn-update`、`teach-bsd`：作者行由正文式 `**作者：…**` 改为仓库标准列表式`- 作者：**…**`；`teach-bsd` 两位作者按仓库惯例分别加粗
@@ -36,10 +45,10 @@
   - markdownlint 0 问题
 
 - 2026.12.19（三审三校：2015-1112 期 9 篇，全期完成）
-  - `conference-report`：删文末 PDF 残留 ` •`
+  - `conference-report`：删文末 PDF 残留 `•`
   - `growing-freebsd-contributors-with-the-doc-lounge-concept`：删文末 `•`
-  - `spotlight-on-the-foundation-gratitude`：删文末 ` •`
-  - `the-bsd-router-project`：删文末 ` •`
+  - `spotlight-on-the-foundation-gratitude`：删文末 `•`
+  - `the-bsd-router-project`：删文末 `•`
   - 其余 5 篇（letter-from-the-foundation、migrating-jail-management-from-warden-to-iocage、
     ports-report、this-month-in-freebsd、using-vagrant-to-test-on-freebsd）复核无问题
   - markdownlint 0 问题

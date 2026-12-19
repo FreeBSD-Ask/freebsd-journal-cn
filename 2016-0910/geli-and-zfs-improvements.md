@@ -20,17 +20,17 @@ FreeBSD 11 带来了许多新内容，但本文将聚焦于我亲身参与的若
 ```sh
 NAME USED AVAIL REFER MOUNTPOINT
 zroot/ROOT 11.3G 2.51T 392M legacy
-zroot/ROOT/9.0_router 392M 2.51T 392M
-zroot/ROOT/9.1_before_upgrade 16.0K 2.51T 1.92G
-zroot/ROOT/9.1_freebsd 822M 2.51T 822M
-zroot/ROOT/9.1_pcbsd 16.0K 2.51T 2.05G
-zroot/ROOT/9.2_beta1 848M 2.51T 848M
-zroot/ROOT/9.2_pcbsd 16.0K 2.51T 2.10G
-zroot/ROOT/before_10_stable_2014-09-11 16.0K 2.51T 2.68G
-zroot/ROOT/10_stable_2014-03-24 647K 2.51T 3.35G
-zroot/ROOT/11_1100093 16.0K 2.51T 3.35G
-zroot/ROOT/11_r295359_zfsdebug 368K 2.51T 3.38G
-zroot/ROOT/default 8.95G 2.51T 3.42G
+zroot/ROOT/9.0_router 392M 2.51T 392M /
+zroot/ROOT/9.1_before_upgrade 16.0K 2.51T 1.92G /
+zroot/ROOT/9.1_freebsd 822M 2.51T 822M /
+zroot/ROOT/9.1_pcbsd 16.0K 2.51T 2.05G /
+zroot/ROOT/9.2_beta1 848M 2.51T 848M /
+zroot/ROOT/9.2_pcbsd 16.0K 2.51T 2.10G /
+zroot/ROOT/before_10_stable_2014-09-11 16.0K 2.51T 2.68G /
+zroot/ROOT/10_stable_2014-03-24 647K 2.51T 3.35G /
+zroot/ROOT/11_1100093 16.0K 2.51T 3.35G /
+zroot/ROOT/11_r295359_zfsdebug 368K 2.51T 3.38G /
+zroot/ROOT/default 8.95G 2.51T 3.42G /
 ```
 
 如你所见，我把这台机器就地升级，从 9.0-RELEASE 一路到 11-CURRENT。甚至还有一个来自我在 11-CURRENT 中调试 ZFS 内存消耗问题时的 BE。在这个 BE 中，内核包含大量额外的 DTrace 探针，用于追踪问题源头。调试结束后，我可以重启回到标准系统，即 10-STABLE。只需重启就能在两者之间切换，同时维护共同的 **/home** 目录，且不需要将剩余磁盘空间分散到不同分区，这非常强大。
@@ -63,7 +63,7 @@ GELIBoot 代码最早需要口令，以便从加密磁盘读取加载器。这�
 
 随后开始更新 FreeBSD 安装器，为用户创建此配置。存在若干限制。GELIBoot 系统目前只适用于 GPT 格式的磁盘。不支持 MBR 格式的磁盘，因为 boot2 代码大小有类似限制。最初并不清楚 ZFS 的磁盘上格式是否允许安装更大的 bootcode。与 Toomas Soome 讨论后，我了解到 ZFS 磁盘标签为启动代码留出了 3.5MB 空间，因此扩展 MBR boot2 代码是可能的。随着 ZFS 增加新特性，这很可能本来就是必需的，因此 GELIBoot 很可能在 FreeBSD 11.1 中扩展以支持 MBR。目前 FreeBSD 的 EFI 启动加载器不支持 GELI。编写原始 EFI ZFS 支持的另一位开发者 Eric McCorkle 正在做这项工作，预计也会包含在 FreeBSD 11.1 中。不过，如果使用 GPT 并通过传统 BIOS 方式启动，安装器将创建单个完全加密的 ZFS 存储池并从中启动。在所有其他情况下，使用先前的方法——用第二个明文存储池存放加载器和内核。
 
-另一个限制是目前只支持 GELI 口令。GELI 主密钥用 PKCS#5 v2 从口令派生的密钥加密。GELI 也支持使用密钥文件（或口令与密钥文件的组合），但 GELIBoot 不支持密钥文件。未来计划支持存储在外部介质（如 USB 设备）上的密钥文件。在 GELIBoot 的 UEFI 版本中，Eric 计划支持将密钥材料存入 TPM。关于我实现 GELIBoot 的更多经历，可参阅 AsiaBSDCon 2016 的论文，地址：`http://www.allanjude.com/bsd/AsiaBSDCon2016_geliboot_pdf1a.pdf`。
+另一个限制是目前只支持 GELI 口令。GELI 主密钥用 PKCS#5 v2 从口令派生的密钥加密。GELI 也支持使用密钥文件（或口令与密钥文件的组合），但 GELIBoot 不支持密钥文件。未来计划支持存储在外部介质（如 USB 设备）上的密钥文件。在 GELIBoot 的 UEFI 版本中，Eric 计划支持将密钥材料存入 TPM。关于我实现 GELIBoot 的更多经历，可参阅 AsiaBSDCon 2016 的论文，地址：<http://www.allanjude.com/bsd/AsiaBSDCon2016_geliboot_pdf1a.pdf>。
 
 ## 自动启动恢复
 
