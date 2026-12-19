@@ -101,12 +101,11 @@ ISA 库结果见图 9，与 BoringSSL 情况类似，区别在于 CPU 使用倾�
 
 ![图 9：Rev N 上内核 sendfile 配合 ISA-L 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-09.png)
 
-| RevF | RevH | RevN |
-| :--: | :--: | :--: |
-| cpu% | BW | cpu% |
-| Baseline | 60–65 | 12–12.5 |
-| BoringSSL | 55–70 | 15–16 |
-| ISA-L | 55–70 | 15–16.5 |
+| 方案 | Rev F cpu% | Rev F BW | Rev H cpu% | Rev H BW | Rev N cpu% | Rev N BW |
+| :--: | :--------: | :------: | :--------: | :------: | :--------: | :------: |
+| Baseline | 80 | 22–23 | 60–65 | 12–12.5 | 70–75 | 29–30 |
+| BoringSSL | 80 | 25–25.5 | 55–70 | 15–16 | 53 | 35.5–36 |
+| ISA-L | 80 | 25.5 | 55–70 | 15–16.5 | 50.5 | 35.5–36 |
 
 表 I. 密码比较图
 
@@ -138,6 +137,22 @@ ISA 库结果见图 9，与 BoringSSL 情况类似，区别在于 CPU 使用倾�
 这些结果基于表 I 的数据，显著区别在于得益于升级到 100Gb 网络接口，CPU 现在是性能的限制因素，而不是网络端口带宽。表中未显示的一个重要数据点是，v4 CPU 也在用户空间 OpenSSL 且无内核数据路径的基线配置下进行了测试。在该配置中，CPU 满载前仅达到 26Gbps。因此，基线与优化配置之间的差异代表 v4 CPU 上性能提升 136%，相比 v3 CPU 基线提升 106%。我们将相对于 v3 的较低增益归因于额外的 CPU 核心造成了更多的资源和缓存争用。
 
 结果表明，设计和部署运行 FreeBSD 的系统是可行的，该系统可以使用适度的硬件组件将 2x40Gbps 或 1x100Gbps 网络附件填充到合理容量，且全部为 TLS 流量。性能研究在 2016 年继续进行，相关结果将在后续论文中分享。
+
+## 参考资料
+
+[1] Netflix, “Netflix Open Connect,” <https://openconnect.netflix.com/en/>. (2016)
+
+[2] T. Dierks, E. Rescorla. “The Transport Layer Security (TLS) Protocol Version 1.2,” RFC 5246. (August 2008)
+
+[3] M. Watson. “HTTPS performance experiments for large scale content distribution,” <https://lists.w3.org/Archives/Public/www-tag/2015Apr/0027.html>. (April 2015)
+
+[4] R. Stewart, J. M. Gurney, S. Long. “Optimizing TLS for High-Bandwidth Applications in FreeBSD,” <https://people.freebsd.org/~rrs/asiabsd_2015_tls.pdf>. (March 2015)
+
+[5] D. A. McGrew, J. Viega. “The Galois/Counter Mode of Operation (GCM),” <http://csrc.nist.gov/groups/ST/toolkit/BCM/documents/proposedmodes/gcm/gcm-spec.pdf>. (2005)
+
+[6] Google, “BoringSSL,” <https://boringssl.googlesource.com/boringssl/>. (2016)
+
+[7] Intel, “Optimizing Storage Solutions Using the Intel Intelligent Storage Accelerations Library,” <https://software.intel.com/en-us/articles/optimizing-storage-solutions-using-the-intel-intelligent-storage-acceleration-library/>. (2015)
 
 ---
 

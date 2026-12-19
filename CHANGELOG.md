@@ -1,5 +1,11 @@
 # 编辑日志
 
+- 2026.12.19（三审三校：2016-0910 期 10 篇，全期完成）
+  - `improving-high-bandwidth-tls-in-the-freebsd-kernel`：修复表 I——原表仅有 3 列且只剩 Rev H 一列数据，按英文原表与各图说明重建 Rev F/Rev H/Rev N 三组 cpu%/带宽数据；补译遗漏的“参考资料”一节（[1]–[7]），并经联网核实修正 [4] 论文链接为`asiabsd_2015_tls.pdf`
+  - `svn-update`：7 个小节标题原用合并目标修订号（如 r302901），与英文原版采用的源修订号（如 r297187）不符，逐条改正；正文行改为仅保留链接，与仓库既有 svn 专栏排版一致
+  - 其余 8 篇（book-review、freebsd-toolchain、geli-and-zfs-improvements、letter-from-the-foundation、new-faces-of-freebsd、running-freebsd-azure、tcp-improvements-in-freebsd、welcome-to-freebsd-11）逐句对照英文原版，无问题
+  - 图片 9 张全部为本地引用且存在；markdownlint 0 问题
+
 - 2026.12.19（三审三校：2016-0708 期 11 篇，全期完成）
   - `conference-report`：作者简介 `iX Systems` → `iXsystems`（公司官方拼写，与仓库主流写法 39 处一致）
   - `letter-from-the-foundation`：副标题“暑期阅读”由独立正文行改为二级标题，与 2015-1112 等同栏目信件一致
