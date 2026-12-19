@@ -1,5 +1,12 @@
 # 编辑日志
 
+- 2026.12.20（全库一致性清理：Port 术语 + 万能动词/介词框架）
+  - Port 术语：`Ports 维护者` 统一为 `Port 维护者`（2017-1112、2019-0910、2020-0708 两处、2020-1112、2021-0708）；`Bacula Port 的维护者` 改为 `Bacula 的 Port 维护者`，`drm-kmod Port` 改为 `Port drm-kmod`，`security/nist-kat Port` 改为 `Port security/nist-kat`。
+  - 万能动词：2022-0506/bell-private-cloud、2026-010203/consolations-for-kernel-hackers、2023-0506/davis-cambridge、2022-1112/reuschling-icinga 共 15 处“进行 + 抽象名词”改为具体动词。
+  - 介词框架：2020-0708/building-and-running、2020-0708/warner-losh、2016-0708/foundation-spotlight 删去多余“由于”“关于”。
+  - 全库扫描：无远程图片、无缺失本地图片、代码块无弯引号、SUMMARY 705 条标题与 H1 全部一致。
+  - markdownlint 0 问题。
+
 - 2026.12.20（补遗复核：2016-0102 期 9 篇）
   - `the-dos-and-donts-of-file-system-benchmarking`：LSM 的 compaction 由“压缩”改为“压实”（大压实、小压实、段压实），避免与 compression（压缩）混淆
   - `this-month-in-freebsd`：ZFS 优势中的 resiliency 由“容错性”改为“弹性”（resiliency 不等于 fault tolerance）
