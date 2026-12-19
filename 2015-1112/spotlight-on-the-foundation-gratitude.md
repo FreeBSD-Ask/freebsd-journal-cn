@@ -77,7 +77,7 @@ Justin Gibbs 于今年秋季在科罗拉多州博尔德完成了首期面向中�
 
 请访问 <www.freebsdfoundation.org> 进一步了解基金会，或订阅每月电子简报，随时了解我们如何使用你的资金，让 FreeBSD 保持其高性能、可靠且安全的操作系统本色。同时，也请考虑今天就访问 <https://www.freebsdfoundation.org/donate> 捐款！
 
-感谢你的支持——没有你，我们无法做到这一切！ •
+感谢你的支持——没有你，我们无法做到这一切！
 
 ---
 

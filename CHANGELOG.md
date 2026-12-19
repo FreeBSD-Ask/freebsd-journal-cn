@@ -1,5 +1,14 @@
 # 编辑日志
 
+- 2026.12.19（三审三校：2015-1112 期 9 篇，全期完成）
+  - `conference-report`：删文末 PDF 残留 ` •`
+  - `growing-freebsd-contributors-with-the-doc-lounge-concept`：删文末 `•`
+  - `spotlight-on-the-foundation-gratitude`：删文末 ` •`
+  - `the-bsd-router-project`：删文末 ` •`
+  - 其余 5 篇（letter-from-the-foundation、migrating-jail-management-from-warden-to-iocage、
+    ports-report、this-month-in-freebsd、using-vagrant-to-test-on-freebsd）复核无问题
+  - markdownlint 0 问题
+
 - 2026.12.19（三审三校：2015-0708 期主会话续完，全期 11 篇完成）
   - `foundation-letter`：逐句核对无问题
   - `book-review`：删文末 PDF 残留 `•`

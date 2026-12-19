@@ -117,7 +117,7 @@ BSDRP 应当默认调优到能提供最佳的 FreeBSD 转发性能。但如何�
 
 下一个重大变化是测试一种 nanobsd 之外的方案。我目前在用一份高度定制的 nanobsd 脚本，它允许在 nanobsd 镜像生成期间构建、移植或编译 **/usr/src/tools** 中的部分内容。但 FreeBSD 的 Ports 系统变化很大，跟进其演进要花大量时间。最近 poudriere 增加了以 nanobsd 格式生成镜像和固件的能力。采用这一特性，就能把 Ports 系统的所有变化隐藏在强大的 poudriere 背后。
 
-第二个重大变化是对 FreeBSD 的 projects/routing 及其稳定性做更多测试。我最终会从 release 分支切换到这一分支。最后同样重要的是，我急切地想测试新的 netmap-forwarding 软件（在 BSDCon Brasil 2015 上发布）！ •
+第二个重大变化是对 FreeBSD 的 projects/routing 及其稳定性做更多测试。我最终会从 release 分支切换到这一分支。最后同样重要的是，我急切地想测试新的 netmap-forwarding 软件（在 BSDCon Brasil 2015 上发布）！
 
 ---
 
