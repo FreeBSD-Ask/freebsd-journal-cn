@@ -1,8 +1,7 @@
 # SVN 动态
 
 - 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2017/12/svn-Update.pdf)
-
-svn 更新  作者：Steven Kreuzer
+- 作者：**Steven Kreuzer**
 
 过去几期 SVN 动态都围绕某个主题展开，我也尽力寻找与特定主题相符的近期提交。这次苦于写作瓶颈，我决定把本月主题定为“我感兴趣的杂集”——我想你也能把它看作一个主题。
 
@@ -14,7 +13,7 @@ svn 更新  作者：Steven Kreuzer
 
 从使用时间戳切换到使用 RTT 估算进行 TCP 接收缓冲区自动调整，因为并非所有主机都支持/启用 TCP 时间戳。在非批量接收模式下禁用接收缓冲区自动扩展重置，可带来额外 20% 的性能提升。
 
-## amazon-ssm-agent 软件包默认安装在 EC2 AMI 构建中
+## EC2 AMI 构建默认安装 amazon-ssm-agent 软件包
 
 <https://svnweb.freebsd.org/changeset/base/325254>
 
@@ -64,16 +63,16 @@ scrub 可能是一项 I/O 密集型操作，一直有人要求能暂停 scrub �
 
 <https://svnweb.freebsd.org/changeset/base/322878>
 
-## 新增用于实验 SDIO 卡的工具
+## 新增用于对 SDIO 卡做实验的工具
 
 <https://svnweb.freebsd.org/changeset/base/320847>
 
-## 新增 mmcnull，一个模拟的轻量级 MMC 控制器
+## 新增 mmcnull：模拟的轻量级 MMC 控制器
 
 <https://svnweb.freebsd.org/changeset/base/320845>
 
-该模拟设备 attach 到 ISA 总线并注册为支持 MMC/SD 卡的 HBA。这使 MMC XPT 和 MMC/SDIO 外设驱动的开发和测试即便在 bhyve 等虚拟机中也能进行。
+该模拟设备挂接到 ISA 总线并注册为支持 MMC/SD 卡的 HBA。这使 MMC XPT 和 MMC/SDIO 外设驱动的开发和测试即便在 bhyve 等虚拟机中也能进行。
 
 ---
 
-> **STEVEN KREUZER** 是 FreeBSD 开发者和 Unix 系统管理员，对复古计算和风冷大众汽车感兴趣。他与妻子、女儿和狗住在纽约皇后区。
+**STEVEN KREUZER** 是 FreeBSD 开发者和 Unix 系统管理员，对复古计算和风冷大众汽车感兴趣。他与妻子、女儿和狗住在纽约皇后区。

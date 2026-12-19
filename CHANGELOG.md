@@ -1,5 +1,7 @@
 # 编辑日志
 
+- 2017-1112 期 9 篇全部完成三审三校：monitoring-zfs 补全原文缺失的 10 段命令输出（zpool status、smartctl、zpool iostat、top -m io、zfs-stats、zfs-mon、gstat、DTrace 一行命令），从 PDF 提取嵌入截图为 png/2017-1112/monitoring-zfs-01..10.png；monitoring-and-trending-with-prometheus 补 6 张界面截图（png/2017-1112/monitoring-and-trending-with-prometheus-01..06.png）并修正作者名 ED SCHOUTEN；conference-report 修正人名 Lucas→Michael、补全董事会会议与聚餐等漏译，统一作者行格式；svn-update 修正 3 个小节标题、attach→挂接；new-faces-of-freebsd 修 PC 初学者、CAM 接管、Port 维护者等欧化表述；stddev-it-didnt-happen 补测试计划一行、双峰分布→分叉；what-is-icinga 统一 FreeBSD Port/软件包、工单模板；events-calendar 删除重复 "第 16 届" 中的 "年度"。
+
 - 2026.12.19（补遗复核：2016-1112 期 swift-language 与 its-better-to-rust 代码块保真）
   - `swift-language`：REPL 错误输出缺漏 3 处错误指示行（`message3` 块的 `~~~~~~~~^`、常量错误块的 `^~~`、`binary operator` 块的第二个 `let result = four + five` 与 `^`），已补齐；`message2 += ", World!"`、`message3 += ", World!"` 两处与英文源不一致的空格改为无空格；首行与常量行的注释被并入代码行（`var message`、`let message3`），按英文拆为两行；`if foo = bar` 块补回 `~~~ ^ ~~~`
   - `its-better-to-rust-than-wear-out`：`extern crate libc;` 后的省略号由 `…` 改为 `...`（与英文一致）；C 原型块 `{` `}` 间补回 `....` 占位行；`fn main()` 中 `let dtrace_version = 3;` 与 `let flags = 0;` 顺序与英文相反，已调换；借用检查器错误信息中的 `v` 英文源用反引号包裹，改为双反引号 `` `` error: use of moved value: `v` `` ``；"again (see following page)" 补译"（见下页）"

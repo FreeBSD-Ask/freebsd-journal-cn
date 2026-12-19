@@ -35,4 +35,4 @@
 
 <http://www.socallinuxexpo.org/scale/16x>
 
-第 16 届年度南加州 Linux 博览会将再次提供多场与 FreeBSD 相关的演讲，并在展区设立 FreeBSD 展位。本次活动需要缴纳少量费用注册。
+第 16 届南加州 Linux 博览会将再次提供多场与 FreeBSD 相关的演讲，并在展区设立 FreeBSD 展位。本次活动需要缴纳少量费用注册。
