@@ -11,13 +11,13 @@ PC-BSD 自早期起就采用了一种独特的软件包管理形式，称为 PBI
 
 **图 1**
 
-![Figure 1：典型依赖驱动软件包系统](../png/2014-0304/from-1-x-to-11-x-the-ongoing-evolution-of-the-pbi-format-01.png)
+![图 1：典型依赖驱动软件包系统](../png/2014-0304/from-1-x-to-11-x-the-ongoing-evolution-of-the-pbi-format-01.png)
 
 图 2 以简化方式展示了 PBI 系统如何与系统上其他已装软件交互。在此模型中，每个应用以“bundle”（包束）形式分发，安装到各自的目录中（如 **/usr/pbi/firefox**），不影响系统上既有的软件包布局。这让升级应用变得简单：只需更新 bundle 内容，可以是二进制差异更新，也可以是整体替换。通过摆脱依赖关系，用户可以随心所欲地添加、移除和更新应用，最坏情况下也只影响那个特定的应用。
 
 **图 2**
 
-![Figure 2：PBI 应用 Bundle](../png/2014-0304/from-1-x-to-11-x-the-ongoing-evolution-of-the-pbi-format-02.png)
+![图 2：PBI 应用 Bundle](../png/2014-0304/from-1-x-to-11-x-the-ongoing-evolution-of-the-pbi-format-02.png)
 
 在 PC-BSD 中，把应用迁移到这一模型极大提升了系统可靠性和一致性。但它也带来不少需要克服的技术难题。第一个难题是处理系统膨胀，它源于不同 PBI bundle 中存有同一文件的多份副本。在 PC-BSD 9 中，这通过实现“hash”目录来解决。该目录由 PBI 守护进程创建和管理，后者跟踪 PBI bundle 之间共享的二进制文件和库。
 
@@ -25,13 +25,13 @@ PC-BSD 自早期起就采用了一种独特的软件包管理形式，称为 PBI
 
 **图 3**
 
-![Figure 3：相同文件链接至 hash 目录](../png/2014-0304/from-1-x-to-11-x-the-ongoing-evolution-of-the-pbi-format-03.png)
+![图 3：相同文件链接至 hash 目录](../png/2014-0304/from-1-x-to-11-x-the-ongoing-evolution-of-the-pbi-format-03.png)
 
 在 PBI bundle 升级期间，守护进程再次跟踪该 bundle 的共享二进制文件和库。如图 4 所示，当检测到现有库的不同版本时，hash 目录中会放入新库的副本，并再次硬链接回现有 PBI bundle。PBI 守护进程持续监控此目录，当文件的硬链接计数降到 1 时，就将其移除。
 
 **图 4**
 
-![Figure 4：用新库安装或更新 Bundle](../png/2014-0304/from-1-x-to-11-x-the-ongoing-evolution-of-the-pbi-format-04.png)
+![图 4：用新库安装或更新 Bundle](../png/2014-0304/from-1-x-to-11-x-the-ongoing-evolution-of-the-pbi-format-04.png)
 
 在近期发布的 PC-BSD 10.0 中，PBI 系统再次经过了一些改进。在以往所有版本的 PBI 中，应用都是从 Ports 树中使用自定义 `LOCALBASE` 设置专门编译而来。这是为了强制应用和库以自包含方式运作，让它们到 **/usr/pbi/\<appname\>** 目录而非默认的系统 **/usr/local** 目录中查找相关数据。这虽提供了自包含的可行方案，却也带来一些独特挑战。首先，它暴露出 Ports 和应用中不少 bug，这些软件预期自己的数据位于系统目录。修复这些问题有的简单有的复杂，非常耗时。其次，由于软件包用自定义 `LOCALBASE` 编译，每个 PBI 都需要从头编译。这意味着构建者不得不耗费大量周期重新编译相同的库，仅仅为了在最终二进制、库和配置文件中链接一些不同的位置变量。
 
