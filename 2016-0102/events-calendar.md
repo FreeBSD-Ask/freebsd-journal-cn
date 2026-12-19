@@ -15,7 +15,7 @@
 
 这是面向基于 BSD 的系统用户和开发者的年度 BSD 技术大会。会议为期数天，提供多场研讨会、演讲、开发者峰会，并提供参加 BSDA 认证考试的机会（可选英语或日语）。本次活动需要报名注册。
 
-## Hackathon
+## 黑客马拉松
 
 4 月 22–24 日
 
@@ -23,7 +23,7 @@
 
 <https://wiki.freebsd.org/DevSummit/201604>
 
-第二届年度 Hackathon 与 DevSummit 将在埃森的 LinuxHotel 举行。活动向 FreeBSD 提交者和贡献者开放。食宿收取少量费用。
+第二届黑客马拉松与 DevSummit 将在埃森的 LinuxHotel 举行。活动向 FreeBSD 提交者和贡献者开放。食宿收取少量费用。
 
 ## LinuxFest NorthWest
 

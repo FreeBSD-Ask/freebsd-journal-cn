@@ -91,7 +91,7 @@ panic: vmspace_fork: entry 0xfffff80019793d00 eflags 50c
 
 ### md8.sh
 
-这是针对 vnode 后端 **md(4)** 卷上未映射未对齐 IO 的回归测试。在缓冲区“data”按页对齐的情况下，测试为：
+这是针对 vnode 后端 **md(4)** 卷上未映射、未对齐 IO 的回归测试。在缓冲区“data”按页对齐的情况下，测试为：
 
 ```c
 read(fd, data + 512, MAXPHYS)
@@ -125,4 +125,4 @@ Stress2 是一款开发者工具，用于发现 FreeBSD 内核中的问题。它
 
 ---
 
-**Peter Holm**（`<pho@FreeBSD.org>`）自 1999 年起就一直在 FreeBSD 中查找 Bug。Stress2 测试套件持续开发中，会根据 Bug 报告或补丁测试不断添加新测试。
+**Peter Holm**（<pho@FreeBSD.org>）自 1999 年起就一直在 FreeBSD 中查找 Bug。Stress2 测试套件持续开发中，会根据 Bug 报告或补丁测试不断添加新测试。

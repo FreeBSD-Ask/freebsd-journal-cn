@@ -1,5 +1,14 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2016-0102 期 9 篇）
+  - `the-dos-and-donts-of-file-system-benchmarking`：LSM 的 compaction 由“压缩”改为“压实”（大压实、小压实、段压实），避免与 compression（压缩）混淆
+  - `this-month-in-freebsd`：ZFS 优势中的 resiliency 由“容错性”改为“弹性”（resiliency 不等于 fault tolerance）
+  - `using-fuzzy-testing-to-build-industrial-strength-systems`：“未映射未对齐”补顿号；作者邮箱去掉反引号
+  - `letter-from-the-foundation`：“基石文章”改为“奠基性文章”
+  - `events-calendar`：Hackathon 小节标题与正文统一为“黑客马拉松”，删去“第二届年度”中冗余的“年度”
+  - 其余 4 篇（book-review-freebsd-device-drivers、building-distributed-applications-with-apache-zookeeper、ports-report、svn-update）核对数字、修订号、配置项、命令与英文源一致
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2024-0708 期 9 篇）
   - `july-august-2024-letter-from-the-foundation`：末句改为“深感荣幸与振奋”，Time Machine 统一为“时间机器”，署名补书名号。
   - `conference-report-bsdcan-2024`：修正 Alex Pshenichkin 拼写、Determinator 括号、会后提问与“明年再来”，作者简介补加粗。
