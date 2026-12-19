@@ -1,5 +1,13 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2014-1112 期，9 篇完成，video-drivers 待补图）
+  - `pfsense-a-3-hour-tour`：补回“强大”防火墙（powerful）；“对底层组件一无所知”→“对如何手动配置底层组件一无所知或所知甚少”；“新用户”→“新接触 BSD 防火墙的用户”；Unbound 递归默认启用表述、内部网络“没有 NAT 规则”、“镜像服务器上不存放软件包文件”三处语义修正
+  - `this-month-in-freebsd`：“演讲录像”→“演讲录音”（链接为 .ogg 音频）；unmap 句“删除文件释放的空间应当归还”→“删除文件所占用的空间应当释放”；clean-room 两处“从头实现”→“净室实现”
+  - `book-review`：书名副标题 SSL-TLS→SSL/TLS（正文 4 处与 SUMMARY 同步），首次出现补英文原名 *Bulletproof SSL and TLS*
+  - 其余 6 篇（conference-report、events-calendar、foundation-letter、no-more-printfs-digging-into-the-kernel-with-dtrace、ports-report、svn-update）核对数字、日期、链接、版本号无问题；DTrace 篇 `self->addr` 与示例中 `self->argv` 不一致属英文原文自身笔误，按禁止篡改代码块保留原样
+  - 待办：`video-drivers` 英文原版有两幅架构图（图形栈层次图、Gallium 架构图），中文缺图；该期仅有 flipbook 链接（403）且 en 归档无 PDF，无法离线取图，待取得上游 PDF 后补入
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2024-0910 期 3 篇）
   - `september-october-2024-events-calendar`：品牌名 SCALE→SCaLE（三处），Southern California Linux Expo 统一为“南加州 Linux 博览会”。
   - `september-october-2024-we-get-letters`：《FreeBSD Developers Handbook》改“可免费获取”，补回 “Penultimately Blessed” 的双关，作者简介加粗并补书名号。

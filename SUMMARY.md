@@ -858,7 +858,7 @@
 * [SVN 动态](2014-1112/svn-update.md)
 * [Ports 报告](2014-1112/ports-report.md)
 * [会议报告](2014-1112/conference-report.md)
-* [书评：《HTTPS 权威指南：在服务器和 Web 应用上部署 SSL-TLS 和 PKI》](2014-1112/book-review.md)
+* [书评：《HTTPS 权威指南：在服务器和 Web 应用上部署 SSL/TLS 和 PKI》](2014-1112/book-review.md)
 * [pfSense：三小时之旅](2014-1112/pfsense-a-3-hour-tour.md)
 * [告别 printf：用 DTrace 深入内核](2014-1112/no-more-printfs-digging-into-the-kernel-with-dtrace.md)
 * [基金会来信](2014-1112/foundation-letter.md)
