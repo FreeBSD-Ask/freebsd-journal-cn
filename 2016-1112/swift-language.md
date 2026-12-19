@@ -123,6 +123,8 @@ Swift 提供所有 C 与 Objective-C 类型，包括 Int、Double、Float、Bool
 <REPL Input>:1:19: note: overloads for '+' exist with these partially matching parameter lists: (Float, Float), (Double, Double)
 let result = four + five
                ~~~~ ^ ~~~~
+(swift) let result = four + six
+// result : Float = 10.0
 ```
 
 但类型也可轻松转换，灵活方便：
@@ -209,6 +211,7 @@ actualNumber has an integer value of 404.
 ```swift
 (swift) if foo = bar {
     print("fail")
+}
 <REPL Input>:1:8: error: use of '=' in a boolean context, did you mean '=='?
 if foo = bar {
        ==
@@ -221,6 +224,7 @@ if foo = bar {
 // i : Int = 1
 (swift) if i {
     print("foo")
+}
 <REPL Input>:1:4: error: type 'Int' does not conform to protocol 'BooleanType'
 if i {
 ```

@@ -1,8 +1,7 @@
 # 教 BSD
 
 - 原文：[Teach BSD](https://freebsdfoundation.org/wp-content/uploads/2016/12/Teach-BSD.pdf)
-
-**作者：Benedict Reuschling 与 George Neville-Neil**
+- 作者：**Benedict Reuschling**、**George Neville-Neil**
 
 2016 年 8 月第二周，George Neville-Neil 访问了我工作的德国达姆施塔特应用技术大学计算机科学系。George 与剑桥大学的 Robert Watson 合作多年，开发了一门硕士级课程。
 
