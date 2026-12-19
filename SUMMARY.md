@@ -115,7 +115,7 @@
 * [FreeBSD 上的 Valgrind](2024-0910/valgrind-on-freebsd.md)
 * [嵌入式 FreeBSD：探索 bhyve](2024-0910/embedded-freebsd-digression-into-bhyve.md)
 * [TCP/IP 历险记：FreeBSD TCP 协议栈中的 Pacing](2024-0910/adventures-in-tcp-ip-pacing-in-the-freebsd-tcp-stack.md)
-* [实用软件：实现无纸化（Paperless）](2024-0910/practical-ports-go-paperless.md)
+* [实用 Port：实现无纸化（Paperless）](2024-0910/practical-ports-go-paperless.md)
 * [读者来信](2024-0910/september-october-2024-we-get-letters.md)
 
 ## 2024-0708 存储与文件系统
