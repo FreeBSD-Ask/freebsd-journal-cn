@@ -1,7 +1,7 @@
 # ScaleEngine 与 FreeBSD
 
 - 原文：[ScaleEngine and FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2016/08/ScaleEngine-and-FreeBSD.pdf)
-- 作者：**ScaleEngine**
+- 作者：**Allan Jude**
 
 ScaleEngine 创立之初就基于 FreeBSD，因为这是创始人最熟悉的系统。过去八年里，选择使用 FreeBSD 让我们受益良多，并为我们带来了显著的竞争优势。
 

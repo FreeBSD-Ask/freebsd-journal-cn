@@ -95,6 +95,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - "boot environment" 译为 "启动环境"；"dataset" 译为 "数据集"；ZFS 池写 "ZFS 池"
 - "zero-copy" 统一写作 "零拷贝"，不写 "零复制"（"拷贝" 仅在 "复制" 义项上改写，"零拷贝" 作为固定术语保留）
 - "range lookup" 译为 "范围查询"；"k-anonymity" 译为 "k-匿名"；"Pwned Passwords"、"Have I Been Pwned（HIBP）" 保持英文
+- "hackathon" 统一译为 "黑客马拉松"，不写 "编程马拉松"；"reproducible builds" 统一译为 "可重现构建"，不写 "可复现构建"
 - "Capsicum"、"bhyve"、"Jail"、"ZFS"、"pkgbase" 等 FreeBSD 专有名词保持英文，不加引号
 - 德国应用科学型高校（Hochschule für angewandte Wissenschaften / University of Applied Sciences）统一译为 "应用技术大学"，如 "达姆施塔特应用技术大学"（h_da）、"明斯特应用技术大学"（FH Münster）；不写 "应用科技大学"、"应用科学大学"。非德国同类院校按各自官方中文名处理（如赫尔辛基都市应用科学大学）
 - 本节未列出的术语，以 FreeBSD 官方文档与中文社区通行译法为准；新增术语先补入本节再使用

@@ -81,7 +81,7 @@ jobd 源于一次实验，最初想克隆 macOS X 中的 **launchd(8)** 系统�
 
 我们创建并发布了 relaunchd 的一个相对稳定、功能完备的版本 0.6。它包含原版 launchd 的大部分功能。
 
-在 iXsystems 的一次编程马拉松上，我与 Kris Moore 密切合作，尝试用 relaunchd 管理一个名为 SysAdm 的新 PC-BSD 服务。我们遇到了若干问题，暴露出原版 launchd 设计在 FreeBSD 软件打包方面的不足。macOS X 没有 Ports 树的概念，软件通常通过图形安装程序安装，由安装程序负责与 launchd 交互。结果发现，人工与 launchd 交互有不少不足。
+在 iXsystems 的一次黑客马拉松上，我与 Kris Moore 密切合作，尝试用 relaunchd 管理一个名为 SysAdm 的新 PC-BSD 服务。我们遇到了若干问题，暴露出原版 launchd 设计在 FreeBSD 软件打包方面的不足。macOS X 没有 Ports 树的概念，软件通常通过图形安装程序安装，由安装程序负责与 launchd 交互。结果发现，人工与 launchd 交互有不少不足。
 
 launchd 也不支持用户自定义属性，也不支持向用户暴露属性和方法来操控服务的启动方式。从 **rc(8)** 背景过来的人，失去在 rc.conf 中定义变量 `$foo_flags` 来控制 foo 服务的能力会让他们不快，这是可以理解的。
 
@@ -104,7 +104,7 @@ launchd 设计的另一个弱点是缺乏故障管理设施。守护进程崩溃
 
 对 launchd 的这种日益增长的不满，让我开始思考把作业框架作为一种底层操作系统构造的概念。这个框架会提供一个库和配套的命令行工具，用于构建各种其他操作系统设施，比如服务管理器和 **cron(8)** 的替代品。我开始设想把 relaunchd 拆成两半：下层负责启动和停止作业，上层向外界呈现“服务管理器”的面孔。随着时间推移，可以加入其他领域特定的前端，它们共享同一个后端作业管理器。
 
-巧合的是，编程马拉松上的其他开发者正在开发 iocage Jail 管理器工具和 iohyve 虚拟机管理器。我开始把初生的“relaunchd 下层”视为 iocage 和 iohyve 可复用的东西，因为 Jail 和虚拟机本质上就是进程。
+巧合的是，黑客马拉松上的其他开发者正在开发 iocage Jail 管理器工具和 iohyve 虚拟机管理器。我开始把初生的“relaunchd 下层”视为 iocage 和 iohyve 可复用的东西，因为 Jail 和虚拟机本质上就是进程。
 
 在不同工具间共享代码的想法听起来可能疯狂，但仔细看看，rc、iocage 和 iohyve 有什么共同点？
 
