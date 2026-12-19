@@ -1,5 +1,11 @@
 # 编辑日志
 
+- 2026.12.19（三审三校：2016-0708 期 11 篇，全期完成）
+  - `conference-report`：作者简介 `iX Systems` → `iXsystems`（公司官方拼写，与仓库主流写法 39 处一致）
+  - `letter-from-the-foundation`：副标题“暑期阅读”由独立正文行改为二级标题，与 2015-1112 等同栏目信件一致
+  - 其余 9 篇（amateur-radio-and-freebsd、events-calendar、foundation-spotlight、freebsd-and-rtems-unix-in-a-real-time-operating-system、getting-the-job-done、new-faces-of-freebsd、scaleengine-and-freebsd、svn-update、zfs-tuning-and-freebsd）逐句对照英文原版，无问题
+  - markdownlint 0 问题
+
 - 2026.12.19（三审三校：2016-0506 期 9 篇，全期完成）
   - `events-calendar`：BSDCan、SouthEast LinuxFest 两处“第 N 届年度”改为“第 N 届年会”，消除“届/年度”叠用冗余
   - `armv8-enabled-as-tier-1-architecture`：ThunderX 工作负载优化 SOC 改为 SoC（与下文“双核和四核 SoC”及英文 SoC 缩写一致）
