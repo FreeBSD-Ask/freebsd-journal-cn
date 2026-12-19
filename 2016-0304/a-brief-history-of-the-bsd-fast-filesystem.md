@@ -153,6 +153,78 @@ union 文件系统是中间文件系统层的另一个例子。与 nullfs 一样
 
 另一种开始出现在市场上的技术是键/值磁盘，如 Seagate 最近发布的那些。这些磁盘提供最大 1MB 的对象，使用 64 位键标识。文件系统可以改造为使用这些磁盘，方法是使用 1MB 的块尺寸，这将大幅减少需要维护的元数据信息量。块号将替换为 64 位对象键，文件内容存储为对象值。文件的最后片段可以存储在较小的对象中，从而允许磁盘管理磁盘碎片问题。
 
+## 更多信息
+
+对 BSD 历史感兴趣、希望了解更多内容的读者，可从 <www.mckusick.com/history> 获取更多信息。
+
+## 参考资料
+
+[1] Apple, Mac OS X Essentials, Chapter 9 Filesystem, Section 12 Resource Forks, available from <https://en.wikipedia.org/wiki/Resource_fork>.
+
+[2] D. Chamberlin & M. Astrahan. "A History and Evaluation of System R," Communications of the ACM 24(10), pp. 632-646. (October 1981)
+
+[3] S. Chutani, O. Anderson, M. Kazar, W. Mason, & R. Sidebotham. "The Episode File System," USENIX Association Conference Proceedings, pp. 43-59. (January 1992)
+
+[4] G. Ganger & Y. Patt. "Metadata Update Performance in File Systems," USENIX Symposium on Operating Systems Design and Implementation, pp. 49-60. (November 1994)
+
+[5] J. L. Griffin, J. Schindler, S. W. Schlosser, J. S. Bucy, & G. R. Ganger. "Timing-Accurate Storage Emulation," Proceedings of the USENIX Conference on File and Storage Technologies, pp. 75-88. (January 2002)
+
+[6] R. Hagmann. "Reimplementing the Cedar File System Using Logging and Group Commit," ACM Symposium on Operating Systems Principles, pp. 155-162. (November 1987)
+
+[7] J. S. Heidemann & G. J. Popek. "File-System Development with Stackable Layers," ACM Transactions on Computer Systems 12(1), pp. 58-89. (February 1994)
+
+[8] D. Hendricks. "A Filesystem for Software Development," USENIX Association Conference Proceedings, pp. 333-340. (June 1990)
+
+[9] D. Korn & E. Krell. "The 3-D File System," USENIX Association Conference Proceedings, pp. 147-156. (June 1989)
+
+[10] C. R. Lumb, J. Schindler, & G. R. Ganger. "Freeblock Scheduling Outside of Disk Firmware," Proceedings of the USENIX Conference on File and Storage Technologies, pp. 275-288. (January 2002)
+
+[11] A. Ma, C. Dragga, A. Arpaci-Dusseau, & R. Arpaci-Dusseau. "ffsck: The Fast File System Checker," USENIX FAST '13 Conference, available from <https://www.usenix.org/conference/fast13/ffsck-fast-file-system-checker>. (February 2013)
+
+[12] M. K. McKusick. "Running fsck in the Background," Proceedings of the BSDCan 2002 Conference, pp. 55-64. (February 2002)
+
+[13] M. K. McKusick. "Enhancements to the Fast Filesystem to Support Multi-terabyte Storage Systems," Proceedings of the BSDCan 2003 Conference, pp. 79-90. (September 2003)
+
+[14] M. K. McKusick, W. N. Joy, S. J. Leffler, & R. S. Fabry. "A Fast File System for UNIX," ACM Transactions on Computer Systems 2(3), pp. 181-197, Association for Computing Machinery. (August 1984)
+
+[15] M. K. McKusick & T. J. Kowalski. "fsck: The UNIX File System Check Program" in 4.4 BSD System Manager's Manual, pp. 3:1-21, O'Reilly & Associates, Inc., Sebastopol, California. (1994)
+
+[16] L. McVoy & S. Kleiman. "Extent-Like Performance from a UNIX File System," USENIX Association Conference Proceedings, pp. 33-44. (January 1991)
+
+[17] J. Moran, R. Sandberg, D. Coleman, J. Kepecs, & B. Lyon. "Breaking Through the NFS Performance Barrier," Proceedings of the Spring 1990 European UNIX Users Group Conference, pp. 199-206. (April 1990)
+
+[18] J. Ousterhout. "Why Aren't Operating Systems Getting Faster as Fast as Hardware?," Summer USENIX Conference, pp. 247-256. (June 1990)
+
+[19] J. Pendry & M. K. McKusick. "Union Mounts in 4.4 BSD-Lite," USENIX Association Conference Proceedings, pp. 25-33. (January 1995)
+
+[20] J. Pendry & N. Williams. "AMD: The 4.4 BSD Automounter Reference Manual" in 4.4 BSD System Manager's Manual, pp. 13:1-57, O'Reilly & Associates, Inc., Sebastopol, California. (1994)
+
+[21] H. Reiser. The Reiser File System, available from <https://en.wikipedia.org/wiki/ReiserFS>.
+
+[22] T. Rhodes. FreeBSD Handbook, Chapter 3, Section 3.3 File System Access Control Lists, available from <http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/fs-acl.html>. (March 2014)
+
+[23] M. Rosenblum & J. Ousterhout. "The Design and Implementation of a Log-Structured File System," ACM Transactions on Computer Systems 10(1), pp. 26-52, Association for Computing Machinery. (February 1992)
+
+[24] D. Rosenthal. "Evolving the Vnode Interface," USENIX Association Conference Proceedings, pp. 107-118. (June 1990)
+
+[25] J. Schindler, J. L. Griffin, C. R. Lumb, & G. R. Ganger. "Track-Aligned Extents: Matching Access Patterns to Disk Drive Characteristics," Proceedings of the USENIX Conference on File and Storage Technologies, pp. 259-274. (January 2002)
+
+[26] M. Seltzer, K. Bostic, M. K. McKusick, & C. Staelin. "An Implementation of a Log-Structured File System for UNIX," USENIX Association Conference Proceedings, pp. 307-326. (January 1993)
+
+[27] M. Seltzer & K. Smith. "A Comparison of FFS Disk Allocation Algorithms," Winter USENIX Conference, pp. 15-25. (January 1996)
+
+[28] M. Stonebraker. "The Design of the POSTGRES Storage System," Very Large DataBase Conference, pp. 289-300. (September 1987)
+
+[29] A. Sweeney, D. Doucette, W. Hu, C. Anderson, M. Nishimoto, & G. Peck. "Scalability in the XFS File System," USENIX Association Conference Proceedings, pp. 1-14. (January 1996)
+
+[30] R. Watson. "Introducing Supporting Infrastructure for Trusted Operating System Support in FreeBSD," Proceedings of the BSDCan 2000 Conference. (September 2000)
+
+[31] R. Watson. "TrustedBSD: Adding Trusted Operating-System Features to FreeBSD," Proceedings of the Freenix Track at the 2001 USENIX Annual Technical Conference, pp. 15-28. (June 2001)
+
+[32] R. Watson, W. Morrison, C. Vance, & B. Feldman. "The TrustedBSD MAC Framework: Extensible Kernel Access Control for FreeBSD 5.0," Proceedings of the Freenix Track at the 2003 USENIX Annual Technical Conference, pp. 285-296. (June 2003)
+
+[33] M. Wu & W. Zwaenepoel. "eNVy: A Non-Volatile, Main Memory Storage System," International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS), pp. 86-97. (October 1994)
+
 ---
 
 **Marshall Kirk McKusick** 撰写 Unix 和 BSD 相关主题的书籍与文章，提供咨询，并讲授相关课程。在加州大学伯克利分校期间，他实现了 4.2BSD 快速文件系统，并担任伯克利计算机系统研究组（CSRG）的研究计算机科学家，监督 4.3BSD 和 4.4BSD 的开发与发布。他曾两次担任 Usenix 协会董事会主席，目前是 FreeBSD 基金会董事会成员、ACM Queue 杂志和《FreeBSD 期刊》编辑委员会成员、IEEE 高级会员，以及 Usenix 协会、ACM 和 AAAS 的会员。你可以通过电子邮件 <mckusick@mckusick.com> 联系他。

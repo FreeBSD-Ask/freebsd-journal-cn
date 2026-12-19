@@ -1,5 +1,15 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2016-0304 期 11 篇）
+  - `a-brief-history-of-the-bsd-fast-filesystem`：补回英文原版「更多信息」段（mckusick.com/history）与「参考资料」[1]–[33] 全部文献（PDF 有 33 条，中文原缺，正文引用编号因此悬空）
+  - `cheri-building-a-foundation-for-secure-trusted-computing-bases`：从 PDF 渲染并离线 256 位能力布局图（png/2016-0304/cheri-building-a-foundation-for-secure-trusted-computing-bases-01.png），正文“当前布局为：…”改为“如下图所示”并补 S 位与 1 位 tag；补回「参考资料」9 条与 DARPA 公开发布声明；修“进程范围内存能力”→“进程范围内的内存能力”、`packet` 指针→数据包指针、“我们发现的通用问题已合并”主语错位、“不写代码时”→“不摆弄计算机时”；首次出现补“能力（capability）”
+  - `teaching-operating-systems-with-freebsd-through-tracing-analysis-experimentation`：图 1–3 图注按英文补全（USB 供电与通信、探针效应、“动态链接、多线程、jemalloc”列举）；“实验课开头有 30 分钟”删去原文没有的“开头”
+  - `this-month-in-freebsd`：修正“是互联网上最大的流量来源”的主语（应为 Netflix OpenConnect CDN）；两处 upstream 作动词改为“回馈上游”“提交到上游”
+  - `letter-from-the-foundation`：补译开头漏译的两句（40 年来操作系统课程变化不大）；文章名改为与 SUMMARY 一致的《用 FreeBSD 教授操作系统：跟踪、分析与实验》；删去正文前重复的“代表 FreeBSD 期刊编辑委员会”
+  - `book-review-the-algorithm-design-manual`：昵称补注英文原名（The Hitchhiker's Guide to Algorithms）
+  - 其余 5 篇（conference-report、events-calendar、meeting-report、ports-report、svn-update）核对数字、修订号、日期、链接无问题；`aio_read(2)` 英文原作 aio_read(4)，按 FreeBSD 实际手册页保留 (2)
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2023-0102 期 9 篇 + 2024-0708 samba 篇）
   - `2023-0102` 全 9 篇再次逐段校对：munro-zfs 修正 physiological logging 的“简称”误译与 ZFS 记录混杂表述、pg_basebackup 静默启用、范围锁范围；angel-virtuallab 改“充当角色的欧化”“进行有趣的工作”等；dickison-desktop 修“桌面体验的影响”与 daily driver、operating system internals 等译法；goodkin-conference-report 修 bio 主语（基金会迎来第 15 年→她在基金会迎来第 15 年）、career fair 与“背后支持”；jones-wip 修 wish list、benchmark 结论与 github→GitHub；janfeb-letters 修“算不错吧”语气反转、live with 与 accidentally-on-purpose；janfeb-foundation-letter 改“来信→欢迎信”、FOSDEM 重复“刚”；janfeb-events-calendar 改 onramp 句；gurkowski-zfs-guide 改设备名识别句。
   - `2024-0708/samba-based-time-machine-backups` 完成三审三校（该期最后一篇）：修正“IT 弹性”为“韧性”、灾难“不期而至”误译、mount 说明与 %U 占位符句、Avahi 狐猴笑话误加书名号、tier 表述、fire-and-forget 误译“一键备份”；裸命令 chmod/chown/adduser 去反引号；表头图 alt 改为“实用 Port”。

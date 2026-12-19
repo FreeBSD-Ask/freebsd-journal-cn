@@ -7,19 +7,21 @@ BSD 操作系统自 20 世纪 80 年代就已存在，UNIX 的历史更可一路
 
 这种模型有许多优点，多年来为我们提供了良好服务，但也有一些严重缺点。多类内存损坏漏洞（包括缓冲区溢出）尽管经过多年努力修复，仍是源源不断的漏洞来源。作为一个社区，我们采用了许多缓解技术，如地址空间布局随机化（ASLR）和分区化（又称特权分离），但它们都有显著代价。ASLR 带来不可忽略的性能开销，提供的保护是统计而非绝对，而某些常见编程模型（如预派生服务器）使其容易遭到高效自动化攻击。分区化通过把程序中风险较高的部分限制在特权受限的环境中，限制了其他缓解机制失效时的影响范围。对软件做分区化时，程序员把程序改造为分布式计算，增加了上下文切换开销和 TLB 压力，同时把单地址空间的程序转化为分布式系统，并带来所有相关的复杂性。这意味着分区化通常只用在与应用编程模型天然契合的简单场景（**uniq(1)**），或漏洞影响最关键的场合（**sshd(1)**、Chrome 或 Firefox）。
 
-CHERI（Capability Hardware Enhanced RISC Instructions，能力硬件增强 RISC 指令）是在 DARPA CRASH（Clean-slate design of Resilient, Adaptive, Secure Hosts，弹性、自适应、安全主机的全新设计）计划下开发的硬件/软件协同设计项目，挑战了过去 40 多年来我们对软硬件接口的假设。我们对 MIPS64 ISA 做了扩展，提供稳健、细粒度、硬件强制执行的进程范围内存能力，以与 C 指针兼容的方式强制对象边界和权限。我们进一步扩展这些能力，提供稳健、高效的进程内分区化。我们的扩展以 MIPS 协处理器的方式实现，允许 CHERI 特性的渐进式部署。
+CHERI（Capability Hardware Enhanced RISC Instructions，能力硬件增强 RISC 指令）是在 DARPA CRASH（Clean-slate design of Resilient, Adaptive, Secure Hosts，弹性、自适应、安全主机的全新设计）计划下开发的硬件/软件协同设计项目，挑战了过去 40 多年来我们对软硬件接口的假设。我们对 MIPS64 ISA 做了扩展，提供稳健、细粒度、硬件强制执行的进程范围内的内存能力，以与 C 指针兼容的方式强制对象边界和权限。我们进一步扩展这些能力，提供稳健、高效的进程内分区化。我们的扩展以 MIPS 协处理器的方式实现，允许 CHERI 特性的渐进式部署。
 
 为开发并展示这些特性，我们实现了一款 FPGA 软核 CPU，把 FreeBSD 移植到其上，并为 FreeBSD 扩展了 CHERI 能力支持 [Woodruff]。我们为 LLVM 和 Clang 添加了在 C 中使用能力的支持，包括混合模式（带特殊注解的指针变成能力）和纯模式（所有指针都是能力）[Chisnall]。此外，我们还扩展了 FreeBSD 移植版本（CheriBSD），以支持代码的进程内分区化，并用 tcpdump 程序和 zlib 库验证了该方法的可行性 [Watson]。
 
 ## CHERI 能力
 
-CHERI 能力是对虚拟地址空间区域的不可伪造引用。它们存储在内存中时附带一个标签位，用以验证其有效性（而非任意排列的比特），并在特殊的能力寄存器中操作。能力包含基址、长度、相对基址的偏移、权限和类型。操作能力的指令只能缩小基址和长度所界的范围，或减少权限。试图扩大范围或权限会触发硬件异常。因此，能力提供单调递减的权限。
+CHERI 能力（capability）是对虚拟地址空间区域的不可伪造引用。它们存储在内存中时附带一个标签位，用以验证其有效性（而非任意排列的比特），并在特殊的能力寄存器中操作。能力包含基址、长度、相对基址的偏移、权限和类型。操作能力的指令只能缩小基址和长度所界的范围，或减少权限。试图扩大范围或权限会触发硬件异常。因此，能力提供单调递减的权限。
 
 所有内存访问都通过能力进行。这可以通过新的基于能力的 load/store 指令直接进行，也可以通过默认数据能力（DDC）间接进行。运行不感知能力的程序或混合模式程序时，DDC 被设置为对整个地址空间拥有权限的能力。这使得所有遗留 load/store 指令在混合模式或纯 MIPS 二进制中按预期工作。
 
 由于所有内存访问都通过能力进行，给定线程可访问的地址空间范围，是寄存器堆中能力集合可访问地址空间的传递闭包。也就是说，是当前寄存器堆中的能力可直接访问的内存，加上从这些可访问内存中加载的能力所能访问的内存。因此，分区化可以通过改变寄存器集的内容来实现。这通过 CCall 指令完成，它取一对同类型的代码能力与数据能力，保存当前寄存器内容，并设置一个在代码能力中执行、可访问参数寄存器和数据能力指定寄存器的新寄存器集。退出沙箱时，CReturn 指令从可信栈中恢复寄存器集。
 
-在我们主要的原型中，能力为 256 位，强对齐，标签位存储在 DRAM 中独立且不可访问的部分。当前布局为：objtype（24 位）、permissions（31 位）、length（64 位）、offset（64 位）、base（64 位）。
+在我们主要的原型中，能力为 256 位，强对齐，标签位存储在 DRAM 中独立且不可访问的部分。当前布局如下图所示。
+
+![图 1. 能力布局：24 位 objtype、31 位 permissions、1 位 S、64 位 length、64 位 offset、64 位 base，以及独立的 1 位 tag](../png/2016-0304/cheri-building-a-foundation-for-secure-trusted-computing-bases-01.png)
 
 使用能力的主要开销来自指针变成能力后，代码内存占用（尤其是缓存占用）增加。指针密集型基准测试有可测量的开销，但到目前为止，tcpdump 等真实程序没有表现出明显损失。
 
@@ -27,7 +29,7 @@ CHERI 能力是对虚拟地址空间区域的不可伪造引用。它们存储�
 
 与许多过去的能力系统不同，我们设计 CHERI 能力时明确以用作 C 指针为目标。这对我们的 ISA 和能力的内容都有相当大的影响。最显著的是，我们的能力不仅包含基址和长度，还包含偏移，因为真实 C 程序经常临时访问超出其分配范围的值。
 
-我们最初在 C 中支持能力的工作重点是添加新的 `__capability` 注解，用于我们希望受限的指针。例如，我们对一个版本的 tcpdump 做了注解，保护其 packet 指针，防止越界访问产生虚假结果。需要注解的代码达数千行，再加上新导入 tcpdump 代码库时产生的数千个合并冲突，使我们确信 CHERI 要可用就需要纯能力模式。我们目前可以在纯能力模式下编译几乎所有 C 代码，并对大部分分区化代码这么做。我们继续在 libc 中必须感知能力的支持代码以及 MIPS64 与纯能力代码之间（通常在分区化代码边缘）的转换中使用混合模式。
+我们最初在 C 中支持能力的工作重点是添加新的 `__capability` 注解，用于我们希望受限的指针。例如，我们对一个版本的 tcpdump 做了注解，保护其数据包指针，防止越界访问产生虚假结果。需要注解的代码达数千行，再加上新导入 tcpdump 代码库时产生的数千个合并冲突，使我们确信 CHERI 要可用就需要纯能力模式。我们目前可以在纯能力模式下编译几乎所有 C 代码，并对大部分分区化代码这么做。我们继续在 libc 中必须感知能力的支持代码以及 MIPS64 与纯能力代码之间（通常在分区化代码边缘）的转换中使用混合模式。
 
 将 CHERI 能力作为指针支持还有许多 ABI 上的微妙之处，超出本文范围。
 
@@ -77,7 +79,7 @@ CheriBSD 中的分区化目前在 libcheri 库中实现。它提供加载沙箱�
 
 在 CHERI 和 CheriBSD 的工作过程中，我们向 FreeBSD 回馈了若干改动。在最初的启动工作中，我们改进了对 CFI flash 设备的支持，把对 Flat Device Trees 和 FreeBSD 引导加载器的支持移植到了 MIPS，并总体上改进了 MIPS 支持。我们已将这些工作以及我们 Terasic DE4 参考板上特定 Altera 和 Terasic 硬件的驱动合并到上游。
 
-在 CHERI 工作中，我们对 C 标准更严格的解读偶尔会发现 FreeBSD 代码中的正确性问题。我们发现的通用问题已合并，因为它们既会让基于 CHERI 的潜在平台受益，也会在 C 语言支持实现后让 Intel MXP 等其他内存安全系统受益。
+在 CHERI 工作中，我们对 C 标准更严格的解读偶尔会发现 FreeBSD 代码中的正确性问题。随着发现通用问题，相关改动已合并到上游，因为它们既会让基于 CHERI 的潜在平台受益，也会在 C 语言支持实现后让 Intel MXP 等其他内存安全系统受益。
 
 我们还支持了 QEMU 用户模式支持的开发，以便在我们的 FPGA 上构建软件包。在 EdgeRouter™ Lite 这样的嵌入式板子上构建软件包很慢，而在 100 MHz、I/O 缓慢的 FPGA 上构建完全不可行，所以我们不得不支持构建新的基础设施。
 
@@ -103,8 +105,30 @@ CheriBSD 中的分区化目前在 libcheri 库中实现。它提供加载沙箱�
 
 我们已将 CHERI CPU 的 FPGA 实现及相关软件快照以开源形式发布在 <http://chericpu.org>。FPGA 版本发布频率较低，且落后于当前开发状态。如果你需要 FPGA 版本，请联系我们。
 
+## 参考资料
+
+[Chisnall] David Chisnall, Colin Rothwell, Brooks Davis, Robert N. M. Watson, Jonathan Woodruff, Simon W. Moore, Peter G. Neumann, and Michael Roe. "Beyond the PDP-11: Processor support for a memory-safe C abstract machine," Proceedings of Architectural Support for Programming Languages and Operating Systems (ASPLOS 2015), Istanbul, Turkey. (March 2015) <http://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/201503-asplos2015-cheri-cmachine.pdf>
+
+[Davis] Brooks Davis, Robert Norton, Jonathan Woodruff, and Robert N. M. Watson. "Bringing Up MIPS," FreeBSD Journal. (January/February 2015)
+
+[Gudka] Khilan Gudka, Robert N. M. Watson, Jonathan Anderson, David Chisnall, Brooks Davis, Ben Laurie, Ilias Marinos, Peter G. Neumann, and Alex Richardson. "Clean Application Compartmentalization with SOAAP," Proceedings of the 22nd ACM Conference on Computer and Communications Security (CCS 2015), Denver, Colorado. (October 2015) <http://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/2015ccs-soaap.pdf>
+
+[Watson-Oakland] Robert N. M. Watson, Jonathan Woodruff, Peter G. Neumann, Simon W. Moore, Jonathan Anderson, David Chisnall, Nirav Dave, Brooks Davis, Khilan Gudka, Ben Laurie, Steven J. Murdoch, Robert Norton, Michael Roe, Stacey Son, and Munraj Vadera. "CHERI: A Hybrid Capability-System Architecture for Scalable Software Compartmentalization," Proceedings of the 36th IEEE Symposium on Security and Privacy ("Oakland"), San Jose, California. (May 2015) <http://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/201505-oakland2015-cheri-compartmentalization.pdf>
+
+[Watson-programmers-guide] Robert N. M. Watson, David Chisnall, Brooks Davis, Wojciech Koszek, Simon W. Moore, Steven J. Murdoch, Peter G. Neumann, and Jonathan Woodruff. "Capability Hardware Enhanced RISC Instructions: CHERI Programmer's Guide," Technical Report UCAM-CL-TR-877, University of Cambridge, Computer Laboratory. (September 2015) 当前 CHERI 程序员指南：<http://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-877.pdf>
+
+[Watson-ISA] Robert N. M. Watson, Peter G. Neumann, Jonathan Woodruff, Michael Roe, Jonathan Anderson, David Chisnall, Brooks Davis, Alexandre Joannou, Ben Laurie, Simon W. Moore, Steven J. Murdoch, Robert Norton, and Stacey Son. "Capability Hardware Enhanced RISC Instructions: CHERI Instruction-Set Architecture," Technical Report UCAM-CL-TR-876, University of Cambridge, Computer Laboratory. (September 2015) 当前 CHERI ISA 规范：<http://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-876.pdf>
+
+[Watson-BERI-software] Robert N. M. Watson, David Chisnall, Brooks Davis, Wojciech Koszek, Simon W. Moore, Steven J. Murdoch, Peter G. Neumann, and Jonathan Woodruff. "Blue spec Extensible RISC Implementation: BERI Software Reference," Technical Report UCAM-CL-TR-869, University of Cambridge, Computer Laboratory. (April 2015) <http://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-869.pdf>
+
+[Watson-BERI-hardware] Robert N. M. Watson, Jonathan Woodruff, David Chisnall, Brooks Davis, Wojciech Koszek, A. Theodore Markets, Simon W. Moore, Steven J. Murdoch, Peter G. Neumann, Robert Norton, and Michael Roe. "Blue spec Extensible RISC Implementation: BERI Hardware Reference," Technical Report UCAM-CL-TR-868, University of Cambridge, Computer Laboratory. (April 2015) <http://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-868.pdf>
+
+[Woodruff] Jonathan Woodruff, Robert N. M. Watson, David Chisnall, Simon W. Moore, Jonathan Anderson, Brooks Davis, Ben Laurie, Peter G. Neumann, Robert Norton, and Michael Roe. "The CHERI capability model: Revisiting RISC in an age of risk," Proceedings of the 41st International Symposium on Computer Architecture (ISCA 2014), Minneapolis, Minnesota. (June 14-16, 2014) <http://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/201406-isca2014-cheri.pdf>
+
+> **说明：** 本文经批准公开发布，分发不受限制。本研究由美国国防高级研究计划局（DARPA）在合同 FA8750-10-C-0237 下资助。本文中的观点、意见和/或结论属于作者本人，不应被解释为美国国防部的官方观点或政策。
+
 ---
 
 **Brooks Davis**
 
-Brooks Davis 是 SRI International 计算机科学实验室的高级软件工程师，也是剑桥大学计算机实验室的客座研究员。他从 1994 年起使用 FreeBSD，2001 年起成为 FreeBSD 提交者，2006 至 2012 年间是核心团队成员。Brooks 于 1998 年在哈维穆德学院获得计算机科学学士学位。他的计算兴趣包括安全、操作系统、网络、高性能计算，当然还有在各种领域使用 FreeBSD 的方法。不写代码时，他喜欢烹饪、酿酒、园艺、木工、锻造和徒步。
+Brooks Davis 是 SRI International 计算机科学实验室的高级软件工程师，也是剑桥大学计算机实验室的客座研究员。他从 1994 年起使用 FreeBSD，2001 年起成为 FreeBSD 提交者，2006 至 2012 年间是核心团队成员。Brooks 于 1998 年在哈维穆德学院获得计算机科学学士学位。他的计算兴趣包括安全、操作系统、网络、高性能计算，当然还有在各种领域使用 FreeBSD 的方法。不摆弄计算机时，他喜欢烹饪、酿酒、园艺、木工、锻造和徒步。

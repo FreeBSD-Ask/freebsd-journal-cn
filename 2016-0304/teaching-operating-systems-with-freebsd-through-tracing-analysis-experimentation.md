@@ -3,7 +3,7 @@
 - 原文：[Teaching Operating Systems with FreeBSD through Tracing, Analysis, and Experimentation](https://freebsdfoundation.org/wp-content/uploads/2016/04/Teaching-Operating-Systems-with-FreeBSD-Through-Tracing-Analysis-Experimentation.pdf)
 - 作者：**George V. Neville-Neil**、**Robert N. M. Watson**
 
-![教学用的 BeagleBone Black 开发板](../png/2016-0304/teaching-operating-systems-with-freebsd-through-tracing-analysis-experimentation-01.png)
+![图 1. 教学用的 BeagleBone Black 开发板：单根 USB 线同时供电，并与实验工作站或学生笔记本电脑通信](../png/2016-0304/teaching-operating-systems-with-freebsd-through-tracing-analysis-experimentation-01.png)
 
 许多人在大学学习计算机科学，第一回接触真正的大型系统，就是在操作系统课上。在此之前的项目都小而无外求，往往由一个人或三四人的小组完成。自 20 世纪 70 年代开出第一门操作系统课以来，这类课程的教法无非三种。本科阶段一种是“火中试炼”：让学生扩展或重建操作系统设计的经典要素，包括内核、进程、文件系统。这种课上，学生拿到一个非常庞大的系统，被期望做出虽小但可度量的改动。递给别人几百万行 C 代码，还指望他改上一百来行就能有所收获，这至少在直觉上说不通。第二种本科教法是“玩具系统”：几百万行被削减到几万行，整体更容易理解，但能出的题目类型大受限制；与真实部署的操作系统相比，保真度不足，学生往往学不到多少关于操作系统或一般大型系统的知识。研究生则通过研究阅读课学习操作系统：阅读、讲解、讨论并撰写经典研究，成绩由学期项目和一到多次考试评定。
 
@@ -19,17 +19,17 @@
 
 研究生课程的目标包括：通过讲授系统分析的方法与实践，培养理解当代操作系统并对其开展研究所需的方法、技能与知识；探索真实系统产物；培养科学写作能力；阅读精选的原始系统研究论文。
 
-课程按模块组织。剑桥的学期只有 8 周，教学时间比美式 12 到 14 周学期少。不过，学生得在课外做大量工作，无论是阅读、写作还是实验。剑桥这门课有 6 次一小时的讲座，涵盖理论、方法、架构与实践，还有 5 次两小时的实验课。实验课开头有 30 分钟额外教学，就产物、工具和实用技能做简短讲解，其余时间学生亲手测量与实验。课程照例布置阅读材料，包括模块教材的精选章节以及历史与当代研究论文。学生根据课内外实验写一系列实验报告。实验报告旨在打磨科学写作风格，使其适合系统研究。第一次练习会被评分并给出详细反馈但不计入成绩，随后两份报告计入成绩，占最终成绩的 50%。
+课程按模块组织。剑桥的学期只有 8 周，教学时间比美式 12 到 14 周学期少。不过，学生得在课外做大量工作，无论是阅读、写作还是实验。剑桥这门课有 6 次一小时的讲座，涵盖理论、方法、架构与实践，还有 5 次两小时的实验课。实验课另有 30 分钟额外教学，就产物、工具和实用技能做简短讲解，其余时间学生亲手测量与实验。课程照例布置阅读材料，包括模块教材的精选章节以及历史与当代研究论文。学生根据课内外实验写一系列实验报告。实验报告旨在打磨科学写作风格，使其适合系统研究。第一次练习会被评分并给出详细反馈但不计入成绩，随后两份报告计入成绩，占最终成绩的 50%。
 
 课程使用三本教材：《The Design and Implementation of the FreeBSD Operating System》第 2 版作为核心操作系统教材；《The Art of Computer Systems Performance Analysis: Techniques for Experimental Design, Measurement, Simulation, and Modeling》教学生如何测量与评估实验；《DTrace: Dynamic Tracing in Oracle Solaris, Mac OS X and FreeBSD》讲解 DTrace 系统的用法。
 
 如今许多课程都在虚拟机技术上教学，我们却认为让学生获得性能测量的经验很重要。我们没有置办一屋子服务器，而是决定用基于 ARM 系列处理器的新式廉价嵌入式板卡来教学。
 
-![图 2. DTrace 是课程教学法的关键一环](../png/2016-0304/teaching-operating-systems-with-freebsd-through-tracing-analysis-experimentation-02.png)
+![图 2. DTrace 是课程教学法的关键一环——学生跟踪内核与应用以理解其性能行为；还须在较高层面理解 DTrace 如何工作，才能推断“探针效应”对测量的影响](../png/2016-0304/teaching-operating-systems-with-freebsd-through-tracing-analysis-experimentation-02.png)
 
 最初我们想用 Raspberry Pi，它流行、便宜，设计它的正是这门课最早开讲的大学。可惜当时能买到的 RPi 硬件上没有合适的性能计数器支持——芯片设计之初就漏掉了一项特性。RPi 出局后，我们选了 BeagleBone Black。它围绕 1 GHz、32 位 ARM Cortex A-8 构建，是一颗带 MMU 和 L1/L2 缓存的超标量处理器。每位学生都有一块这样的板子做实验。BBB 通过 USB 提供串口控制台和网络。我们提供装有软件镜像的 SD 卡，作为学生实验的基础。镜像里有 FreeBSD 操作系统、DTrace、板载 CPU 性能计数器支持，还有一组自定义微基准。基准用于实验课，覆盖 POSIX I/O、POSIX IPC、TCP 网络等领域。
 
-![图 3. 学生不仅学习 UNIX “进程”的抽象概念，还要理解这一路数十年来的演进](../png/2016-0304/teaching-operating-systems-with-freebsd-through-tracing-analysis-experimentation-03.png)
+![图 3. 学生不仅学习 UNIX “进程”的抽象概念，还要理解这一路数十年来的演进：动态链接、多线程，以及 FreeBSD 的“jemalloc”等当代内存分配器](../png/2016-0304/teaching-operating-systems-with-freebsd-through-tracing-analysis-experimentation-03.png)
 
 ## 八周，三段
 
