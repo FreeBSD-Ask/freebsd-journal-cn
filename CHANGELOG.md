@@ -1,5 +1,11 @@
 # 编辑日志
 
+- 2026.12.19（三审三校：2016-0506 期 9 篇，全期完成）
+  - `events-calendar`：BSDCan、SouthEast LinuxFest 两处“第 N 届年度”改为“第 N 届年会”，消除“届/年度”叠用冗余
+  - `armv8-enabled-as-tier-1-architecture`：ThunderX 工作负载优化 SOC 改为 SoC（与下文“双核和四核 SoC”及英文 SoC 缩写一致）
+  - 其余 7 篇（bhyve-ata-emulation、building-community-around-the-google-summer-of-code、freebsd-on-cavium-thunderx-system-on-a-chip、letter-from-the-foundation、svn-update、this-month-in-freebsd）逐句对照英文原版，无问题
+  - markdownlint 0 问题
+
 - 2026.12.19（三审三校：2016-0102 期 9 篇，全期完成）
   - `letter-from-the-foundation`：删去正文前重复的“代表 FreeBSD 期刊编辑委员会”一行
   - `this-month-in-freebsd`：`sysutil/beadm` → `sysutils/beadm`、`sysutil/zxfer` →

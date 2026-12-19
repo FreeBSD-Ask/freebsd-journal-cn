@@ -13,7 +13,7 @@
 
 <https://www.bsdcan.org/2016/>
 
-第 13 届年度 BSDCan 将在加拿大渥太华举行。这场广受欢迎的会议面向广泛人群，从 BSD 操作系统的初学者到高级开发者。会议包括开发者峰会、厂商峰会、文档冲刺、教程和演讲。BSDA 认证考试和 BSDP 的测试版考试也将在此活动期间提供。需注册。
+第 13 届 BSDCan 年会将在加拿大渥太华举行。这场广受欢迎的会议面向广泛人群，从 BSD 操作系统的初学者到高级开发者。会议包括开发者峰会、厂商峰会、文档冲刺、教程和演讲。BSDA 认证考试和 BSDP 的测试版考试也将在此活动期间提供。需注册。
 
 ## SouthEast LinuxFest
 
@@ -23,7 +23,7 @@
 
 <http://www.southeastlinuxfest.org/>
 
-第八届年度 SouthEast LinuxFest 是社区活动，面向所有想进一步了解开源软件的人。会有数场与 FreeBSD 相关的演讲，以及博览区中的 FreeBSD 展位。此会议需缴纳少量注册费。
+第 8 届 SouthEast LinuxFest 年会是社区活动，面向所有想进一步了解开源软件的人。会有数场与 FreeBSD 相关的演讲，以及博览区中的 FreeBSD 展位。此会议需缴纳少量注册费。
 
 ## Texas LinuxFest
 

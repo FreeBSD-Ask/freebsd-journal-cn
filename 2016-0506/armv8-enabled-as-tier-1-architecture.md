@@ -21,7 +21,7 @@ ARM 内部缺乏 FreeBSD 专长。虽然许多人对 FreeBSD 有兴趣，但没�
 
 **ARM Ltd.** 是一家 IP 设计公司，产品线完整，包括 32 位和 64 位 RISC 微处理器、图形处理器、配套软件、单元库、嵌入式存储器、高速连接产品、外设和开发工具。
 
-**Cavium**（纳斯达克：CAVM）是高集成度半导体产品的领先供应商，产品应用于企业、数据中心、云端以及有线和无线服务提供商场景，实现智能处理。Cavium 提供一系列集成且软件兼容的处理器，性能范围从 100 Mbps 到 100 Gbps，为企业、数据中心、宽带/消费者、接入和服务商设备提供安全、智能的功能。2014 年，Cavium 推出面向服务器工作负载和数据中心横向扩展部署的 ThunderX® 工作负载优化 SOC。
+**Cavium**（纳斯达克：CAVM）是高集成度半导体产品的领先供应商，产品应用于企业、数据中心、云端以及有线和无线服务提供商场景，实现智能处理。Cavium 提供一系列集成且软件兼容的处理器，性能范围从 100 Mbps 到 100 Gbps，为企业、数据中心、宽带/消费者、接入和服务商设备提供安全、智能的功能。2014 年，Cavium 推出面向服务器工作负载和数据中心横向扩展部署的 ThunderX® 工作负载优化 SoC。
 
 **Semihalf** 为操作系统、虚拟化、网络和存储领域的高级解决方案开发软件。他们使软件与底层硬件紧密结合，以实现最高的系统容量。其合作伙伴和客户均为半导体行业的领军企业。Semihalf 团队中负责 ThunderX/ARM64 开发工作的成员包括：Wojciech Macek（项目负责人，FreeBSD 提交者；负责 ARMv8 基础支持、PCI、SMP 和存储领域）、Zbigniew Bodek（FreeBSD 提交者；ARMv8 基础支持、GICv3/ITS、VNIC）、Dominik Ermel（AHCI、测试）、Michal Stanek（PCI、SMP、调试）和 Tomasz Nowicki（KDB、观察点），另外 Michal Mazur 提供了 UEFI 启动和调试方面的协助。
 
