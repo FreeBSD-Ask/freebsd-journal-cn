@@ -119,7 +119,7 @@ DRM 暴露了一个 API（一组 ioctls），允许用户空间程序向 GPU 发
 
 ### 1. drm-kmod 和 LinuxKPI
 
-DRM 于 2001 年以 drm-kmod Port 的形式出现在 FreeBSD 中，以支持当时的 3D 显卡（也称为 drm1）。从 2010 年到 2012 年，Konstantin Belousov 开发了对新 Intel HD Graphics GPU 的支持，引入了 FreeBSD 基本系统中的新 DRM 支持（drm2）。
+DRM 于 2001 年以 Port drm-kmod 的形式出现在 FreeBSD 中，以支持当时的 3D 显卡（也称为 drm1）。从 2010 年到 2012 年，Konstantin Belousov 开发了对新 Intel HD Graphics GPU 的支持，引入了 FreeBSD 基本系统中的新 DRM 支持（drm2）。
 
 一个新项目 drm-next 于 2017 年左右启动，旨在支持未修改的 DRM。随着上游频繁更新，支持 drm2（图形驱动程序的移植版）变得越来越困难，因为每次更新驱动时，都得通读驱动，把 Linux-KPI 改成 FreeBSD-KPI。
 

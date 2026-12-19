@@ -73,7 +73,7 @@
 
 - **Adriaan**：2017 年初，tcberner@ 和 rakuco@ 找到我，说我应该争取一个 Ports 提交权；部分原因是 kde@ 的 Ports 应该分散到更多人身上，这样我们就更有韧性——大家都有工作、有繁忙期和现实生活中的责任。毕竟我已断断续续使用（并为 FreeBSD 贡献）至少 15 年，可能 20 年了，这感觉就像是“戴上戒指”。
 
-- **Craig**：我长期以来一直为 Unix 和 FreeBSD 贡献，1999 年提交了第一个 FreeBSD PR。2008 年成为 Ports 维护者（sysutils/lbl-hf），此后几年创建或接手了更多 Ports 的维护。可能就是这时我把成为提交者定为个人目标。去年夏天我在一次聚会上遇到 Kirk McKusick，提及我对成为提交者的兴趣。我们从我作为 CSRG 志愿者时就认识，他立即主动提出帮我了解流程。Larry Rosenman 和 Matthew Seaman 友善地自愿担任我的导师。不久后，我受邀以 Ports 提交者身份加入 FreeBSD。
+- **Craig**：我长期以来一直为 Unix 和 FreeBSD 贡献，1999 年提交了第一个 FreeBSD PR。2008 年成为 Port 维护者（sysutils/lbl-hf），此后几年又创建或接手了更多 Port。可能就是这时我把成为提交者定为个人目标。去年夏天我在一次聚会上遇到 Kirk McKusick，提及我对成为提交者的兴趣。我们从我作为 CSRG 志愿者时就认识，他立即主动提出帮我了解流程。Larry Rosenman 和 Matthew Seaman 友善地自愿担任我的导师。不久后，我受邀以 Ports 提交者身份加入 FreeBSD。
 
 - **Ilya**：我曾买过一台有点贵的基于 ARM 的家用服务器，GlobalScale DreamPlug。它上面可以跑 FreeBSD；不过设置好之后，我发现板载 WiFi 是通过 SDIO 总线连接到系统的。那时我甚至不知道 SDIO 是什么，读了些文档后，我决定试着为 SDIO 总线添加支持会是个有趣的项目。结果它成了一个“兔子洞”。实现了最初的几块并与 Warner Losh（imp@）和 Adrian Chadd（adrian@）讨论了遇到的问题后，在 2013 年马耳他 EuroBSDCon 期间，我开始实现一个全新的、基于 CAM 框架的 SD/MMC 栈。它最终成为一个出色的项目，让我深入了解了 FreeBSD 内核内部，并与项目中不同的人合作解决问题。然后 Warner 自愿担任我的导师，让我改进 FreeBSD 的 MMC 和 SDIO 支持！
 
