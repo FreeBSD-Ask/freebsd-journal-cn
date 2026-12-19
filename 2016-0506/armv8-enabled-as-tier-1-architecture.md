@@ -139,6 +139,16 @@ ThunderX 支持丰富的功能和外设，并提供强大的以太网能力，�
 5. CPU 数量可扩展性，通过 DTrace 和 hwpmc 分析瓶颈。这更多是从分析视角出发，利用 FreeBSD 自带的“正统”工具（例如 DTrace——Linux 上的 SystemTap 仍被视为实验性）来确定 FreeBSD 的扩展情况及瓶颈所在。David Chisnall 和 ARM 正就类似主题的谷歌 Summer of Code 项目交流。获取分析结果是制定修复和新增功能计划的重要第一步。
 6. 电源管理仍然欠缺，ARM 对最佳实现方式有一些想法，正与社区成员讨论。
 
+## 链接
+
+### 参考链接
+
+- Cavium ThunderX 主页
+- FreeBSD 基金会项目
+- ARM Cortex-A 系列主页
+- ARMv8 架构参考手册
+- Semihalf 主页
+
 ---
 
 **Andrew Wafaa** 拥有超过 16 年的开源经验，他在 ARM 的职责是确保 ARM 架构在开源项目中得到尽可能完善的支持。这让他的工作横跨从操作系统到用户态应用以及其间所有层面的完整技术栈。其工作的关键组成部分是培育关系并推动事务落地。

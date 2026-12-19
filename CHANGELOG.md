@@ -1,6 +1,15 @@
 # 编辑日志
 
-- 2017-0304 期 4 篇补完三审三校（全期 11 篇完成）：conference-report 修正原文链接标题 FOSEDM→FOSDEM，修复 Olimex 博文链接缺失连字符（联网核验标题与内容一致），纠正“与 Sevan Janiyan 面对面接受指导”的方向错误（应为 Benedict 指导 Sevan），补正董事会会议议程与峰会聚餐两句的漏译与错译，删除“关于……问题”“最后一日”等生硬表达；new-faces-of-freebsd 修正 “quick thing” 误译为“快事”、补回 “so-called” 自谦语气，重写 HPC 影响范围一句，“庞大的 Ports”改为“Ports 树”、《手册》补为《FreeBSD 手册》，删去“作为一个非常初级的成员”等欧化结构；svn-update 将 src.conf(5) 的 knob 由“旋钮”改为“选项”，删去重复“已”与“之一”；yes-cfengine-can-manage-that 系统改写欧化句（“作出 promise”“作为 Promise 理论的一部分”“由于这种力量”“在……语境下”等），修正 “2 dozen hosts” 直译“两打主机”为“二十来台主机”、foot-shooting 隐喻、tier 2 译为“二级平台”，CFEngine Champions 保留英文，补正 -policy-server 参数名与 www.cfengine.com 链接。
+- 2026.12.20（补遗复核：2016-0506 期 9 篇）
+  - `freebsd-on-cavium-thunderx-system-on-a-chip`：补译整段漏译——ITS「最基本的配置」三项（私有表、命令队列含 GITS_CWRITER、LPI 配置表与挂起表）及「中断映射按设备、按重分发器创建」一段（含 ThunderX 的 Node:ECAM.number、内外 PCIe 单元 ID 差异、CPU 亲和性匹配）；移植阶段列表被合并成 5 项，按英文拆回 6 项（`locore.S` 单列）
+  - `bhyve-ata-emulation`：修正两处施事颠倒——PCI ATA 适配器是为 ATA 旧版驱动仿真控制器硬件（原译说成仿真驱动）；传输完成中断由仿真器触发、客户机驱动清除 Start/Stop Bus Master 位（原译说成驱动触发中断）
+  - `svn-update`：`the Internet` 误译为“物联网”，改为“互联网”；“If that wasn't enough support for Haswell” 误作条件句，改为“在 Haswell 支持之外”
+  - `armv8-enabled-as-tier-1-architecture`：补回英文原版的「链接／参考链接」区块（Cavium ThunderX 主页、FreeBSD 基金会项目、ARM Cortex-A 系列主页、ARMv8 架构参考手册、Semihalf 主页；PDF 无超链接注解，按原文标题保留）
+  - 其余 5 篇（building-community-around-the-google-summer-of-code、conference-report、events-calendar、letter-from-the-foundation、this-month-in-freebsd）逐段对照英文源无问题
+  - 术语统一收尾：2017-0304 的 letter-from-the-foundation（2 处）与 svn-update（5 处）“可复现构建”一并统一为“可重现构建”，全库术语一致
+  - markdownlint 0 问题
+
+- 2017-0304 期 4 篇补完三审三校（全期 11 篇完成）：conference-report 修正原文链接标题 FOSEDM→FOSDEM，修复 Olimex 博文链接缺失连字符（联网核验标题与内容一致），纠正“与 Sevan Janiyan 面对面接受指导”的方向错误（应为 Benedict 指导 Sevan），补正董事会会议议程与峰会聚餐两句的漏译与错译，删除“关于……问题”“最后一日”等生硬表达；new-faces-of-freebsd 修正 “quick thing” 误译为“快事”、补回 “so-called” 自谦语气，重写 HPC 影响范围一句，“庞大的 Ports”改为“Ports 树”、《手册》补为《FreeBSD 手册》，删去“作为一个非常初级的成员”等欧化结构；svn-update 将 src.conf(5) 的 knob 由“旋钮”改为“选项”，删去重复“已”与“之一”；yes-cfengine-can-manage-that 系统改写欧化句（“作出 promise”“作为 Promise 理论的一部分”“由于这种力量”“在……语境下”等），修正 “2 dozen hosts” 直译“两打主机”为“二十来台主机”、foot-shooting 隐喻、tier 2 译为“二级平台”，CFEngine Champions 保留英文，补正 -policy-server 参数名与 <www.cfengine.com> 链接。
 
 - 2017-1112 期 9 篇全部完成三审三校：monitoring-zfs 补全原文缺失的 10 段命令输出（zpool status、smartctl、zpool iostat、top -m io、zfs-stats、zfs-mon、gstat、DTrace 一行命令），从 PDF 提取嵌入截图为 png/2017-1112/monitoring-zfs-01..10.png；monitoring-and-trending-with-prometheus 补 6 张界面截图（png/2017-1112/monitoring-and-trending-with-prometheus-01..06.png）并修正作者名 ED SCHOUTEN；conference-report 修正人名 Lucas→Michael、补全董事会会议与聚餐等漏译，统一作者行格式；svn-update 修正 3 个小节标题、attach→挂接；new-faces-of-freebsd 修 PC 初学者、CAM 接管、Port 维护者等欧化表述；stddev-it-didnt-happen 补测试计划一行、双峰分布→分叉；what-is-icinga 统一 FreeBSD Port/软件包、工单模板；events-calendar 删除重复 "第 16 届" 中的 "年度"。
 
@@ -9,7 +18,7 @@
   - `new-faces-of-freebsd`：删去“我不会说自己已经形成了什么强项”中冗余的“已经”
   - 术语统一（经用户批准）：`hackathon` 全库统一为“黑客马拉松”，改 2016-0708 的 events-calendar（1 处）、foundation-spotlight（2 处）、getting-the-job-done（2 处）与 2018-0708/events-calendar（1 处）；`reproducible builds` 统一为“可重现构建”，改 2016-0304/conference-report（1 处）；两条术语已补入 AGENTS.md 术语表
   - 其余 9 篇（amateur-radio-and-freebsd、conference-report、events-calendar、foundation-spotlight、freebsd-and-rtems-unix-in-a-real-time-operating-system、getting-the-job-done、letter-from-the-foundation、svn-update、zfs-tuning-and-freebsd）逐段对照英文与 PDF 源无问题
-  - 待办：2017-0304 的 letter-from-the-foundation、svn-update 尚有“可复现构建”待统一，因并行会话正在修改该期文件，本轮未触碰
+  - 待办（已解决）：2017-0304 的 letter-from-the-foundation、svn-update 尚有“可复现构建”，并行会话提交该期后已统一为“可重现构建”（见 2026.12.20 2016-0506 条目）
   - markdownlint 0 问题
 
 - 2026.12.19（补遗复核：2016-1112 期 swift-language 与 its-better-to-rust 代码块保真）
