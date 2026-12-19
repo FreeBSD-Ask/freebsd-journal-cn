@@ -1,5 +1,15 @@
 # 编辑日志
 
+- 2026.12.19（三审三校：2016-0102 期 9 篇，全期完成）
+  - `letter-from-the-foundation`：删去正文前重复的“代表 FreeBSD 期刊编辑委员会”一行
+  - `this-month-in-freebsd`：`sysutil/beadm` → `sysutils/beadm`、`sysutil/zxfer` →
+    `sysutils/zxfer`（上游原文笔误，Ports 分类实为 sysutils，与仓库既有写法一致）；
+    `PCBSD` → `PC-BSD`（2 处）、`IllumOS` → `illumos`（仓库主流写法）
+  - 其余 7 篇（book-review-freebsd-device-drivers、building-distributed-applications-with-apache-zookeeper、
+    events-calendar、ports-report、svn-update、the-dos-and-donts-of-file-system-benchmarking、
+    using-fuzzy-testing-to-build-industrial-strength-systems）复核无问题
+  - markdownlint 0 问题
+
 - 2026.12.19（三审三校：2015-1112 期 9 篇，全期完成）
   - `conference-report`：删文末 PDF 残留 ` •`
   - `growing-freebsd-contributors-with-the-doc-lounge-concept`：删文末 `•`
