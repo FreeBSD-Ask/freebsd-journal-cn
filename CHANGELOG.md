@@ -1,5 +1,11 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2024-0910 期 pacing、paperless、Valgrind 三篇）
+  - `adventures-in-tcp-ip-pacing`：修 ACK 时钟图注与“bottom arrow”、stretch ACK 与隔包确认、HPTS 的 callout 机制、monolithic→单调、tcp_output 标志与 Pacing 超时句、sysctl 表格五处描述。
+  - `practical-ports-go-paperless`：栏目名与图注改为“实用 Port”，PAPERLESS_TIME_ZONE 的 UTF 改 UTC，hardening→加固，Let's Encrypt 品牌，目录→文件路径。
+  - `valgrind-on-freebsd`：Port 术语（section 移植→Port）、推测执行、动态链接器（rtld）、Red Hat 拼写、以及多处“进行 + 抽象名词”改具体动词。
+  - markdownlint 0 问题。
+
 - 2026.12.20（补遗复核：2014-1112 期，9 篇完成，video-drivers 待补图）
   - `pfsense-a-3-hour-tour`：补回“强大”防火墙（powerful）；“对底层组件一无所知”→“对如何手动配置底层组件一无所知或所知甚少”；“新用户”→“新接触 BSD 防火墙的用户”；Unbound 递归默认启用表述、内部网络“没有 NAT 规则”、“镜像服务器上不存放软件包文件”三处语义修正
   - `this-month-in-freebsd`：“演讲录像”→“演讲录音”（链接为 .ogg 音频）；unmap 句“删除文件释放的空间应当归还”→“删除文件所占用的空间应当释放”；clean-room 两处“从头实现”→“净室实现”
