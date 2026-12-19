@@ -63,7 +63,8 @@ World!
 变量必须在使用前声明：
 
 ```swift
-(swift) var message = "Hello, World!" // message : String = "Hello, World!"
+(swift) var message = "Hello, World!"
+// message : String = "Hello, World!"
 (swift) print(message)
 Hello, World!
 ```
@@ -79,7 +80,7 @@ Hello, World!
 
 ```swift
 (swift) // 补上消息剩余部分
-(swift) message2 += ", World!"
+(swift) message2+=", World!"
 (swift) print(message2)
 Hello, World!
 ```
@@ -87,16 +88,20 @@ Hello, World!
 简洁性再次体现——简单的字符串拼接即可。我们也可指定常量：
 
 ```swift
-(swift) let message3 = "Hello" // message3 : String = "Hello"
+(swift) let message3 = "Hello"
+// message3 : String = "Hello"
 ```
 
 常量不能修改：
 
 ```swift
-(swift) message3 += ", World!"
+(swift) message3+=", World!"
 <REPL Input>:1:9: error: left side of mutating operator isn't mutable: 'message3' is a 'let' constant
+message3+=", World!"
+~~~~~~~~^
 <REPL Input>:1:1: note: change 'let' to 'var' to make it mutable
 let message3 = "Hello"
+^~~
 var
 ```
 
@@ -120,9 +125,11 @@ Swift 提供所有 C 与 Objective-C 类型，包括 Int、Double、Float、Bool
 ```swift
 (swift) let result = four + five
 <REPL Input>:1:19: error: binary operator '+' cannot be applied to operands of type 'Float' and 'Double'
+let result = four + five
+~~~~ ^ ~~~~
 <REPL Input>:1:19: note: overloads for '+' exist with these partially matching parameter lists: (Float, Float), (Double, Double)
 let result = four + five
-               ~~~~ ^ ~~~~
+^
 (swift) let result = four + six
 // result : Float = 10.0
 ```
@@ -214,7 +221,8 @@ actualNumber has an integer value of 404.
 }
 <REPL Input>:1:8: error: use of '=' in a boolean context, did you mean '=='?
 if foo = bar {
-       ==
+~~~ ^ ~~~
+==
 ```
 
 而且贴心建议了必要修改。同样，整数不能用作布尔值：
@@ -227,6 +235,7 @@ if foo = bar {
 }
 <REPL Input>:1:4: error: type 'Int' does not conform to protocol 'BooleanType'
 if i {
+^
 ```
 
 加上变量使用前必须声明的要求，这些约束消除了若干类常见错误。

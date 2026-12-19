@@ -1,5 +1,12 @@
 # 编辑日志
 
+- 2026.12.19（补遗复核：2016-1112 期 swift-language 与 its-better-to-rust 代码块保真）
+  - `swift-language`：REPL 错误输出缺漏 3 处错误指示行（`message3` 块的 `~~~~~~~~^`、常量错误块的 `^~~`、`binary operator` 块的第二个 `let result = four + five` 与 `^`），已补齐；`message2 += ", World!"`、`message3 += ", World!"` 两处与英文源不一致的空格改为无空格；首行与常量行的注释被并入代码行（`var message`、`let message3`），按英文拆为两行；`if foo = bar` 块补回 `~~~ ^ ~~~`
+  - `its-better-to-rust-than-wear-out`：`extern crate libc;` 后的省略号由 `…` 改为 `...`（与英文一致）；C 原型块 `{` `}` 间补回 `....` 占位行；`fn main()` 中 `let dtrace_version = 3;` 与 `let flags = 0;` 顺序与英文相反，已调换；借用检查器错误信息中的 `v` 英文源用反引号包裹，改为双反引号 `` `` error: use of moved value: `v` `` ``；"again (see following page)" 补译"（见下页）"
+  - 其余 10 篇（book-review、conference-report、eurobsdcon-behind-the-scenes、events-calendar、letter-from-the-foundation、new-faces-of-freebsd、starting-a-bsd-user-group、svn-update、teach-bsd、the-lld-linker-in-freebsd）逐段对照英文与 PDF 源无问题
+  - 说明：`book-review` 英文 PDF 的 ISBN-13 作 978-020185953（仅 12 位，疑漏印一位），中文保留正确的 978-0201835953，未据错误英文改动
+  - markdownlint 0 问题
+
 - 2026.12.19（补遗复核：2016-0910 期 4 篇 + 2014-0910 ports-report）
   - `improving-high-bandwidth-tls-in-the-freebsd-kernel`：图 1、4、7 的 OpenSSL 图注补回英文原题中的“用户空间”（原文 user space OpenSSL），图 1 删去英文原题没有的“（基线）”；首段“TLS 加密对…上…的开销”双层介词拗口，改为“在…上进行高带宽视频服务时的开销”；iovec 一句“初始设置阶段填充，每个页面为 I/O 设置时填充”重复“填充”，合并为“初始设置阶段、每个页面为 I/O 进行设置时填充”
   - `geli-and-zfs-improvements`：启动环境列表表头声明 NAME/USED/AVAIL/REFER/MOUNTPOINT 五列，数据行漏写 MOUNTPOINT 的 `/`，按英文原表补齐 11 行；AsiaBSDCon 论文链接由反引号包裹改为 `<...>`（三次核验均 200）

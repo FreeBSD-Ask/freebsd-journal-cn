@@ -27,7 +27,7 @@ fn foo() {
 }
 ```
 
-所有权可通过赋值 `let x = y` 转移（移动语义）。但记住所有权互斥，所以下面示例中，变量 v 在所有权转移给 v2 之后被引用（在宏 `println` 中）时，借用检查器会大声抗议 `error: use of moved value: 'v'`。
+所有权可通过赋值 `let x = y` 转移（移动语义）。但记住所有权互斥，所以下面示例中，变量 v 在所有权转移给 v2 之后被引用（在宏 `println` 中）时，借用检查器会大声抗议 `` error: use of moved value: `v` ``。
 
 ```rust
 let v = vec![1, 2, 3];
@@ -35,7 +35,7 @@ let v2 = v;
 println!("v[0] is: {}", v[0]);
 ```
 
-下面示例中，调用 `bar()` 并把向量 v 作为参数传入，会转移 v 的所有权。当拥有作用域（函数 bar）结束时，v 的内存自动释放（同前）。可从 bar 返回 v 把所有权还给调用者。这种做法很快会让人厌烦，因此 Rust 允许借用引用（即“借用”变量绑定的所有权）。被借用的绑定在自身作用域结束时不会释放资源。这意味着在调用 `bar()` 之后，我们仍可使用最初的绑定：
+下面示例中，调用 `bar()` 并把向量 v 作为参数传入，会转移 v 的所有权。当拥有作用域（函数 bar）结束时，v 的内存自动释放（同前）。可从 bar 返回 v 把所有权还给调用者。这种做法很快会让人厌烦，因此 Rust 允许借用引用（即“借用”变量绑定的所有权）。被借用的绑定在自身作用域结束时不会释放资源。这意味着在调用 `bar()` 之后，我们仍可使用最初的绑定（见下页）：
 
 ```rust
 fn bar(v: &Vec<i32>) {
@@ -88,6 +88,7 @@ Rust 另一个特别吸引我的特性是高效 C 绑定支持（从 Rust 调用
 dtrace_hdl_t *
 dtrace_open(int version, int flags, int *errp)
 {
+....
 }
 ```
 
@@ -95,7 +96,7 @@ dtrace_open(int version, int flags, int *errp)
 
 ```rust
 extern crate libc;
-…
+...
 extern "C" {
     fn dtrace_open(arg1: ::std::os::raw::c_int,
                    arg2: ::std::os::raw::c_int,
@@ -103,8 +104,8 @@ extern "C" {
 }
 
 fn main() {
-    let flags = 0;
     let dtrace_version = 3;
+    let flags = 0;
     let mut err: libc::c_int = 0;
     let handle = unsafe {
         dtrace_open(dtrace_version, flags, &mut err)
