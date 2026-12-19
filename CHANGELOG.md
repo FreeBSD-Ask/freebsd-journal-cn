@@ -1,5 +1,11 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2024-0910 期 3 篇）
+  - `september-october-2024-events-calendar`：品牌名 SCALE→SCaLE（三处），Southern California Linux Expo 统一为“南加州 Linux 博览会”。
+  - `september-october-2024-we-get-letters`：《FreeBSD Developers Handbook》改“可免费获取”，补回 “Penultimately Blessed” 的双关，作者简介加粗并补书名号。
+  - `embedded-freebsd-digression-into-bhyve`：VMWare→VMware（四处）、RedHat→Red Hat，修正“天赋神权”为《文明：权力的召唤》，恢复被误删的 24.6.5 节链接，修约翰斯·霍普金斯大学译名与 “last 20 years”。
+  - `foundation-letter-3` 逐句核对无问题；markdownlint 0 问题。
+
 - 2026.12.20（全库一致性清理：Port 术语 + 万能动词/介词框架）
   - Port 术语：`Ports 维护者` 统一为 `Port 维护者`（2017-1112、2019-0910、2020-0708 两处、2020-1112、2021-0708）；`Bacula Port 的维护者` 改为 `Bacula 的 Port 维护者`，`drm-kmod Port` 改为 `Port drm-kmod`，`security/nist-kat Port` 改为 `Port security/nist-kat`。
   - 万能动词：2022-0506/bell-private-cloud、2026-010203/consolations-for-kernel-hackers、2023-0506/davis-cambridge、2022-1112/reuschling-icinga 共 15 处“进行 + 抽象名词”改为具体动词。
