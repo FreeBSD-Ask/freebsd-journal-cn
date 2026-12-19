@@ -1,5 +1,7 @@
 # 编辑日志
 
+- 2017-0304 期 4 篇补完三审三校（全期 11 篇完成）：conference-report 修正原文链接标题 FOSEDM→FOSDEM，修复 Olimex 博文链接缺失连字符（联网核验标题与内容一致），纠正“与 Sevan Janiyan 面对面接受指导”的方向错误（应为 Benedict 指导 Sevan），补正董事会会议议程与峰会聚餐两句的漏译与错译，删除“关于……问题”“最后一日”等生硬表达；new-faces-of-freebsd 修正 “quick thing” 误译为“快事”、补回 “so-called” 自谦语气，重写 HPC 影响范围一句，“庞大的 Ports”改为“Ports 树”、《手册》补为《FreeBSD 手册》，删去“作为一个非常初级的成员”等欧化结构；svn-update 将 src.conf(5) 的 knob 由“旋钮”改为“选项”，删去重复“已”与“之一”；yes-cfengine-can-manage-that 系统改写欧化句（“作出 promise”“作为 Promise 理论的一部分”“由于这种力量”“在……语境下”等），修正 “2 dozen hosts” 直译“两打主机”为“二十来台主机”、foot-shooting 隐喻、tier 2 译为“二级平台”，CFEngine Champions 保留英文，补正 -policy-server 参数名与 www.cfengine.com 链接。
+
 - 2017-1112 期 9 篇全部完成三审三校：monitoring-zfs 补全原文缺失的 10 段命令输出（zpool status、smartctl、zpool iostat、top -m io、zfs-stats、zfs-mon、gstat、DTrace 一行命令），从 PDF 提取嵌入截图为 png/2017-1112/monitoring-zfs-01..10.png；monitoring-and-trending-with-prometheus 补 6 张界面截图（png/2017-1112/monitoring-and-trending-with-prometheus-01..06.png）并修正作者名 ED SCHOUTEN；conference-report 修正人名 Lucas→Michael、补全董事会会议与聚餐等漏译，统一作者行格式；svn-update 修正 3 个小节标题、attach→挂接；new-faces-of-freebsd 修 PC 初学者、CAM 接管、Port 维护者等欧化表述；stddev-it-didnt-happen 补测试计划一行、双峰分布→分叉；what-is-icinga 统一 FreeBSD Port/软件包、工单模板；events-calendar 删除重复 "第 16 届" 中的 "年度"。
 
 - 2026.12.20（补遗复核：2016-0708 期 11 篇 + 术语统一）
