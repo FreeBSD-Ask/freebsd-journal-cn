@@ -90,7 +90,7 @@ Grace Hopper 计算机领域女性大会是世界上规模最大的女性技术�
 
 加利福尼亚州旧金山
 
-<http://open-zfs.org/wiki/OpenZFS_Developer_Summit_2015>
+<http://open-zfs.org/wiki/OpenZFS_Developer_Summit_2Q15>
 
 第三届年度 OpenZFS 开发者峰会将在旧金山举行，恰逢 ZFS 开源 10 周年。邀请所有 OpenZFS 开发者参加。此活动需要注册。
 
