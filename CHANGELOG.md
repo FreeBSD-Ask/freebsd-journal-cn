@@ -1,5 +1,16 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2020-0102 期 9 篇，全期完成）
+  - 各篇署名/简介/发言人姓名全大写改为正常首字母大写（Deb Goodkin、Dru Lavigne、Tom Jones、Mitchell Horne、Olivier Cochard-Labbé，访谈 speaker 标签 BENEDICT/ALLAN/TRENTON → Benedict/Allan/Trenton）
+  - `new-faces-of-freebsd`：删除文末被 PDF 抽取打乱的书籍广告块（含一个被拆进 ```sh 代码块的假内容）
+  - `we-get-letters`：按英文原文重排，把来信移到回信之前，补全被 PDF 分栏抽取截断的“测试/结果”列表与结尾（研究/科学推荐语、联系邮箱、Michael W Lucas 简介）；“别再装你那软弱的”句子重新接顺
+  - `freebsd-foundation-report`：删除正文中间的排版性引用块（与正文重复）；`- 作者` 移至顶部元数据；简介大写改正常
+  - `getting-started-with-freebsd-risc-v`：补顶部 `- 作者`；原文末尾句被 PDF 截断（"随着 RISC-V 持续成长，"）忠实保留并在 CHANGELOG 记录
+  - `jail-vnet-by-examples`：删除正文中部的排版性 byline（移至顶部）；“host **/**”改为“host 根路径 **/**”；vnet(9) 手册页原文的 prison 经联网核实为真实用词，保留不改
+  - `interview-with-trenton-schulz`：三处被 PDF 抽取插入口中的方括号标记[其中一位]/[转向 Mac 是因为]/[构建系统]融入正文，恢复完整语句
+  - `freebsd-in-network-research-and-standardization`：补顶部 `- 作者`；简介大写改正常
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2019-1112 期 8 篇，全期完成）
   - 各篇署名/简介姓名全大写改为正常首字母大写（Dru Lavigne、Michael W Lucas、Benedict Reuschling）
   - `conference-reports`、读者来信等多处文末 "•" 残留符清除

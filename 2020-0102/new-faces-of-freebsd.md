@@ -1,7 +1,7 @@
 # FreeBSD 新面孔
 
 - 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/03/New-Faces-of-FreeBSD.pdf)
-- 作者：**DRU LAVIGNE**
+- 作者：**Dru Lavigne**
 
 本专栏聚焦近期获得 commit 权限的贡献者，并向 FreeBSD 社区介绍他们。
 
@@ -35,38 +35,4 @@
 
 ---
 
-**DRU LAVIGNE** 是 FreeBSD 文档提交者，《BSD Hacks》和《The Best of FreeBSD Basics》的作者。
-
----
-
-Jail 是 FreeBSD 最具传奇色彩的特性：
-
-以强大著称，掌握起来颇为棘手，
-
-并被数十年的可疑传说所笼罩。
-
-- 在 Jail 的限制内游刃有余地工作
-- 对 Jail 特性实施精细控制
-- 构建虚拟网络
-- 部署分层 Jail
-- 约束 Jail 资源使用
-- ……以及更多！
-
-《FreeBSD Mastery: Jails》作者：**MICHAEL W LUCAS** 各大书店有售
-
-《FreeBSD Mastery: Jails》拨开迷雾，
-
-揭示 Jail 的内部机制，将其力量为你所用。
-
-## 禁锢你的软件！
-
-- 理解 Jail 如何实现轻量级虚拟化
-- 理解基本系统的
-
-```sh
-jail 工具与 iocage 工具包
-```
-
-- 优化硬件配置
-- 从 host 与 Jail 内部管理 Jail
-- 优化磁盘空间以支持数千个 Jail
+**Dru Lavigne** 是 FreeBSD 文档提交者，《BSD Hacks》和《The Best of FreeBSD Basics》的作者。

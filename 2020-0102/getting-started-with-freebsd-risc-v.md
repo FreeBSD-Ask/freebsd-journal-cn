@@ -1,6 +1,7 @@
 # FreeBSD/RISC-V 入门
 
 - 原文：[Getting Started with FreeSBD/RISC-V](https://freebsdfoundation.org/wp-content/uploads/2020/03/Getting-Started-With-FreeBSD-RISC-V.pdf)
+- 作者：**Mitchell Horne**
 
 介绍 FreeBSD 最新的 CPU 架构：RISC-V。本文将带你快速了解该架构所需的知识，并演示如何使用 QEMU 构建并运行你自己的 FreeBSD/RISC-V 系统。
 
@@ -203,4 +204,4 @@ umount /dev/md0p1
 
 ---
 
-**MITCHELL HORNE** 是加拿大滑铁卢大学即将完成本科学业的大学生。他是 FreeBSD src committer，并在过去一年中成为 FreeBSD/RISC-V 移植的主要贡献者之一。
+**Mitchell Horne** 是加拿大滑铁卢大学即将完成本科学业的大学生。他是 FreeBSD src committer，并在过去一年中成为 FreeBSD/RISC-V 移植的主要贡献者之一。

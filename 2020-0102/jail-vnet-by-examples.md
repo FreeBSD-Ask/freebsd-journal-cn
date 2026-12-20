@@ -1,6 +1,7 @@
 # Jail vnet 实例教程
 
 - 原文：[Jail vnet by Examples](https://freebsdfoundation.org/wp-content/uploads/2020/03/Jail-vnet-by-Examples.pdf)
+- 作者：**Olivier Cochard-Labbé**
 
 为理解虚拟网络特性（vnet），切勿与 VirtIO Ethernet 驱动 **vtnet(4)** 混淆，我们先引用 **vnet(9)** 手册页的一段：
 
@@ -31,14 +32,12 @@ vnet    创建带有自身虚拟网络栈的 jail，拥有自身的
 
 ## 示例
 
-这些示例使用基于 host **/** 的“空” Jail，仅聚焦 vnet 特性。它们都处于“persist”模式（因为没有进程运行）。
+这些示例使用基于 host 根路径 **/** 的“空” Jail，仅聚焦 vnet 特性。它们都处于“persist”模式（因为没有进程运行）。
 
 操作系统要求：
 
 - 使用的 shell 是 **/bin/sh**。
 - FreeBSD 12.1 起步（可以是 12-STABLE 或更佳的 -head）
-
-作者：**OLIVIER COCHARD-LABBÉ**
 
 ## 无用的隔离 vnet Jail
 
@@ -951,4 +950,4 @@ jail1
 
 ---
 
-**OLIVIER COCHARD-LABBÉ** 在 2005 年通过定制 m0n0wall 创建 FreeNAS 而接触 FreeBSD。作为网络工程师，他于 2009 年创建 BSD Router Project，此后一直致力于测试 FreeBSD 网络栈。他于 2016 年获得 Ports commit 权限，目前是 Netflix 的测试软件开发者。
+**Olivier Cochard-Labbé** 在 2005 年通过定制 m0n0wall 创建 FreeNAS 而接触 FreeBSD。作为网络工程师，他于 2009 年创建 BSD Router Project，此后一直致力于测试 FreeBSD 网络栈。他于 2016 年获得 Ports commit 权限，目前是 Netflix 的测试软件开发者。

@@ -1,6 +1,7 @@
 # FreeBSD 在网络研究与标准化中的应用
 
 - 原文：[Network Research and Standardization](https://freebsdfoundation.org/wp-content/uploads/2020/03/FreeBSD-in-Network-Research-and-Standardization.pdf)
+- 作者：**Tom Jones**
 
 我们的研究关注互联网协议，以及如何改进它们让互联网变得更好。我们在网络上做测量，了解实际部署情况，并基于测量结果开发新的机制、增强与改进。我们的工作成果进入并指导互联网工程任务组（IETF）的互联网标准，并将工作公开发表，让整个互联网社区受益。
 
@@ -102,4 +103,4 @@ FreeBSD 社区欢迎并鼓励新工作，这一事实让我们能合理地提议
 
 ---
 
-**TOM JONES** 是苏格兰东北部阿伯丁大学工程学院电子研究组的研究员。他的工作关注互联网传输协议及其性能，聚焦于卫星网络。他在 IETF 从事标准化工作，致力于定义下一代 API 与算法以帮助互联网成长。
+**Tom Jones** 是苏格兰东北部阿伯丁大学工程学院电子研究组的研究员。他的工作关注互联网传输协议及其性能，聚焦于卫星网络。他在 IETF 从事标准化工作，致力于定义下一代 API 与算法以帮助互联网成长。

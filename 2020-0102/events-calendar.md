@@ -1,10 +1,9 @@
 # 活动日历
 
 - 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2020/03/Events-Calendar.pdf)
+- 作者：**Anne Dickison** 与 **Dru Lavigne**
 
 截至 2020 年 6 月的 BSD 活动
-
-- 作者：**ANNE DICKISON** 与 **DRU LAVIGNE**
 
 ## SCaLE 18x
 
