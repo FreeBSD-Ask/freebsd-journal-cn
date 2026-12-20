@@ -5,7 +5,7 @@
 
 ![bhyve 文章配图](../png/2024-1112/bhyve-for-the-linux-and-windows-users-1.png)
 
-FreeBSD bhyve 虚拟化程序在 2011 年 5 月由 Neel Natu 和 Peter Grehan 向全世界宣布，随后由 NetApp 赠送给 FreeBSD。这为 FreeBSD 提供了与 Linux KVM 虚拟化程序竞争的机会。然而，bhyve 还有其他好处，它不仅小巧且稳健，性能优异，并且高度依赖 CPU 指令集，而不是通过解释执行。
+FreeBSD bhyve 管理程序在 2011 年 5 月由 Neel Natu 和 Peter Grehan 向全世界宣布，随后由 NetApp 赠送给 FreeBSD。这为 FreeBSD 提供了与 Linux KVM 管理程序竞争的机会。然而，bhyve 还有其他好处，它不仅小巧且稳健，性能优异，并且高度依赖 CPU 指令集，而不是靠解释执行。
 
 最初的实现仅适用于 FreeBSD 客户机，直到过了一段时间，我们才看到 bhyve 能够运行其他操作系统。
 
@@ -13,15 +13,15 @@ FreeBSD bhyve 虚拟化程序在 2011 年 5 月由 Neel Natu 和 Peter Grehan �
 
 UEFI 启动是 bhyve 所等待的杀手级特性。有了它，就能在 FreeBSD bhyve 上安装并运行各种操作系统。当 FreeBSD 11 发布时，我们终于拥有了与其他操作系统相媲美的虚拟化组件。
 
-虽然 UEFI 启动是 bhyve 的杀手级特性，但 bhyve 的杀手级应用是 Windows Server 2016。这是一个转折点，企业能够在没有修改的情况下运行 bhyve 和 Windows，获得一个可靠的企业级虚拟化程序，以稳定的方式运行商业工作负载。
+虽然 UEFI 启动是 bhyve 的杀手级特性，但 bhyve 的杀手级应用是 Windows Server 2016。这是一个转折点，企业能够以原样运行 bhyve 和 Windows，获得一个可靠的企业级管理程序，以稳定的方式运行商业工作负载。
 
-突然间，企业能够广泛部署设备，使用一个具有 2-Clause BSD 许可证的解决方案，并能够通过硬件或软件调整虚拟化程序，以解决其问题。
+突然间，企业能够广泛部署设备，使用一个具有 2-Clause BSD 许可证的解决方案，并能够通过硬件或软件调整管理程序，以解决其问题。
 
 然而，问题仍然存在，因为 Windows 需要安装多个驱动程序，无论是在镜像中还是在安装后，以避免性能问题。在 2018 年 7 月，PCI-NVMe 存储仿真的实现部分解决了这个问题，最终让 bhyve 在一般工作负载的存储性能上超越了 KVM。
 
-如今，Windows 在 bhyve 上运行仍然至少需要 RedHat 提供的 VirtIO-net 驱动程序，以确保网络传输可靠且超过 1Gb/s。RedHat 提供的 Windows MSI 包中还有其他驱动程序，建议在生产环境实现前加载这些驱动程序。对于 Linux，大多数发行版都包括所有相关驱动程序，包括本文中使用的 AlmaLinux。对于 Linux 安装，推荐使用 NVMe 仿真存储作为后端，然而，如果你计划将 Linux 工作负载在 bhyve 和 KVM 之间迁移，建议将客户机设置为使用 VirtIO-blk 存储。
+如今，Windows 在 bhyve 上运行仍然至少需要 Red Hat 提供的 VirtIO-net 驱动程序，以确保网络传输可靠且超过 1Gb/s。Red Hat 提供的 Windows MSI 包中还有其他驱动程序，建议在生产部署前加载这些驱动程序。对于 Linux，大多数发行版都包括所有相关驱动程序，包括本文中使用的 AlmaLinux。对于 Linux 安装，推荐使用 NVMe 仿真存储作为后端，但要配置 KVM 使用 NVMe 仿真存储相当困难；如果你计划在 bhyve 和 KVM 之间迁移 Linux 工作负载，建议将客户机设置为使用 VirtIO-blk 存储。
 
-以下配置适用于典型的类型 2 虚拟化程序配置中的标准 FreeBSD 工作站，或用于仅托管客户机工作负载并与客户机相关联的存储和网络的专用 FreeBSD 服务器，适用于类型 1 虚拟化程序。
+以下配置既适用于典型第 2 类管理程序配置中的标准 FreeBSD 工作站，也适用于专用 FreeBSD 服务器：后者只承载客户机工作负载，并配有与客户机对应的存储和网络，属于第 1 类管理程序。
 
 ## 准备工作
 
@@ -42,9 +42,9 @@ UEFI 启动是 bhyve 所等待的杀手级特性。有了它，就能在 FreeBSD
 pkg install openntpd vm-bhyve bhyve-firmware
 ```
 
-简而言之，OpenNTPD 是来自 OpenBSD 项目的一个简单时间守护进程。它可以防止主机时间偏移。当虚拟化程序由于客户工作负载而面临极大压力时，这可能导致系统时间迅速失去同步。OpenNTPD 通过确保你的上游时间源通过 HTTPS 协议报告正确的时间，来保持时间的准确性。bhyve-firmware 是个元包，用于从软件包中加载 bhyve 支持的最新 EDK2 固件。最后，vm-bhyve 是用于 bhyve 的管理系统，使用 shell 编写，避免了复杂的依赖关系。
+简而言之，OpenNTPD 是来自 OpenBSD 项目的一个简单时间守护进程。它可以防止主机时间偏移。当管理程序因客户机工作负载而承受极大压力时，这可能导致系统时间迅速失去同步。OpenNTPD 会用 HTTPS 协议上的约束确保上游时间源报告的时间正确，从而保持时间准确。bhyve-firmware 是个元包，用于从软件包中加载 bhyve 支持的最新 EDK2 固件。最后，vm-bhyve 是用于 bhyve 的管理系统，使用 shell 编写，避免了复杂的依赖关系。
 
-使用 vm-bhyve 为机器引导并做好准备非常简单，但需要注意一些 ZFS 选项，以确保客户在底层存储上能够保持良好的性能，特别是对于一般工作负载：
+使用 vm-bhyve 为机器引导并做好准备非常简单，但需要注意一些 ZFS 选项，以确保客户机在底层存储上能够保持良好的性能，特别是对于一般工作负载：
 
 ```sh
 # zfs create -o mountpoint=/vm -o recordsize=64k zroot/vm
@@ -71,7 +71,7 @@ EOF
 
 (sha256 – 3947accd140a2a1833b1ef2c811f8c0d48cd27624cad343992f86cfabd2474c9)
 
-这些文件将被下载到目录 **/vm/.iso** 中。注意：AlmaLinux ISO 文件直接从项目官网下载，校验和可以上游验证。而 Windows11-bhyve ISO 文件是从 Microsoft 下载的，并经过修改，确保它能够安装在 Microsoft 认为是“未支持”硬件的设备上，并已提供用于协助本文。因此，该 ISO 文件仅应在实验室环境中使用。它已移除 CPU 和 TPM 要求，并且不再需要创建 Microsoft 帐户。
+这些文件将被下载到目录 **/vm/.iso** 中。注意：AlmaLinux ISO 文件直接从项目官网下载，校验和可以上游验证。而 Windows11-bhyve ISO 则来自 Microsoft，经过修改，确保能装在 Microsoft 认为“不受支持”的硬件上；提供它只是为了配合本文。因此，该 ISO 文件仅应在实验室环境中使用。它移除了 CPU 和 TPM 要求，也不再需要创建 Microsoft 帐户。
 
 ## 网络配置
 
@@ -156,7 +156,7 @@ Windows 虚拟机在安装过程中需要稍作调整，以便在安装 VirtIO �
 
 将 `network0_type="virtio-net"` 修改为 `network0_type="e1000"`。
 
-待安装了 RedHat VirtIO 驱动程序，可以恢复为 `virtio-net`。
+待安装了 Red Hat VirtIO 驱动程序，可以恢复为 `virtio-net`。
 
 ## 安装和使用虚拟机
 
@@ -167,7 +167,7 @@ Windows 虚拟机在安装过程中需要稍作调整，以便在安装 VirtIO �
 # vm install linux-guest AlmaLinux-9.5-x86_64-dvd.iso
 ```
 
-安装一旦启动，bhyve 就会进入等待状态。在连接到 VNC 控制台端口之前，它不会开始 ISO 启动过程。要确定哪个虚拟机控制台正在相应的 VNC 端口上运行，可以使用子命令 `list` ：
+安装一旦启动，bhyve 就会进入等待状态。在连接到 VNC 控制台端口之前，它不会开始 ISO 启动过程。要确定哪个虚拟机控制台正在相应的 VNC 端口上运行，可以使用子命令 `list`：
 
 ```sh
 # vm list
@@ -179,19 +179,19 @@ windows-guest default uefi 2 8G [::]:5900 No Locked (host)
 使用像 TigerVNC 和 TightVNC 这样的 VNC 查看器，连接到每个虚拟机的 IPv6 地址和端口以开始安装：
 
 ```sh
-[2001:db8:1::a]:5900 # if the host is remote
-[::1]:5900 # if it is on your local machine using localhost
+[2001:db8:1::a]:5900 # 如果主机是远程的
+[::1]:5900 # 如果在本机上，使用 localhost
 ```
 
-安装完 Windows 客户端后，可以加载 VirtIO 驱动程序。可以在以下位置找到驱动程序：
+安装完 Windows 客户机后，可以加载 VirtIO 驱动程序。可以在以下位置找到驱动程序：
 
 [https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/virtio-win-0.1.266-1/virtio-win-gt-x64.msi](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/virtio-win-0.1.266-1/virtio-win-gt-x64.msi)
 
 (sha256 – 37b9ee622cff30ad6e58dea42fd15b3acfc05fbb4158cf58d3c792b98dd61272)
 
-安装完 Windows 后，使用 Edge 浏览器访问上述链接下载并安装这些驱动程序。安装完成后，关闭主机，将虚拟机配置文件中的网络接口切换回 virtio-net，系统即可正常启动。
+安装完 Windows 后，使用 Edge 浏览器访问上述链接下载并安装这些驱动程序。安装完成后，关闭客户机，将虚拟机配置文件中的网络接口切换回 virtio-net，系统即可正常启动。
 
-现在，我们已经安装了可用的客户端，但需要控制它们，以便根据需要启动和停止。以下命令将对你的客户端执行基本操作，如启动、停止或立即关闭：
+现在，我们已经安装了可用的客户机，但还需要控制它们，以便按需启动和停止。以下命令可以对客户机做基本操作，如启动、停止或立即关闭：
 
 ```sh
 # vm start linux-guest
@@ -199,12 +199,12 @@ windows-guest default uefi 2 8G [::]:5900 No Locked (host)
 # vm poweroff windows-guest
 ```
 
-`stop` 和 `poweroff` 之间的区别在于，`stop` 向客户端发出 ACPI 关机请求，而 `poweroff` 立即终止 bhyve 进程，并不会干净地关闭客户端。
+`stop` 和 `poweroff` 之间的区别在于，`stop` 向客户机发出 ACPI 关机请求，而 `poweroff` 立即终止 bhyve 进程，并不会干净地关闭客户机。
 
 ## 总结
 
-本文简要介绍了如何控制 bhyve 并使用 FreeBSD 包管理库中直接提供的工具安装常见操作系统。vm-bhyve 能做的远不止本文所述的内容，详细信息可以参考 **vm(8)** 手册页。
+本文简要介绍了如何控制 bhyve 并使用 FreeBSD 软件包仓库中直接提供的工具安装常见操作系统。vm-bhyve 能做的远不止本文所述的内容，详细信息可以参考 **vm(8)** 手册页。
 
 ---
 
-Jason Tubnor 拥有超过 28 年的 IT 行业经验，涉及多个领域，目前是 Latrobe Community Health Service（澳大利亚维多利亚州）的 ICT 高级安全负责人。自 1990 年代中期接触 Linux 和开源软件，并于 2000 年开始使用 OpenBSD，Jason 利用这些工具在不同行业的组织中解决了各种问题。Jason 还是 BSDNow 播客的共同主持人。
+**Jason Tubnor** 拥有超过 28 年的 IT 行业经验，涉及多个领域，目前是 Latrobe Community Health Service（澳大利亚维多利亚州）的 ICT 高级安全负责人。自 1990 年代中期接触 Linux 和开源软件，并于 2000 年开始使用 OpenBSD，Jason 利用这些工具在不同行业的组织中解决了各种问题。Jason 还是 BSDNow 播客的共同主持人。
