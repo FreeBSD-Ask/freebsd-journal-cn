@@ -1,9 +1,9 @@
 # 采访：Warner Losh，第 1 部分
 
 - 原文：[Interview: Warner Losh, Part 1](https://freebsdfoundation.org/wp-content/uploads/2020/09/Warner-Losh.pdf)
-- 作者：**BSD Now 第 362 集，2.11 BSD 复原。录制于 2020 年 8 月 5 日。**
+- 作者：**Allan Jude、Benedict Reuschling**
 
-Benedict Reuschling 和 Alan Jude 与 Warner Losh 讨论了 Unix 的历史及其有趣的细节。他们谈到了他的 2.11 BSD 复原项目，该项目由 Unix Heritage Society（Unix 遗产协会）参与。还有他写的名为《Death Match》的东西是什么？我们希望你会喜欢这一切！我们在本期呈现第一部分，将在下期推出第二部分。
+摘自 BSD Now 第 362 集，2.11 BSD 复原，录制于 2020 年 8 月 5 日。Benedict Reuschling 和 Allan Jude 与 Warner Losh 讨论了 Unix 的历史及其有趣的细节。他们谈到了他的 2.11 BSD 复原项目，该项目由 Unix Heritage Society（Unix 遗产协会）参与。还有他写的名为《Death Match》的东西是什么？我们希望你会喜欢这一切！我们在本期呈现第一部分，将在下期推出第二部分。
 
 **REUSCHLING：** 欢迎 Warner。首先，对于那些还不认识你的人，你能告诉我们一点关于你自己的事情，以及你是如何与 Unix 和 BSD 结缘的吗？
 

@@ -1,5 +1,16 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2020-0708 期 8 篇，全期完成）
+  - `foundation-letter`：H2 标题保留；核对 20 周年内容无问题
+  - `events-calendar`：`- 作者` 行上移至元数据区，署名大写改正常；“欢迎投稿！！”双感叹号修正
+  - `we-got-letters`：删除英文原文没有的杜撰来信引文（“亲爱的回信实体……”）；简介大写改正常
+  - `freebsd-friday`：署名大写改正常
+  - `warner-losh`：作者行原为“BSD Now 第 362 集……”，改为“Allan Jude、Benedict Reuschling”，集数与录制日期移入正文；Alan Jude 按正确拼写改为 Allan Jude
+  - `building-and-running`：署名/简介大写改正常；“志愿者是短暂的”改为“志愿者的参与是短暂的”；18 个月未使用条款表述修正；“与自身产品相关的专属代码”等句重写
+  - `minecraft-server`：署名/简介大写改正常
+  - `new-faces`：署名/简介大写改正常；Baptiste、Ed、George、佐藤、Kyle、Mark 各段多处机翻句式重写（轮值 portmgr、旗手角色、镜像站、非提交者入库、portmgr 联络员目标等）
+  - markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2020-0506 期 8 篇，全期完成）
   - `letter-from-the-foundation`：原译文误抄 2020-0102 期来信（“庆祝免费访问一周年”），按本期英文原文重译为“更多线上活动即将推出”（Office Hours、FreeBSD Fridays）
   - `events-calendar`：原译文误抄 2020-0102 期日历（SCaLE/FOSSASIA/BSDCan/AsiaBSDCon），按本期英文原文重写为 FreeBSD Fridays 与 FreeBSD Office Hours 两条

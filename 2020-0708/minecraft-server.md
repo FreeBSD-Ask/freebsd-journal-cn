@@ -1,7 +1,7 @@
 # 在 FreeBSD 上轻松搭建我的世界（Minecraft）服务器
 
 - 原文：[Easy Minecraft Server on FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/09/Minecraft-Server.pdf)
-- 作者：**DREW GURKOWSKI**
+- 作者：**Drew Gurkowski**
 
 ## 第一步：选择设备
 
@@ -138,4 +138,4 @@ $ ifconfig
 
 ---
 
-**DREW GURKOWSKI**，FreeBSD 基金会
+**Drew Gurkowski**，FreeBSD 基金会

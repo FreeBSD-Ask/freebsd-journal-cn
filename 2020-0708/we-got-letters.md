@@ -2,10 +2,6 @@
 
 - 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2020/09/We-Got-Letters.pdf)
 
-> 亲爱的回信实体，
->
-> 在操作系统里，给聚变反应堆超频是怎么回事？
-
 我不知道你们中有多少人写信来抱怨性能问题，因为只要我意识到信的内容，就把它们扔进了垃圾桶。有时这要花上几分钟，因为能写出哪怕勉强符合英语标准的信的人少之又少，而英语标准本身已经低得令人沮丧。FreeBSD 期刊是个有格调的机构。我们不曾、将来也不会接受短信投稿，因为大多数运营商已经把最适合回复的表情符号归类为不堪入目的淫秽内容而禁用了。
 
 不过，我觉得有义务把你们的一些疑问扔进搅拌机里搅一搅。我看到一些读者想知道如何优化性能。
@@ -65,4 +61,4 @@ dtrace、ktrace、truss。它们都是你的朋友。看着服务器干活。你
 
 ---
 
-**MICHAEL W LUCAS**（<https://mwl.io>）的最新著作是《Sudo Mastery, 2nd Edition》和《Terrapin Sky Tango》。
+**Michael W Lucas**（<https://mwl.io>）的最新著作是《Sudo Mastery, 2nd Edition》和《Terrapin Sky Tango》。
