@@ -1,5 +1,13 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2019-0910 期 8 篇，全期完成）
+  - 各篇署名/简介姓名全大写改为正常首字母大写（John Baldwin、Anne Dickison、Benedict Reuschling、Brad Alexander、Chris Iroanya、Tara Sawyer、Michael W Lucas、Andrew Fengler）
+  - `events-calendar`：`- 作者` 行从正文中部上移至元数据区；FOSDEM 前多余空格修正
+  - `conference-reports`：vBSDcon、EuroBSDcon 两节的"作者：xx"统一为加粗"作者：**xx**"
+  - `capsicum-update-2019`：man 页引用 cap_enter(1) 按英文原文笔误校正为 cap_enter(2)
+  - `we-get-letters`、`improving-memory-permissions`、`configuring-full-disk-encryption`：核对无问题
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2019-0708 期 8 篇，全期完成）
   - 各篇署名/简介姓名全大写改为正常首字母大写（John Baldwin、Dru Lavigne、Andrew Fengler、Tara Sawyer、Michael W Lucas）
   - `we-get-letters`、`hashicorp-nomad`：删除文末 "•" 残留符

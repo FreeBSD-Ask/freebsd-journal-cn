@@ -1,10 +1,9 @@
 # 活动日历
 
 - 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2019/11/Events-Calendar.pdf)
+- 作者：**Anne Dickison**
 
 以下 BSD 活动将在 2020 年 2 月前举行
-
-- 作者：**ANNE DICKISON**
 
 ## FOSDEM 2020
 
@@ -34,7 +33,7 @@ FreeBSD 基金会与 simPRO Software 合作，将于 2020 年 1 月 14 日在 li
 
 <https://wiki.freebsd.org/DevSummit/202002>
 
-与 FOSDEM ’20 同期举办，与其他 FreeBSD 开发者一起参加为期一天的活动。
+与 FOSDEM '20 同期举办，与其他 FreeBSD 开发者一起参加为期一天的活动。
 
 ---
 

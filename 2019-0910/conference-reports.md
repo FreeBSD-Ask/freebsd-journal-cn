@@ -48,7 +48,7 @@ Sato-San 和我后来接受了“BSDTW x Cat System”工作坊小组成员的�
 
 ## vBSDcon
 
-作者：Brad Alexander
+作者：**Brad Alexander**
 
 vBSDcon 每两年举办一次，我参加了 2015、2017 和 2019 年的 vBSDcon。我在弗吉尼亚州雷斯顿地区工作，离会场凯悦酒店不到一英里，就在会议赞助商 Verisign 对面，隔着杜勒斯收费公路，所以除了 50 英里的回家路程外，我不需要太多旅行——这确实限制了我与其他参会者在夜间逗留的能力。
 
@@ -74,7 +74,7 @@ vBSDcon 每两年举办一次，我参加了 2015、2017 和 2019 年的 vBSDcon
 
 ## EuroBSDcon 2019 利勒哈默尔
 
-作者：Chris Iroanya
+作者：**Chris Iroanya**
 
 为期四天的 EuroBSDcon 2019 在挪威历史名城利勒哈默尔举行，汇聚了开发者、测试者、用户和爱好者，共同热爱 BSD 及其变体。我是一名网络管理员、FreeBSD 用户，也是 Paul Schenkeveld 旅行资助的获得者——该资助由 EuroBSDcon 基金会提供，以纪念他对 BSD 社区的奉献。我的祖国是尼日利亚，该资助支持了我的旅行、酒店住宿、会议和社交活动。
 
