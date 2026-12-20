@@ -80,15 +80,15 @@ gpio_22<OUT>, caps:<IN,OUT,PU,PD,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN>
 
 **gpioctl(8)** 列出引脚的可能标志：
 
-- Input pin（输入引脚）
-- Output pin（输出引脚）
-- Open drain pin（开漏引脚）
-- Push pull pin（推挽引脚）
-- Tristate pin（三态引脚）
-- Pull-up pin（上拉引脚）
-- Pull-down pin（下拉引脚）
-- Inverted input pin（反相输入引脚）
-- Inverted output pin（反相输出引脚）
+- `IN`：输入引脚
+- `OUT`：输出引脚
+- `OD`：开漏引脚
+- `PP`：推挽引脚
+- `TS`：三态引脚
+- `PU`：上拉引脚
+- `PD`：下拉引脚
+- `II`：反相输入引脚
+- `IO`：反相输出引脚
 
 从 `gpioctl` 输出可以看出，引脚 19 默认配置为输入并配有下拉，而引脚 21 配置为输出，但可配置为输入或输出，并可加接上拉或下拉电阻。下拉是在引脚与地之间加接电阻，使引脚输出的逻辑电平保持低电平，除非被驱动为高电平。这后面会派上用场。
 
@@ -130,23 +130,20 @@ BeagleBone Black 有两组针脚排针，名为 P8 和 P9。以太网口在右�
 
 我们将 LED 连接到 P8 的第 14、16、18 脚。从 System Reference Manual 可以查到它们连接到的实际芯片 GPIO：
 
-| Ball | GPIO |
-| :--: | :--: |
-| T11 | GPIO0_26 |
-| V13 | GPIO1_14 |
-| V12 | GPIO2_1 |
+| P8 引脚 | Ball | GPIO |
+| :-----: | :--: | :--: |
+| 14 | T11 | GPIO0_26 |
+| 16 | V13 | GPIO1_14 |
+| 18 | V12 | GPIO2_1 |
 
 需要把引脚连接到 LED 的长腿，还要使用电阻来限制流过 LED 的电流。约 200 欧姆到 470 欧姆的电阻应该合适。
 
 LED 接好后，把它们的 GPIO 配置为输出，就可以玩了：
 
 ```sh
-# gpioctl -f /dev/gpioc0 -c 26 OUT
-# 红色
-# gpioctl -f /dev/gpioc1 -c 14 OUT
-# 橙色
-# gpioctl -f /dev/gpioc2 -c 1 OUT
-# 绿色
+# gpioctl -f /dev/gpioc0 -c 26 OUT    # 红色
+# gpioctl -f /dev/gpioc1 -c 14 OUT    # 橙色
+# gpioctl -f /dev/gpioc2 -c 1 OUT     # 绿色
 # gpioctl -f /dev/gpioc0 26 1
 # gpioctl -f /dev/gpioc1 14 1
 # gpioctl -f /dev/gpioc2 1 1
@@ -214,7 +211,7 @@ done
 
 我们可以把三个 LED 接到 BeagleBone Black 的 GPIO 上——一个绿、一个红、一个橙。脚本在构建运行时让橙色 LED 闪烁，构建通过时绿色 LED 亮起，构建失败时红色 LED 亮起。
 
-使用 LED 只是个例子。我们同样可以把继电器接到 GPIO 上来控制警笛，让红色 LED 在构建开始失败时把我们叫醒。 •
+使用 LED 只是个例子。我们同样可以把继电器接到 GPIO 上来控制警笛，让红色 LED 在构建开始失败时把我们叫醒。
 
 ---
 

@@ -294,7 +294,7 @@ Web 服务器和 php-fpm 现在可以启动了：
 打开浏览器，访问 RPi3 的 IP/DNS 名，末尾加上 **/icingaweb2/setup**。icingaweb 的安装向导受令牌保护，需要从命令行创建令牌：
 
 ```sh
-# icingacli setup token create –config=/usr/local/etc/icingaweb2
+# icingacli setup token create -config=/usr/local/etc/icingaweb2
 # chown -R www:www /usr/local/etc/icingaweb2
 ```
 
@@ -322,7 +322,7 @@ object Host "myhost" {
 
 该主机现在应该出现在 icingaweb2 界面中。树莓派会持续定期联系该主机，并在主机或服务状态从 UP 变为 DOWN 或反过来时发出警报。
 
-Icinga 提供大量功能。根据要检查的主机和服务数量，RPi3 可能需要一些时间处理。对于少量主机/服务，这不会成为问题，是具备大量自定义选项、性价比很高的方案。 •
+Icinga 提供大量功能。根据要检查的主机和服务数量，RPi3 可能需要一些时间处理。对于少量主机/服务，这不会成为问题，是具备大量自定义选项、性价比很高的方案。
 
 ---
 

@@ -1,5 +1,17 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2019-0506 期 9 篇，全期完成）
+  - 各篇署名/简介姓名全大写改为正常首字母大写（Dru Lavigne、Anne Dickison、Steven Kreuzer）
+  - `conference-report`：删除文末 "•" 残留符
+  - `media-servers-on-non-rpi`：删除文末 "•" 残留符
+  - `new-faces-of-freebsd`："Gosper 持续对数"改为数学标准译名"Gosper 连对数"（continued logarithm，经 arXiv 中文题名核对）
+  - `events-calendar`：SANOG 届数按事件编号 SANOG34 校正为"第 34 届"（英文原文误作 32nd），署名修改
+  - `svn-update`：署名修改
+  - `we-get-letters`：修正 PDF 分栏抽取导致的结构错位，把"亲爱的 Boring"回信移到"Not Stupid, Just Bored"来信之后；删除残留 "•"
+  - `introduction-to-hardware-hacking-on-freebsd`：GPIO 标志清单补回标志码 IN/OUT/OD/PP/TS/PU/PD/II/IO；P8 引脚表补回 P8 引脚号列（14/16/18）；代码块中错位的颜色注释恢复为行内注释；删除文末 "•"；表格列风格修正
+  - `running-icinga2-on-the-raspberry-pi3`：`icingacli setup token create` 的 `-config` 连字符由 en dash 校正为半角连字符；删除文末 "•"
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2019-0304 期 9 篇，全期完成）
   - 各篇作者简介姓名全部大写改为正常首字母大写（George Neville-Neil、Dru Lavigne、Deb Goodkin、Michael W Lucas、Benedict Reuschling、Steven Kreuzer、John Baldwin、Kristof Provost）
   - `letter-from-the-foundation`：实践经历→亲身经历

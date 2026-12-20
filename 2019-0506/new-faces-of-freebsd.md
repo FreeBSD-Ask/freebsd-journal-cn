@@ -1,7 +1,7 @@
 # FreeBSD 新面孔
 
 - 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2019/06/New-Faces-of-FreeBSD.pdf)
-- 作者：**DRU LAVIGNE**
+- 作者：**Dru Lavigne**
 
 本专栏旨在聚焦近期获得提交权限的贡献者，并把他们介绍给 FreeBSD 社区。本期聚焦 4 月获得 src 权限的 Doug Moore，以及 5 月获得 docs 权限的 Sergio Carlavilla。
 
@@ -9,7 +9,7 @@
 
 - **Doug**：我从小在得州长大，算个聪明孩子，除了 Rice University 别无所求，之后也一直在它周围转悠。我在别处拿了计算机科学博士，回到 Rice 在学术生涯的下沿潜伏。后来一些 Rice 的人创立了一家初创公司，我跳了进去，两次收购之后我进了 Cisco 工作。那之后尘埃落定，我又回到 Rice 潜伏。
 
-  我对离散数学问题的快速计算很感兴趣。我写过沿多维 Hilbert 曲线对点排序的代码，也写过求曲线上给定点之后进入某个盒子的下一点的代码。我觉得这是管理和搜索多维数据的好方法。我还写过在固定大小版本的 Gosper 持续对数上做算术的代码，比浮点好得多，因为它允许你表示 1/3 这样的概念。不过这些暂时还只是私人消遣，世人尚未买账。
+  我对离散数学问题的快速计算很感兴趣。我写过沿多维 Hilbert 曲线对点排序的代码，也写过求曲线上给定点之后进入某个盒子的下一点的代码。我觉得这是管理和搜索多维数据的好方法。我还写过在固定大小版本的 Gosper 连对数上做算术的代码，比浮点好得多，因为它允许你表示 1/3 这样的概念。不过这些暂时还只是私人消遣，世人尚未买账。
 
 - **Sergio**：我叫 Sergio Carlavilla，在西班牙瓦伦西亚（“Fallas”的故乡）出生并长大。
 
@@ -48,4 +48,4 @@
 
 ---
 
-**DRU LAVIGNE** 是 FreeBSD 文档提交者，《BSD Hacks》和《The Best of FreeBSD Basics》的作者。
+**Dru Lavigne** 是 FreeBSD 文档提交者，《BSD Hacks》和《The Best of FreeBSD Basics》的作者。
