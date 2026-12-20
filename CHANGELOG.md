@@ -1,5 +1,10 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2024-1112 期 bhyve 篇、字符设备驱动教程第二篇，全期完成）
+  - `bhyve-for-the-linux-and-windows-users`：hypervisor 统一译“管理程序”（3 处），Red Hat 拼写修正，补译 KVM/NVMe 存储配置困难一句，P9 配置句重写，OpenNTPD 约束说明、Windows11 ISO 说明句、两处代码块英文注释翻译为中文，关闭主机→关闭客户机，客户端→客户机，包管理库→软件包仓库，作者简介人名加粗
+  - `character-device-driver-tutorial-part-2`：翻译三处未译代码块英文注释（Increase the number of writers、O_NONBLOCK/O_ASYNC is supported、Wakeup any waiting writers）；“在写入末尾时不会增长的文件”→“写入超过末尾时也不会增长的文件”；阻塞写入句改述；消费者→使用者、“来检查是否”→“来判断是否”；“读取了 64 字节输出”→“读取了这 64 字节数据”
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2014-0708 期虚拟化专题，10 篇完成）
   - `the-use-method`：DTrace 单行命令内 `tdq_cpu[cpu].tdq_load`、`g_bio_run_down.bio_queue_length` 恢复英文原有的前置反引号；`iostat`/`netstat` 补“吞吐量”；`top` 说明“Processes:”也可显示当前值；删除 lockstat 句中重复的 bustop 整句；小标题“持续分析”→“后续分析”（Continuous Analysis）；删除文末增译“——它能让 USE 方法更易用”
   - `xen`：补译整段漏译（引入 PVH 支持伴随代码结构改造，新增 xenpv 总线，图 3）；Xen 2003 年以 GPLv2 开源管理程序形式发布一句重写；PV 定时器与 PV IPI；“TI QMAP5”→“TI OMAP5”（OCR 误识）；“FreeBSD 10 起可以”→“即可以”；“早期的 i386 PV 移植”→“尚在雏形阶段的 i386 PV 移植”
