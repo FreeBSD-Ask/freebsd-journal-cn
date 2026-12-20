@@ -101,7 +101,7 @@
 * [Xen 与 FreeBSD](2024-1112/xen-and-freebsd.md)
 * [Wifibox：一种嵌入式虚拟化无线路由器](2024-1112/wifibox-an-embedded-virtualized-wireless-router.md)
 * [嵌入式 FreeBSD：Fabric——起步阶段](2024-1112/embedded-freebsd-fabric-baby-steps.md)
-* [DGP：一种新的数据包控制方法](2024-1112/dynamic-goodput-pacing-a-new-approach-to-packet-pacing.md)
+* [DGP：一种新的数据包 Pacing 方法](2024-1112/dynamic-goodput-pacing-a-new-approach-to-packet-pacing.md)
 * [会议报告：我在都柏林的 EuroBSDCon 体验](2024-1112/conference-report-my-eurobsdcon-experience-in-dublin.md)
 * [读者来信](2024-1112/we-get-letters-nov-dec-2024.md)
 

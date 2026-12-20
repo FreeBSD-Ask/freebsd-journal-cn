@@ -3,7 +3,7 @@
 - 原文：[Conference Report: My EuroBSDCon Experience in Dublin](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization-2/conference-report-my-eurobsdcon-experience-in-dublin/)
 - 作者：**Stefano Marinelli**
 
-![Conference Report](../png/2024-1112/conference-report-my-eurobsdcon-experience-in-dublin-1.png)
+![会议报告配图](../png/2024-1112/conference-report-my-eurobsdcon-experience-in-dublin-1.png)
 
 ![都柏林插画](../png/2024-1112/conference-report-my-eurobsdcon-experience-in-dublin-2.png)
 
@@ -35,7 +35,7 @@
 
 EuroBSDCon 在 [都柏林大学学院（UCD）的 O’Reilly Hall](https://www.ucd.ie/universityclub/conferenceandbanqueting/theoreillyhall/) 举办——我觉得这个场地非常合适、舒适。入口处有两个区域：右边是签到和注册（胸卡分三种颜色：橙色给组织者和工作人员，白色给参与者，绿色给讲者）；左边是 T 恤区，也有几位工作人员和朋友。抵达后，我一自我介绍，就受到了温暖友好的欢迎。Henning Brauer 把胸卡递给我们——看到那枚绿色胸卡，我满心自豪。和他在一起的还有 Katie McMillan，我之前从未与她有过互动，连网上也没有，但我看过她在 BSDCan 的演讲视频，所以见到她本人真是荣幸。另一张桌子旁有几位朋友，包括 Mischa Peters（他送我一件 [OpenBSD.Amsterdam](https://openbsd.amsterdam/) T 恤）、我的“同事” Jeroen Janssen（网名 h3artbl33d，Mastodon 实例 [exquisite.social](https://exquisite.social) 的管理员之一）、Peter Hansteen、Paul de Weerd、René Ladan、Janne Johansson、Guido Van Rooij、Michael Reim、Benny Siegert 等人。都是我敬重多年的人，全都聚集在那里。我们聊了一个多小时，期间有人加入有人离开。我早就知道 BSD 社区氛围积极，但各小组之间如此融洽还是让我吃惊。我立即感到自在，那种身处熟悉之地、被挚友环绕的感觉。
 
-某一刻，Franco Fichtner 来做同样的技术检查。[OPNSense](https://opnsense.org/) 是我为客户选择路由器/防火墙方案时的首选之一，能直接和他聊天真是幸事。
+某一刻，Franco Fichtner 来做同样的技术检查。[OPNsense](https://opnsense.org/) 是我为客户选择路由器/防火墙方案时的首选之一，能直接和他聊天真是幸事。
 
 教程恢复后，参与者各自回到自己的场次。我们回酒店稍作休息，又复习了一遍我的演讲，还写了那篇“[I Solve Problems](https://it-notes.dragas.net/2024/10/03/i-solve-problems-eurobsdcon/) ”博客——回家后才会发布。
 
@@ -51,9 +51,9 @@ EuroBSDCon 在 [都柏林大学学院（UCD）的 O’Reilly Hall](https://www.u
 
 10:30，大家移步 Stage End 厅参加开幕式，互相致意，介绍议程，并给出了一些有用信息。11:00，Tom Smyth 发表主题演讲：《Evidence based Policy formation in the EU what Evidence are we Presenting to the EU?》
 
-Tom 演讲时情绪饱满，满怀激情、能力与自豪。他的信息和内容丰富而宝贵，我相信大家都欣赏他的演讲。结束后，掌声实至名归，并发放了讲者礼物：一条精美的绿色美利奴羊毛围巾，上面用 [Ogham](https://ogh.am/?text=EuroBSDCon) 文字写着字。选哪场演讲听是最难的部分。所有演讲都很有趣，但三个 track 并行，逼迫你做出艰难选择。幸好我知道演讲视频之后会公开。
+Tom 演讲时情绪饱满，满怀激情、能力与自豪。他的信息和内容丰富而宝贵，我相信大家都欣赏他的演讲。结束后，掌声实至名归，并发放了讲者礼物：一条精美的绿色美利奴羊毛围巾，上面用 [Ogham](https://ogh.am/?text=EuroBSDCon) 文字写着字。选哪场演讲听是最难的部分。所有演讲都很有趣，但三个分会场并行，逼迫你做出艰难选择。幸好我知道演讲视频之后会公开。
 
-我听了 Franco Fichtner 的演讲：《Tooling Around With FreeBSD — A tale of scripting a custom firewall distribution》。对像我这样经常使用 OPNSense 的人来说，这场演讲非常有趣。理解他们的一些设计决策令人茅塞顿开，帮助我把握项目方向。
+我听了 Franco Fichtner 的演讲：《Tooling Around With FreeBSD — A tale of scripting a custom firewall distribution》。对像我这样经常使用 OPNsense 的人来说，这场演讲非常有趣。理解他们的一些设计决策令人茅塞顿开，帮助我把握项目方向。
 
 ## 结识同行，分享经验
 
@@ -109,7 +109,7 @@ Patrick McEvoy 一如既往地高效专业，帮我戴上麦克风，回到自�
 
 周日主题演讲由 Kent Inge Fagerland Simonsen 发表：《Is our software sustainable?》我对这个话题非常非常感兴趣，因为我对 IT 中的可持续性概念相当敏感。我坚信优化（硬件和软件两方面）至关重要，尤其是中长远期来看。如果软件臃肿到抵消甚至恶化整体状况，让硬件更节能、更强大就毫无意义。
 
-可惜我没能听，因为系统管理员没有固定工作时间。那天夜里，两台物理服务器决定同时宕机。这些都是重要服务器，而周日还是大会日，我宁愿先修好再出门，到会场晚了一些。`zfs-send`、`zfs-receive` 加一次 DNS 更新就搞定了。我等数据传完，确认一切正常。用户毫无察觉，这让努力都值了。FreeBSD、bhyve 和 jail 再次帮助我把问题和停机时间降到最低。
+可惜我没能听，因为系统管理员没有固定工作时间。那天夜里，两台物理服务器决定同时宕机。这些都是重要服务器，而周日还是大会日，我宁愿先修好再出门，到会场晚了一些。`zfs send`、`zfs receive` 加一次 DNS 更新就搞定了。我等数据传完，确认一切正常。用户毫无察觉，这让努力都值了。FreeBSD、bhyve 和 jail 再次帮助我把问题和停机时间降到最低。
 
 ## 更多演讲和合影
 
@@ -121,7 +121,7 @@ Patrick McEvoy 一如既往地高效专业，帮我戴上麦克风，回到自�
 
 接下来我选了 Michael Dexter 的：《FreeBSD and Windows Environments》。[Michael 长期投入 OpenZFS、jail 和 bhyve](https://callfortesting.org/)——这三者都是我工作中的必备工具——他的演讲一如既往地精彩、信息量大、富有启发性。他给了我又一个把一些 Windows 服务器从 Linux/KVM 迁到 bhyve 的理由，效果非常好。Michael 的演讲结束后，Patrick McEvoy 走过来告诉我他非常喜欢我的演讲。这对我意义重大。Patrick 是我高度尊重的人，他的看法对我很重要。
 
-可惜运气盲目，厄运却什么都看得见。我正准备听 Dan Langille 的演讲《Doing stupid things with FreeBSD jails》时，一连串服务器警报涌来，我不得不冲出去处理。所幸 wifi 信号极好，我得以介入，但错过了演讲。下一个场次过半时我才脱身，半场入场不太好。于是我利用这段时间和 Deb、Kim 谈了谈我的倡导想法。人们常常不知道 FreeBSD 能为他们做什么。这就是我为什么试图通过分享我的故事和博客文章，展示 BSD 不是“难以驯服的野兽”，而是我们的朋友。
+可惜运气盲目，厄运却什么都看得见。我正准备听 Dan Langille 的演讲《Doing stupid things with FreeBSD jails》时，一连串服务器警报涌来，我不得不冲出去处理。所幸 WiFi 信号极好，我得以介入，但错过了演讲。下一个场次过半时我才脱身，半场入场不太好。于是我利用这段时间和 Deb、Kim 谈了谈我的倡导想法。人们常常不知道 FreeBSD 能为他们做什么。这就是我为什么试图通过分享我的故事和博客文章，展示 BSD 不是“难以驯服的野兽”，而是我们的朋友。
 
 ## 闭幕式
 
@@ -145,4 +145,4 @@ Janne Johansson 在 IRC 上完美地概括了我的感受：
 
 “如果你看到一个一直笑个不停的小个子，那就是 Stefano Marinelli。每次我看到他，他都超级开心（这正是 EuroBSDCon 上应有的感觉 ;))”
 
-Stefano Marinelli 是一名 IT 顾问，在 IT 咨询、培训、研究和出版领域有二十多年经验。他的专业横跨操作系统，尤其侧重于 **BSD 系统**——FreeBSD、NetBSD、OpenBSD、DragonFlyBSD——以及 Linux。Stefano 同时也是 BSD Cafe 的“咖啡师”，这是一个面向 **BSD 爱好者** 的活跃社区中心；他还在博洛尼亚大学主持 FreeOsZoo 项目，为虚拟机提供开源操作系统镜像。
+**Stefano Marinelli** 是一名 IT 顾问，在 IT 咨询、培训、研究和出版领域有二十多年经验。他的专业横跨操作系统，尤其侧重于 **BSD 系统**——FreeBSD、NetBSD、OpenBSD、DragonFlyBSD——以及 Linux。Stefano 同时也是 BSD Cafe 的“咖啡师”，这是一个面向 **BSD 爱好者** 的活跃社区中心；他还在博洛尼亚大学主持 FreeOsZoo 项目，为虚拟机提供开源操作系统镜像。
