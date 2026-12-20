@@ -1,6 +1,7 @@
 # 会议报告：SCALE 18x
 
 - 原文：[Conference Report: SCALE 18x](https://freebsdfoundation.org/wp-content/uploads/2020/07/Scale-18x-Conference-Recap.pdf)
+- 作者：**Deb Goodkin**
 
 3 月 4 日，基金会团队成员和 FreeBSD 社区前往加利福尼亚州帕萨迪纳，参加 SCALE 18x 上紧凑的 FreeBSD 系列活动。活动开始，我们开设了一整天的 FreeBSD 入门工作坊，由 FreeBSD 贡献者 Roller Angel 主讲，FreeBSD 安全官 Gordon Tetlow、FreeBSD 基金会创始人兼主席 Justin Gibbs 和我共同协助。尽管当前形势特殊，到场人数依然可观。如果你想找点事做打发时间，我整理了讲义，你在家也能跟着学。
 
@@ -16,4 +17,4 @@
 
 ---
 
-**DEB GOODKIN** 是 FreeBSD 基金会执行董事。她在基金会工作的第 15 年仍倍感振奋，为勤勉敬业的团队感到自豪。她在数据存储行业从事工程开发、技术销售和技术市场推广超过 20 年。工作之余，她会骑公路车或山地车、跑步、带狗徒步、在科罗拉多滑雪，或者读一本好书。
+**Deb Goodkin** 是 FreeBSD 基金会执行董事。她在基金会工作的第 15 年仍倍感振奋，为勤勉敬业的团队感到自豪。她在数据存储行业从事工程开发、技术销售和技术市场推广超过 20 年。工作之余，她会骑公路车或山地车、跑步、带狗徒步、在科罗拉多滑雪，或者读一本好书。

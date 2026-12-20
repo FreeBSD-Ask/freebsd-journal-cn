@@ -1,24 +1,17 @@
 # FUSE 驱动更新
 
 - 原文：[FUSE Driver Update](https://freebsdfoundation.org/wp-content/uploads/2020/07/FUSE-Driver-Update.pdf)
+- 作者：**Alan Somers**
 
 你在 FreeBSD 或 Linux 笔记本上挂载过 NTFS 格式的硬盘吗？或者把 PTP 相机连到笔记本，通过文件浏览器翻看过照片？也许你还用过 MooseFS、GlusterFS 或 CephFS 这样的分布式文件系统？只要答过一个是，你就用过 FUSE。
 
 ## FUSE 是什么？
 
-FUSE（Filesystem in USErspace，用户空间文件系统）是一种驱动程序和协议，允许用户空间进程实现文件系统，内核把它像对待其他文件系统一样呈现给其他进程。运行在用户空间让文件系统的开发和调试比内核态文件系统容易得多。NTFS 等文件系统因此使用 FUSE。用户空间程序还能访问内核态通常无法使用的库和工具，从而支持 sshfs（通过 SSH 连接挂载远程服务器的文件）和 encfs（以普通文件系统作为后端存储的加密文件系统）这类虚拟文件系统。最后，FUSE 为内核模块带来许可证上的灵活性。例如，GPLv3 内核模块无法与 CDDL 或 GPLv2 模块共存，否则无法合法再分发。但 GPLv3 的 FUSE 文件系统不是内核的派生作品，因此完全可以再分发。
+FUSE（Filesystem in USErspace，用户空间文件系统）是一种驱动程序和协议，允许用户空间进程实现文件系统，内核把它像对待其他文件系统一样呈现给其他进程。运行在用户空间让文件系统的开发和调试比内核态文件系统容易得多。NTFS 等文件系统因此使用 FUSE。用户空间程序还能访问内核态通常无法使用的库和工具，从而支持 sshfs（通过 SSH 连接挂载远程服务器的文件）和 encfs（以普通文件系统作为后端存储的加密文件系统）这类虚拟文件系统。最后，FUSE 还让内核模块在许可证上保持合规。例如，GPLv3 内核模块无法与 CDDL 或 GPLv2 模块共存，否则无法合法再分发。但 GPLv3 的 FUSE 文件系统不是内核的派生作品，因此完全可以再分发。
 
-FUSE 最初于 2005 年为 Linux 编写，首次出现在 2.6.14 内核版本中。它实在太好用，移植版本很快涌现。如今 OS X、OpenBSD、Illumos、Minix，当然还有 FreeBSD 都支持 FUSE。NetBSD 不使用 FUSE 协议，但通过用户空间兼容层仍支持许多 FUSE 文件系统。DragonflyBSD 的 FUSE 驱动正在开发中。
+FUSE 最初于 2005 年为 Linux 编写，首次出现在 2.6.14 内核版本中。它实在太好用，移植版本很快涌现。如今 OS X、OpenBSD、Illumos、Minix，当然还有 FreeBSD 都支持 FUSE。NetBSD 不使用 FUSE 协议，但通过用户空间兼容层仍支持许多 FUSE 文件系统。DragonFlyBSD 的 FUSE 驱动正在开发中。
 
-用户空间
-内核空间
-应用程序
-VFS
-UFS
-ZFS
-FUSEFS
-libfuse
-FUSE 守护进程
+![FUSE API 堆栈](../png/2020-0304/fuse-driver-update-01.png)
 
 ## FreeBSD 的 FUSE 移植
 
@@ -78,7 +71,7 @@ class HelloFS(Fuse):
             return -errno.ENOENT
         return st
     def readdir(self, path, offset):
-        for r in  '.', '..', hello_path[1:]:
+        for r in '.', '..', hello_path[1:]:
             yield fuse.Direntry(r)
     def open(self, path, flags):
         if path != hello_path:
@@ -107,11 +100,11 @@ FreeBSD 13 全新的 **fusefs(5)** 驱动新增若干特性，现有 FUSE 文件
 
 - 内核侧权限检查（`-o default_permissions`）现已完全实现
 - 支持 **mknod(2)**、**pipe(2)**、**socket(2)**，可在 fusefs 文件系统上创建任意类型的文件
-- 新增 **fcntl(2)** 建议锁的服务器端支持。此前 fcntl 锁总是在内核中实现，对于做分布式锁的网络文件系统并不足够
+- 新增 **fcntl(2)** 建议性锁的服务器端支持。此前 fcntl 锁总是在内核中实现，对于做分布式锁的网络文件系统并不足够
 - 以 `-o intr` 挂载时，若服务器支持，fusefs 挂载点现可完全中断。即信号可以打断因等待服务器响应而阻塞的操作。类似 NFS 同名挂载选项
 - fusefs 挂载点现可通过 NFS 导出
 - 服务器允许时，内核现会缓存文件名和属性。服务器也可异步淘汰部分内核缓存。服务器允许时，内核还能缓存读写。最后，进程看起来在顺序读取时，会执行预读。这些特性无需应用或配置改动即可提升性能
 
 ---
 
-**ALAN SOMERS** 自 2013 年起担任 FreeBSD 提交者。2019 年，他在 FreeBSD 基金会委托下重写了 fusefs 驱动。目前 Alan 在 Axcient 从事 FreeBSD 存储服务器相关工作。
+**Alan Somers** 自 2013 年起担任 FreeBSD 提交者。2019 年，他在 FreeBSD 基金会委托下重写了 fusefs 驱动。目前 Alan 在 Axcient 从事 FreeBSD 存储服务器相关工作。

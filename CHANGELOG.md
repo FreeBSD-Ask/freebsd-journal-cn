@@ -1,5 +1,17 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2020-0304 期 9 篇，全期完成）
+  - 各篇署名/简介姓名全大写改为正常首字母大写（Deb Goodkin、Anne Dickison、Dru Lavigne、Alan Somers、Allan Jude、Kyle “DRKK” Kneisl、Kristof Provost）
+  - `events-calendar`：`- 作者` 行上移至元数据区；按英文原文把会议顺序调整为 BSDCan、开源峰会北美站、EuroBSDCon，并把 COVID-19 说明段移到小标题之后
+  - `foundation-letter`：补二级标题“致社区的感谢信”
+  - `freebsd-foundation-project-development-update-toolchain-modernization`：`gcc 兼容驱动器`误译改为“GCC 兼容驱动”；“弃用 GCC 4.2.1”按原文改为“移除”；名人堂与荣誉提名改为加粗小标题
+  - `fuse-driver-update`：补顶部 `- 作者`；从官方 PDF 渲染提取“FUSE API Stack”架构图（png/2020-0304/fuse-driver-update-01.png），替换原先散落的图注文字；“许可证上的灵活性”改为“许可证上保持合规”；advisory lock 统一为“建议性锁”；代码块内多余空格修正
+  - `openzfs-encryption-arrives-on-freebsd`：简介姓名大写改正常；“外加校验”改为“外加奇偶校验”；结论段“同样难以反驳的是……”长句拆开重写
+  - `the-humble-bridge`：补顶部 `- 作者`；从官方 PDF 提取两张火焰图（png/2020-0304/the-humble-bridge-01/02.png）并插入原文对应位置；工具名 pkt-get 按实际命令名与 Ports 包名改为 pkt-gen；DragonFlyBSD 大小写统一
+  - `we-get-letters`：按英文原文重排，第一封回信归位到来信之后；“别再装你那软弱的”处的分栏截断重新接顺；“眼球”改“注意”；补全被 PDF 截断的结尾三段（交出隐私、威胁判断、联网计算机不私密）与联系邮箱、Michael W Lucas 简介；`letters@freebsdjournal.org`
+  - `new-faces-of-freebsd`：人名 Dal’Ava 弯撇号改直撇号，与英文原文一致
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2017-0102 期 9 篇，全期完成）
   - `freebsd-powered-lcd-advertising-displays`：从官方 PDF 提取开篇照片并补图注（原文有、中文缺）；RS-232-C 硬件串口“Port”改“串口”（Port 专指 FreeBSD Ports）；user mode 改“用户态”；两处被动句改主动；Xinerama 句拆解；USB 存储设备/闪存/闪存盘统一为“USB 闪存盘”；`wx-config` 加反引号；configure 续行缩进恢复；“链接 object 文件”改“链接目标文件”
   - `flightaware-and-freebsd`：syslog.conf 示例 `!postgres`、`!-postgres` 恢复独占一行（合并会使程序名列表失效）；TRIM 句还原“禁用 TRIM”而非“禁用问题”；justify、per-jail、least common denominator、set out to explain、each shop 等措辞修正；补“大量使用”缺失宾语

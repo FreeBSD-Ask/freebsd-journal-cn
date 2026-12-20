@@ -2,7 +2,7 @@
 
 - 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2020/07/Letter-From-the-Foundation-1.pdf)
 
-致社区的感谢信
+## 致社区的感谢信
 
 欢迎阅读 3/4 月刊 FreeBSD 期刊。我谨代表基金会，借此机会感谢大家在艰难时刻持续支持 FreeBSD。招募新人加入项目时，我们总在讲社区多么友善、慷慨、包容。这次危机让我看到，这话再真切不过。从支援身处困境的开发者，到开辟新的参与方式以填补线下活动取消后的空白，FreeBSD 社区竭尽全力帮助成员渡过难关。
 

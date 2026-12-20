@@ -1,12 +1,11 @@
 # FreeBSD 基金会项目开发更新：工具链现代化
 
 - 原文：[FreeBSD Foundation Project Development Update: Toolchain Modernization](https://freebsdfoundation.org/wp-content/uploads/2020/07/Development-Project-Update-Toolchain-Modernization.pdf)
-
-- 作者：**DEB GOODKIN**
+- 作者：**Deb Goodkin**
 
 移除 GCC 4.2.1 标志着 FreeBSD 向集成式、现代化、宽松许可证工具链迁移的重要里程碑。
 
-如前所述，2020 年 2 月 29 日我们将 GNU Compiler Collection（GCC）4.2.1 从 FreeBSD 基本系统中移除。虽然在此提交之前，FreeBSD-current / svn head 已有一段时间没有默认使用 GCC，但这一里程碑标志着 FreeBSD 工具链现代化之旅的完成。
+如前所述，2020 年 2 月 29 日我们将 GNU Compiler Collection（GCC）4.2.1 从 FreeBSD 基本系统中移除。虽然在此提交之前，FreeBSD-current / svn head 已有一段时间没有默认使用 GCC，但这一里程碑标志着 FreeBSD 工具链现代化这一漫长历程的完成。
 
 本文简要介绍该计划的动机、范围和时间线。这些内容并非新近才有，但我们认为有必要将散落在邮件列表和手册页中的相关资料汇成一份权威文档，便于查阅。
 
@@ -36,7 +35,7 @@
 - `libc++`：BSD 许可证的 C++ 标准库
 - `libcxxrt`：FreeBSD 使用的 Itanium C++ ABI 的 BSD 实现，提供 C++ 实现的底层部分：异常处理、RTTI 等
 
-本项目还新增对外部工具链的支持，这对嵌入式开发者意义重大，他们经常需要运行厂商提供的工具链。外部工具链支持的一个明确目标是支持任何带 gcc 兼容驱动器的现代编译器。另一个目标是让外部工具链用起来简单。
+本项目还新增对外部工具链的支持，这对嵌入式开发者意义重大，他们经常需要运行厂商提供的工具链。外部工具链支持的一个明确目标是支持任何带 GCC 兼容驱动的现代编译器。另一个目标是让外部工具链用起来简单。
 
 ## 时间线
 
@@ -61,7 +60,7 @@
 - 2018 年 5 月：在 i386 上默认启用 `lld` 作为系统链接器
 - 2018 年 12 月：FreeBSD 12 发布，x86 和 Arm 上以 `lld` 为链接器
 - 2020 年 1 月：RISC-V 上以 Clang 和 `lld` 为默认工具链
-- 2020 年 2 月：弃用 GCC 4.2.1。所有受支持的架构要么使用 in-tree Clang，要么依赖外部工具链（即 Ports 中的当代 GCC 版本）
+- 2020 年 2 月：移除 GCC 4.2.1。所有受支持的架构要么使用 in-tree Clang，要么依赖外部工具链（即 Ports 中的当代 GCC 版本）
 
 ## 结语
 
@@ -71,7 +70,7 @@
 
 最后，我们要向几位贡献者致谢，没有他们的领导和努力，这一重要里程碑不可能实现。
 
-FreeBSD 工具链名人堂
+**FreeBSD 工具链名人堂**
 
 - Brooks Davis
 - Roman Divacky
@@ -81,10 +80,10 @@ FreeBSD 工具链名人堂
 - Joseph Koshy
 - Kai Wang
 
-特别提及
+**荣誉提名**
 
 - Warner Losh
 
 ---
 
-**DEB GOODKIN** 是 FreeBSD 基金会执行董事。她在基金会工作的第 15 年仍倍感振奋，为勤勉敬业的团队感到自豪。她在数据存储行业从事工程开发、技术销售和技术市场推广超过 20 年。工作之余，她会骑公路车或山地车、跑步、带狗徒步、在科罗拉多滑雪，或者读一本好书。
+**Deb Goodkin** 是 FreeBSD 基金会执行董事。她在基金会工作的第 15 年仍倍感振奋，为勤勉敬业的团队感到自豪。她在数据存储行业从事工程开发、技术销售和技术市场推广超过 20 年。工作之余，她会骑公路车或山地车、跑步、带狗徒步、在科罗拉多滑雪，或者读一本好书。
