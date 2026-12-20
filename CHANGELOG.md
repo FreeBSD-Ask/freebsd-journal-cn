@@ -1,5 +1,14 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2014-0708 期虚拟化专题，10 篇完成）
+  - `the-use-method`：DTrace 单行命令内 `tdq_cpu[cpu].tdq_load`、`g_bio_run_down.bio_queue_length` 恢复英文原有的前置反引号；`iostat`/`netstat` 补“吞吐量”；`top` 说明“Processes:”也可显示当前值；删除 lockstat 句中重复的 bustop 整句；小标题“持续分析”→“后续分析”（Continuous Analysis）；删除文末增译“——它能让 USE 方法更易用”
+  - `xen`：补译整段漏译（引入 PVH 支持伴随代码结构改造，新增 xenpv 总线，图 3）；Xen 2003 年以 GPLv2 开源管理程序形式发布一句重写；PV 定时器与 PV IPI；“TI QMAP5”→“TI OMAP5”（OCR 误识）；“FreeBSD 10 起可以”→“即可以”；“早期的 i386 PV 移植”→“尚在雏形阶段的 i386 PV 移植”
+  - `using-bhyve-for-freebsd-development`：dnsmasq“由……配置决定”→“通过配置文件中的设置进行配置”，补“默认会安装一份示例配置”；开发用途句改述为“让宿主机把客户机当作远程目标来调试”；标题“通过 bhyveload(8) 的宿主机文件系统引导测试内核”→“使用 bhyveload(8) 的宿主机文件系统”；“客户机 vm0 的宿主机目录”→“宿主机上为客户机 vm0 准备的目录”；示例 9、10 句改述为“用宿主机上构建的客户机内核演示了这些步骤”
+  - `freebsd-in-the-amazon-ec2-cloud`：区域例外句移位；SSD“存储增加 10 倍”→“增加到 10 倍”；补译脚注 [10] ICMP type 3 code 4；插入 m3.medium 每小时 $0.07 费用提示块；删除 `firstboot_pkgs_list` 后“并自动启动相应服务”增译；`Drupal password: <12 characters>`；“AWS 可用性服务”→“AWS 易用性服务”；“优化可用性”→“优化易用性”
+  - `svn-update`：Ports 提交 4096 位系英文原文自身错误，按禁止篡改技术参数保留原样
+  - `ports-report`、`conference-report`、`letter-from-the-foundation`、`events-calendar`、`this-month-in-freebsd`：核对修订号、日期、会议日程、人名、数字均与英文一致，无问题
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2024-0910 期 Kyua、VPP、字符设备教程三篇，全期完成）
   - `enhancing-freebsd-test-suite-parallelism-with-kyuas-jail-feature`：TAP 重复“协议”、jail 数量限制与隐式参数句、由于/关于框架、作者简介领域列表。
   - `porting-vpp-to-freebsd-basic-usage`：VPP 全称改为 Vector Packet Processing，修复 show runtime 输出中拆开的 2265684，cache thrashing 改“缓存抖动”。

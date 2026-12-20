@@ -48,17 +48,17 @@ USE 方法可用一句话概括：**对每个资源，检查利用率、饱和�
 | 内存互联 | 利用率 | `pmcstat` 和相关 PMC 检查内存总线吞吐量 / 最大值，或测量 CPI 并推断 |
 | 内存互联 | 饱和度 | `pmcstat` 和相关 PMC 检查内存停顿周期 |
 | 内存互联 | 错误 | `pmcstat` 和相关 PMC 检查任何可用项 |
-| I/O 互联 | 利用率 | `pmcstat` 和相关 PMC 检查吞吐量 / 最大值（如可用）；通过已知的 `iostat`/`netstat`/... 推断 |
+| I/O 互联 | 利用率 | `pmcstat` 和相关 PMC 检查吞吐量 / 最大值（如可用）；通过 `iostat`/`netstat`/... 的已知吞吐量推断 |
 | I/O 互联 | 饱和度 | `pmcstat` 和相关 PMC 检查 I/O 总线停顿周期 |
 | I/O 互联 | 错误 | `pmcstat` 和相关 PMC 检查任何可用项 |
 
-[1] 例如，使用每 CPU 运行队列长度作为饱和度指标：`dtrace -n 'profile-99 { @[cpu] = lquantize(tdq_cpu[cpu].tdq_load, 0, 128, 1); } tick-1s { printa(@); trunc(@); }'`，其中 > 1 为饱和。如果使用较旧的 BSD 调度器，使用 `profile runq_length[]`。还有 `sched:::load-change` 和其他 sched 探测点。
+[1] 例如，使用每 CPU 运行队列长度作为饱和度指标：``dtrace -n 'profile-99 { @[cpu] = lquantize(`tdq_cpu[cpu].tdq_load, 0, 128, 1); } tick-1s { printa(@); trunc(@); }'``，其中 > 1 为饱和。如果使用较旧的 BSD 调度器，使用 `profile runq_length[]`。还有 `sched:::load-change` 和其他 sched 探测点。
 
 [2] 对于此指标，我们可以使用 TDS_RUNQ 中花费的时间作为按线程的饱和度（延迟）指标。这是一个（不稳定的）基于 fbt 的单行命令：`dtrace -n 'fbt::tdq_runq_add:entry { ts[arg1] = timestamp; } fbt::choosethread:return /ts[arg1]/ { @[stringof(args[1]->td_name), "runq (ns)"] = quantize(timestamp - ts[arg1]); ts[arg1] = 0; }'`。如果改用 DTrace sched 探测点会更稳定。最好在 `struct rusage` 或 `rusage_ext` 中有高分辨率的线程状态时间，例如按 `td_state` 累计时间等，这会让读取该指标更容易且开销更低。
 
 [3] 例如，对于交换：`dtrace -n 'fbt::cpu_thread_swapin:entry, fbt::cpu_thread_swapout:entry { @[probefunc, stringof(args[0]->td_name)] = count(); }'`（注意：我会追踪 `vm_thread_swapin()` 和 `vm_thread_swapout()`，但它们的探测点不存在）。在加入 vminfo provider 之前，追踪分页更难；你可以尝试从 `swap_pager_putpages()` 和 `swap_pager_getpages()` 追踪，但我没找到一种简单的方法回溯到 thread struct；另一种方法可能通过 `vm_fault_hold()`。祝你好运。参见线程状态 [2]，这可能让此问题简单很多。
 
-[4] 例如，以 99 Hertz 采样 GEOM 队列长度：`dtrace -n 'profile-99 { @["geom qlen"] = lquantize(g_bio_run_down.bio_queue_length, 0, 256, 1); }'`
+[4] 例如，以 99 Hertz 采样 GEOM 队列长度：`dtrace -n 'profile-99 { @["geom qlen"] = lquantize(`g_bio_run_down.bio_queue_length, 0, 256, 1); }'`
 
 [5] 此方法不同于存储设备（磁盘）利用率。对于控制器，busy 百分比意义不大，因此我们基于吞吐量（字节/秒）和 IOPS 计算利用率。控制器的这些限制通常取决于其总线和处理能力。如不知道限制，可通过实验确定。
 
@@ -80,14 +80,14 @@ USE 方法可用一句话概括：**对每个资源，检查利用率、饱和�
 | 用户互斥锁 | 利用率 | DTrace pid provider 测量持有时间；例如 `pthread_mutex_*lock()` 返回时间 |
 | 用户互斥锁 | 饱和度 | DTrace pid provider 测量争用；例如 `pthread_mutex_*lock()` 入口到 `pthread_mutex_unlock()` 入口 |
 | 用户互斥锁 | 错误 | DTrace pid provider 检查 EINVAL、EDEADLK 等；参见 **pthread_mutex_lock(3C)** 等 |
-| 进程容量 | 利用率 | 当前/最大：`ps -a \| wc -l` / `sysctl kern.maxproc`；`top`，“Processes:”也可 |
+| 进程容量 | 利用率 | 当前/最大：`ps -a \| wc -l` / `sysctl kern.maxproc`；`top`，“Processes:” 也可显示当前值 |
 | 进程容量 | 饱和度 | 不确定此项是否有意义 |
 | 进程容量 | 错误 | “can’t fork()”消息 |
 | 文件描述符 | 利用率 | 系统级：`pstat -T`，“files”；`sysctl kern.openfiles` / `sysctl kern.maxfiles`；按进程：可使用 `fstat -p PID` 和 `ulimit -n` 推断 |
 | 文件描述符 | 饱和度 | 我认为此项无意义，因为如果无法分配或扩展数组，它会出错；参见 `fdalloc()` |
 | 文件描述符 | 错误 | `truss`、`dtruss` 或自定义 DTrace 查找返回 fd 的系统调用（如 `open()`、`accept()` 等）上的 `errno == EMFILE` |
 
-`lockstat`：你可能需要先运行 `kldload ksyms`，lockstat 才能工作（否则会报“lockstat: can’t load kernel symbols: No such file or directory”）。例如 bustop，它可能是一个基于 PMC 的工具，可用于显示总线和互联及其利用率、饱和度和错误。
+`lockstat`：你可能需要先运行 `kldload ksyms`，lockstat 才能工作（否则会报“lockstat: can’t load kernel symbols: No such file or directory”）。
 
 [6] 例如，按调用函数名显示自适应锁阻塞时间总计（纳秒）：`dtrace -n 'lockstat:::adaptive-block { @[caller] = sum(arg1); } END { printa("%40a%@16d ns\n", @); }'`
 
@@ -97,7 +97,7 @@ USE 方法可用一句话概括：**对每个资源，检查利用率、饱和�
 
 知道自己不知道什么仍然极有价值：可能某天有一个对你的公司至关重要的性能问题需要解决，而你已有一份待办清单，列出可以进一步执行以更彻底检查资源性能的工作。
 
-## 持续分析
+## 后续分析
 
 USE 方法旨在作为一种早期方法论，用于识别常见瓶颈和错误。然后可使用其他方法论研究它们，如 drill-down 分析和延迟分析。也存在 USE 方法完全无法发现的性能问题，应将其视为工具箱中的一种方法论而已。
 
@@ -105,7 +105,7 @@ USE 方法旨在作为一种早期方法论，用于识别常见瓶颈和错误�
 
 我没有列出 `procstat`、`sockstat`、`gstat` 等工具，因为 USE 方法旨在从问题出发，仅使用能回答问题的工具。这与列出所有可用工具再尝试为它们找到用武之地截然不同。其他工具对其他方法论有用，可在 USE 之后使用。
 
-希望未来开发更多工具使 USE 方法更易用，扩大你有时间定期检查的指标子集。如果你是 FreeBSD 开发者，你可能是第一个开发 bustop 的人——一个基于 PMC、用于显示总线和互联及其利用率、饱和度和错误的工具——它能让 USE 方法更易用。
+希望未来开发更多工具使 USE 方法更易用，扩大你有时间定期检查的指标子集。如果你是 FreeBSD 开发者，你可能是第一个开发 bustop 的人，例如一个基于 PMC、用于显示总线和互联及其利用率、饱和度和错误的工具。
 
 ## 参考资料
 
