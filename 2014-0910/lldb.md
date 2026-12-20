@@ -152,7 +152,7 @@ LLDB 内置支持语言运行时和库使用的多种高级数据结构格式。
 (lldb) type category disable gnu-libstdc++
 (lldb) expression str
 (string) $2 = {
-  _M_dataplus = {_M_p  = "This is a string."}
+  _M_dataplus = {_M_p = "This is a string."}
 }
 ```
 

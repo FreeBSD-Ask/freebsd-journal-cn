@@ -1,5 +1,14 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2014-0910 期 10 篇）
+  - `why-set-up-pf-on-your-freebsd-systems`：“有史以来最彻底的网络门挡”→“堪称网络门挡的典范”；“但尽管如此”→“但无论怎么尝试”（还原 try as one might 让步语义）
+  - `lldb`：代码块 `_M_p  =` 双空格改为单空格，与英文源一致
+  - `this-month-in-freebsd`：OpenStack “宿主机”→“计算宿主机”（compute host）
+  - `science-systems-and-freebsd`：Swinburne University of Technology 通行译名“斯威本科技大学”
+  - `conference-report`：补译 upstreaming ASLR patches（上游化）；OCR 误拼 Andy Tanembaum→Tanenbaum
+  - 其余 5 篇（ule、svn-update、events-calendar、ports-report、foundation-letter）核对修订号、日期、数字、链接一致
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2024-0910 期 pacing、paperless、Valgrind 三篇）
   - `adventures-in-tcp-ip-pacing`：修 ACK 时钟图注与“bottom arrow”、stretch ACK 与隔包确认、HPTS 的 callout 机制、monolithic→单调、tcp_output 标志与 Pacing 超时句、sysctl 表格五处描述。
   - `practical-ports-go-paperless`：栏目名与图注改为“实用 Port”，PAPERLESS_TIME_ZONE 的 UTF 改 UTC，hardening→加固，Let's Encrypt 品牌，目录→文件路径。

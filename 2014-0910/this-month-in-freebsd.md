@@ -72,7 +72,7 @@ FreeBSD 项目每年会发布若干期状态报告，概述近期的工作进展
 - UEFI 启动
 - 新的自动挂载器（autofs）
 - newcons（vt）替换虚拟终端模拟器（syscons）
-- 让 FreeBSD 成为 OpenStack 完全支持的宿主机，使用 OpenContrail 虚拟化网络
+- 让 FreeBSD 成为 OpenStack 完全支持的计算宿主机，使用 OpenContrail 虚拟化网络
 - 向 Cubieboard、Freescale i.MX6 处理器、Freescale Vybrid VF6xx 以及更新的 ARM 主板移植
 - Capsicum 和 Casper
 - 用于集中式 panic 报告的 panicmail
