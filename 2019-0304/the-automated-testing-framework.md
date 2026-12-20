@@ -1,6 +1,7 @@
 # 自动化测试框架
 
 - 原文：[The Automated Testing Framework](https://freebsdfoundation.org/wp-content/uploads/2019/05/The-Automated-Testing-Framework.pdf)
+- 作者：**Kristof Provost**
 
 尽管测试很重要，但测试工作可能枯燥又重复。我们大多数人投身开发，是因为我们更喜欢构建东西而非破坏东西。幸运的是，我们有机器擅长做枯燥、重复的工作，且从不要求加薪或休假。
 
@@ -13,8 +14,6 @@
 和所有伟大的艺术家一样，FreeBSD 开发者从别处“借鉴”了代码。这次的灵感来源是 NetBSD。ATF，即自动化测试框架，最初是一个谷歌编程之夏项目。它于 2007 年首次导入 NetBSD，2012 年导入 FreeBSD。
 
 ATF 是用于编写测试的框架。另一个 NetBSD 项目 Kyua 负责运行测试并汇总结果。运行测试时，你主要与 Kyua 打交道。编写测试时，通常与 ATF 打交道。不用 ATF 也能编写测试让 Kyua 执行，但本文不讨论这种情况。
-
-作者：Kristof Provost
 
 ## 为什么要写测试？
 
@@ -277,8 +276,8 @@ vnet 将网络栈虚拟化。如果这句术语对你像天书，试试这样理
 
 示例可在 **/usr/src/tests/sys/netpfil/pf** 找到。
 
-其他人也利用这个示例为 IPSec 编写了测试，见 **/usr/src/tests/sys/netipsec**。 •
+其他人也利用这个示例为 IPSec 编写了测试，见 **/usr/src/tests/sys/netipsec**。
 
 ---
 
-**KRISTOF PROVOST** 是一名自由嵌入式软件工程师，专攻网络和视频应用。他是 FreeBSD 提交者、FreeBSD 中 pf 防火墙的维护者、EuroBSDCon 基金会董事会成员。Kristof 不幸总爱踩中 uClibc 的 bug，并对 FTP 怀有刻骨的厌恶。不要跟他提 IPv6 分片。
+**Kristof Provost** 是一名自由嵌入式软件工程师，专攻网络和视频应用。他是 FreeBSD 提交者、FreeBSD 中 pf 防火墙的维护者、EuroBSDCon 基金会董事会成员。Kristof 不幸总爱踩中 uClibc 的 bug，并对 FTP 怀有刻骨的厌恶。不要跟他提 IPv6 分片。

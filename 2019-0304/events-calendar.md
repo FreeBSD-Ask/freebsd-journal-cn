@@ -64,4 +64,4 @@ BSDCan 是面向从事 BSD 操作系统及相关项目工作者的技术会议�
 
 ---
 
-- 作者：**DRU LAVIGNE** 与 **ANNE DICKISON**
+- 作者：**Dru Lavigne** 与 **Anne Dickison**

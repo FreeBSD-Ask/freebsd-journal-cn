@@ -70,8 +70,8 @@ nss-pam-ldapd 软件不仅完全从头设计，并与名为 nslcd 的本地缓�
 
 改动落实、nslcd 服务启动后，我再次运行 DTrace 脚本。在第一列中我看到 nslcd 连接 LDAP 服务器的条目（之前我已停用 nscd，因为它没起作用）。现在由这个缓存守护进程发起调用，向本地服务（sudo 和 ssh）提供所需信息。DTrace 输出中到 LDAP 服务器的连接数大幅下降。在服务器一侧，IT 部门也确认流量已恢复正常水平。不用说，我在其他所有机器上都部署了 nss-pam-ldapd 服务和 nslcd。我还更新了安装脚本，在系统安装时使用 nss-pam-ldapd 替代 pam-ldap。注意，还有一个支持 SASL 的版本，名为 nss-pam-ldapd-sasl。
 
-这次排查令人愉快的一点是，我几乎不用自己费神去写 DTrace 探针。我可以直接从 FreeBSD wiki 上的 DTrace 单行命令库（<https://wiki.freebsd.org/DTrace/One-Liners>）中取用。那里已经有一些现成的、开箱即用的单行命令，覆盖存储、网络、系统调用等多个领域。稍加修改，就能构造出提供所需信息的探针，帮助诊断更棘手的问题。 •
+这次排查令人愉快的一点是，我几乎不用自己费神去写 DTrace 探针。我可以直接从 FreeBSD wiki 上的 DTrace 单行命令库（<https://wiki.freebsd.org/DTrace/One-Liners>）中取用。那里已经有一些现成的、开箱即用的单行命令，覆盖存储、网络、系统调用等多个领域。稍加修改，就能构造出提供所需信息的探针，帮助诊断更棘手的问题。
 
 ---
 
-**BENEDICT REUSCHLING** 于 2009 年加入 FreeBSD 项目。2010 年获得完整文档提交权限后，他积极指导他人成为 FreeBSD 提交者。他于 2015 年加入 FreeBSD 基金会，现任副总裁。Benedict 拥有计算机科学理学硕士学位，在德国达姆施塔特应用技术大学教授面向软件开发者的 UNIX 课程。他与 Allan Jude 共同主持每周的 BSDNow.tv（<http://BSDNow.tv>）播客。
+**Benedict Reuschling** 于 2009 年加入 FreeBSD 项目。2010 年获得完整文档提交权限后，他积极指导他人成为 FreeBSD 提交者。他于 2015 年加入 FreeBSD 基金会，现任副总裁。Benedict 拥有计算机科学理学硕士学位，在德国达姆施塔特应用技术大学教授面向软件开发者的 UNIX 课程。他与 Allan Jude 共同主持每周的 BSDNow.tv（<http://BSDNow.tv>）播客。

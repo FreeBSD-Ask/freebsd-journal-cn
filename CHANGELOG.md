@@ -1,5 +1,18 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2019-0304 期 9 篇，全期完成）
+  - 各篇作者简介姓名全部大写改为正常首字母大写（George Neville-Neil、Dru Lavigne、Deb Goodkin、Michael W Lucas、Benedict Reuschling、Steven Kreuzer、John Baldwin、Kristof Provost）
+  - `letter-from-the-foundation`：实践经历→亲身经历
+  - `conference-report`：承办→主办 EuroBSDCon；"给自由和开源软件开发者…"改为"为自由开源软件的开发者…"
+  - `new-faces-of-freebsd`：仅署名修改
+  - `we-get-letters`："不比那些有明显症状的故障更不真实"改为"与…一样真实"；"最拐弯抹角的恭维方式"保留
+  - `events-calendar`：署名修改
+  - `excess-ldap-connection-using-dtrace`：删除文末 "•" 残留符
+  - `the-automated-testing-framework`：将 PDF 页眉错位的"作者：Kristof Provost"移至顶部元数据；删除文末 "•" 残留符；stderr 选项按英文原意校正为 -e empty
+  - `svn-update`：CPUID 叶号 0x8000_001 [de] 去掉多余空格
+  - `debugging-with-gdb-on-freebsd`：仅署名修改
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2024-1112 期 bhyve 篇、字符设备驱动教程第二篇，全期完成）
   - `bhyve-for-the-linux-and-windows-users`：hypervisor 统一译“管理程序”（3 处），Red Hat 拼写修正，补译 KVM/NVMe 存储配置困难一句，P9 配置句重写，OpenNTPD 约束说明、Windows11 ISO 说明句、两处代码块英文注释翻译为中文，关闭主机→关闭客户机，客户端→客户机，包管理库→软件包仓库，作者简介人名加粗
   - `character-device-driver-tutorial-part-2`：翻译三处未译代码块英文注释（Increase the number of writers、O_NONBLOCK/O_ASYNC is supported、Wakeup any waiting writers）；“在写入末尾时不会增长的文件”→“写入超过末尾时也不会增长的文件”；阻塞写入句改述；消费者→使用者、“来检查是否”→“来判断是否”；“读取了 64 字节输出”→“读取了这 64 字节数据”
