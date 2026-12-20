@@ -1,5 +1,13 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2019-0708 期 8 篇，全期完成）
+  - 各篇署名/简介姓名全大写改为正常首字母大写（John Baldwin、Dru Lavigne、Andrew Fengler、Tara Sawyer、Michael W Lucas）
+  - `we-get-letters`、`hashicorp-nomad`：删除文末 "•" 残留符
+  - `iocage-the-one-true-jail-manager`：删除正文中重复的运行标题"iocage / 真正的 Jail 管理器"
+  - `hashicorp-nomad`："都能搞定让你的任务跑起来的工作"改为"都能胜任让你的任务跑起来这项工作"；`fetch.nomad`、`build-hello-jail.nomad`、`.sum`、`.nomad`、`python.nomad` 补反引号；`**/tmp/Nomad\***` 破坏的加粗改为"以 **/tmp/Nomad** 开头的目录"
+  - `hashicorp-nomad` 代码块清单在官方 PDF 中为图片，文本层缺失，无法补全（已联网核实，仅 PDF 直链、网页版 404），正文保留现状
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2019-0506 期 9 篇，全期完成）
   - 各篇署名/简介姓名全大写改为正常首字母大写（Dru Lavigne、Anne Dickison、Steven Kreuzer）
   - `conference-report`：删除文末 "•" 残留符

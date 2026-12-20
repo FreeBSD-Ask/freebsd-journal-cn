@@ -107,4 +107,4 @@ Jail 是每个系统管理员工具箱里都该有的出色工具，不管是出
 
 ---
 
-**ANDREW FENGLER** 是 ScaleEngine Inc.（一家视频 CDN）的系统管理员。他负责管理一支横跨全球的服务器队伍，其中大部分运行 FreeBSD。
+**Andrew Fengler** 是 ScaleEngine Inc.（一家视频 CDN）的系统管理员。他负责管理一支横跨全球的服务器队伍，其中大部分运行 FreeBSD。
