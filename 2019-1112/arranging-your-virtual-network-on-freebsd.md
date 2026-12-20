@@ -11,13 +11,13 @@
 
 本文基于 FreeBSD 12.1-RELEASE，撰写时为 FreeBSD 最新发行版。假设运行 jail 和 bhyve VM 的宿主机使用 ZFS。
 
-除特别说明外，示例中使用的软件包来自 FreeBSD 2019Q4 季度分支（`https://svnweb.freebsd.org/ports/branches/2019Q4/`）。使用季度软件包仓库是全新安装的 FreeBSD 系统的默认配置。
+除特别说明外，示例中使用的软件包来自 FreeBSD 2019Q4 季度分支（<https://svnweb.freebsd.org/ports/branches/2019Q4/>）。使用季度软件包仓库是全新安装的 FreeBSD 系统的默认配置。
 
 为简化说明，所有示例仅涉及 IPv4。
 
 本文介绍各种 jail 和 VM 管理工具，尽管所有展示的内容都可以直接修改 **/etc/jail.conf** 等系统配置文件手动配置，无需安装任何软件包。
 
-代码和终端交互/输出格式如下。如果你想复制本文中的代码，可以访问 `https://blog.grem.de/ayvn`。
+代码和终端交互/输出格式如下。如果你想复制本文中的代码，可以访问 <https://blog.grem.de/ayvn>。
 
 为清晰起见，示例中有时（并非总是）会展示命令输出。
 
@@ -27,7 +27,7 @@ FreeBSD 软件包引用以反引号显示，使用 Port 的 origin，即 `<分�
 
 ## 许可证
 
-本作品采用知识共享署名 4.0 国际许可协议（CC BY 4.0）（`https://creativecommons.org/licenses/by/4.0/`）。
+本作品采用知识共享署名 4.0 国际许可协议（CC BY 4.0）（<https://creativecommons.org/licenses/by/4.0/>）。
 
 ## 普通 Jail
 
@@ -916,7 +916,7 @@ root@jailhost:~ #
 
 ```
 
-> **注意**：由于 **iocage(8)** 的一个 bug，每次 jail 停止时配置的 **devfs(8)** 规则会从 **devfs(8)** 中移除。未来版本可能会修复；目前有一个补丁可用（`https://github.com/iocage/iocage/pull/1106`）可解决该问题。
+> **注意**：由于 **iocage(8)** 的一个 bug，每次 jail 停止时配置的 **devfs(8)** 规则会从 **devfs(8)** 中移除。未来版本可能会修复；目前有一个补丁可用（<https://github.com/iocage/iocage/pull/1106>）可解决该问题。
 
 使用最简防火墙配置测试——检查阻止特定 IP 地址是否有效，以及状态是否如预期创建：
 
@@ -1730,7 +1730,7 @@ root@jailhost-b:~ # ifconfig vxlan222 vxlanflush
 
 本文意在通过示例展示 FreeBSD 虚拟化特性的各种网络配置方式。有意选择使用 Ports/软件包中的第三方工具，因为许多用户在实践中会尝试这些工具起步。即使特定工具不会进入生产环境，原型阶段使用它们更易实验、感知已配置的内容，再构建更精简的方案。
 
-所示示例绝非穷举，但应有助于读者入门，找出哪种配置可能满足其具体需求。建议进一步阅读以充分理解可用选项及其影响。 •
+所示示例绝非穷举，但应有助于读者入门，找出哪种配置可能满足其具体需求。建议进一步阅读以充分理解可用选项及其影响。
 
 ---
 
@@ -1738,14 +1738,14 @@ root@jailhost-b:~ # ifconfig vxlan222 vxlanflush
 
 ## 一些主题信息的优秀来源
 
-- Michael W Lucas —— FreeBSD Mastery: Jails（`https://mwl.io/nonfiction/os#fmjail`）
-- John Nielsen —— Using VXLAN to network virtual machines, jails, and other fun things on FreeBSD（`https://www.bsdcan.org/2016/schedule/events/715.en.html`）
-  - 幻灯片（`https://www.bsdcan.org/2016/schedule/attachments/341_VXLAN_BSDCan2016.pdf`）
-  - 视频（`https://www.youtube.com/watch?v=_1Ne_TgF3MQ`）
-- iocage: A FreeBSD Jail Manager（`https://iocage.readthedocs.io`）
-- vm-bhyve: Shell based, minimal dependency bhyve manager（`https://github.com/churchers/vm-bhyve`）
-- pot: another container framework for FreeBSD, based on jails, ZFS and pf（`https://github.com/pizzamig/pot`）
-- FreeBSD as a Host with bhyve（`https://www.freebsd.org/doc/handbook/virtualization-host-bhyve.html`），涵盖直接使用局域地址设置 bhyve。
-- FreeBSD ifconfig(8) man page（`https://www.freebsd.org/cgi/man.cgi?query=ifconfig&sektion=8`）
-- FreeBSD bridge(4) man page（`https://www.freebsd.org/cgi/man.cgi?query=bridge&sektion=4`）
-- FreeBSD vxlan(4) man page（`https://www.freebsd.org/cgi/man.cgi?query=vxlan&sektion=4`）
+- Michael W Lucas —— FreeBSD Mastery: Jails（<https://mwl.io/nonfiction/os#fmjail>）
+- John Nielsen —— Using VXLAN to network virtual machines, jails, and other fun things on FreeBSD（<https://www.bsdcan.org/2016/schedule/events/715.en.html>）
+  - 幻灯片（<https://www.bsdcan.org/2016/schedule/attachments/341_VXLAN_BSDCan2016.pdf>）
+  - 视频（<https://www.youtube.com/watch?v=_1Ne_TgF3MQ>）
+- iocage: A FreeBSD Jail Manager（<https://iocage.readthedocs.io>）
+- vm-bhyve: Shell based, minimal dependency bhyve manager（<https://github.com/churchers/vm-bhyve>）
+- pot: another container framework for FreeBSD, based on jails, ZFS and pf（<https://github.com/pizzamig/pot>）
+- FreeBSD as a Host with bhyve（<https://www.freebsd.org/doc/handbook/virtualization-host-bhyve.html>），涵盖直接使用局域网地址设置 bhyve。
+- FreeBSD ifconfig(8) man page（<https://www.freebsd.org/cgi/man.cgi?query=ifconfig&sektion=8>）
+- FreeBSD bridge(4) man page（<https://www.freebsd.org/cgi/man.cgi?query=bridge&sektion=4>）
+- FreeBSD vxlan(4) man page（<https://www.freebsd.org/cgi/man.cgi?query=vxlan&sektion=4>）

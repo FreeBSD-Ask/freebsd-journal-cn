@@ -38,7 +38,7 @@ pkgng 的支持基础设施已经开发了两年有余，将取代旧的 `pkg_*`
 - <http://fb.me/portmgr> —— “赞”我们
 - <http://twitter.com/freebsd_portmgr> —— 关注我们
 - <http://blogs.freebsdish.org/portmgr/> —— 我们的博客
-- <https://plus.google.com/u/0/communities/108335846196454338383> —— 在 G+ 上圈我们
+- <https://plus.google.com/u/0/communities/108335846196454338383> —— 在 G+ 上 +1 我们
 
 ---
 

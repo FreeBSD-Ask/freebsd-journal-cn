@@ -48,7 +48,7 @@ BeagleBone 和树莓派等新兴 ARM 系统引发了开发者对 FreeBSD/ARM 的
 - BeagleBone Black。
 - 5V 电源或 Mini-USB 线。
 - Micro-SDHC 卡，4GB 或更大容量。
-- 串口线缆，如 Adafruit #954 或 FTDI TTL-232R-3V3（可选但强烈建议）。
+- 串口线缆，如 Adafruit #954 或 FTDI TTL232R-3V3（可选但强烈建议）。
 
 ### 1. 构建或下载 FreeBSD 镜像
 
@@ -90,6 +90,8 @@ of=/dev/da7 bs=8m
 
 根据系统安全设置，你可能需要以 root 身份运行此命令，例如使用 `sudo` 或类似工具。
 
+镜像写入完成后，即可将 micro-SD 卡插入 BBB。
+
 ### 3a.（可选但推荐）连接串口线缆
 
 制作好 SD 卡后，就可以连接 BeagleBone Black 并启动 FreeBSD 了。由于 FreeBSD 尚不支持 BBB 的 HDMI 输出，建议使用串口线缆以便观察启动过程。没有串口线缆，只能等启动完成后再尝试通过 SSH 连接，出问题时难以诊断。
@@ -105,7 +107,7 @@ BBB 有低压串行接口，需要专用适配线缆。务必使用 3.3V 适配�
 在 FreeBSD 上使用 `cu` 工具，指定 115200 波特率和相应的 tty 设备：
 
 ```sh
-# cu -s 115200 -l /dev/ttyU0
+$ sudo cu -s 115200 -l /dev/ttyU0
 ```
 
 当然，在真正通电之前你看不到任何输出。
@@ -373,7 +375,7 @@ FREEBSD_SRC=${TOPDIR}/src
 3) 构建镜像：
 
 ```sh
-# ./crochet.sh -c beagleblack.sh
+$ sudo ./crochet.sh -c beagleblack.sh
 ```
 
 脚本首先检查你是否拥有所有必需的源代码和工具。如有缺失，会打印获取它们的说明。一旦备齐所有组件，快速 PC 可在大约一小时内编译完整的 FreeBSD 系统并组装镜像。

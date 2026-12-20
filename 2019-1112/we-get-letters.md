@@ -3,7 +3,7 @@
 - 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2020/01/We-Get-Letters.pdf)
 - 作者：**Michael W Lucas**
 
-`letters@freebsdjournal.org`
+<letters@freebsdjournal.org>
 
 ---
 
@@ -47,23 +47,23 @@
 
 好消息是，前人已做过这些工作。其他人已决定 MariaDB 和 Postgres 应该同时与 nginx、或 Perl、或天知道什么集成。在某些姑且隐去名字、但押韵“Whack Derange”的网站上，可疑的建议满坑满谷，帮你实现那幅朦胧的、绝非噩梦我保证的愿景。
 
-再说，我也一样有罪。我刚写完一本关于 Shoggothic Nightmare Misery Protocol（SNMP）的书。我的可怕研究要求我用我相当确信没人尝试过的特性构建 net-snmp。到那悲惨的地步，我已能看见维度 πr²，并知道那只所谓“松鼠”的真名——它偶尔挂在我办公室纱窗上，尖叫它永恒敌意颂歌——所以我去 Ports 系统决心开辟我那不可言说的路。结果发现 Eternal Madness 已是构建选项。（他们叫它“embedded Perl”和“MFD rewrites”，但那就是永恒疯狂。你不必信我。我们这些 Know Too Much To Ever Be Happy Again 的人欢迎你的加入。）
+再说，我也一样有罪。我刚写完一本关于 Shoggothic Nightmare Misery Protocol（SNMP）的书。我的可怕研究要求我用我相当确信没人尝试过的特性构建 net-snmp。到那悲惨的地步，我已能看见维度 r²，并知道那只所谓“松鼠”的真名——它偶尔挂在我办公室纱窗上，尖叫它永恒敌意颂歌——所以我去 Ports 系统决心开辟我那不可言说的路。结果发现 Eternal Madness 已是构建选项。（他们叫它“embedded Perl”和“MFD rewrites”，但那就是永恒疯狂。你不必信我。我们这些 Know Too Much To Ever Be Happy Again 的人欢迎你的加入。）
 
 无论你需要什么特性组合，都有很大可能别人已经做过。
 
 而这正是 Ports 和软件包系统如此宝贵的原因。它让你轻松地重复错误——他人的和自己的。规模化地重复。如果你决定组织要通过 RADIUS 把通用认证粘到那台 Netware 服务器上，你可以构建自己的软件包仓库，全局启用 RADIUS 于所有支持它的东西。你用软件包系统把你的错误分发到你那一小片世界。没人能阻止你。
 
-所以，亲爱的来信者，你完全正确。Ports 和软件包系统很糟。但只是因为一切都很糟。我鼓励你花点时间学它如何工作，只为让你能最快地在组织基础设施上部署你创新的新一层，赢得继任者永恒且正当的憎恨。 •
+所以，亲爱的来信者，你完全正确。Ports 和软件包系统很糟。但只是因为一切都很糟。我鼓励你花点时间学它如何工作，只为让你能最快地在组织基础设施上部署你创新的新一层，赢得继任者永恒且正当的憎恨。
 
-有想问 Michael 的问题？发到 `letters@freebsdjournal.com`。
+有想问 Michael 的问题？发到 <letters@freebsdjournal.com>。
 
 ---
 
-**Michael W Lucas**（`https://mwl.io`）的最新著作是《Sudo Mastery, 2nd Edition》和《Terrapin Sky Tango》。
+**Michael W Lucas**（<https://mwl.io>）的最新著作是《Sudo Mastery, 2nd Edition》和《Terrapin Sky Tango》。
 
 ---
 
 ## 为我们写作吧！
 
 联系我们 Jim Maurer 提交你的文章创意。
-（`jmaurer@freebsdjournal.com`）
+（<jmaurer@freebsdjournal.com>）

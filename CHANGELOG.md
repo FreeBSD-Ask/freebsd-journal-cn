@@ -1,5 +1,20 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2019-1112 期 8 篇，全期完成）
+  - 各篇署名/简介姓名全大写改为正常首字母大写（Dru Lavigne、Michael W Lucas、Benedict Reuschling）
+  - `conference-reports`、读者来信等多处文末 "•" 残留符清除
+  - `jail-migration`：删除 PDF 附带书籍广告块（含全大写的 Michael W LUCAS 署名）
+  - `an-interview-with-kirk-mckusick`：Rick Macklin 按 FreeBSD 官方正确拼写校正为 Rick Macklem（经官方资料核实）
+  - `arranging-your-virtual-network-on-freebsd`：正文与延伸阅读中反引号包裹的 URL 改为尖括号链接；"局域地址"→"局域网地址"
+  - `we-get-letters`、`new-faces-of-freebsd`：反引号 URL/邮箱改为尖括号链接
+  - markdownlint 0 问题
+
+- 2026.12.20（补遗复核：2014-0506、2014-0304、2014-0102 三期，共 29 篇完成）
+  - 2014-0506：`ipfw-an-overview` 五处（inevitably“难免如此”、qualitative network variability“网络质量变化”、criteria“机器自身情况”、补译 address them 的宾语、128kb 单位回归）；`tcp-connection-rate-scaling` 三处（“旨在……服务”、partially“部分”、rw:tcp 三重被动改主动）；`ports-report` G+1 写法；`svn-update`、`letter-from-the-foundation`、`events-calendar`、`this-month-in-freebsd` 核对修订号、日期、人名、BSDA/BSDP 无问题
+  - 2014-0304：`poudriere` 补译“See screen shot.”并从官方 PDF 提取 Poudriere 3.1 Web 界面截图（png/2014-0304/poudriere-01.png），web→Web，三处机翻腔与标点修正；`hwpmc` “此处略”→“有意留空”、“大写 P 命令行开关”→“大写的 `-P` 开关”；`journaled-soft-updates` fsync 句改述；`ports-report` 与本期英文逐段一致（en-index 过期备注“对应 5/6 月号”已更正），G+1 写法；`letter` PCBSD→PC-BSD；`from-1-x-to-11-x` 的 `\<appname\>` 转义经核实为必要（裸露尖括号会被 Markdown 当 HTML 标签吞掉），保留原样
+  - 2014-0102：`implementing-system-control-nodes-sysctl` 补译整段 SYSCTL_NODE 分支节点宏说明（漏译）；`getting-started-with-freebsd-on-beaglebone-black` 补译 micro-SD 插入句、FTDI TTL232R-3V3 型号回归、两处 `$ sudo` 代码块按英文还原；`the-future-of-storage` 补译 L2ARC 段 dataset compression 句、5 微秒句归位 L2ARC 段并删除一般 LZ4 段重复、shorn write→残缺写入、多处机翻腔；`clang-in-10` 八处（唯一的例外、Lots of things、both libc++ and libstdc++、libmap.conf 反引号、relaxed 排序等）；`freebsd-and-commercial-workloads`、`ports-report`、`events-calendar`、`this-month-in-freebsd`、`letter-from-the-foundation`、`svn-update` 核对版本号、修订号、日期、人名无问题
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2019-0910 期 8 篇，全期完成）
   - 各篇署名/简介姓名全大写改为正常首字母大写（John Baldwin、Anne Dickison、Benedict Reuschling、Brad Alexander、Chris Iroanya、Tara Sawyer、Michael W Lucas、Andrew Fengler）
   - `events-calendar`：`- 作者` 行从正文中部上移至元数据区；FOSDEM 前多余空格修正

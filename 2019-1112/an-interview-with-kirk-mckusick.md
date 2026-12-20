@@ -141,7 +141,7 @@ Linus Torvalds 退休时，谁会上去？怎么上？
 
 **Benedict**：你得回去看看，是的。
 
-**Kirk**：好在 Rick Macklin 做了大量 NFS 早期工作，从那以后基本也是他在精心维护。David Greenman 最早负责 VM 系统，后来 Alan Cox 把它带到了你百万年也想不到的地步。Jeff Roberson 现在做很多 UFS 的工作。
+**Kirk**：好在 Rick Macklem 做了大量 NFS 早期工作，从那以后基本也是他在精心维护。David Greenman 最早负责 VM 系统，后来 Alan Cox 把它带到了你百万年也想不到的地步。Jeff Roberson 现在做很多 UFS 的工作。
 
 所以我可以坐在一边说：哦！你应该试试这么做。
 

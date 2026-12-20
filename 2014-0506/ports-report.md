@@ -42,7 +42,7 @@ WARN: Consider to set DEVELOPER=yes in /etc/make.conf
 - <http://fb.me/portmgr> —— 点赞
 - <http://twitter.com/freebsd_portmgr> —— 关注
 - <http://blogs.freebsdish.org/portmgr/> —— 我们的博客
-- <https://plus.google.com/u/0/communities/108335846196454338383> —— 在 G+ +1 我们
+- <https://plus.google.com/u/0/communities/108335846196454338383> —— 在 G+ 上 +1 我们
 
 ## 给准 Port 开发者的提示
 
