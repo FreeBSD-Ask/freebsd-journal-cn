@@ -35,7 +35,7 @@ Kyua 的核心概念层次结构如下：测试套件 > 测试程序 > 测试用
        50  include("pipe/Kyuafile")
 ```
 
-第 3 行指定了所使用语法的必要版本。第 5 行为测试套件设置了名称。通常，所有位于 **/usr/tests/\*\*/Kyuafile** 的描述都会被收集到一个名为 FreeBSD 的测试套件中。如果某个二进制文件基于 ATF 库，它会通过 `atf_test_program` 注册，从而使 Kyua 能够利用 ATF 提供的功能和特性。如果测试程序不基于 Kyua 支持的库，而仅通过退出码传递结果，则会使用 `plain_test_program` 构造。此外，还有 `tap_test_program`，用于那些通过经典的 [Test Anything Protocol](https://en.wikipedia.org/wiki/Test_Anything_Protocol)（TAP）协议传递结果的测试程序。
+第 3 行指定了所使用语法的必要版本。第 5 行为测试套件设置了名称。通常，所有位于 **/usr/tests/\*\*/Kyuafile** 的描述都会被收集到一个名为 FreeBSD 的测试套件中。如果某个二进制文件基于 ATF 库，它会通过 `atf_test_program` 注册，从而使 Kyua 能够利用 ATF 提供的功能和特性。如果测试程序不基于 Kyua 支持的库，而仅通过退出码传递结果，则会使用 `plain_test_program` 构造。此外，还有 `tap_test_program`，用于那些通过经典的 [Test Anything Protocol](https://en.wikipedia.org/wiki/Test_Anything_Protocol)（TAP）传递结果的测试程序。
 
 每个 Kyuafile 只描述其所在目录中的测试二进制文件。然而，**/usr/tests** 的结构设计方式使得每个测试目录都会显式包含其子目录中的测试文件，如第 48、49 和 50 行所示。因此，在该目录运行测试时，将会执行 `sys/kern` 子树中的所有测试，包括 `sys/kern/acct`、`sys/kern/execve` 和 `sys/kern/pipe` 中的测试：
 
@@ -71,7 +71,7 @@ Kyua 可以通过配置实现测试用例的并行运行。默认情况下，`pa
 
 测试用例需要独占访问共享资源时，应标记为 `is_exclusive="true"`，以便 Kyua 知道不与其他测试并行运行。Kyua 的操作分为两个阶段。第一阶段运行所有非独占的测试用例，如果配置了并行性设置，这些测试可以并行执行。第二阶段顺序运行所有独占的测试用例。为了保持测试套件的高效性，最好避免添加新的独占测试，并尽量创建非独占的替代版本，否则测试套件可能会耗费过多时间来执行。
 
-然而，有些测试利用 [**jail(8)**](https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8) 功能来处理其他方式难以复现的场景。例如，网络模块测试通常创建临时 jail，并通过主机上的 [**epair(4)**](https://man.freebsd.org/cgi/man.cgi?query=epair&sektion=4) 验证模块行为。这类测试必须标记为独占，原因有以下几个：为了方便通常会重用相同的 jail 名称（但系统中的每个 jail 必须有唯一名称），主机端使用为演示用途分配的相同 IP 地址配置接口，可能导致共享路由表的冲突，和其他相关问题。虽然这些问题可以由测试用例自身解决，但这样会显著增加测试编写者和维护者的复杂度，并且某些问题可能在没有外部干预的情况下无法解决。这时，最新版本的 Kyua 派上用场了。
+然而，有些测试利用 [**jail(8)**](https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8) 功能来处理其他方式难以复现的场景。例如，网络模块测试通常创建临时 jail，并通过主机上的 [**epair(4)**](https://man.freebsd.org/cgi/man.cgi?query=epair&sektion=4) 验证模块行为。这类测试必须标记为独占，原因有以下几个：为了方便通常会重用相同的 jail 名称（但系统中的每个 jail 必须有唯一名称），主机端使用为演示用途分配的相同 IP 地址配置接口，可能导致共享路由表的冲突，以及其他相关问题。虽然这些问题可以由测试用例自身解决，但这样会显著增加测试编写者和维护者的复杂度，并且某些问题可能在没有外部干预的情况下无法解决。这时，最新版本的 Kyua 派上用场了。
 
 ## 执行环境概念
 
@@ -100,9 +100,9 @@ atf_test_program{name="test_program", execenv="jail", execenv_jail_params="vnet 
 
 ## 隐式参数与分层 Jail
 
-由于测试用例和它的可选清理例程分别在独立的子进程中运行，Kyua 会隐式添加参数 `persist` 以保持临时 jail 存在，确保两个子进程都在同一个 jail 中运行。Kyua 会在“执行环境清理”步骤中删除临时 jail。
+测试用例和它的可选清理例程分别在独立的子进程中运行，因此 Kyua 会隐式添加参数 `persist` 以保持临时 jail 存在，确保两个子进程都在同一个 jail 中运行。Kyua 会在“执行环境清理”步骤中删除临时 jail。
 
-网络测试中常见的做法是生成 jail。这就引出了一个问题：是否允许已经运行在 jail 内的测试用例创建子 jail。从原则上讲，只要不超过系统限制，这是允许的。每个 jail 都有一个关于可创建子 jail 数量的限制。在 15-CURRENT 中引入了以下新的只读 sysctl 变量，用于提供这些信息：
+网络测试中常见的做法是生成 jail。这就引出了一个问题：是否允许已经运行在 jail 内的测试用例创建子 jail。从原则上讲，只要不超过系统限制，这是允许的。每个 jail 对可创建的子 jail 数量都有限制。在 15-CURRENT 中引入了以下新的只读 sysctl 变量，用于提供这些信息：
 
 ```sh
 # sysctl security.jail.children
@@ -118,7 +118,7 @@ security.jail.children.cur: 0
 security.jail.children.max: 0
 ```
 
-这表示不允许创建子 jail。显然，在这种条件下，尝试创建新 jail 的测试用例将会失败。为了解决这个问题，Kyua 通过添加另一个隐式参数来提供帮助，该参数允许最大数量的子 jail，这个数量是父 jail 最大限制减去 1。虽然可以通过测试用例中的 `execenv_jail_params` 元数据属性来配置这一点，但这似乎是一项繁琐且重复的工作。
+这表示不允许创建子 jail。显然，在这种条件下，尝试创建新 jail 的测试用例将会失败。为了解决这个问题，Kyua 又添加了一个隐式参数来帮忙：它把子 jail 的最大数量设为父 jail 上限减 1。虽然可以通过测试用例中的 `execenv_jail_params` 元数据属性来配置这一点，但这似乎是一项繁琐且重复的工作。
 
 以下公式阐明了 Kyua 如何创建临时 jails 和如何通过元数据属性修改这一过程：
 
@@ -130,7 +130,7 @@ jail -qc name=<name> children.max=<parent_max-1> <test case defined params> pers
 
 ## kldload 问题
 
-由于除了 `prison0` 外的所有 jail 都没有加载内核模块的权限，这会在测试用例依赖 jail 执行环境时带来不便。
+除了 `prison0`，所有 jail 都没有加载内核模块的权限，这会在测试用例依赖 jail 执行环境时带来不便。
 
 Kyua 的初衷是供开发人员和用户使用。这意味着系统管理员应能够在操作系统升级后运行测试套件，以确保一切正常工作。显然，这样的主机不是测试实验室，开发人员不能随意实验、破坏系统或引发故障。因此，测试应避免干扰主机的正常操作，除非有明确指示。这也是为什么 FreeBSD 测试套件有类似 `allow_sysctl_side_effects` 的配置变量来遵循这一方法。尽管该套件主要被视为开发工具，但许多现有的测试仍然遵循这一原则，通过检查所需的模块是否已加载，而不是隐式加载它。例如，如果防火墙的测试未被主机使用，却意外影响了主机流量甚至使其无法访问，系统管理员会不满。
 
@@ -149,7 +149,7 @@ platform = arm64
 unprivileged_user = tests
 ```
 
-这个变量可以通过 [**kyua.conf(5)**](https://man.freebsd.org/cgi/man.cgi?query=kyua.conf&sektion=5) 操作，也可以作为 [**kyua(1)**](https://man.freebsd.org/cgi/man.cgi?query=kyua&sektion=1) 命令行工具的选项来指定。例如，以下命令将仅执行基于主机的测试，并跳过所有其他测试：
+这个变量可以通过 [**kyua.conf(5)**](https://man.freebsd.org/cgi/man.cgi?query=kyua.conf&sektion=5) 修改，也可以作为 [**kyua(1)**](https://man.freebsd.org/cgi/man.cgi?query=kyua&sektion=1) 命令行工具的选项来指定。例如，以下命令将仅执行基于主机的测试，并跳过所有其他测试：
 
 ```sh
 # kyua -v execenvs=host test
@@ -270,4 +270,4 @@ FreeBSD 测试套件的入口点在 [**tests(7)**](https://man.freebsd.org/cgi/m
 
 ---
 
-**Igor Ostapenko** 是一位 FreeBSD 贡献者，拥有广泛的软件开发经验，涉及的领域包括操作导航设备的系统、企业优化业务流程的解决方案、逆向工程、B2B/B2C 创业公司等多个领域。
+**Igor Ostapenko** 是一位 FreeBSD 贡献者，软件开发经验广泛，涉猎操作和测试导航设备的系统、优化业务流程的企业级解决方案、逆向工程以及 B2B/B2C 创业公司等。
