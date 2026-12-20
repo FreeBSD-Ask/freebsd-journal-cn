@@ -1,5 +1,16 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2017-0708 期 9 篇，全期完成）
+  - `understanding-docker-for-freebsd-users`：补译整节“查看宿主机上的镜像”（`docker images`/`docker rmi` 与共享层重复计数，原文有、中文整节缺失）；按官方 PDF 原图恢复 `df` 输出三列数值（原中文删列且行错位）；从 PDF 提取三幅架构图（Xen、Docker 进程关系、Jail）并插入；OCI 多 ABI 段归入“Docker 在 FreeBSD 上？”（原误置于“未来方向”且与后节重复）；若干机翻腔修正
+  - `network-traffic-analysis-lynx`：TLS 段被拆断的句子接回原位并删除重复段；三处锁分析残缺代码块（只有表头与锁名、数值全缺）删除，保留对应图片；CPU“16 个物理核心”补“每颗”；pieces“部分实现”→“组件全部实现”；“对我们不感兴趣”主客颠倒；“为其生成的证书”指代修正；作者简介长定语拆分
+  - `getting-started-with-iohyve`：资料/安装命令按英文拆回两块；`iohyve info -v` 检查句归位；ISO 文件名断段合并；`ezjailadmin`→`ezjail-admin`；8 处 `dataset` 统一为“数据集”；作者简介“你能在家里发现他”改述
+  - `openrc`：SYNCDHCP 逻辑颠倒修正（原文义为“不在前台运行则不可靠、缺少后台能力则挂死启动”）；appliance“家电设备”→“专用设备”；`openrcupdate` 链接补连字符；`loader.conf`/`rc.conf` 改加粗路径；thousands“成千上万”→“数千”；多处句法修正
+  - `svn-update`：pay homage/outlived its usefulness 语义还原；EISA 译名“扩展工业标准结构”；“Ports 系统”→“Ports”
+  - `new-faces-of-freebsd`：Richard 第二段补 `**Richard：**` 前缀
+  - `events-calendar`：元数据区结构修正
+  - `conference-report`、`letter-from-the-foundation` 核对人名、日期、会议信息无问题
+  - markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2020-0708 期 8 篇，全期完成）
   - `foundation-letter`：H2 标题保留；核对 20 周年内容无问题
   - `events-calendar`：`- 作者` 行上移至元数据区，署名大写改正常；“欢迎投稿！！”双感叹号修正

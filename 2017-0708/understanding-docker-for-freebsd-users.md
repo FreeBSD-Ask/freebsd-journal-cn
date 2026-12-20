@@ -15,7 +15,7 @@ Docker（来自 Docker Inc.）是一款流行的容器化软件系统，用于�
 
 ### 基于管理程序的虚拟化
 
-在虚拟化谱系的另一端是基于管理程序的实现。这类虚拟化通常能以宿主机原生速度的可观比例运行。只有少量由管理程序介入的系统功能在管理程序内执行，其余用户代码在虚拟机中以原生速度运行。这类虚拟化被认为相当“重型”，因为每台虚拟机都有自己运行的操作系统副本。这种方案的一个性能问题领域是：虚拟化操作系统也必须维护自己使用的内存保护。对此类操作的硬件支持（有时称为“嵌套页表”）大大增强了管理程序下客户操作系统的运行。可用的基于管理程序的虚拟化平台有很多，包括：
+在虚拟化谱系的另一端是基于管理程序的实现。这类虚拟化通常能以宿主机原生速度的可观比例运行。只有少量由管理程序介入的系统功能在管理程序内执行，其余用户代码在虚拟机中以原生速度运行。这类虚拟化被认为相当“重型”，因为每台虚拟机都有自己运行的操作系统副本。这种方案存在性能问题的一个方面：虚拟化操作系统也必须自行维护它使用的内存保护。对此类操作的硬件支持（有时称为“嵌套页表”）大大增强了管理程序下客户操作系统的运行。可用的基于管理程序的虚拟化平台有很多，包括：
 
 - FreeBSD 上的 bhyve
 - Linux 上的 KVM
@@ -23,6 +23,8 @@ Docker（来自 Docker Inc.）是一款流行的容器化软件系统，用于�
 - Microsoft Windows 上的 Hyper-V
 - VMware 的 ESXi 和 vSphere
 - 多种操作系统和几种硬件架构上的 Xen
+
+![图 1：Xen 架构](../png/2017-0708/understanding-docker-for-freebsd-users-02.png)
 
 ### 容器化虚拟化
 
@@ -41,13 +43,15 @@ Docker（来自 Docker Inc.）是一款流行的容器化软件系统，用于�
 
 Linux 内核有一项相对较新的能力使 Docker 成为可能：Control Groups（又称“cgroups”）。这是允许将一组用户进程与另一组隔离、不让其相互影响或直接交互的根本技术。在传统 Unix 环境中，用户进程呈单一层次结构。init 进程（pid 1）是这棵树的根，所有进程都能追溯祖先到这个初始进程。Linux 内核中的 cgroups 设施允许实例化全新的进程层次结构，这些进程完全包含在新层次中，只能与同一层次中的其他进程交互。
 
-cgroups 设施不仅能创建新的进程层次，还能设置资源限制（如内存和网络带宽），并将这些限制附加到所创建的进程层次上。虽然通过提供的系统工具管理底层 cgroups 机制是可能的，但相当繁琐。Docker 提供了更便捷的接口，在运行时控制 cgroups 机制，并配有一套易用的、用于构建之后将执行的静态环境的系统。Docker 使用 cgroups，配合 iptables（用于网络配置和控制）和 union 文件系统（UnionFS，用于将容器与宿主机文件系统隔离）等其他 Linux 内核设施。还有一种机制允许在宿主机和 Docker 容器之间显式共享目录。Docker 实现的 union 文件系统层叠在 Docker 存储驱动之上。可用的存储驱动取决于运行 Docker 的具体 Linux 系统，提供不同程度的性能和稳定性。
+cgroups 设施不仅能创建新的进程层次，还能设置资源限制（如内存和网络带宽），并将这些限制附加到所创建的进程层次上。虽然用系统自带的工具管理底层 cgroups 机制也可以，但相当繁琐。Docker 提供了更便捷的接口，在运行时控制 cgroups 机制，并配有一套易用的、用于构建之后将执行的静态环境的系统。Docker 使用 cgroups，配合 iptables（用于网络配置和控制）和 union 文件系统（UnionFS，用于将容器与宿主机文件系统隔离）等其他 Linux 内核设施。还有一种机制允许在宿主机和 Docker 容器之间显式共享目录。Docker 实现的 union 文件系统层叠在 Docker 存储驱动之上。可用的存储驱动取决于运行 Docker 的具体 Linux 系统，提供不同程度的性能和稳定性。
 
 ## Docker 术语与软件架构
 
-镜像（image）是 Docker 的称呼，指已创建并加载了特定应用所需软件层的容器化文件系统。当镜像需要运行时，会创建该镜像的写时复制快照，这个写时复制文件系统就称为容器（container）。启动容器的进程随后被放入新的 cgroup 层次。Docker 容器中初始进程派生的任何新进程都无法影响该运行容器之外的任何进程，因为所有其他进程都属于不同的 cgroups。这种隔离防止同一物理主机上运行的两个或更多 Docker 容器之间发生任何交互或干扰。
+镜像是 Docker 对一种容器化文件系统的称呼，这种文件系统已创建并加载了某个特定应用所需的软件层。当镜像需要运行时，会创建该镜像的写时复制快照，这个写时复制文件系统就称为容器（container）。启动容器的进程随后被放入新的 cgroup 层次。Docker 容器中初始进程派生的任何新进程都无法影响该运行容器之外的任何进程，因为所有其他进程都属于不同的 cgroups。这种隔离防止同一物理主机上运行的两个或更多 Docker 容器之间发生任何交互或干扰。
 
-现代 Docker 安装通常至少有两个长驻守护进程：`dockerd` 和 `docker-containerd`。用户命令只有一个 `docker`，但接受多个命令关键字。这类似于许多复杂系统通过单一调度命令控制（如 `git`、`hg`、`rndc`）。`docker` 命令通过 Unix 域 socket 与 `dockerd` 进程通信。`dockerd` 进程再与 `docker-containerd` 进程通信，以处理系统上容器的管理。还有为每个容器启动的其他容器软件 shim。runC 容器运行时初始化并启动容器，然后把 stdin/stdout/stderr 的文件描述符交给 containerd-shim，后者充当运行中的容器与 docker-containerd 之间的代理。这个中间进程是必要的，这样 `dockerd` 重启（从而 `docker-containerd` 重启）后，新的 `docker-containerd` 守护进程能重新附接到每个运行中容器的 containerd-shim。
+现代 Docker 安装通常至少有两个长驻守护进程：`dockerd` 和 `docker-containerd`。用户命令只有一个 `docker`，但接受多个命令关键字。这类似于许多复杂系统通过单一调度命令控制（如 `git`、`hg`、`rndc`）。`docker` 命令通过 Unix 域 socket 与 `dockerd` 进程通信。`dockerd` 进程再与 `docker-containerd` 进程通信，以处理系统上容器的管理。Docker 还会为每个容器启动其他 shim 进程。runC 容器运行时初始化并启动容器，然后把 stdin/stdout/stderr 的文件描述符交给 containerd-shim，后者充当运行中的容器与 docker-containerd 之间的代理。这个中间进程是必要的，这样 `dockerd` 重启（从而 `docker-containerd` 重启）后，新的 `docker-containerd` 守护进程能重新附接到每个运行中容器的 containerd-shim。
+
+![图 2：Docker 进程关系](../png/2017-0708/understanding-docker-for-freebsd-users-01.png)
 
 ## Docker 镜像解析
 
@@ -86,7 +90,7 @@ CMD ["/usr/sbin/apachectl", "-DFOREGROUND"]
 
 第五条命令 `EXPOSE 80` 提供的信息会在容器从该镜像启动时使用。运行时可以把宿主机的一个端口映射到容器指定的 TCP 端口号。或者，在运行时指定不同的网络选项，容器的端口可让同一主机上运行的其他容器访问。
 
-最后第六条命令 `CMD ...` 指定从该镜像启动容器时执行的默认命令。本例中，它在前台启动 Apache Web 服务器。当 Apache 进程退出时，容器会自动停止。在 Docker 容器内启动的守护进程周围常常写一个小包装脚本来重启守护进程，避免它停止运行。通过自动重启守护进程，Docker 容器可以持续运行而无需重启。
+最后第六条命令 `CMD ...` 指定从该镜像启动容器时执行的默认命令。本例中，它在前台启动 Apache Web 服务器。当 Apache 进程退出时，容器会自动停止。通常值得为 Docker 容器内启动的守护进程写一个小包装脚本，在它停止时将其重启，这样容器就不必重启。
 
 既然每行的用途都清楚了，构建镜像就很简单。注意，构建过程的部分输出已被删除，并换行以提高可读性。镜像通过运行命令 `docker build` 目录创建，其中“目录”是包含 Dockerfile 的目录路径（输出如下）：
 
@@ -186,26 +190,34 @@ Successfully tagged centos-apache-testimage:latest
 
 容器一旦启动，会一直运行到启动容器的初始进程退出。启动容器的用户或系统管理员可以通过 `docker stop` 命令停止容器。它向容器中的初始进程发送 SIGTERM，若容器未停止，则在宽限期后发送 SIGKILL。其意图与在 Unix 主机上运行 shutdown 命令非常相似。`docker kill` 命令只是向容器中的根进程发送 SIGKILL。`docker ps` 命令列出运行中的容器。`docker rm` 命令可删除已停止容器的写时复制文件系统。
 
+## 查看宿主机上的镜像
+
+`docker images` 命令列出宿主机上当前可用的镜像。
+
+`docker rmi` 命令用于移除对某个镜像的引用；当引用计数降为零时，便会释放与该镜像关联的存储。请注意，镜像中的共享层也可能被其他镜像使用，因此镜像标称占用的空间与它实际占用的磁盘空间之间往往并非一一对应。文件系统快照中出现的存储块重复计数问题，在 docker-containerd 的镜像存储中也大多存在。
+
 ## 其他 Docker 命令
 
 Docker 还有其他命令，可用于自动启动容器，以及维护一组必须共同运行以完成给定任务的容器。全面研究 Docker 内所有可用命令超出本文范围。通过近期 Docker 版本中的“Docker Swarm”支持，可以跨多台主机编排运行多个容器，实现更高级的多容器协调。
 
 ## 与 FreeBSD Jail 的比较
 
-Docker 容器在所提供的虚拟化和机器资源共享方式上，与 FreeBSD Jail 相似。两者都在宿主机上提供针对单一内核镜像运行的隔离进程。Docker 提供易用的命令行界面，用于创建、部署、运行和更新镜像。除基本的 Docker Engine 安装外，宿主机几乎不需要额外设置和配置。FreeBSD Jail 在运行和停止 Jail 方面的接口要简单得多。基本 FreeBSD 系统对把 Jail 构建和安装到目录中几乎没有提供高层支持。有几个附加 FreeBSD Port（如 ezjail、qjail、qjail4）试图让 Jail 使用不再那么繁琐，成功程度各异。Docker 相比 Jail 的一个显著优势是：为每个启动的容器派生一份写时复制的文件系统实例。这是 Docker 镜像部署和复用的根本，而每个 FreeBSD Jail 通常运行在持久化的文件系统树中。一些附加 Jail 管理系统使用 ZFS 的 snapshot 和 promote 功能为新创建的 Jail 克隆原型文件系统，但这种克隆在 Jail 多次重启间仍持久化文件层次。
+Docker 容器在所提供的虚拟化和机器资源共享方式上，与 FreeBSD Jail 相似。两者都在宿主机上提供针对单一内核镜像运行的隔离进程。Docker 提供易用的命令行界面，用于创建、部署、运行和更新镜像。除基本的 Docker Engine 安装外，宿主机几乎不需要额外设置和配置。FreeBSD Jail 在运行和停止 Jail 方面的接口要简单得多。基本 FreeBSD 系统对把 Jail 构建和安装到目录中几乎没有提供高层支持。有几个附加 FreeBSD Port（如 ezjail、qjail、qjail4）试图让 Jail 使用不再那么繁琐，成功程度各异。Docker 相比 Jail 的一个显著优势是：为每个启动的容器派生一份写时复制的文件系统实例。这是 Docker 镜像部署和复用的根本，而每个 FreeBSD Jail 通常运行在持久化的文件系统树中。一些附加 Jail 管理系统用 ZFS 的快照与 promote（提升克隆）功能为新创建的 Jail 克隆原型文件系统，但这种克隆在 Jail 多次重启间仍持久化文件层次。
+
+![图 3：Jail 架构](../png/2017-0708/understanding-docker-for-freebsd-users-03.png)
 
 Docker 容器启动时，Docker 基础设施会负责挂载各种目录，而在 FreeBSD Jail 中，任何目录的挂载（哪怕是关键的 devfs **/dev** 挂载）都必须为每个 Jail 显式处理。比如运行 Apache 的 docker 容器示例，有几个活跃挂载点：
 
 ```sh
 # df
-Filesystem  1K-blocks  Used  Available  Use%  Mounted on
-none                          2%  /
-tmpfs                        0%  /dev
-tmpfs                        0%  /sys/fs/cgroup
-/dev/sda2                     2%  /etc/hosts
-shm                           0%  /dev/shm
-osxfs                        64%  /var/www/html
-tmpfs                        0%  /sys/firmware
+Filesystem  1K-blocks  Used       Available  Use%  Mounted on
+none        61890340   863500     57859916   2%    /
+tmpfs       1023384    0          1023384    0%    /dev
+tmpfs       1023384    0          1023384    0%    /sys/fs/cgroup
+/dev/sda2   61890340   863500     57859916   2%    /etc/hosts
+shm         65536      0          65536      0%    /dev/shm
+osxfs       976426656  624064128  352106528  64%   /var/www/html
+tmpfs       1023384    0          1023384    0%    /sys/firmware
 ```
 
 Docker 系统自动完成了所需挂载，只有 `osxfs` 挂载的 **/var/www/html** 例外——这是容器启动时在命令行上指定的。
@@ -220,11 +232,9 @@ Docker 与 Jail 在控制方面差异很大。Docker 有许多命令和选项，
 
 Docker 系统正在相当快速地演进。一个由公司组成的联盟成立了 Open Container Initiative（OCI）。OCI 的重要成员包括 Amazon、AT&T、Cisco、Docker Inc.、Facebook、谷歌、IBM、Microsoft、Oracle、RedHat 和 VMware。OCI 试图标准化容器运行时系统（“runtime-spec”）和镜像规范（“image-spec”）。作为标准化过程的起点，Docker Inc. 把自己的容器规范和运行时系统（“runC”）捐给了 OCI。OCI 中有些成员在支持不止 Linux syscall ABI 容器上有既得利益，规范明确指出需要支持多种 ABI 以及多种托管容器运行时的操作系统。标准化过程中的一个近期进展是 Oracle 发布了用 Rust 编写的 oci-runtime 开源实现 Railcar。
 
-OCI 中的多 ABI 支持让使用 Docker 部署不再是 Linux/amd64 的单一文化。目前 Docker 实际上只在 amd64 硬件上运行 Linux ABI。Docker 社区通过 OCI 已初步同意一个多架构系统，其中 Linux 和 Windows 都将作为一等公民 ABI 环境得到支持，并跨多种硬件平台。这种跨系统支持在 IBM 的 Z-System 硬件上对 Linux ABI 已有限度可用，对 arm64 架构的支持也初具雏形。把这种多 ABI 未来扩展到 FreeBSD 应当是可能的。
-
 ## Docker 在 FreeBSD 上？
 
-审视当前 Docker 系统的现状，让 Docker 系统原生在 FreeBSD 上运行似乎不存在不可逾越的技术障碍。Docker 的未来和对容器跨不同 ABI 的支持意味着，为容器支持原生 FreeBSD 内核 ABI 是可能的。显然，这一未来会让使用 Docker 部署不再是 Linux/amd64 的单一文化。
+审视当前 Docker 系统的现状，让 Docker 系统原生在 FreeBSD 上运行似乎不存在不可逾越的技术障碍。Docker 的未来和对容器跨不同 ABI 的支持意味着，为容器支持原生 FreeBSD 内核 ABI 是可能的。显然，这会让使用 Docker 部署不再是 Linux/amd64 的单一文化。目前 Docker 实际上只在 amd64 硬件上运行 Linux ABI。Docker 社区通过 OCI 已初步同意一个多架构系统，其中 Linux 和 Windows 都将作为一等公民 ABI 环境得到支持，并跨多种硬件平台。这种跨系统支持在 IBM 的 Z-System 硬件上对 Linux ABI 已有限度可用，对 arm64 架构的支持也初具雏形。把这种多 ABI 未来扩展到 FreeBSD 应当是可能的。
 
 ---
 

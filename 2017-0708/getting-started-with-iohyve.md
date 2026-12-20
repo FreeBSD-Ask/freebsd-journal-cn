@@ -11,9 +11,9 @@ ZFS 是文件系统兼逻辑卷管理器，早在 2008 年就随 FreeBSD 7 进�
 
 当然，要把一台计算机变成多台，还需要某种虚拟化技术。事实上，FreeBSD 自大约 FreeBSD 4 起就有了 Jail（比 ZFS 支持更早）。FreeBSD Jail 提供轻量级虚拟化 FreeBSD 用户空间的手段——你只能虚拟化 FreeBSD，因为所有 Jail 共享同一个 FreeBSD 内核。它是把一台 FreeBSD 主机变成多台 FreeBSD“虚拟机”的好办法，每台都有自己的 IP 地址，并彼此隔离（按设计和默认配置，一个 Jail 无法访问另一个 Jail 中的数据）。Solaris 有类似技术叫 Solaris Zones，至今仍被 SmartOS（基于 OpenSolaris）等虚拟化方案使用。Linux 也有自己的容器，由 LXC 甚至 Docker 提供。这些方案大多有一个问题：无法虚拟化其他操作系统。比如，你无法在 Jail 中运行 Linux，也无法在 Docker 容器中运行 FreeBSD。这正是硬件辅助虚拟化派上用场的地方。借助 Intel CPU 上的 VT-x 或 AMD CPU 上的 AMD-V 等 CPU 技术，一种称为管理程序的特殊软件套件允许一个操作系统虚拟化另一个。注意我用的不是“模拟”这个词。模拟器（如 QEMU）只模拟处理器；而管理程序把虚拟机直接接到 CPU 本身，因此相比模拟，性能提升巨大。我提到过几个方案，包括 Xen。Xen 是强大的管理程序，在 FreeBSD 上也可用。它自 2003 年起步，发展相当可观。Linux 发行版内置了 KVM（Kernel-based Virtual Machine）。Linux KVM 自 2007 年起就有，SmartOS 甚至用它来虚拟化 Zones 派不上用场的其他操作系统。iohyve 使用的管理程序是 bhyve，自 FreeBSD 10（2014 年）起内置于 FreeBSD。你会注意到，相比前面提到的其他管理程序，它相当年轻。bhyve 是更轻量级的管理程序，其内核模块和用户空间工具占用不到 500 KB。bhyve 也被移植到其他操作系统，包括 Mac OS X，在那里叫 xhyve，Docker 用它来为 Linux 容器干重活。bhyve 虽轻量，但功能强大、特性丰富。
 
-几年前，我在自己的系统管理工作中需要虚拟化一些 Linux 服务器。尝试多种方案后，我选定了 FreeBSD，主要看中 ZFS 支持。当时我用 Oracle VirtualBox 配合 phpVirtualBox 作为 GUI，远程管理虚拟机。我把 VirtualBox 配置成把所有虚拟机存放在单个 ZFS dataset 上。这样做还行，可以给 dataset 拍快照做备份，但无法把虚拟机分别存放在独立的 ZFS dataset 上——对我来说后者更合理，这样可以单独为每台虚拟机拍快照，而不是给所有虚拟机一起拍。我曾短暂尝试修改 VirtualBox，让它为每台虚拟机创建独立的 dataset，但工作量超出我的预期。差不多同一时间，我在玩 FreeBSD Jail，甚至用 Jail 把 phpVirtualBox 与 VirtualBox 主机隔离开——万一 PHP Web 服务器被攻破，攻击者也被困在 Jail 里，到不了 VirtualBox 主机本身。起初我用 ezjailadmin 实现这一点，但很快换成了 iocage——一个以类似我想对 VirtualBox 做的方式利用 ZFS 的 Jail 管理器（每个 Jail 都在自己的 ZFS dataset 上）。如前所述，Jail 很棒，但只能“虚拟化”FreeBSD，不能虚拟化 Linux 等其他操作系统。不过我非常喜欢 iocage 的设计理念：每个 Jail 不仅有自己的 dataset，还把每个 Jail 的属性存储在该 dataset 的 ZFS 用户属性中，从根本上消除了对配置文件或数据库的需要。iocage 项目还吸引我的一点是使用 shell 脚本——代码一眼就能看懂，无需编译。不过 iocage 项目后来放弃了这两点，主要因为此后它成长太多——他们改用 UCL 配置以加快速度（ZFS 用户属性查询在繁忙系统上可能很慢），又改用 Python 来摆脱编写庞大 shell 脚本的头疼。
+几年前，我在自己的系统管理工作中需要虚拟化一些 Linux 服务器。尝试多种方案后，我选定了 FreeBSD，主要看中 ZFS 支持。当时我用 Oracle VirtualBox 配合 phpVirtualBox 作为 GUI，远程管理虚拟机。我把 VirtualBox 配置成把所有虚拟机存放在单个 ZFS 数据集上。这样做还行，可以给数据集拍快照做备份，但无法把虚拟机分别存放在独立的 ZFS 数据集上——对我来说后者更合理，这样可以单独为每台虚拟机拍快照，而不是给所有虚拟机一起拍。我曾短暂尝试修改 VirtualBox，让它为每台虚拟机创建独立的数据集，但工作量超出我的预期。差不多同一时间，我在玩 FreeBSD Jail，甚至用 Jail 把 phpVirtualBox 与 VirtualBox 主机隔离开——万一 PHP Web 服务器被攻破，攻击者也被困在 Jail 里，到不了 VirtualBox 主机本身。起初我用 ezjail-admin 实现这一点，但很快换成了 iocage——一个利用 ZFS 的方式与我设想在 VirtualBox 上实现的方案相似的 Jail 管理器（每个 Jail 都在自己的 ZFS 数据集上）。如前所述，Jail 很棒，但只能“虚拟化”FreeBSD，不能虚拟化 Linux 等其他操作系统。不过我非常喜欢 iocage 的设计理念：每个 Jail 不仅有自己的数据集，还把每个 Jail 的属性存储在该数据集的 ZFS 用户属性中，从根本上消除了对配置文件或数据库的需要。iocage 项目还吸引我的一点是使用 shell 脚本——代码一眼就能看懂，无需编译。不过 iocage 项目后来放弃了这两点，主要因为此后它成长太多——他们改用 UCL 配置以加快速度（ZFS 用户属性查询在繁忙系统上可能很慢），又改用 Python 来摆脱编写庞大 shell 脚本的头疼。
 
-起初我的想法是给 iocage 加上 bhyve 支持，但很快发现这无异于把方钉硬塞进圆孔，而圆孔本身还在不断变化（iocage 增长太快，难以跟上变化）。终于有一天下午，我拼凑出一个基础脚本，模仿 iocage 的简洁命令行界面，把 bhyve 与 ZFS 粘合在一起。最初它只是一个脚本，功能非常有限，比如只支持 FreeBSD 虚拟机，且只支持存为文件的单个虚拟磁盘。我把脚本作为文本文件传到 GitHub 的 Gist 仓库，给少数人看了看。他们都希望功能更多，于是我最终创建了正式的 GitHub 仓库——至今仍在。这让我能把一个临时拼凑的脚本变成一个完整项目：有可作手册的 wiki，有问题跟踪器帮助报 bug，还允许任何人通过 pull request 贡献代码。自创建以来，iohyve 不断成长，特性与 bug 修复接连加入。iohyve 历史上一个标志性时刻是有人提议使用 ZFS ZVOL 以更好地发挥 ZFS 的优势。ZVOL 可以像普通 dataset 一样创建和拍快照，但对操作系统而言基本就是磁盘设备。这与许多 Linux KVM 和 Xen 方案在 LVM 分区上存储虚拟机的方式很像，能减少一些性能开销。后来，借助 grub2-bhyve 支持（顾名思义，相当于 bhyve 的 GRUB 引导加载器），iohyve 也支持运行其他 BSD（如 NetBSD 和 OpenBSD）以及各种 Linux 发行版。这是因为 bhyve 没有内置 BIOS 来加载操作系统的重要部分。曾有 `bhyveload` 用于加载基于 FreeBSD 的操作系统，以及 `grub-bhyve` 帮助启动可用 GRUB 引导的操作系统。后来 bhyve 支持 UEFI 启动，意味着不再需要 `bhyveload` 或 `grub-bhyve`——UEFI 固件可用来加载操作系统，就像如今许多现代计算机在“裸机”上加载操作系统的方式。借助这种 UEFI 固件，你能运行许多不同类型的操作系统，包括现代版的 Microsoft Windows 操作系统家族。bhyve 近期新增的另一项功能是 UEFI-GOP 提供的图形控制台。最初 bhyve 只支持模拟串行控制台，意味着虚拟机不支持带鼠标和键盘的 GUI（如 Oracle VirtualBox 的远程显示功能）。自 FreeBSD 11 起，bhyve 内置了这种 UEFI-GOP 支持，作为基础 VNC 服务器。自 BSDCan 2016 起，iohyve 就能利用这个 VNC 服务器来帮助安装带有图形安装程序的操作系统，如 CentOS 和 Windows。虽然这是个很酷的功能，但我们不会过多讨论 UEFI 启动的 bhyve 虚拟机。
+起初我的想法是给 iocage 加上 bhyve 支持，但很快发现这无异于把方钉硬塞进圆孔，而圆孔本身还在不断变化（iocage 增长太快，难以跟上变化）。终于有一天下午，我拼凑出一个基础脚本，模仿 iocage 的简洁命令行界面，把 bhyve 与 ZFS 粘合在一起。最初它只是一个脚本，功能非常有限，比如只支持 FreeBSD 虚拟机，且只支持存为文件的单个虚拟磁盘。我把脚本作为文本文件传到 GitHub 的 Gist 仓库，给少数人看了看。他们都希望功能更多，于是我最终创建了正式的 GitHub 仓库——至今仍在。这让我能把一个临时拼凑的脚本变成一个完整项目：有可作手册的 wiki，有问题跟踪器帮助报 bug，还允许任何人通过 pull request 贡献代码。自创建以来，iohyve 不断成长，特性与 bug 修复接连加入。iohyve 历史上一个标志性时刻是有人提议使用 ZFS ZVOL 以更好地发挥 ZFS 的优势。ZVOL 可以像普通数据集一样创建和拍快照，但对操作系统而言基本就是磁盘设备。这与许多 Linux KVM 和 Xen 方案在 LVM 分区上存储虚拟机的方式很像，能减少一些性能开销。后来，借助 grub2-bhyve 支持（顾名思义，相当于 bhyve 的 GRUB 引导加载器），iohyve 也支持运行其他 BSD（如 NetBSD 和 OpenBSD）以及各种 Linux 发行版。这是因为 bhyve 没有内置 BIOS 来加载操作系统的重要部分。曾有 `bhyveload` 用于加载基于 FreeBSD 的操作系统，以及 `grub-bhyve` 帮助启动可用 GRUB 引导的操作系统。后来 bhyve 支持 UEFI 启动，意味着不再需要 `bhyveload` 或 `grub-bhyve`——UEFI 固件可用来加载操作系统，就像如今许多现代计算机在“裸机”上加载操作系统的方式。借助这种 UEFI 固件，你能运行许多不同类型的操作系统，包括现代版的 Microsoft Windows 操作系统家族。bhyve 近期新增的另一项功能是 UEFI-GOP 提供的图形控制台。最初 bhyve 只支持模拟串行控制台，意味着虚拟机不支持带鼠标和键盘的 GUI（如 Oracle VirtualBox 的远程显示功能）。自 FreeBSD 11 起，bhyve 内置了这种 UEFI-GOP 支持，作为基础 VNC 服务器。自 BSDCan 2016 起，iohyve 就能利用这个 VNC 服务器来帮助安装带有图形安装程序的操作系统，如 CentOS 和 Windows。虽然这是个很酷的功能，但我们不会过多讨论 UEFI 启动的 bhyve 虚拟机。
 
 ## 如何使用 iohyve
 
@@ -36,11 +36,14 @@ tmux
 ```sh
 git clone https://github.com/pr1ntf/iohyve.git
 cd iohyve/
-sudo make install clean
-cd ~
 ```
 
 如果你仔细找，也可以下载最新的 master ZIP 文件。也有发布版本可用，同样以 Port 和软件包形式提供。现在我们可以安装它（如果用 `sudo`）了。
+
+```sh
+sudo make install clean
+cd ~
+```
 
 瞧！Makefile 的魔法把一切都搬到了它该在的位置，包括 man 手册页和 RC 脚本。现在我们需要设置 iohyve。其中一条设置命令只需运行一次；另一条则要在每次启动 iohyve 主机时运行。这可以用 RC 脚本轻松完成，我们稍后介绍。首先，我们在 zpool 上设置 iohyve。例中使用内置的 zroot 池。你可以用任何已配置好的池。
 
@@ -73,6 +76,12 @@ sudo iohyve create ubantuserver 16GB
 sudo iohyve set ubantuserver description="Ubuntu 16.04 Server" ram=2048M cpu=2 loader=grub-bhyve os=Ubuntu
 ```
 
+你可以用 `iohyve info -v` 检查一切是否设置妥当：
+
+```sh
+iohyve info -v
+```
+
 记得把描述字符串放在两个双引号之间。你不必非得设描述，默认描述是 guest 创建时的时间戳。接下来，我们从 Canonical 抓取 ISO。由于我们不用 GUI 安装，从最快镜像抓服务器版（你的镜像可能不同，更多信息见 Ubuntu 网站）：
 
 ```sh
@@ -97,9 +106,7 @@ sudo iohyve console ubantuserver
 iohyve isolist
 ```
 
-我们应该能看到刚抓取的 ISO：
-
-ubuntu-16.04.2-server-amd64.iso。
+我们应该能看到刚抓取的 ISO：ubuntu-16.04.2-server-amd64.iso。
 
 要开始安装，运行以下命令启动新 guest 并附带 Ubuntu ISO：
 
@@ -123,14 +130,8 @@ systat -iostat
 systat -ifstat
 ```
 
-你还可以用 `iohyve info -v` 检查一切是否设置妥当：
-
-```sh
-iohyve info -v
-```
-
 希望你现在掌握了足够的知识，或许可以把一些散落的 Linux 服务器搬到虚拟主机上，或者只是弄一个不错的沙盒来测试新东西、学习新技能。你可能会发现自己喜欢用别的方式监控资源，或者只需运行 FreeBSD guest，或只运行 Windows guest。希望 iohyve 能帮你顺利航行在系统管理的波涛中。如果你对 iohyve 有问题或疑问，或想申请新功能，甚至想为 iohyve 做贡献，请前往 GitHub 页面（<https://github.com/pr1ntf/iohyve>），总会有人回应。iohyve 项目由志愿者运营，所以别指望即时回复，但我们一般会回复 GitHub issue（<https://github.com/pr1ntf/iohyve/issues>）。
 
 ---
 
-**TRENT THOMPSON** 白天是安全工程师，夜晚是 FreeBSD 与虚拟化爱好者，维护并为 iohyve 项目做贡献。不做 BSD 相关活动时，你能在家里发现他在折腾其他技术玩意——比如音乐合成器、模型火箭，或者 20 世纪 80 年代的微型计算机。爱好永远不嫌多。
+**TRENT THOMPSON** 白天是安全工程师，夜晚是 FreeBSD 与虚拟化爱好者，维护并为 iohyve 项目做贡献。不做 BSD 相关活动时，他就在家里折腾其他技术玩意——比如音乐合成器、模型火箭，或者 20 世纪 80 年代的微型计算机。爱好永远不嫌多。
