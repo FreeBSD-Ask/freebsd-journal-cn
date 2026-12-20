@@ -3,7 +3,7 @@
 - 原文：[Porting VPP to FreeBSD: Basic Usage](https://freebsdfoundation.org/our-work/journal/browser-based-edition/kernel-development/porting-vpp-to-freebsd-basic-usage/)
 - 作者：**Tom Jones**
 
-**Vector Packet Process (VPP)** 是高性能框架，用于在用户空间处理数据包。得益于 FreeBSD 基金会和 RGNets 的项目，我获得资助将 VPP 移植到 FreeBSD，非常高兴与《FreeBSD 期刊》的读者分享一些基本用法。
+**Vector Packet Processing (VPP)** 是高性能框架，用于在用户空间处理数据包。得益于 FreeBSD 基金会和 RGNets 的项目，我获得资助将 VPP 移植到 FreeBSD，非常高兴与《FreeBSD 期刊》的读者分享一些基本用法。
 
 VPP 使得转发和路由应用程序可以在用户空间编写，并提供 API 可控的接口。通过 DPDK（在 Linux 上）和 DPDK 及 netmap（在 FreeBSD 上），VPP 实现了高性能的网络处理。这些 API 允许直接零拷贝访问数据，并可用于创建可以显著超过主机转发性能的转发应用程序。
 
@@ -240,7 +240,7 @@ netmap-epair1a           2    up          9000/0/0/0       rx packets           
 
 接口命令现在给出了通过 VPP 接口传输的字节和数据包的摘要。这在调试流量如何流动时非常有用，尤其是当数据包丢失时。
 
-VPP 中的 V 代表向量（vector），这在项目中有两层含义。VPP 旨在使用向量化指令加速数据包处理，同时它还将一组数据包打包成向量，以优化处理。其思路是让一组数据包一起通过处理图，从而减少缓存争用并提供最佳性能。
+VPP 中的 V 代表向量（vector），这在项目中有两层含义。VPP 旨在使用向量化指令加速数据包处理，同时它还将一组数据包打包成向量，以优化处理。其思路是让一组数据包一起通过处理图，从而减少缓存抖动并提供最佳性能。
 
 VPP 提供了许多工具来查询数据包处理过程中的情况。深度调优超出了本文的讨论范围，但了解 VPP 内部发生情况的初步工具是运行时命令。
 
@@ -265,7 +265,7 @@ ethernet-input                  active        18478       2265684     0         
 fib-walk                        any wait          0       0           3          1.14e4    0.00
 ip4-full-reassembly-expire-wal  any wait          0       0           102        7.63e3    0.00
 ip4-input                       active        18478       2265684     0          3.07e1    122.62
-ip4-lookup                      active        18478       2265 684    0          3.22e1    122.62
+ip4-lookup                      active        18478       2265684     0          3.22e1    122.62
 ip4-rewrite                     active        18478       2265684     0          3.05e1    122.62
 ip6-full-reassembly-expire-wal  any wait          0       0           102        5.79e3    0.00
 ip6-mld-process                 any wait          0       0           5          6.12e3    0.00
@@ -287,7 +287,7 @@ unix-epoll-input                polling      478752       0           0         
 
 VPP 是一款令人印象深刻的软件——解决了兼容性问题后，VPP 的核心部分就相对容易移植。即使仅做最小调优，VPP 在 FreeBSD 上与 netmap 配合使用时也能够达到相当出色的性能，而如果配置了 DPDK，它的表现会更好。VPP 的文档正在逐步增加关于在 FreeBSD 上运行的信息，但开发者确实需要更多 FreeBSD 上 VPP 的使用案例。
 
-从这个简单网络的例子开始，将其移植到拥有更快接口的大型网络上应该是相对简单的。
+从这个简单网络的例子开始，把它迁移到拥有更快接口的大型网络上应该也相对简单。
 
 ---
 
