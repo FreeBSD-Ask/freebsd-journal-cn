@@ -1,5 +1,11 @@
 # 编辑日志
 
+- 2026.12.20（补遗：2017-0506 `whats-going-on-with-cloudabi` 章节顺序与断行）
+  - 按英文原文把“Argdata：现在是独立库”一节移到“二进制接口的形式化”之后（此前被 PDF 分栏抽取插到了形式化段落中间）
+  - “所有这些 / 功能由 `cloudabi-run` 一次性实现”处被拆断的句子重新接顺
+  - 32 位、64 位定义副本一句按原文重写，去掉“由于”框架
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2020-0304 期 9 篇，全期完成）
   - 各篇署名/简介姓名全大写改为正常首字母大写（Deb Goodkin、Anne Dickison、Dru Lavigne、Alan Somers、Allan Jude、Kyle “DRKK” Kneisl、Kristof Provost）
   - `events-calendar`：`- 作者` 行上移至元数据区；按英文原文把会议顺序调整为 BSDCan、开源峰会北美站、EuroBSDCon，并把 COVID-19 说明段移到小标题之后
