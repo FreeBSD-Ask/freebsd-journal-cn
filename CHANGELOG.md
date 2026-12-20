@@ -1,5 +1,20 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2020-0910 期 12 篇，全期完成）
+  - `foundation-letter`：签名 Anne Dickison 加粗
+  - `events-calendar`：`- 作者` 行上移至元数据区，署名大写改正常；末尾 YouTube 链接与正文接为一行
+  - `new-faces`：署名/简介大写改正常；说话人半角冒号改全角；“汇编语言”改“汇编器”；Rainer 两段（FLEX 软件清单、数据管理职责）与 1996 年初见 FreeBSD 一段按原文重写
+  - `articles-for-freebsd-journal`：署名/简介大写改正常；“他是一个热衷……”等句去“一个”与重复代词
+  - `code-review`：署名大写改正常；“来自 Port devel/arcanist”语序修正
+  - `doc-committer`：删除原文没有的“译者警告”块；署名/简介大写改正常
+  - `freebsd-translator`：删除原文没有的“译者警告”块；署名/简介大写改正常；“最后的思考”改“结语”；“开发团队：纪念”改“悼念”
+  - `summer-of-code`：署名/简介大写改正常
+  - `warner-losh`：作者行原为“BSD Now 第 362 集……”，改为“Allan Jude、Benedict Reuschling”，集数与日期移入正文；Alan Jude 按正确拼写改为 Allan Jude；`shutdown` 命令后多余空格修正
+  - `we-get-letters`：简介大写改正常
+  - `why-do-you-use-freebsd`：作者由“FreeBSD 社区”改为 Anne Dickison（与原文文末署名一致）；一处引号未闭合补全
+  - `writing-commit-messages`：署名/简介大写改正常；“为多个其他开源项目做出了贡献”改“贡献代码”
+  - markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2017-0708 期 9 篇，全期完成）
   - `understanding-docker-for-freebsd-users`：补译整节“查看宿主机上的镜像”（`docker images`/`docker rmi` 与共享层重复计数，原文有、中文整节缺失）；按官方 PDF 原图恢复 `df` 输出三列数值（原中文删列且行错位）；从 PDF 提取三幅架构图（Xen、Docker 进程关系、Jail）并插入；OCI 多 ABI 段归入“Docker 在 FreeBSD 上？”（原误置于“未来方向”且与后节重复）；若干机翻腔修正
   - `network-traffic-analysis-lynx`：TLS 段被拆断的句子接回原位并删除重复段；三处锁分析残缺代码块（只有表头与锁名、数值全缺）删除，保留对应图片；CPU“16 个物理核心”补“每颗”；pieces“部分实现”→“组件全部实现”；“对我们不感兴趣”主客颠倒；“为其生成的证书”指代修正；作者简介长定语拆分

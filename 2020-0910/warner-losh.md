@@ -1,9 +1,9 @@
 # 采访：Warner Losh，第 2 部分
 
 - 原文：[Interview: Warner Losh, Part 2](https://freebsdfoundation.org/wp-content/uploads/2020/11/Warner-Losh.pdf)
-- 作者：**BSD Now 第 362 集，复原 2.11 BSD。录制于 2020 年 8 月 5 日。**
+- 作者：**Allan Jude、Benedict Reuschling**
 
-Benedict Reuschling 和 Alan Jude 与 Warner Losh 在讨论 Unix 历史及其有趣的细节。他们探讨了他的 2.11 BSD 复原项目，该项目也是 Unix Heritage Society（Unix 遗产协会）的一部分。此外，他所编写的名为 devmatch 的东西又是什么呢？希望你会喜欢这一切！第 1 部分已刊登在 2020 年 7-8 月刊。
+摘自 BSD Now 第 362 集，复原 2.11 BSD，录制于 2020 年 8 月 5 日。Benedict Reuschling 和 Allan Jude 与 Warner Losh 讨论了 Unix 历史及其有趣的细节。他们探讨了他的 2.11 BSD 复原项目，该项目也是 Unix Heritage Society（Unix 遗产协会）的一部分。此外，他所编写的名为 devmatch 的东西又是什么呢？希望你会喜欢这一切！第 1 部分已刊登在 2020 年 7-8 月刊。
 
 **REUSCHLING**：让我们回到你在博客和演讲中提到的 Unix Heritage Society——它究竟是什么？人们如何参与其中？
 
@@ -35,7 +35,7 @@ Benedict Reuschling 和 Alan Jude 与 Warner Losh 在讨论 Unix 历史及其有
 
 **JUDE**：那么，正确重启 Unix 机器的方式是什么？
 
-**LOSH**：在现代系统上，通常使用命令 `shutdown` 。`shutdown` 会确保正确终止所有进程，并尽最大努力把所有脏缓冲区（dirty buffers）写入磁盘。但它也会设定一个时间限制，以防止系统无限等待数据写入完成，从而确保系统最终能够重启。这有点让人不太满意——你不能直接拔掉电源。在某些系统上，你可以输入 `sync`，然后立即关闭电源，因为 `sync` 是同步。在 Linux 上，`sync` 是同步操作，当 `sync` 返回时，所有数据都已写入磁盘。如果系统处于空闲状态，你此时就可以安全地关闭它。
+**LOSH**：在现代系统上，通常使用 `shutdown` 命令。`shutdown` 会确保正确终止所有进程，并尽最大努力把所有脏缓冲区（dirty buffers）写入磁盘。但它也会设定一个时间限制，以防止系统无限等待数据写入完成，从而确保系统最终能够重启。这有点让人不太满意——你不能直接拔掉电源。在某些系统上，你可以输入 `sync`，然后立即关闭电源，因为 `sync` 是同步。在 Linux 上，`sync` 是同步操作，当 `sync` 返回时，所有数据都已写入磁盘。如果系统处于空闲状态，你此时就可以安全地关闭它。
 
 BSD 只是调度写入操作。此外，UFS 软更新（soft updates）带来了一些额外的复杂性。当一个缓冲区被写入时，它可能会重新标记为“脏”（dirty），以便在其他数据写入时再次写入。这种机制可以确保即使系统在数据写入过程中崩溃，磁盘上的数据仍然保持一致。这也是为什么当你观察系统关闭时，有时会看到这样的提示：
 `syncing, dirty buffers: 1, 1, 1, 37, 28, 15, 2` 你可能会想——这是什么鬼？所有进程都已经终止了，为什么突然出现了 38 个脏缓冲区？这其实是软更新机制在起作用。由于存在一些隐藏的依赖关系，当某个数据块被写入时，所有依赖的数据块都会变为可写状态，结果系统就需要再一次刷新这些脏缓冲区到磁盘。

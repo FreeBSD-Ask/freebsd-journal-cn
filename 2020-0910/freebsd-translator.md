@@ -1,11 +1,7 @@
 # 如何在不是程序员的情况下做出贡献——成为 FreeBSD 译者
 
->**警告**
->
->本文译者敬告所有读者，**不要**在没有充分沟通（无论是我们还是 FreeBSD 社区）的情况下翻译任何 FreeBSD 官方文档，避免浪费时间金钱与精力——我看到已经有不少人这样做，据我所知我见过三拨/三个人，他们都无功而返。
-
 - 原文：[How to Contribute Without Being a Programmer](https://freebsdfoundation.org/wp-content/uploads/2020/11/FreeBSD-Translator.pdf)
-- 作者：**DANILO G. BAIO**
+- 作者：**Danilo G. Baio**
 
 FreeBSD 项目正在采用 Weblate 作为其基于网页的持续本地化平台，这使得人们可以轻松成为译者。该平台于今年年初开始运营，到目前为止，已汇聚了 10 种语言和 89 名贡献者来帮助翻译 FreeBSD 文档。
 
@@ -118,13 +114,13 @@ Weblate 有一组链接，指向实际的翻译内容。翻译进一步划分为
 
 将翻译提交到官方文档树后，所有翻译者的名字将被加入到“附加的 FreeBSD 贡献者”名单中。恭喜！现在你也是 FreeBSD 历史的一部分。
 
-## 最后的思考
+## 结语
 
 做翻译并不需要成为开发者，你只需要愿意贡献，正如之前所说，你将在这个过程中学到一些新东西。
 
 有些开发者最初是从贡献 FreeBSD 文档开始，后来成为了 Ports 和内核开发者，这也许是你在项目中的初步旅程。
 
-在 FreeBSD 文档中，涉及的主题更广泛，里面有 Unix 和 BSD 的一些历史，还有一些关于令人敬佩的贡献者的故事，令人惋惜的是，他们已不在人世。例如，阅读《纪念 Bruce D. Evans》——它在《FreeBSD 贡献者》一文中，章节为《开发团队：纪念》，我是在翻译时才了解到这篇文章的。
+在 FreeBSD 文档中，涉及的主题更广泛，里面有 Unix 和 BSD 的一些历史，还有一些关于令人敬佩的贡献者的故事，令人惋惜的是，他们已不在人世。例如，阅读《纪念 Bruce D. Evans》——它在《FreeBSD 贡献者》一文中，章节为《开发团队：悼念》，我是在翻译时才了解到这篇文章的。
 
 了解历史并成为其中的一部分真的很棒。对我来说，成为 FreeBSD 项目的一员是一种荣耀。
 
@@ -132,4 +128,4 @@ Weblate 有一组链接，指向实际的翻译内容。翻译进一步划分为
 
 ---
 
-**DANILO G. BAIO** 是 FreeBSD Ports 提交者和巴西葡萄牙语翻译者。<dbaio@FreeBSD.org>
+**Danilo G. Baio** 是 FreeBSD Ports 提交者和巴西葡萄牙语翻译者。<dbaio@FreeBSD.org>

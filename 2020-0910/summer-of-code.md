@@ -1,7 +1,7 @@
 # 谷歌编程之夏
 
 - 原文：[Google Summer of Code](https://freebsdfoundation.org/wp-content/uploads/2020/11/Summer-of-Code.pdf)
-- 作者：**MARIUSZ ZABORSKI**
+- 作者：**Mariusz Zaborski**
 
 谷歌编程之夏 2020 于九月结束。这个了不起的计划让年轻学生在为开源组织贡献的同时，获得大量经验。FreeBSD 项目自计划开始以来每年都参与其中。在这篇文章中，我们将从学生和导师的角度介绍这个项目。
 
@@ -45,4 +45,4 @@
 
 ---
 
-**MARIUSZ ZABORSKI** 是 Fudo Security 的 QA 和开发经理。他在 2013 年完成了一个成功的谷歌编程之夏项目，并为 FreeBSD 项目指导了几位编程之夏学生。Mariusz 自 2015 年起自豪地拥有 FreeBSD 提交权限。他的主要兴趣领域是操作系统安全和低级编程。在 Fudo Security，Mariusz 领导一个团队开发用于监控、记录和控制 IT 基础设施中流量的最先进的解决方案。2018 年，Mariusz 组织了波兰 BSD 用户组。在空闲时间，他喜欢在 <https://oshogbo.vexillium.org> 上写博客。
+**Mariusz Zaborski** 是 Fudo Security 的 QA 和开发经理。他在 2013 年完成了一个成功的谷歌编程之夏项目，并为 FreeBSD 项目指导了几位编程之夏学生。Mariusz 自 2015 年起自豪地拥有 FreeBSD 提交权限。他的主要兴趣领域是操作系统安全和低级编程。在 Fudo Security，Mariusz 领导一个团队开发用于监控、记录和控制 IT 基础设施中流量的最先进的解决方案。2018 年，Mariusz 组织了波兰 BSD 用户组。空闲时，他喜欢在 <https://oshogbo.vexillium.org> 上写博客。

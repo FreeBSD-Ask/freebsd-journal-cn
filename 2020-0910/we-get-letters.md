@@ -80,4 +80,4 @@
 有问题想问 Michael？
 请发送至 <letters@freebsdjournal.org>
 
-**MICHAEL W LUCAS**（<https://mwl.io>）最新出版的图书是《SNMP Mastery》和《Terrapin Sky Tango》。
+**Michael W Lucas**（<https://mwl.io>）最新出版的图书是《SNMP Mastery》和《Terrapin Sky Tango》。

@@ -1,7 +1,7 @@
 # 撰写良好的提交消息
 
 - 原文：[Writing Good Commit Messages](https://freebsdfoundation.org/wp-content/uploads/2020/11/Writing-Commit-Messages.pdf)
-- 作者：**ED MASTE**
+- 作者：**Ed Maste**
 
 ## 为何提交信息很重要？
 
@@ -127,4 +127,4 @@ FreeBSD 的提交会生成邮件，发送到各种邮件列表。这些邮件包
 
 ---
 
-**ED MASTE** 管理着 FreeBSD 基金会的项目开发工作。他还是选举产生的 FreeBSD 核心团队的成员。除了 FreeBSD，他还为多个其他开源项目做出了贡献，包括 LLVM、ELF 工具链、QEMU 和 Open vSwitch。他与妻子 Anna 以及儿子 Pieter 和 Daniel 一起住在加拿大的基奇纳 - 滑铁卢。
+**Ed Maste** 管理着 FreeBSD 基金会的项目开发工作。他还是选举产生的 FreeBSD 核心团队的成员。除了 FreeBSD，他还为多个其他开源项目贡献代码，包括 LLVM、ELF 工具链、QEMU 和 Open vSwitch。他与妻子 Anna 以及儿子 Pieter 和 Daniel 一起住在加拿大的基奇纳 - 滑铁卢。

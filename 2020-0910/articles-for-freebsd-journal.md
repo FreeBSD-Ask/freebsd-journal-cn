@@ -1,7 +1,7 @@
 # 为 FreeBSD 期刊撰写文章
 
 - 原文：[Writing an Article for the FreeBSD Journal](https://freebsdfoundation.org/wp-content/uploads/2020/11/Articles-for-FreeBSD-Journal.pdf)
-- 作者：**ROLLER ANGEL**
+- 作者：**Roller Angel**
 
 我敢肯定，这一路上你一定学到了很多关于 FreeBSD 的趣事，就像我一样。而其中一些东西，你可能希望自己早点知道，就像我一样。想想那些成千上万的用户，他们处于不同层次，也想了解更多关于 FreeBSD 的内容——包括阅读。这里有手册、指南和书籍，也有像我们在 FreeBSD 期刊中的文章。有人必须写这些文章，而我在这里告诉你，写作是一种有趣、好玩的方式，用来学习更多关于 FreeBSD 的东西。我在开始写作时学到了比我想象的更多的东西。
 
@@ -17,4 +17,4 @@
 
 ---
 
-**ROLLER ANGEL** 大部分时间都在帮助人们学习如何使用技术实现目标。他是一个热衷于 BSD 和 Python 的用户，喜欢学习使用 BSD 和 Python 解决问题的各种神奇方法。他坚信人们可以学习任何他们愿意专注的事情。在空闲时间，他为开源项目做贡献，利用 BSD 和 Python 学习更多计算机知识，协助他的多个副项目，并自动化和管理生活中的各个方面。
+**Roller Angel** 大部分时间都在帮助人们学习如何使用技术实现目标。他热衷于 BSD 和 Python，喜欢学习用 BSD 和 Python 解决问题的各种神奇方法。他坚信人们可以学会任何自己愿意专注的事情。空闲时，他为开源项目做贡献，利用 BSD 和 Python 学习更多计算机知识，协助自己的多个副项目，并自动化和管理生活中的各个方面。
