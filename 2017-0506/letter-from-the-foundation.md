@@ -10,4 +10,4 @@
 
 FreeBSD 期刊主编
 
-FreeBSD 基金会董事会理事
+FreeBSD 基金会董事

@@ -1,5 +1,16 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2017-0506 期 11 篇，全期完成）
+  - `whats-going-on-with-cloudabi`：Argdata 节归位、六处被空行劈开的段落接顺（与同日 `ddf7cae` 一致，另补 Boost/LevelDB 定语拆分、32C3 演讲措辞、Kubernetes 与 IRC 句去“由于”）
+  - `toward-oblivious-sandboxing-wit-capsicum`：补译“生成沙箱子进程的职责。`capsh` 就是这样一种进程”整句（原句悬空在“这些都是”）；补“能力”内联定义；“由它 `fork` 出”去反引号
+  - `svn-update`：整篇按英文重排——补回全部 11 个 `##` 条目标题（原文标题在 PDF 双栏抽取中丢失）、条目与链接分行，顺序为 ipfw_pmod → pom → arm64 XN → PAN → ChaCha20 实现 → dummynet/restore/mixer/ctm/loader/零长度六条 → RC4 替换
+  - `book-review-designing-bsd-rootkits`：定价补 `$` 符号，元数据行加粗，与其他期书评统一
+  - `new-faces-of-freebsd`：补 `## Eugene Grosbein` 与四个 `###` 问题标题、`**Eugene：**` 前缀（原全篇无标题层级）
+  - `events-calendar`：元数据区结构修正（“2017 年夏季”移至作者行之后）
+  - `letter-from-the-foundation`：“基金会董事会理事”→“基金会董事”，与 2017 年其他期统一
+  - `cadets-blending-tracing-and-security-on-freebsd`、`gaming-bsd`、`pfsense-and-security`、`freebsds-firewall-feast` 逐段核对数字、合同号、命令、术语无问题
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗：2017-0506 `whats-going-on-with-cloudabi` 章节顺序与断行）
   - 按英文原文把“Argdata：现在是独立库”一节移到“二进制接口的形式化”之后（此前被 PDF 分栏抽取插到了形式化段落中间）
   - “所有这些 / 功能由 `cloudabi-run` 一次性实现”处被拆断的句子重新接顺
