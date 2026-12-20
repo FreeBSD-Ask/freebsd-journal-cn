@@ -1,7 +1,7 @@
 # 使用 Poudriere 进行 Ports 批量管理
 
 - 原文：[Bulk Ports Management with Poudriere](https://freebsdfoundation.org/wp-content/uploads/2020/07/FreeBSD-Guides-Bulk-Ports-Management-with-Poudriere.pdf)
-- 作者：**DREW GURKOWSKI**
+- 作者：**Drew Gurkowski**
 
 ## 第一步：使用 Ports 安装 Poudriere
 
@@ -28,9 +28,9 @@
 
 ## 第二步：配置 Poudriere
 
-Poudriere 是非常强大的工具，旨在用于软件包生产，但它也可以用于批量管理 Ports。为了继续使用它，需要对配置做一些小的调整。
+Poudriere 是非常强大的工具，旨在用于软件包生产，但它也可以用于批量管理 Ports。为此，需要先对配置做些小调整。
 
-首先，将配置文件复制并移动到正确的位置：
+首先，把示例配置文件复制到正确位置：
 
 ```sh
 # cd /usr/local/etc
@@ -93,7 +93,7 @@ Poudriere 执行批量功能时需要设置 FreeBSD jail。可以使用以下命
 # ee poudriere-list
 ```
 
-像之前一样，使用 **ee(1)** 文本编辑器编辑文件，添加 Poudriere 要管理的 Ports 列表。上面是示例图像，其中包括 Firefox、i3 窗口管理器、irssi 和 tmux。使用 Port 原始路径（类别/名称）即可将 Ports 添加到列表中。
+像之前一样，使用 **ee(1)** 文本编辑器编辑文件，添加 Poudriere 要管理的 Ports 列表。上面是示例图像，其中包括 Firefox、i3 窗口管理器、irssi 和 tmux。使用 Port 的 origin（类别/名称）即可将 Port 添加到列表中。
 
 按 **ESC** 键，然后按两次 **回车键** 以退出并保存对配置文件的更改。
 
@@ -123,7 +123,7 @@ Poudriere 执行批量功能时需要设置 FreeBSD jail。可以使用以下命
 
 Poudriere 会花费一些时间来完成批量处理，但与手动构建和安装 Ports 不同，它可以在无需用户输入的情况下完成所有工作。Poudriere 还提供了基于文本的可视化显示，展示安装过程。它允许用户在不牺牲自动化的前提下，更好地控制 Ports。
 
-如果需要更新 Ports 列表，可以使用以下命令来更新 Ports：
+如果需要更新 Ports 列表，可以用以下命令让 Poudriere 更新 Ports：
 
 ```sh
 # cd /usr/local/etc
@@ -132,4 +132,4 @@ Poudriere 会花费一些时间来完成批量处理，但与手动构建和安�
 
 ---
 
-**DREW GURKOWSKI**, FreeBSD 基金会
+**Drew Gurkowski**，FreeBSD 基金会

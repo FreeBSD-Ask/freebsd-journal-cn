@@ -1,7 +1,7 @@
 # 访谈：Michael W Lucas
 
 - 原文：[Interview: Michael W Lucas](https://freebsdfoundation.org/wp-content/uploads/2020/07/An-Interview-With-Michael-W-Lucas.pdf)
-- 作者：**Allan Jude & Benedict Reuschling**
+- 作者：**Allan Jude、Benedict Reuschling**
 
 摘自 BSDNow，第 329 集，录制于 2019 年 12 月。Allan Jude 和 Benedict Reuschling 采访了 Michael W Lucas。
 
@@ -45,7 +45,7 @@
 
 **LUCAS**：是的，它已经发布了。需要它的人会找到它。不需要的人嘛，他们的生活比我们其他人简单。
 
-**JUDE**：哦，你知道，当我把 ZFS 和 jail 结合起来时，我做得过头了，直到我需要一个系统，让客户能够上传文件，但确保他们只能上传自己的文件等等。
+**JUDE**：哦，你知道，把 ZFS 和 jail 结合起来能做的事太多了，我一度玩过了头，到了这种地步：我需要一个系统，让客户能上传文件，但要确保他们只能上传自己的文件，诸如此类。
 
 **LUCAS**：是的，像这样的需求我一定会放在 jail 里。任何面对公众的东西，我都想放到 jail 里。
 
@@ -83,7 +83,7 @@
 
 **JUDE**：哦哦！
 
-**LUCAS**：我没有涵盖这一点，因为书已经够大了。但它确实是一些问题的可能解决方案。如果你已经有了证书授权基础设施，你可以通过 TLS 运行 SNMP。
+**LUCAS**：我没有涵盖这一点，因为书已经够大了。但它确实是一些问题的可能解决方案。如果你已经有了证书颁发机构（CA）基础设施，你可以通过 TLS 运行 SNMP。
 
 **JUDE**：那还会通过 UDP 吗，还是那种情况下会转为 TCP？
 

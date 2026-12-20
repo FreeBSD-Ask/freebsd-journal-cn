@@ -1,47 +1,22 @@
 # 活动日历
 
 - 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2020/07/Events-Calendar.pdf)
+- 作者：**Anne Dickison**
 
-截至 2020 年 6 月的 BSD 活动
+截至 2020 年 8 月的 BSD 活动
 
-- 作者：**ANNE DICKISON** 与 **DRU LAVIGNE**
+## FreeBSD Fridays：101 系列课程
 
-## SCaLE 18x
+每周五，自 7 月 17 日起，太平洋夏令时上午 10 点
 
-3 月 5–8 日
+线上
 
-美国加州帕萨迪纳
+从 7 月 17 日开始，欢迎参加扩展后的 101 系列课程。我们在 FreeBSD Day 内容的基础上，推出时长 1 小时的直播课程，带你入门 FreeBSD。课程以 Deb Goodkin 的 FreeBSD 入门课开场，随后是 Roller Angel 主持的两期安装节，分别在 7 月 24 日和 7 月 31 日。其他课程包括 Kirk McKusick 于 8 月 7 日主讲的《BSD 快速文件系统简史》，以及 Dan Langille 于 8 月 14 日主讲的《OpenZFS 入门》。更多信息敬请关注！所有课程均在太平洋夏令时上午 10 点开始。
 
-<https://www.socallinuxexpo.org/scale/18x>
+## FreeBSD Office Hours
 
-SCaLE 18x——第 18 届年度南加州 Linux 博览会——在帕萨迪纳会议中心举办。SCaLE 18x 预计接待 150 家参展商，并安排近 130 场讲座、教程与特别活动。FreeBSD 基金会很荣幸在 3 月 6 日（周五）举办一场全天的 FreeBSD 入门工作坊。此外，记得去 FreeBSD 展位打声招呼！
+隔周周三 18:00 UTC
 
-## FOSSASIA Summit 2020
+<https://wiki.freebsd.org/OfficeHours>
 
-3 月 19–22 日
-
-新加坡
-
-<https://summit.fossasia.org/>
-
-FOSSASIA Summit 是亚洲领先的开放技术大会，面向开发者、初创公司与 IT 专业人士，在新加坡终身学习学院举办。基金会执行董事 Deb Goodkin 将发表演讲《FreeBSD，另一种类 UNIX 操作系统——为什么你应该参与其中！》。
-
-## BSDCan
-
-6 月 3–6 日
-
-加拿大渥太华
-
-<https://www.bsdcan.org/2020/>
-
-第 17 届年度 BSDCan 在渥太华大学举办。BSDCan 围绕 BSD 操作系统家族举办各类讲座与教程，议题广泛。会议安排包括为期 2 天的开发者峰会与教程，随后是 2 天的正式会议。
-
-## AsiaBSDCon
-
-3 月 19–22 日
-
-日本东京
-
-<https://2020.asiabsdcon.org/>
-
-AsiaBSDCon 是面向基于 BSD 的系统用户与开发者的大会。会议面向所有开发、部署、使用 FreeBSD、NetBSD、OpenBSD、DragonFlyBSD、Darwin 与 macOS X 系统的人士。AsiaBSDCon 作为一场技术大会，旨在汇集最优秀的技术论文与演讲，确保尽可能广泛的受众都能了解开源社区的最新进展。
+每隔一个周三，与 FreeBSD 社区成员一起参加 FreeBSD Office Hours。从一般问答到专题演示与教程，Office Hours 是解答 FreeBSD 相关问题、获取建议的好去处。过往节目可在 FreeBSD 的 YouTube 频道找到。

@@ -1,5 +1,16 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2020-0506 期 8 篇，全期完成）
+  - `letter-from-the-foundation`：原译文误抄 2020-0102 期来信（“庆祝免费访问一周年”），按本期英文原文重译为“更多线上活动即将推出”（Office Hours、FreeBSD Fridays）
+  - `events-calendar`：原译文误抄 2020-0102 期日历（SCaLE/FOSSASIA/BSDCan/AsiaBSDCon），按本期英文原文重写为 FreeBSD Fridays 与 FreeBSD Office Hours 两条
+  - `we-get-letters`：原译文误抄 2020-0102 期“Research”问答，按本期英文原文重译为远程办公网络问答（MTR、抓包、IPv6、SSH）
+  - `an-interview-with-michael-w-lucas`：作者行改为“Allan Jude、Benedict Reuschling”；“证书授权基础设施”改为“证书颁发机构（CA）基础设施”；ZFS 与 jail 段落重译
+  - `freebsd-guides-freebsd-desktop-distrobutions`：署名大写改正常；删除原文没有的“译者注”；“基本操作系统”改为“基本系统”；freebsd-update 大小写修正；多条机翻句式重写（部署载体、用户端属性、NomadBSD 等）
+  - `freebsd-guides-bulk-ports-management-with-poudriere`：署名大写改正常；“复制并移动”改为“复制”；port origin 术语修正；“为了继续使用它”等生硬句重写
+  - `new-faces-of-freebsd`：署名/简介大写改正常；Richard 长答按英文原文重译（删去“归档”误译、驾驶式长句拆分）；标题问句与原文对齐
+  - `tls-offload-in-the-kernel`：署名/简介大写改正常；“mbuf 聚集体”改为“mbuf 簇”；“最终思考”改为“结语”；“作出了贡献”改“贡献过代码”
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2017-0506 期 11 篇，全期完成）
   - `whats-going-on-with-cloudabi`：Argdata 节归位、六处被空行劈开的段落接顺（与同日 `ddf7cae` 一致，另补 Boost/LevelDB 定语拆分、32C3 演讲措辞、Kubernetes 与 IRC 句去“由于”）
   - `toward-oblivious-sandboxing-wit-capsicum`：补译“生成沙箱子进程的职责。`capsh` 就是这样一种进程”整句（原句悬空在“这些都是”）；补“能力”内联定义；“由它 `fork` 出”去反引号
