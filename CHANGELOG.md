@@ -1,5 +1,11 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2024-0910 期 Kyua、VPP、字符设备教程三篇，全期完成）
+  - `enhancing-freebsd-test-suite-parallelism-with-kyuas-jail-feature`：TAP 重复“协议”、jail 数量限制与隐式参数句、由于/关于框架、作者简介领域列表。
+  - `porting-vpp-to-freebsd-basic-usage`：VPP 全称改为 Vector Packet Processing，修复 show runtime 输出中拆开的 2265684，cache thrashing 改“缓存抖动”。
+  - `character-device-driver-tutorial`：重写字符设备语义句，一款→一个，panic 措辞、bare character 常量改用反引号，清单 6 缩进与 malloc 类型大小写。
+  - markdownlint 0 问题。
+
 - 2026.12.20（补遗复核：2014-0910 期 10 篇）
   - `why-set-up-pf-on-your-freebsd-systems`：“有史以来最彻底的网络门挡”→“堪称网络门挡的典范”；“但尽管如此”→“但无论怎么尝试”（还原 try as one might 让步语义）
   - `lldb`：代码块 `_M_p  =` 双空格改为单空格，与英文源一致
