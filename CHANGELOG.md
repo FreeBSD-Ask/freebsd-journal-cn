@@ -1,5 +1,14 @@
 # 编辑日志
 
+- 2026.12.20（补遗复核：2017-0102 期 9 篇，全期完成）
+  - `freebsd-powered-lcd-advertising-displays`：从官方 PDF 提取开篇照片并补图注（原文有、中文缺）；RS-232-C 硬件串口“Port”改“串口”（Port 专指 FreeBSD Ports）；user mode 改“用户态”；两处被动句改主动；Xinerama 句拆解；USB 存储设备/闪存/闪存盘统一为“USB 闪存盘”；`wx-config` 加反引号；configure 续行缩进恢复；“链接 object 文件”改“链接目标文件”
+  - `flightaware-and-freebsd`：syslog.conf 示例 `!postgres`、`!-postgres` 恢复独占一行（合并会使程序名列表失效）；TRIM 句还原“禁用 TRIM”而非“禁用问题”；justify、per-jail、least common denominator、set out to explain、each shop 等措辞修正；补“大量使用”缺失宾语
+  - `improving-the-freebsd-translation-tools`：按官方 PDF 版面重排章节（潜力 → 我们学到了什么 → 致谢 → 链接，原中文顺序错乱且多一处分隔线）；problem/challenge、instead of、paraphrase、very large、交叉授粉、熟悉度、被允许等处修正
+  - `book-review`：删除 PDF 附带的 *FreeBSD Mastery: Advanced ZFS* 书籍广告尾块
+  - `events-calendar`：元数据区结构修正（“截至 2017 年 3 月”移至作者行之后），2017-0304 同款问题一并修正
+  - `svn-update`、`letter-from-the-foundation`、`the-foundations-global-efforts`、`new-faces-of-freebsd` 核对修订号、版本号、人名、数字无问题
+  - markdownlint 0 问题
+
 - 2026.12.20（补遗复核：2020-0102 期 9 篇，全期完成）
   - 各篇署名/简介/发言人姓名全大写改为正常首字母大写（Deb Goodkin、Dru Lavigne、Tom Jones、Mitchell Horne、Olivier Cochard-Labbé，访谈 speaker 标签 BENEDICT/ALLAN/TRENTON → Benedict/Allan/Trenton）
   - `new-faces-of-freebsd`：删除文末被 PDF 抽取打乱的书籍广告块（含一个被拆进 ```sh 代码块的假内容）
