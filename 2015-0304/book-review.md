@@ -15,7 +15,7 @@ Michael W. Lucas
 
 Lucas 用自己的域名详细讲解了 DNSSEC 的工作原理、搭建方法、出问题（问题难免会出现）时的调试手段、维护方式。书中甚至有一章介绍如何把 DNSSEC 用作经过加密验证的分发机制，例如可以无需联系证书颁发机构（CA）就验证 SSL 证书。
 
-如果他只让我挑一处毛病（而且是个小毛病），那就是这个话题有些枯燥。这并不是 Lucas 的错。他在全书中穿插幽默笔调，很好地抓住了读者的注意力。例如第 27 页他写道：
+如果非要挑一处毛病（而且是个小毛病），那就是这个话题有些枯燥。这并不是 Lucas 的错。他在全书中穿插幽默笔调，很好地抓住了读者的注意力。例如第 27 页他写道：
 
 > 如今再举着火把和干草叉去抄家伙未免不合时宜，但如果你真有这个念头，那些老旧的域名注册商倒是很值得一闹。
 
@@ -29,4 +29,4 @@ Lucas 用自己的域名详细讲解了 DNSSEC 的工作原理、搭建方法、
 
 ---
 
-**Joseph Kong** 是自学成才的计算机爱好者，涉猎漏洞利用开发、逆向代码工程、rootkit 开发和系统编程（FreeBSD、Linux 和 Windows）。他是广受好评的《Designing BSD Rootkits》和《FreeBSD 设备驱动程序开发》的作者。Joseph Kong 的更多信息请访问 <http://www.thestackframe.org>。
+**Joseph Kong** 是自学成才的计算机爱好者，涉猎漏洞利用开发、逆向代码工程、rootkit 开发和系统编程（FreeBSD、Linux 和 Windows）。他是广受好评的《Designing BSD Rootkits》和《FreeBSD Device Drivers》的作者。Joseph Kong 的更多信息请访问 <http://www.thestackframe.org>。

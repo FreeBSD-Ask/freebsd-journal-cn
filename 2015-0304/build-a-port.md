@@ -5,9 +5,7 @@
 
 与 FreeBSD 项目互动
 
-简要介绍 Ports 系统的结构，并带你入门编写简单的 Port。
-
-FreeBSD 长期以来以 Ports 树闻名——过去用户必须从编译所有想安装的软件开始，某些情况下这既慢又麻烦。近几年里，大量工作投入到打造一流的 package 系统中，用户现在只需下载并安装预编译好的 package，配套了全新的打包工具和全新的 package 分发基础设施。对大多数用户而言，这已是推荐的软件安装方式；只要使用新的 **pkg(8)** 系统（参见《FreeBSD 期刊》2014 年 3/4 月刊），大多数用户不再需要自行编译软件。但这一切之下仍是 FreeBSD Ports 系统，它掌握着如何在 FreeBSD 上构建和安装第三方软件的全部信息。现有近 25,000 个 package，仍可能出现某个 package 尚不存在的情况，于是就需要编写新的 Port。同样，要修改现有的 package，也得改动其底层的 Port。本文简要介绍 Ports 系统的结构，并带你入门编写简单的 Port。
+FreeBSD 长期以来以 Ports 树闻名——过去用户必须先编译所有想安装的软件，某些情况下这既慢又麻烦。近几年里，大量工作投入到打造一流的 package 系统中，用户现在只需下载并安装预编译好的 package，配套了全新的打包工具和全新的 package 分发基础设施。对大多数用户而言，这已是推荐的软件安装方式；只要使用新的 **pkg(8)** 系统（参见《FreeBSD 期刊》2014 年 3/4 月刊），大多数用户不再需要自行编译软件。但这一切之下仍是 FreeBSD Ports 系统，它掌握着如何在 FreeBSD 上构建和安装第三方软件的全部信息。现有近 25,000 个 package，仍可能出现某个 package 尚不存在的情况，于是就需要编写新的 Port。同样，要修改现有的 package，也得改动其底层的 Port。本文简要介绍 Ports 系统的结构，并带你入门编写简单的 Port。
 
 首先你需要取得一份新的 FreeBSD Ports 树。最快的方式是用 **portsnap(8)**。这是个两步过程。第一步抓取 portsnap 数据文件，约 70MB，视网络情况可能耗时不少。第二步安装 Ports 树本身，会解压大量小文件，视磁盘速度也可能花费一些时间。
 
@@ -33,7 +31,7 @@ portsnap update
 # $FreeBSD$
 ```
 
-接下来是一段变量，包含该 Port 将要安装的软件的一些关键信息。`PORTNAME` 中的 Port 名字在整个 Ports 树中应当唯一，不过也有选项可以为名字加上前缀或后缀。
+接下来是一组变量，包含该 Port 将要安装的软件的一些关键信息。`PORTNAME` 中的 Port 名字在整个 Ports 树中应当唯一，不过也有选项可以为名字加上前缀或后缀。
 
 `PORTVERSION` 是该 Port 的版本，通常与原始软件包的版本一致。注意 Port 的版本号绝不能回退，因为升级已安装 package 的工具无法处理版本倒退的情况。
 
@@ -76,7 +74,7 @@ ${MASTER_SITE}/${PORTNAME}-${PORTVERSION}.tar.gz
 
 许多软件项目使用各自的版本号或命名方案，于是有大量附加变量可影响最终 URL，例如设置 `USE_BZIP2` 会把默认后缀改为 `.tar.bz2`，`USE_XZ` 会改为 `.tar.xz`。对于 SourceForge、CPAN 这类拥有大量镜像的知名下载站点，也有现成的宏可用。另一有趣且广泛使用的站点是 GitHub——它没有“正式发布文件”的概念，于是 Port 需要依赖某个给定的 commit 和 tag，以确保下载到一致且经过测试的软件版本。这些都在 Porters Handbook 中有详细描述：<https://www.freebsd.org/doc/en_US.ISO8859-1/books/porters-handbook/makefile-distfiles.html>。
 
-下一段是该 Port 的一些基本元数据。FreeBSD Ports 系统有“维护者”（maintainership）的概念：单人或某个邮件列表地址背后的多人作为该 Port 的主要联系人。对该 Port 提出修改请求（如升级到新版本）应获得维护者批准，在 FreeBSD bugzilla 中提交 bug 报告时会自动向 `MAINTAINER` 字段所列地址发送邮件。
+下一段是该 Port 的一些基本元数据。FreeBSD Ports 系统有“维护者制度”（maintainership）的概念：单人或某个邮件列表地址背后的多人作为该 Port 的主要联系人。对该 Port 提出修改请求（如升级到新版本）应获得维护者批准，在 FreeBSD bugzilla 中提交 bug 报告时会自动向 `MAINTAINER` 字段所列地址发送邮件。
 
 `COMMENT` 顾名思义，是该 Port 一句话的简短描述。更长的描述放在 pkg-descr 文件中。
 
@@ -110,7 +108,7 @@ erwin@panda:/usr/ports/shells/sash % cat pkg-plist
 man/man1/sash.1.gz
 ```
 
-该 Port 安装的文件列在 pkg-plist 中。这份清单在 Port 生命周期的多个阶段都会用到。生成 package 的工具依据它知道要打包哪些文件；移除已安装 Port 或 package 的工具也需要知道该删哪些文件。文件安装到 `${PREFIX}`（默认为 **/usr/local**），在 pkg-plist 中是隐含的，不应写出。如示例 4 所示，我们这个小 Port 只安装一个可执行文件及其对应的 man page。Ports 系统的更多威力也在此体现：打包清单中可以使用关键字来处理更复杂的情形——比如仅把某个文件放到某个位置还不够，需要额外照顾，或者需要修改某个附加文件。我们示例中的 `@shell` 关键字不仅把 sash 可执行文件安装到 **/usr/local/bin**，还会把它加到 **/etc/shells** 中，使其成为系统认可的 shell。另一例子是 `@sample` 关键字，对于安装那些不应在日后升级时被默认版本覆盖的配置文件非常有用。使用 `@sample` 关键字时，Port 或 package 会把默认版本安装为 `filename.conf.sample`，但在此之前会先检查 `filename.conf` 是否存在：若存在，再检查它是否与上一版的默认文件一致；若不一致或不存在，则同时把默认版本安装为 `filename.conf`。换言之，如果配置文件已存在且被用户修改过，这些修改不会被覆盖。更多关键字见 **/usr/ports/Keywords** 目录。
+该 Port 安装的文件列在 pkg-plist 中。这份清单在 Port 生命周期的多个阶段都会用到。生成 package 的工具依据它知道要打包哪些文件；移除已安装 Port 或 package 的工具也需要知道该删哪些文件。文件安装到 `${PREFIX}`（默认为 **/usr/local**），在 pkg-plist 中是隐含的，不应写出。如示例 4 所示，我们这个小 Port 只安装一个可执行文件及其对应的 man page。Ports 系统的更多威力也在此体现：打包清单中可以使用关键字来处理更复杂的情形——比如仅把某个文件放到某个位置还不够，需要更细致的处理，或者需要修改某个附加文件。我们示例中的 `@shell` 关键字不仅把 sash 可执行文件安装到 **/usr/local/bin**，还会把它加到 **/etc/shells** 中，使其成为系统认可的 shell。另一例子是 `@sample` 关键字，对于安装那些不应在日后升级时被默认版本覆盖的配置文件非常有用。使用 `@sample` 关键字时，Port 或 package 会把默认版本安装为 `filename.conf.sample`，但在此之前会先检查 `filename.conf` 是否存在：若存在，再检查它是否与上一版的默认文件一致；若不一致或不存在，则同时把默认版本安装为 `filename.conf`。换言之，如果配置文件已存在且被用户修改过，这些修改不会被覆盖。更多关键字见 **/usr/ports/Keywords** 目录。
 
 最后是 distinfo 文件，这也是最容易创建的文件。如果 Makefile 中所有变量都填写正确（尤其是那些影响如何抓取原始源码的变量），只需运行：
 
@@ -130,7 +128,7 @@ SUBDIR += sash
 
 ## 依赖
 
-我们这个示例 Port 没有用到的重要且常用的特性，就是依赖。依赖是指当前 Port 在其生命周期的某个阶段需要的另一 Port，比如运行时需要的某个可执行文件或其他文件，或者构建时需要的某个库。库通过变量 `LIB_DEPENDS` 指定，是 `library:Port` 组合的列表。
+依赖是我们这个示例 Port 没有用到的一项重要且常用的特性。依赖是指当前 Port 在其生命周期的某个阶段需要的另一 Port，比如运行时需要的某个可执行文件或其他文件，或者构建时需要的某个库。库通过变量 `LIB_DEPENDS` 指定，是 `library:Port` 组合的列表。
 
 示例 5：
 
@@ -213,7 +211,7 @@ LICENSE_FILE= ${WRKSRC}/COPYING
 
 使用干净安装或 jail 可以规避大多数这类陷阱，但也有工具可以替你完成所有重活。poudriere 系统（<https://github.com/freebsd/poudriere>）不仅能用于构建自家的 package 仓库，也是出色的 Port 测试框架。它可以测试整个 Ports 树、子集，甚至单个 Port 及其依赖。借助 jail 和 ZFS 文件系统，它能保证自身独立、对宿主系统毫无影响。它会按 Port 生成非常有用的日志文件，可用于查看 Port 是如何构建的、package 如何安装和卸载，对于检查 pkg-plist 是否完整极有帮助。由于重度依赖 ZFS，它可能比较吃硬件，当然编译本身也消耗大量算力。
 
-通过 package `pkg install poudriere` 或 ports-mgmt/poudriere 中的 Port 安装 poudriere，然后检查 **/usr/local/etc/poudriere.conf** 中的设置，尤其是涉及 ZFS 文件系统的部分。接下来，用你想测试的 FreeBSD 版本创建 jail：
+从 package 安装 poudriere（`pkg install poudriere`），或从 ports-mgmt/poudriere 中的 Port 安装，然后检查 **/usr/local/etc/poudriere.conf** 中的设置，尤其是涉及 ZFS 文件系统的部分。接下来，用你想测试的 FreeBSD 版本创建 jail：
 
 ```sh
 # poudriere jail -c -j 93Ramd64 -v 9.3-RELEASE -a amd64

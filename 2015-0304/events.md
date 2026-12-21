@@ -1,8 +1,9 @@
 # 活动日历
 
 - 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2024/10/Events.pdf)
+- 作者：**Dru Lavigne**
 
-直至 8 月。接下来几个月将举办以下 BSD 相关会议。这些活动以及本地用户组会议的更多信息，请访问 <http://www.bsdevents.org>。
+截至 8 月。接下来几个月将举办以下 BSD 相关会议。这些活动以及本地用户组会议的更多信息，请访问 <http://www.bsdevents.org>。
 
 ## LinuxFest Northwest
 
