@@ -1,6 +1,7 @@
 # 活动日历
 
 - 原文：[Events Calendar](http://issue.freebsdfoundation.org/publication/?m=33057&i=263272&p=66)
+- 作者：**Dru Lavigne**
 
 未来 4 个月内将举办以下 BSD 相关会议。关于这些活动与本地用户组聚会的更多信息，请访问 <http://www.bsdevents.org>。
 

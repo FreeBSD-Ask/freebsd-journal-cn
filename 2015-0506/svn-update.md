@@ -62,7 +62,7 @@ FreeBSD 基金会与 ARM、Cavium、Semihalf sp.j. 合作，资助 FreeBSD 开�
 
 FreeBSD/aarch64 的初始支持在 r280259 中加入 11-CURRENT，此后持续开发。该项目的目标是将 FreeBSD/aarch64 提升至 Tier-1 支持状态，包括发行安装介质与第三方软件包。
 
-制作 FreeBSD/aarch64 发行介质的初始支持在 r281802 中加入 11-CURRENT，该工作由 FreeBSD 基金会资助。目前，FreeBSD FTP 镜像上提供了用于 Qemu 模拟器的虚拟机镜像与内存棒安装镜像。
+制作 FreeBSD/aarch64 发行介质的初始支持在 r281802 中加入 11-CURRENT，该工作由 FreeBSD 基金会资助。目前，FreeBSD FTP 镜像上提供了用于 Qemu 模拟器的虚拟机镜像与 U 盘安装镜像。
 
 请注意，启动虚拟机镜像需要一个 Qemu EFI loader 文件。更多细节（以及 EFI loader 文件的校验和），请参见 snapshots 公告邮件列表归档，其中包含了一个如何启动镜像的示例（<https://lists.freebsd.org/pipermail/freebsd-snapshots/2015-May/000147.html>）。
 

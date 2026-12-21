@@ -1,5 +1,12 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2015-0506 期 12 篇，全期完成）
+  - `how-to-install-bacula-on-freebsd-and-get-your-first-backup-running`：9 处句式与术语修正（“跨越误解”、“Retention/Pruning/Purging”、“Boom”、“gets used every day”、作者简介等）；一处源文 IP 与全文不一致（10.55.0.73 vs 10.55.0.76），按禁止篡改保留原译 **10.55.0.76**
+  - `go-based-content-filtering-software-on-freebsd`：代理意图、“使用利用”、top 报告、运行平台、`http_load` 裸命令、直截了当等 7 处修正；**表 1、表 2 仍未补入**：官方翻页版 HTTP 403、archive.org 不可达，仅存 OCR 文本，其响应码列残缺且无法校验，为避免填入错误数字暂缺
+  - `measure-twice-code-once`、`freebsd-foundation-updates`、`freebsd-project-grant-proposal-submission`、`this-month-in-freebsd`、`svn-update`、`book-review`、`conference-report`、`foundation-letter`、`events-calendar` 共 12 处修正（编委会、50–100 词、U 盘镜像、SVN 动态、补署名等）
+  - `conference-report` 的照片图注因图片源不可得未补
+  - `ports-report` 重核无问题；markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2021-0304 期 10 篇，全期完成）
   - `letter-from-the-foundation`：“这一次发行”改“这一个发行版”；“13.0 发行”加“版”；“特别专刊”改“《FreeBSD 期刊》特刊”
   - `events-calendar`：署名大写改正常；“组织软件”改“日程管理软件”；日期范围统一为 –；eventbrite 改 Eventbrite

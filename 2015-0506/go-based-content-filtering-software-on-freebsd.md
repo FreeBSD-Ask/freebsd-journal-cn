@@ -35,7 +35,7 @@ Go 不需要额外的库来处理并发，因为它已是编程语言特性的�
 
 - 我们还使用了以下开源软件：
 
-- goproxy 为 Go 提供可定制的 HTTP 代理库。它支持常规 HTTP 代理、通过 CONNECT 的 HTTPS、用“中间人”式攻击“劫持”HTTPS 连接。该代理的定位是在可承受相当流量的同时保持可定制与可编程（9）。
+- goproxy 为 Go 提供可定制的 HTTP 代理库。它支持常规 HTTP 代理、通过 CONNECT 的 HTTPS、用“中间人”式攻击“劫持”HTTPS 连接。该代理旨在应对合理规模的流量，同时保持可定制与可编程（9）。
 
 - gcvis 实时可视化 Go 程序的 gctrace 数据（10）。
 
@@ -84,7 +84,7 @@ conn.Do("HSET", key, value, category)
 
 禁用词与加权词组查找问题：原先它们存储在 Redis 中，在循环中访问既慢又低效。我们用图与 map 改进了这一点。词组列表（禁用、加权等）中存在的每个词都是图的一条边，且在同一类别中应唯一。例如，我们有“sex woman”、“sex man”与“mature sex”这样的禁用词组。Shuultuur 创建四条边（“sex”、“woman”、“man”、“mature”）与顶点。出于编程效率的考虑，边及其相关顶点存储在 map 中。Go 提供了实现哈希表的内置 map 类型。此外，我们用 Go 实现的 Boyer-Moore 搜索算法替换了基于正则表达式的搜索算法。
 
-将 HTTP 响应体读入字符串会因大量分配导致堆内存占用膨胀，尤其在每秒连接数较高时。理想情况下，这应使用利用 `io.Reader` 接口的流式解析器来处理。此外，对入站请求限制连接速率也是一种选择。我们通过 CPU 与内存性能分析（19）对其做了优化和改进。具体做法是在 Shuultuur 中启用内存分析，并使用 Go 内置的性能分析器 pprof。下面的报告展示了开发初期阶段的内存分配情况：
+将 HTTP 响应体读入字符串会因大量分配导致堆内存占用膨胀，尤其在每秒连接数较高时。理想情况下，应使用基于 `io.Reader` 接口的流式解析器来处理。此外，对入站请求限制连接速率也是一种选择。我们通过 CPU 与内存性能分析（19）对其做了优化和改进。具体做法是在 Shuultuur 中启用内存分析，并使用 Go 内置的性能分析器 pprof。下面的报告展示了开发初期阶段的内存分配情况：
 
 ```sh
 # go tool pprof --alloc_space ./shuultuur_mem /tmp/profile228392328/mem.pprof
@@ -132,7 +132,7 @@ Total: 2156.3 MB
 10.7 0.5% 92.9% 595.5 27.6% main.getContentFromHtml
 ```
 
-下面是开发初期展示 CPU 使用情况的 top 报告，使用率非常高。
+下面是开发初期的 top 报告，显示 CPU 使用率非常高。
 
 ```sh
 lastpid: 1189; load averages: 7.30, 2.42, 0.93 up 0+00:30:51 14:57:41
@@ -241,7 +241,7 @@ log.Fatal(http.ListenAndServe(":8080", proxy))
 
 ### 案例 1
 
-为比较我们实现与现有方案的性能，我们使用了 Dansguardian-2.12.0.3，并在同一环境下测试。我们知道 Dansguardian 通常与 squid 配合使用，因此测试中使用了 3.4.8_2 版本的 squid。我们的内容过滤软件 Shuultuur 用 Go 1.3.2 编写，运行在 FreeBSD/amd64 上。我们在同一台服务器上对比性能，互联网链路速度为 5Mbps。服务器的技术规格如下：
+为比较我们实现与现有方案的性能，我们使用了 Dansguardian-2.12.0.3，并在同一环境下测试。我们知道 Dansguardian 通常与 squid 配合使用，因此测试中使用了 3.4.8_2 版本的 squid。我们的内容过滤软件 Shuultuur 是在 FreeBSD/amd64 上用 Go 1.3.2 编写的。我们在同一台服务器上对比性能，互联网链路速度为 5Mbps。服务器的技术规格如下：
 
 - CPU - Intel(R) Xeon(R) X5670 2.93GHz
 - 内存 - 8192MB
@@ -258,7 +258,7 @@ kern.ipc.nmbclusters = 262144
 net.inet.tcp.maxtcptw = 47120
 ```
 
-我们还得在 Redis 配置文件中将 tcp-backlog 设置改为较高值。此外，我们用 `http_load-14aug2014`（并行与速率测试）（18）对 Dansguardian 与 Shuultuur 都做了 HTTP 负载测试。`http_load` 测试中使用了以下 URL：
+我们还得在 Redis 配置文件中将 tcp-backlog 设置改为较高值。此外，我们用 `http_load-14aug2014`（并行与速率测试）（18）对 Dansguardian 与 Shuultuur 都做了 HTTP 负载测试。http_load 测试中使用了以下 URL：
 
 - <http://fxr.watson.org/fxr/source/arm/lpc/lpc_dmac.c>
 - <http://www.news.mn/news.shtml>
@@ -316,7 +316,7 @@ net.inet.tcp.maxtcptw = 4000
 
 由于硬件规模较小，我们得在 Redis 配置文件中将 tcp-backlog 设置改为 4096。本案例中，我们也用 `http_load-03feb2015`（并行与速率测试）（18）对 Dansguardian 与 Shuultuur 做了 HTTP 负载测试。
 
-测试结果与在服务器上测试时观察到的情况相似。与之前的测试一样，两项测试中 Shuultuur 的性能在多数情况下都高于 Dansguardian。图 3 与图 4 分别展示了 Shuultuur 在速率与并行测试中 `http_load` 测试的内存使用情况。
+测试结果与在服务器上测试时观察到的情况相似。与之前的测试一样，两项测试中 Shuultuur 的性能在多数情况下都高于 Dansguardian。图 3 与图 4 分别展示了 Shuultuur 在 http_load 速率测试与并行测试期间的内存使用情况。
 
 测试期间，我们抓取了 Shuultuur 与 Dansguardian 的 top 报告，如下所示。
 
@@ -371,7 +371,7 @@ PID USERNAME THR PRI NICE SIZE RES STATE C TIME WCPU COMMAND
 
 ## 结论与未来工作
 
-用 Go 开发应用，使用其内置数据结构如 map 与 slice，简单且大多直截了当。我们在几天内就做出了首个可工作的原型。GitHub 等在线源代码仓库中有许多用 Go 编写的开源项目，其中许多对我们的开发很有帮助。
+用 Go 开发应用并使用 map、slice 这类内置数据结构，过程简单明了。我们在几天内就做出了首个可工作的原型。GitHub 等在线源代码仓库中有许多用 Go 编写的开源项目，其中许多对我们的开发很有帮助。
 
 测试结果仅针对两个案例。到目前为止，我们多次进行 HTTP 负载测试，结果一致。我们预期达到首个稳定版本时，结果会好得多。
 

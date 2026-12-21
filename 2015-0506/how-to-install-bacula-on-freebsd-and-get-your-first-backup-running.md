@@ -17,7 +17,7 @@
 - FreeBSD 9.3
 - ZFS
 
-你不必使用完全相同的选择也能从本文中有所收获。你将学到 Bacula 的概念，助你跨越常见的误解。我保证你会有所收获。
+你不必使用完全相同的选择也能从本文中有所收获。你将学到 Bacula 的概念，帮你理清常被误解的问题。我保证你会有所收获。
 
 除非另有说明，Bacula 的所有配置文件都位于 **/usr/local/etc/bacula/**。
 
@@ -49,11 +49,11 @@ Bacula 组件或概念的词将以加粗、首字母大写的形式呈现。这�
 
 这里的描述简短而概括。我没有提到的东西，并不意味着 Bacula 做不到。
 
-Bacula 是一款基于网络客户端-服务器模型的备份解决方案。它可备份到磁盘或磁带。社区活跃且蓬勃发展。如果你需要，也有出色的商业支持。备份的控制围绕一个 **Director** 集中进行。扩展时，你可以拥有任意数量的 Director。每个 Director 有 **Client**，这些 Client 可与其他 Director 共享。
+Bacula 是一款基于网络客户端-服务器模型的备份解决方案。它可备份到磁盘或磁带。社区乐于助人、蓬勃发展。如果你需要，也有出色的商业支持。备份的控制围绕一个 **Director** 集中进行。扩展时，你可以拥有任意数量的 Director。每个 Director 有 **Client**，这些 Client 可与其他 Director 共享。
 
 Director 联系 Client，告诉它：把这个 **FileSet** 备份到这个 **Storage**。然后 Client 照办，备份文件。之后，那个备份作业可能被复制或迁移到另一个 Storage，可以是本地的也可以是远程的。例如，你可能备份到磁盘，然后希望把该作业复制到磁带。或复制到远程位置。
 
-无论你对备份做什么，**Catalog** 都会跟踪备份了什么、何时备份、来自哪个 Client、现在位于何处。Catalog 也用于保留目的、清理与清除。
+无论你对备份做什么，**Catalog** 都会跟踪备份了什么、何时备份、来自哪个 Client、现在位于何处。Catalog 也用于保留管理，以及 Pruning 与 Purging。
 
 ### 主要组件
 
@@ -428,7 +428,7 @@ client-myclient.conf: Password = "the bacula-fd password"
 
 ### FileSet
 
-我们已告诉 Bacula Client 的信息，接下来要指定我们要备份哪些文件：一个 FileSet。
+我们已经把 Client 的信息告诉了 Bacula，接下来要指定要备份的文件：一个 FileSet。
 
 我把以下内容放入 `filesets.conf`。
 
@@ -494,7 +494,7 @@ Job {
 
 ### Schedule
 
-Schedule 非常灵活。我们从简单经典开始。下面告诉我们 Job 何时运行、以何种 Level（Incremental、Differential、Full）运行。我把它放入 `schedules.conf`。
+Schedule 非常灵活。我们先从简单而经典的配置开始。下面告诉我们 Job 何时运行、以何种 Level（Incremental、Differential、Full）运行。我把它放入 `schedules.conf`。
 
 ```sh
 Schedule {
@@ -673,7 +673,7 @@ chown bacula:bacula /var/log/bacula.log
 host bacula bacula 10.55.0.76/32 trust
 ```
 
-这里是 `bacula-sd` 配置为存储备份的位置。这里是你的 Volume 将存储的位置。这在 `bacula-sd.conf` 中设置。
+`bacula-sd` 就是在这里配置为存储备份的，你的 Volume 也会存放在这里。这些都在 `bacula-sd.conf` 中设置。
 
 ```sh
 mkdir -p /usr/local/bacula/volumes
@@ -756,7 +756,7 @@ Terminated Jobs:
 
 由于我们只有一个 Client，`bacula-dir` 自动选择该 Client 并向我们展示状态。执行该命令时，`bacula-dir` 联系 `bacula-fd` 询问其状态。看到此类输出可确认 `bacula-dir` 拥有该 Client 的正确凭据。这对运行作业至关重要。
 
-让我们检查 storage。
+我们来看一下 Storage 的情况。
 
 ```sh
 *st stor
@@ -965,7 +965,7 @@ Job {
 
 尽管这个 Job 引用了 `MyFirstBaculaClient`，我有意不把它加到 `client-myclient.conf` 中，因为它可用于任何 Client。
 
-注意 Restore Job 包含一个 Where 指令。这指定了所有要恢复文件目录名的前缀。这允许把文件恢复到与备份位置不同的位置。如果未指定 Where，文件会恢复到其原始位置。Where 也可从 `bconsole` 中指定/覆盖（见后面的示例）。
+注意 Restore Job 包含一个 Where 指令。它会给所有待恢复文件的目录名加上一个前缀。这允许把文件恢复到与备份位置不同的位置。如果未指定 Where，文件会恢复到其原始位置。Where 也可从 `bconsole` 中指定/覆盖（见后面的示例）。
 
 我倾向于始终指定 Where 指令，作为安全与稳妥的预防措施。
 
@@ -1124,7 +1124,7 @@ Termination: Restore OK
 *
 ```
 
-完成。轰。就这样。
+搞定。瞧，就这么简单。
 
 我们来看看它们。
 
@@ -1197,12 +1197,12 @@ Only in /usr/local/etc/bacula/: bacula-dir.conf~
 
 我在本文中使用的 Bacula 配置文件可从 <http://www.langille.org/examples/bacula7/> 下载。
 
-Bacula 为我提供了出色的系统备份平台。它每天都被使用。我备份到启用压缩与自动快照的 ZFS 文件系统。这太棒了。每天，这些备份都被复制到磁带。一些磁带存到远程位置，以防万一。希望我永远不必从真正的灾难中恢复，但我知道 Bacula 多次在我删除/覆盖某些东西时救了我。
+Bacula 为我提供了出色的系统备份平台。我每天都在用它。我备份到启用压缩与自动快照的 ZFS 文件系统。这太棒了。每天，这些备份都被复制到磁带。一些磁带存到远程位置，以防万一。希望我永远不必从真正的灾难中恢复，但我知道 Bacula 多次在我删除/覆盖某些东西时救了我。
 
 希望它对你同样有用。
 
 **Dan Langille** 自 1998 年起使用 FreeBSD，几乎立刻就开始记录他的经历。这份在线日记后来成了 The FreeBSD Diary。他非常擅长描述执行各种任务的分步过程，从更改提示符到创建和维护 Jail。
 
-作为软件工程师出身，Dan 一路掌握了系统管理与数据库技能。这份热情引领他进入 [Cisco Talos 安全情报与研究小组](http://blogs.cisco.com/tag/talos2) 的当前 DevOps 工作，在那里他既做编码也做系统管理，乐在其中。
+Dan 学的是软件工程，一路走来又掌握了系统管理与数据库技能。这份热情促使他投身于 [Cisco Talos 安全情报与研究小组](http://blogs.cisco.com/tag/talos2) 的 DevOps 工作，在那里他既写代码也做系统管理，乐在其中。
 
 他是 BSDCan、PGCon、FreshPorts 与 FreshSource 的创始人。他热爱山地自行车，似乎在截止日期的压力下如鱼得水。
