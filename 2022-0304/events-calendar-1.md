@@ -7,7 +7,7 @@
 
 ## BSDCan 2022
 
-2022 年 6 月 1-4 日
+2022 年 6 月 1–4 日
 
 线上
 
@@ -17,17 +17,17 @@ BSDCan 是一场为从事 BSD 操作系统及相关项目开发与使用的人�
 
 ## 2022 FreeBSD 开发者峰会
 
-2022 年 6 月 16-17 日
+2022 年 6 月 16–17 日
 
 线上
 
 <https://wiki.freebsd.org/DevSummit/202206>
 
-欢迎参加 2022 年 6 月线上 FreeBSD 开发者峰会。活动为线上半天会议，于 2022 年 6 月 16-17 日举行。免费参加，但我们请你通过会议系统注册以获得会议室访问权限。除开发者讨论环节外，我们还会安排供应商演讲。
+欢迎参加 2022 年 6 月线上 FreeBSD 开发者峰会。活动为线上半天会议，于 2022 年 6 月 16–17 日举行。免费参加，但我们请你通过会议系统注册以获得会议室访问权限。除开发者讨论环节外，我们还会安排供应商演讲。
 
 ## SCALE 19x
 
-2022 年 7 月 28-31 日
+2022 年 7 月 28–31 日
 
 美国加州洛杉矶
 
@@ -37,6 +37,8 @@ SCaLE 是北美规模最大的社区主办的开源和自由软件大会，每�
 
 ## FreeBSD Fridays
 
+<https://freebsdfoundation.org/freebsd-fridays/>
+
 敬请关注新节目。
 
 往期 FreeBSD Fridays 节目可访问：<https://freebsdfoundation.org/freebsd-fridays/>
@@ -45,6 +47,6 @@ SCaLE 是北美规模最大的社区主办的开源和自由软件大会，每�
 
 <https://wiki.freebsd.org/OfficeHours>
 
-加入 FreeBSD 社区成员参与的 FreeBSD Office Hours。从一般问答到基于主题的演示和教程，Office Hours 是获取 FreeBSD 相关问题答案的好途径。
+与 FreeBSD 社区成员一起参加 FreeBSD Office Hours。从综合问答到基于主题的演示和教程，Office Hours 是获取 FreeBSD 相关问题答案的好途径。
 
-往期节目可在 FreeBSD YouTube 频道观看：<https://www.youtube.com/c/FreeBSDProject>
+往期节目可在 FreeBSD YouTube 频道观看：<https://www.youtube.com/c/FreeBSDProject>。

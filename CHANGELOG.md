@@ -1,5 +1,16 @@
 # 编辑日志
 
+- 2026.12.22（补遗复核：2022-0304 期 8 篇，全期完成；5 篇由子代理并行校订）
+  - `letter-from-the-foundation`：“代表 Core Team”改“代表核心团队”；签名期刊加书名号
+  - `events-calendar-1`：日期范围统一为 –（6 月 1–4 日、16–17 日、7 月 28–31 日）；“加入……参与”改“与……一起参加”；“一般问答”改“综合问答”；补 FreeBSD Fridays 链接行；YouTube 链接句补句号
+  - `data-science-on-freebsdarm64`：署名与简介正常化；Numpy 统一 NumPy（2 处）；`frwrite()` 按实际函数名改 `fwrite()`
+  - `freebsd-on-the-pinebook-pro`：三轮逐句校订 + 复查（“装在 RockPRO64 外壳内”改“换了外壳的 RockPRO64”；“其他一些应用程序”改“或许还有其他应用”；“主要是添加函数原型”按 consisting only of 改“改动仅限于……”；“温重启”改“热重启”；Type-C 统一 USB-C；“还原”改“回退”；Vlc 改 VLC；署名与简介正常化）
+  - `acpi-support-for-embedded-controllers`：逐句校订（“低级例程”改“底层例程”；“所有非标准配置”改“所有偏离标准之处”；“随着……最新改进”改“得益于……”；`i.e.` 误译“例如”修正；SATA 处删原文没有的“并非通过 _HID 匹配”；ECAM“保留”改“采用其未经修改的版本”；还原 not uncommon 的双重否定；补“开箱即用”“电源管理的各个方面”“其他嵌入式控制器”；删无据的“自动/主要”；ACPI“表格”统一“表”；“适配代码”改“挂接代码”；“贡献力量”改“贡献者”；署名与简介 Marcin Wojtas 正常化）
+  - `wipcft`：逐句校订约 20 处（“但其核心目标是 FreeBSD 平台”按 with the right support、FreeBSD-based 重写；“维护 Lumina”按 contribute 改“投入想要的时间”；“重要的改进计划”按 a little beyond 改；补回 Fluxbox；“开放项目请求”改“公开的项目请求”；拉取请求/issue 句整理；“转移到 Cmake”改“迁移到 Cmake”；署名 Tom Jones、JT Pennington 正常化）
+  - `practical-ports`：逐句校订（“在工作时保持独立的时间机器”改“在工作单位另备一台时间机器”；“需要备份到新创建的时间机器的 Mac”改“需要由新建时间机器备份的 Mac”；修正 `$u` 变量说明的矛盾；补 cnid scheme 与“运行时间机器服务并不需要你了解太多”两处漏译；Apple Talk 改 AppleTalk；“jailed 数据集”改“jail 内的数据集”；`afp.conf` 加代码；“极少的功耗”改“极低的功耗”；“压缩比率”改“压缩比”；署名与简介正常化）
+  - `marchapril-letters`：逐句校订（文人/袋熊句补 `except`，纠正语义反转；sniveling 由“嘀咕”改“哼哼唧唧”；“主动背叛”改“主动坑人”；“我不是常常需要裤子”等直译句改写；署名 Michael W Lucas 正常化；`$git sync murder` 按实际书名恢复为 `$ git sync murder`；广告 `by` 译“著”，删原文没有的“（PAM）”括注）
+  - markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2015-0910 期 11 篇，全期完成）
   - `zfs-and-boot-environments`：`beadm list` 表恢复为 default 为 N（活动）、10.1-p10 为 R，与原表和下文说明一致；R 的定义还原为“将在重启后成为活动环境”；数据集分组与 **zroot/ROOT** 路径加粗修正
   - `improving-memguard-support-for-uma-on-freebsd`：“页错误违规”改“触发页错误”；realloc 句主语还原；每 CPU 计数器句、LO_NEW 参数句、子 bio 句修正；删除臆造的作者中文名，校名改“国立交通大学”

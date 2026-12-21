@@ -19,7 +19,7 @@ Arm 于 2011 年 10 月公开披露了 AArch64 架构细节，Andrew Turner 很�
 
 感谢 FreeBSD Ports 志愿者的不懈贡献，我们能迭代解决 arm64 构建失败问题；如今已有超过 30,000 个软件包可用。
 
-2021 年 4 月，我代表 Core Team 宣布 FreeBSD/arm64 将在 FreeBSD 13 中成为一级架构。
+2021 年 4 月，我代表核心团队宣布 FreeBSD/arm64 将在 FreeBSD 13 中成为一级架构。
 
 希望你喜欢本期关于 arm64 的文章，并尝试使用 FreeBSD/arm64！
 
@@ -27,4 +27,4 @@ Arm 于 2011 年 10 月公开披露了 AArch64 架构细节，Andrew Turner 很�
 
 **Ed Maste**
 
-FreeBSD 基金会技术高级总监，FreeBSD 期刊编辑委员会成员
+FreeBSD 基金会技术高级总监，《FreeBSD 期刊》编辑委员会成员
