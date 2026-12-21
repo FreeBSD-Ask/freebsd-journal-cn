@@ -1,8 +1,9 @@
 # 活动日历
 
 - 原文：[Events Calendar](http://issue.freebsdfoundation.org/publication/?m=33057&i=270887&p=42)
+- 作者：**Dru Lavigne**
 
-未来两个月将举办以下 BSD 相关会议。关于这些活动和本地用户组会议的更多信息，请访问 <http://www.bsdevents.org>。
+截至 2015 年 10 月，将举办以下 BSD 相关会议。关于这些活动和本地用户组会议的更多信息，请访问 <http://www.bsdevents.org>。
 
 ## vBSDCon
 
@@ -52,7 +53,7 @@ Open Help 汇聚了开源文档和支持领域的领军人物、对基于社区�
 
 <https://ohiolinux.org/>
 
-这是第 13 届年度 Ohio LinuxFest。博览会区将设有 FreeBSD 展位，并有若干与 FreeBSD 相关的演讲。此活动需要注册，但免费。
+这是第 13 届 Ohio LinuxFest。博览会区将设有 FreeBSD 展位，并有若干与 FreeBSD 相关的演讲。此活动需要注册，但免费。
 
 ## BSDCon Brasil
 
@@ -92,6 +93,6 @@ Grace Hopper 计算机领域女性大会是世界上规模最大的女性技术�
 
 <http://open-zfs.org/wiki/OpenZFS_Developer_Summit_2Q15>
 
-第三届年度 OpenZFS 开发者峰会将在旧金山举行，恰逢 ZFS 开源 10 周年。邀请所有 OpenZFS 开发者参加。此活动需要注册。
+第 3 届 OpenZFS 开发者峰会将在旧金山举行，恰逢 ZFS 开源 10 周年。邀请所有 OpenZFS 开发者参加。此活动需要注册。
 
 你知道有 FreeBSD 期刊读者可能感兴趣的会议、活动或事件吗？请将日历条目发送至 <editor@freebsdjournal.com>。

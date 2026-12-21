@@ -1,5 +1,16 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2015-0708 期 11 篇，全期完成）
+  - `groupon-s-deal-on-freebsd`：补入框 1 的 DTrace 脚本（OCR 明显讹误 `tick-lsec`/`i—` 按 DTrace 语法更正为 `tick-1sec`/`i--`，注释译中文）；UBER 句、“最不紧张的一天”、`zpool scrub`、`pf.conf(5)` 并列、brick 术语、`socket(2)`、人员变更两句修正；框 2–5 的终端输出在现有 OCR 中残缺，无法可靠还原，暂缺
+  - `freebsd-the-isilon-experience`：stable 分支“最高”改“最新”；两处长句按原意重排
+  - `reflections-on-freebsd-org-packages`：依赖方向颠倒修正（应为“依赖其更新 Port 的 Port”）；库依赖问句重写
+  - `inside-the-freebsd-foundation`：Including 语义还原；“欢迎……作为”改“出任”；高效句重排；声明改“说法”；Google Compute Engine 保留英文；来源句主语修正
+  - `book-review`：第 2 版信息、切题/偶尔/运维/设备概览/猜想与 cult status 等 6 处修正
+  - `this-month-in-freebsd`：问句与答句主语还原
+  - `events-calendar`：补作者行与“截至 2015 年 10 月”；“第 X 届年度”改“第 X 届”
+  - `ports-report`：`exp-run` 去反引号；`foundation-letter`：`svn` 更新改“SVN 动态”
+  - `conference-report`、`svn-update` 重核无问题；markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2021-1112 期 8 篇，全期完成；5 篇由子代理并行校订）
   - `letter-from-the-foundation`：署名大写改正常；期刊加书名号；“又是一年接近尾声”改“又一年即将结束”；签名人名加粗并与职务分行
   - `events-calendar`：署名大写改正常；日期范围统一为 –（2 月 5–6 日、3 月 3–6 日）

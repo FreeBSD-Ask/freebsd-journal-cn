@@ -11,7 +11,7 @@
 
 ## 重要的 Ports 更新
 
-antoine@ 共执行了 23 次 `exp-run`，以检查重要的 Ports 更新是否安全。
+antoine@ 共执行了 23 次 exp-run，以检查重要的 Ports 更新是否安全。
 
 在这些重要更新中，值得一提的亮点如下：
 
