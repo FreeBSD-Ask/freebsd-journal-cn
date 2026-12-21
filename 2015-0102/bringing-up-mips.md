@@ -187,7 +187,7 @@ MIPS 特定的 `smp_init_secondary` 函数初始化 TLB，设置缓存，初始�
 
 ## 关于 IPI 的话
 
-在多处理器（MP）系统中，CPU 通过处理器间中断（IPI）相互发信号。存在多种 IPI 机制，FreeBSD MIPS 使用最简单的模型——每 CPU 的待处理 IPI 整数位掩码，以及移植特定的发送中断机制（几乎总是发到硬件中断 4）。这由 `ipi_send` 实现，公共函数 `ips_all_but_self`、`ipi_selected` 和 `ipi_cpu` 使用它。MIPS IPI 由 `mips_ipi_handler` 处理，它调用 `platform_ipi_clear` 清除中断，读取待处理 IPI 集合，并逐个处理。
+在多处理器（MP）系统中，CPU 通过处理器间中断（IPI）相互发信号。存在多种 IPI 机制，FreeBSD MIPS 使用最简单的模型——每 CPU 的待处理 IPI 整数位掩码，以及移植特定的发送中断机制（几乎总是发到硬件中断 4）。这由 `ipi_send` 实现，公共函数 `ipi_all_but_self`、`ipi_selected` 和 `ipi_cpu` 使用它。MIPS IPI 由 `mips_ipi_handler` 处理，它调用 `platform_ipi_clear` 清除中断，读取待处理 IPI 集合，并逐个处理。
 
 在 BERI 上，IPI 使用 BERI PIC 的软中断源实现。IPI 由 `beripic_setup_ipi` 路由，由 `beripic_send_ipi` 发送，由 `beripic_clear_ipi` 清除。这些函数通过 **kobj(9)** 经 **dev/fdt/fdt_ic_if.m** 中定义的 FDT_IC 接口访问。BERI PIC 的内部细节见《BERI Hardware Reference》[4]。
 

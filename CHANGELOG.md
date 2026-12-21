@@ -1,5 +1,17 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2015-0102 期 11 篇，全期完成）
+  - `bringing-up-mips`：`ips_all_but_self` 按 FreeBSD 源码更正为 `ipi_all_but_self`
+  - `getting-involved`：翻译影响句还原为“设想影响”；testimonial 改“用户评价与案例研究”；“开发资源节省”改写
+  - `a-journey-from-adoption-to-contribution`：provisioning 改“资源置备”；“骇客”改“黑客”；“边缘案例”改“边界情况”
+  - `this-month-in-freebsd`：补“能”；三台虚拟机句修正为“最近新增一台”
+  - `events-calendar`：`LinuxFestNorthwest` 改 `LinuxFest Northwest`
+  - `foundation-letter`：两处长句语序重排
+  - `book-review`：“停留在更高层次”改“着眼于更高层次”
+  - `ports-report`：“一对新的 lurker”改“两名”
+  - `arm64`：英文源的启动日志截图为图片，官方翻页版不可达，暂未补图
+  - `svn-update`、`conference-report` 重核无问题；markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2021-0506 期 8 篇，全期完成；5 篇由子代理并行校订）
   - `letter-from-the-foundation`：“进程应只拥有其所需特权”改“进程应只以必需的特权运行”；期刊加书名号
   - `events-calendar`：署名大写改正常；日期范围统一为 –（7 月 14–16 日、9 月 16–19 日）

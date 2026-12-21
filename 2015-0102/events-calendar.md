@@ -25,7 +25,7 @@
 
 这是面向基于 BSD 系统的用户和开发者的年度 BSD 技术会议。会议提供为期数天的研讨会、演讲、开发者峰会，以及参加英语或日语 BSDA 认证考试的机会。此活动需注册。
 
-## LinuxFestNorthwest
+## LinuxFest Northwest
 
 4 月 25 – 26 日
 
