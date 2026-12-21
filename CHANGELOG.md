@@ -1,5 +1,15 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2015-0910 期 11 篇，全期完成）
+  - `zfs-and-boot-environments`：`beadm list` 表恢复为 default 为 N（活动）、10.1-p10 为 R，与原表和下文说明一致；R 的定义还原为“将在重启后成为活动环境”；数据集分组与 **zroot/ROOT** 路径加粗修正
+  - `improving-memguard-support-for-uma-on-freebsd`：“页错误违规”改“触发页错误”；realloc 句主语还原；每 CPU 计数器句、LO_NEW 参数句、子 bio 句修正；删除臆造的作者中文名，校名改“国立交通大学”
+  - `cloudabi`：补译封面副标题；otherwise 改“在其他方面”；“一组键值对列表”改“一组键值对”；SMP-safe 句修正
+  - `this-month-in-freebsd`：tepid 误译“变热”改“不温不火”；测试者/翻译者反馈关系还原；贡献者句重排
+  - `book-review`：书名与 H1 统一；同组作者改“同一批作者”；反馈句重构；live 改“在线”；“伸缩性/扩展性”统一为“可扩展性”
+  - `svn-update`：万能动词句改直接动词
+  - `conference-report`：跨层研究句去重复
+  - `events-calendar`、`ports-report`、`freebsd-virtualization-options`、`foundation-letter` 重核无问题；markdownlint 0 问题
+
 - 2026.12.22（补遗复核：2022-0102 期 10 篇，全期完成；5 篇由子代理并行校订）
   - `letter-from-the-foundation`：误作 H2 的欢迎句改回正文段落；Kristoff 改 Kristof；“又一篇章”改“又一篇”；签名加书名号
   - `events-calendar`：日期范围统一为 –（7 月 28–31 日）；“一般问答”改“综合问答”；YouTube 链接句补句号

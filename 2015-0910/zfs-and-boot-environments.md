@@ -29,7 +29,7 @@ zroot/var/mail       128K  188G   128K  /var/mail
 zroot/var/tmp        128K  188G   128K  /var/tmp
 ```
 
-此 ZFS 安装为 **/usr**、**/var**、**/var/log** 与 **/usr/ports** 等子目录创建了独立数据集。但这份列表具有欺骗性。将数据集列表与 **mount(8)** 的输出对比一下：
+此 ZFS 安装为 **/usr**、**/var** 以及 **/var/log**、**/usr/ports** 等子目录分别创建了独立数据集。但这份列表具有欺骗性。将数据集列表与 **mount(8)** 的输出对比一下：
 
 ```sh
 # mount
@@ -78,7 +78,7 @@ BE       Active Mountpoint Space   Created
 default NR     /          494.0M  2015-04-08 07:18
 ```
 
-唯一的启动环境名为 default。Active 列中，N 表示该环境当前处于活动状态。R 表示该环境在重启后仍为活动。因此 default 环境当前活动，且下次重启后仍活动。
+唯一的启动环境名为 default。Active 列中，N 表示该环境当前处于活动状态。R 表示该环境将在重启后成为活动环境。因此 default 环境当前活动，下次重启后也会再次活动。
 
 这完全合理。这台机器只有一个启动环境——我才刚装好它。我需要将这台主机升级到 FreeBSD 10.1 的最新版本 p9。这次升级可能出问题——大概率不会，但有可能。我想为它创建一个新的启动环境，取名为 install，因为这是我刚安装完。
 
@@ -98,10 +98,10 @@ install  -      -          10.7K   2015-04-08 11:43
 ```sh
 # beadm list
 BE        Active Mountpoint  Space   Created
-default   -      -           3.2G    2015-04-28 11:53
+default   N      /           3.2G    2015-04-28 11:53
 install   -      -           126.0M  2015-04-28 12:19
 10.1-p9   -      -           209.0M  2015-05-14 08:01
-10.1-p10  N      /           166.0M  2015-05-24 11:02
+10.1-p10  R      -           166.0M  2015-05-24 11:02
 ```
 
 ## 回滚
@@ -135,7 +135,7 @@ zroot/ROOT/default    3.21G 26.9G  2.51G  /
 zroot/ROOT/install    8K    26.9G  612M   /
 ```
 
-启动环境在 ZFS 层面做了什么？看一下根之下的数据集。我们如今在 zroot/ROOT 下有若干数据集。若查看它们的 origin（用 `zfs get -r origin zroot/ROOT`），会发现每一个都是 default 数据集在特定日期与时间的克隆。
+启动环境在 ZFS 层面做了什么？看一下根之下的数据集。我们如今在 **zroot/ROOT** 下有若干数据集。若查看它们的 origin（用 `zfs get -r origin zroot/ROOT`），会发现每一个都是 default 数据集在特定日期与时间的克隆。
 
 若想查看旧启动环境中的内容，查看源快照。若想修改一个未使用的启动环境，将其挂载到临时位置。
 
