@@ -1,5 +1,13 @@
 # 编辑日志
 
+- 2026.12.21（补账重核：2016-0910 期未入账 5 篇）
+  - `freebsd-toolchain`：copy-free 误译“无版权限制”改“不受复制限制”；“执行的操作，编译器不会直接写入”句式调整；.d 文件句连用三个“包含”改写
+  - `letter-from-the-foundation`：“那是最后一件事”习语改“那可是我最不想做的事”；“理事”统一为“董事”
+  - `tcp-improvements-in-freebsd`：“支持该特性的服务端”改“为该特性提供服务器端支持”；`4`/`1`/`0` 参数值弯引号改行间代码；inpcb 列表稳定句语义还原
+  - `welcome-to-freebsd-11`：super pages 统一为“超级页”（3 处）
+  - `svn-update` 重核无问题；账本补齐 5 行
+  - markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2023-0304 期 7 篇，全期完成）
   - `gpu-passthrough`：guest 统一译“客户机”（原“虚拟机操作系统/虚拟机 BIOS”混用）；shadowed 误译“映射”改“复制（影子化）”；compact flash 还原 CompactFlash；补作者简介前的 `---`；inherently high-risk、in-process/timely、“这两种形式的支持都很相似”等欧化句重写；删去与正文重复的加粗摘句；`bhyve` 代码块中 PDF 折行造成的 `\ my-vm` 拆为续行
   - `cheribsd-ports`：标题 Port → Ports（含 SUMMARY.md 同步）；“联编系统”改“构建系统”；baseline operating system 改“基线操作系统”（区别于基本系统）；`freebsd32`/`MACHINE_ARCH`/`imgact_binmisc` 等改行间代码；PDF 折行段落与参考文献 URL 断行合并；若干机翻句重写

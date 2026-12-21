@@ -56,7 +56,7 @@ TCP 在客户端和服务器之间执行三次握手（3-WHS：SYN、SYN-ACK、A
 
 TCP Fast Open（TFO）由 RFC 7413 引入，通过允许 SYN 和 SYN-ACK 数据包携带数据来解决这一问题，前提是客户端持有有效的安全 cookie，服务器可据此认证客户端。
 
-FreeBSD 现在支持该特性的服务端。TFO 的主要部分是安全 cookie。客户端首先通过发送带有 FAST OPEN 选项和空 cookie 字段的 SYN 来请求 cookie。服务器生成 cookie，并通过 SYN-ACK 数据包的 FAST OPEN 选项发回。客户端缓存该 cookie，用于与同一服务器的 FAST OPEN 连接。客户端拿到 cookie 后，发送带有数据和缓存 cookie 的 SYN，cookie 放在 FAST OPEN 选项字段中。如果 cookie 有效，服务器同时确认 cookie 和数据，并将数据发送给应用程序。如果 cookie 无效，服务器丢弃数据，只确认 SYN。如果服务器接受 SYN 中提供的数据，可以在 3-WHS 完成前发送响应数据。客户端同时确认 SYN 和数据（如果存在），否则只确认服务器的 SYN。连接的其余部分按常规 TCP 连接进行。
+FreeBSD 现在为该特性提供服务器端支持。TFO 的主要部分是安全 cookie。客户端首先通过发送带有 FAST OPEN 选项和空 cookie 字段的 SYN 来请求 cookie。服务器生成 cookie，并通过 SYN-ACK 数据包的 FAST OPEN 选项发回。客户端缓存该 cookie，用于与同一服务器的 FAST OPEN 连接。客户端拿到 cookie 后，发送带有数据和缓存 cookie 的 SYN，cookie 放在 FAST OPEN 选项字段中。如果 cookie 有效，服务器同时确认 cookie 和数据，并将数据发送给应用程序。如果 cookie 无效，服务器丢弃数据，只确认 SYN。如果服务器接受 SYN 中提供的数据，可以在 3-WHS 完成前发送响应数据。客户端同时确认 SYN 和数据（如果存在），否则只确认服务器的 SYN。连接的其余部分按常规 TCP 连接进行。
 
 客户端可以发起 TFO 连接，只要 cookie 仍然有效；其有效期可在服务端配置。因此，如果客户端向同一服务器发起大量短生命周期连接，该特性对降低整体延迟大有帮助。
 
@@ -80,8 +80,8 @@ DCTCP 现作为拥塞控制模块纳入，可作为所有连接的默认拥塞�
 使用以下 sysctl 配置该特性：
 
 - `net.inet.tcp.cc.dctcp.slowstart` - 决定是否在第一次慢启动后将拥塞窗口减半
-- `net.inet.tcp.cc.dctcp.shift_g` - 决定收敛时间和带宽利用率。IETF 草案建议保持为‘4’，我们在实现中遵循此值
-- `net.inet.tcp.cc.dctcp.alpha` - 决定在连接初期你希望 DCTCP 多激进，代价是排队延迟。IETF 草案建议用值‘1’不那么激进，但我们决定更激进一些，FreeBSD 中默认为‘0’
+- `net.inet.tcp.cc.dctcp.shift_g` - 决定收敛时间和带宽利用率。IETF 草案建议保持为 `4`，我们在实现中遵循此值
+- `net.inet.tcp.cc.dctcp.alpha` - 决定在连接初期你希望 DCTCP 多激进，代价是排队延迟。IETF 草案建议用值 `1` 不那么激进，但我们决定更激进一些，FreeBSD 中默认为 `0`
 
 ## 用于黑洞检测的打包层路径 MTU 发现
 
@@ -113,7 +113,7 @@ DCTCP 现作为拥塞控制模块纳入，可作为所有连接的默认拥塞�
 
 struct inpcb 是 IP 层协议控制块结构，记录 TCP、UDP 等的网络层状态，如主机地址和路由信息。
 
-在此短生命周期连接的改进之前，近 80% 的接收数据包在持有独占写锁的情况下处理。这意味着只有一个 CPU 核心能处理接收数据包，其余核心必须等待锁释放。现在新增了 INP_LIST 锁，保护全局 inpcb 列表的修改。这允许在输入处理等关键路径上使用 INP_INFO_RLOCK（读锁），只在真正需要时偶尔使用 INP_INFO_WLOCK（写锁），即在稳定时遍历全局 inpcb 列表。
+在此短生命周期连接的改进之前，近 80% 的接收数据包在持有独占写锁的情况下处理。这意味着只有一个 CPU 核心能处理接收数据包，其余核心必须等待锁释放。现在新增了 INP_LIST 锁，保护全局 inpcb 列表的修改。这允许在输入处理等关键路径上使用 INP_INFO_RLOCK（读锁），只在真正需要时偶尔使用 INP_INFO_WLOCK（写锁），即在遍历全局 inpcb 列表、需要保持其稳定时。
 
 每秒 TCP 连接（建立和拆除）的最大数量从 60k 提升到 150k。
 
@@ -125,7 +125,7 @@ struct inpcb 是 IP 层协议控制块结构，记录 TCP、UDP 等的网络层�
 
 发送挑战 ACK 会使真正的发送方生成与我们期望的精确序列号匹配的 RST。基本上，有了这一机制，攻击者很难伪造能让我们断开连接的有效 SYN/RST。某些中间设备或有缺陷的 TCP 栈可能仍以 RST 数据包响应挑战 ACK，但该数据包的 SEQ 号不是我们所期望的。在这种情况下，由于该特性，我们可能看到大量虚假的挑战 ACK 和 RST 来回发送。应对挑战 ACK 限流以缓解此问题，使我们在每个时间段内只发送有限数量的挑战 ACK。例如，5 秒内只发送 10 个挑战 ACK。允许的时间和 ACK 数量都应是可调参数。这在 FreeBSD 中尚未实现。
 
-该特性在 FreeBSD 上默认启用。可通过将 `net.inet.tcp.insecure_rst` 和 `net.inet.tcp.insecure_syn` 设为‘1’来禁用。
+该特性在 FreeBSD 上默认启用。可通过将 `net.inet.tcp.insecure_rst` 和 `net.inet.tcp.insecure_syn` 设为 `1` 来禁用。
 
 ## 借助 DTrace 探针点实现类似 TCPDEBUG 的信息
 

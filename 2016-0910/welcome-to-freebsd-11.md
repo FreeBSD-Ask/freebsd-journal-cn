@@ -33,11 +33,11 @@ FreeBSD 10.1 是首个为受支持的 FreeBSD/arm 系统提供发行镜像的版
 
 其次，32 位 ARMv6+ 的默认浮点 ABI 从软浮点改为硬浮点，提升了现代处理器的浮点性能。
 
-第三，FreeBSD 内核的虚拟内存系统在 32 位 ARMv6+ 处理器上支持透明的 1MB 大页。如同 x86 上的大页支持一样，这降低了 TLB 未命中的开销。ARM 系统甚至可以用大页映射 C 运行时库的文本段（x86 上的文本段过小，无法使用大页映射）。
+第三，FreeBSD 内核的虚拟内存系统在 32 位 ARMv6+ 处理器上支持透明的 1MB 超级页。如同 x86 上的超级页支持一样，这降低了 TLB 未命中的开销。ARM 系统甚至可以用超级页映射 C 运行时库的文本段（x86 上的文本段过小，无法使用超级页映射）。
 
 第四，FreeBSD 11 支持更多系统。新增对若干 Allwinner SoC 的支持，包括 Banana Pi、Cubieboard 1 和 Cubieboard 2。11 还为 PandaBoard 和树莓派 2 系统提供安装镜像。
 
-最后，FreeBSD 11 通过 FreeBSD/arm64 平台新增对 64 位 ARMv8 处理器的支持。11 在 Cavium ThunderX 系统上可即装即用，更多系统的支持将在后续版本中提供。arm64 平台包含一个全局共享页，使不可执行栈和快速时间查询同样可用，如同 32 位 ARM 平台一样。大页支持已经存在于 HEAD 中，将在 FreeBSD 11.1 中提供。FreeBSD 的软件包系统为 FreeBSD/arm64 提供了超过 2 万个预编译软件包，并定期更新。
+最后，FreeBSD 11 通过 FreeBSD/arm64 平台新增对 64 位 ARMv8 处理器的支持。11 在 Cavium ThunderX 系统上可即装即用，更多系统的支持将在后续版本中提供。arm64 平台包含一个全局共享页，使不可执行栈和快速时间查询同样可用，如同 32 位 ARM 平台一样。超级页支持已经存在于 HEAD 中，将在 FreeBSD 11.1 中提供。FreeBSD 的软件包系统为 FreeBSD/arm64 提供了超过 2 万个预编译软件包，并定期更新。
 
 ## RISC-V
 
