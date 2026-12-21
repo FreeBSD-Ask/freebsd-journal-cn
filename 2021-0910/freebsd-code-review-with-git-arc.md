@@ -1,23 +1,23 @@
 # FreeBSD 代码审查与 git-arc
 
 - 原文：[FreeBSD Code Review with git-arc](https://freebsdfoundation.org/wp-content/uploads/2021/11/FreeBSD-Code-Review-with-git-arc.pdf)
-- 作者：**JOHN BALDWIN**
+- 作者：**John Baldwin**
 
 FreeBSD 项目在 [https://reviews.freebsd.org](https://reviews.freebsd.org) 使用 Phabricator 的 Differential 应用作为代码审查工具。Phabricator 本身提供了多个应用来支持软件开发，但 FreeBSD 项目仅使用代码审查工具。用户和开发者可以通过直接在 Web 应用中粘贴 diff，或使用命令行工具 arc（可通过软件包或 Port 安装 [devel/arcanist](https://www.freshports.org/devel/arcanist)）来上传变更以供审查。arc 可以从命令行上传 git 分支中的提交，并且还能修改已审查提交的提交日志，以便将其推送到公共代码库。
 
-然而，arc 在 FreeBSD 开发中存在一些使用上的局限性，使其显得不太顺手：
+然而，arc 在 FreeBSD 开发中有一些局限性，用起来不太顺手：
 
 - Arcanist 使用其自带的提交日志模板，该模板的格式与 FreeBSD 现有模板不匹配，且不易修改。
 
-- Arcanist 假设开发分支中的所有提交都会作为单个 Differential 修订版本上传供审查。在包含多个提交的功能分支上工作时，通常逐个审查每个提交更加高效。
+- Arcanist 假设开发分支中的所有提交都会作为单个 Differential 修订上传供审查。在包含多个提交的功能分支上工作时，通常逐个审查每个提交更加高效。
 
-尽管可以通过一定的方法规避这些限制（例如，使用选项 `--head` 可以将单个提交作为独立的审查上传），但这些方法比较繁琐。
+尽管可以通过一定的方法规避这些限制（例如，仔细使用选项 `--head` 可以将单个提交作为独立的审查上传），但这些方法比较繁琐。
 
-git-arc 工具是 arc 的封装，主要用于解决这些限制。git-arc 是 git 的插件，它为 git 添加了与 Phabricator 交互的相关命令。
+git-arc 工具是 arc 的封装，在很大程度上缓解了这些限制。git-arc 是 git 的插件，它为 git 添加了与 Phabricator 交互的相关命令。
 
 ## 安装 git-arc
 
-git-arc 存储在 FreeBSD 源代码库的 **tools/tools/git** 目录中。可以在该目录下运行 `make install` 来安装该脚本及其 man 手册页。请注意，git-arc 默认安装到 **/usr/local/bin**。
+git-arc 位于 FreeBSD 源代码库的 **tools/tools/git** 目录中。可以在该目录下运行 `make install` 来安装该脚本及其手册页。请注意，git-arc 默认安装到 **/usr/local/bin**。
 
 ```sh
 > git clone https://git.freebsd.org/src.git
@@ -35,7 +35,7 @@ install -o root -g wheel -m 444 git-arc.1.gz /usr/share/man/man1/
 
 此外，git-arc 需要安装以下软件包：arcanist（[devel/arcanist](https://www.freshports.org/devel/arcanist)）、git（[devel/git](https://www.freshports.org/devel/git)）和 jq（[textproc/jq](https://www.freshports.org/textproc/jq)）。
 
-由于 git-arc 是 arcanist 的封装，因此必须先初始化 arcanist。首先，在 [https://reviews.freebsd.org](https://reviews.freebsd.org) 创建一个账户。其次，为 arcanist 安装 API 令牌：
+git-arc 是 arcanist 的封装，因此必须先初始化 arcanist。首先，在 [https://reviews.freebsd.org](https://reviews.freebsd.org) 创建账户。其次，为 arcanist 安装 API 令牌：
 
 ```sh
 > arc install-certificate https://reviews.freebsd.org
@@ -51,15 +51,15 @@ Writing ~/.arcrc...
 
 ## 使用 git-arc 进行单个提交的审查
 
-审查提交的第一步是准备提交内容。提交应当是符合要求的候选提交，并带有合适的日志消息。任何修正（fixup）都应当合并（squash）进提交，以确保提交内容与最终推送到代码库的版本一致。
+审查提交的第一步是准备提交内容。提交应当是候选提交，并带有合适的日志消息。任何修正（fixup）都应当合并（squash）进提交，以确保提交内容与最终推送到代码库的版本一致。
 
 ### 创建审查
 
-提交准备完成后，下一步是使用 `create` 子命令为该提交创建审查。此命令接受一个提交的引用（如哈希值或符号引用，例如 `HEAD`）作为位置参数，位于所有选项之后。`create` 子命令会使用提交日志消息作为审查的标题和描述，在 Phabricator 上创建一个新的审查。
+提交准备完成后，下一步是使用 `create` 子命令为该提交创建审查。此命令接受提交的引用（如哈希值或符号引用，例如 `HEAD`）作为位置参数，位于所有选项之后。`create` 子命令会使用提交日志消息来设置审查的标题和描述，在 Phabricator 上新建审查。
 
 可以使用选项 `-r` 添加审查者。多个审查者可以用逗号分隔，或者通过多个选项 `-r` 指定。要添加审查组，可以在组名前加 `#` 符号，例如 `#bhyve` 以标记负责 **bhyve(8)** 管理程序的开发者。
 
-以下示例为 `gdb_11` 分支上的一个提交创建审查，该提交涉及 `devel/gdb` Port，并将 Port 维护者（<pizzamig@FreeBSD.org>）指定为审查者：
+以下示例为 `gdb_11` 分支上的一个提交创建审查，该提交涉及 **devel/gdb** Port，并将 Port 维护者（<pizzamig@FreeBSD.org>）指定为审查者：
 
 ```sh
 > git log --oneline main..gdb_11
@@ -78,13 +78,13 @@ Does this look OK? [y/N] y
 
 ## 更新审查
 
-`update` 子命令用于在修改补丁后更新审查。首先，修改相关的 git 提交，可以通过修改（amend）提交，或提交新的更改后再将其合并（squash）回原始提交。请注意，`update` 命令仅更新审查中的补丁，不会更新审查的标题或描述，也不会允许添加额外的审查者或订阅者。这些更改需要在 Phabricator 的 Web 应用中完成。
+`update` 子命令用于在修改补丁后更新审查。首先，对相关的 git 提交做必要的更改：可以修正（amend）该提交，也可以提交新的更改后再将其压缩合并（squash）回原始提交。请注意，`update` 命令仅更新审查中的补丁，不会更新审查的标题或描述，也不会允许添加额外的审查者或订阅者。这些更改需要在 Phabricator 的 Web 应用中完成。
 
->**注意**
+> **注意**
 >
->`update` 和 `stage` 子命令会使用提交日志的第一行来查找标题相同的审查。如果修改了提交日志消息的第一行，则必须在 Phabricator 中更新审查的标题，否则 `git-arc` 无法正确识别该提交对应的现有审查。
+> `update` 和 `stage` 子命令会使用提交日志的第一行来查找标题相同的审查。如果修改了提交日志消息的第一行，则必须在 Phabricator 中更新审查的标题，否则 `git-arc` 无法正确识别该提交对应的现有审查。
 
-以下示例展示了在根据审查者反馈修改原始提交后，如何更新 Port `devel/gdb` 更新的审查：
+以下示例展示了如何根据审查者反馈修正原始提交，然后更新针对 **devel/gdb** Port 更新的审查：
 
 ```sh
 > git arc update gdb_11
@@ -102,9 +102,9 @@ Does this look OK? [y/N] y
 
 ## 完成审查并推送提交
 
-当提交准备好发布时，`stage` 子命令会将提交合并到本地 `main` 分支，并在提交日志中添加来自审查的元数据。具体来说，`git arc stage` 会向提交日志正确添加 `Reviewed by` 和 `Differential Revision` 标记。操作完成后，工作树会指向 `main` 分支的最新提交，并包含已暂存的提交。此时，可以用 `git show` 做最终检查，然后再推送到公共代码库。
+当提交准备好发布时，`stage` 子命令会将提交合并到本地 `main` 分支，并在提交日志中添加来自审查的元数据。具体来说，`git arc stage` 会向提交日志添加格式正确的 `Reviewed by` 和 `Differential Revision` 标记。操作完成后，工作树会指向 `main` 分支的最新提交，并包含已暂存的提交。此时，可以用 `git show` 做最终检查，然后再推送到公共代码库。
 
-以下示例展示了 `devel/gdb` 更新的最终推送过程：
+以下示例展示了 **devel/gdb** 更新的最终推送过程：
 
 ```sh
 > git checkout main
@@ -116,15 +116,15 @@ Does this look OK? [y/N] y
 
 前三个命令确保本地 `main` 分支是最新的，然后再暂存提交。`stage` 子命令在合并提交后会弹出一个编辑器窗口，其中包含更新后的提交日志。这为修正提交日志中的格式问题提供了机会。保存提交日志并退出编辑器以继续操作。
 
-请注意，如果 `stage` 子命令在将提交合并到 `main` 时遇到冲突，则操作会失败。要解决此问题，需要先将原始提交变基（rebase）到更新后的 `main` 分支。如果冲突解决过程中产生的更改需要审查，则应更新审查记录。否则，可以使用变基后的提交重新运行 `stage` 子命令。
+请注意，如果 `stage` 子命令在将提交合并到 `main` 时遇到冲突，则操作会失败。要解决此问题，需要先将原始提交变基（rebase）到更新后的 `main` 分支。如果为解决冲突所做的更改需要审查，则应更新审查记录。否则，可以使用变基后的提交重新运行 `stage` 子命令。
 
 ## 在分支上使用 git-arc
 
-虽然 `git-arc` 适用于单个提交，但当处理包含多个提交的分支时，它的优势更为明显。`create`、`update` 和 `stage` 子命令都支持一次性处理多个提交。这些提交可以通过单独的引用（如前面单个提交的示例）或 Git 修订范围来指定。
+虽然 `git-arc` 适用于单个提交，但当处理包含多个提交的分支时，它的优势最为明显。`create`、`update` 和 `stage` 子命令都支持一次性处理多个提交。这些提交可以通过单独的引用（如前面单个提交的示例）或 Git 修订范围来指定。
 
 ### 创建审查
 
-对于分支，`git-arc` 会为每个提交创建一个审查，并在 Phabricator 中将这些提交链接成一个堆栈。分支中的第一个提交的审查被标记为第二个提交审查的父修订，依此类推。这使得在 Phabricator UI 中查看分支中任意提交的审查时，都可以通过 **Stack** 选项卡找到该分支的所有提交。
+对于分支，`git-arc` 会为每个提交创建一个审查，并在 Phabricator 中将这些提交链接成一个堆栈。分支中第一个提交的审查会被标记为第二个提交的审查的父修订，依此类推。这使得在 Phabricator UI 中查看分支中任意提交的审查时，都可以通过 **Stack** 选项卡找到该分支的所有提交。
 
 默认情况下，`create` 子命令会逐个显示每个提交的日志消息和补丁，并在每个提交后提示用户确认。对于包含许多提交的分支，这个步骤可能会很繁琐，因此 `create` 提供了可选的参数 `-l`。如果使用该参数，`create` 将列出所有候选提交，并只提示一次确认。如果用户在提示时输入 `y`，则整个审查堆栈会一次性创建，而不会进一步提示。以下示例展示了如何为当前目录中检出的分支创建所有提交的审查。该分支是基于 `main` 分支创建的：
 
@@ -160,7 +160,7 @@ Does this look OK? [y/N] y
 
 在处理分支时，检查分支上各个提交的审查状态可能会很有帮助。可以使用 `list` 子命令来完成此操作。`list` 子命令接受一个或多个提交名称或提交范围，并为每个提交输出一行状态信息。对于没有关联审查的提交，其状态会显示为 **No Review**（无审查）。
 
-以下示例展示了 `gcc9_universe` 分支上多个提交的状态。在此分支中，作者选择单独审查每个提交，而不是作为一个系列一起审查。因此，一些提交还没准备好接受审查，而另一些提交已经获得批准，可以合并到 `main` 分支。
+以下示例展示了 `gcc9_universe` 分支上多个提交的状态。在此分支中，作者选择单独审查每个提交，而不是作为系列一起审查。因此，一些提交尚未准备好接受审查，而另一些提交已经获得批准，可以合并到 `main` 分支。
 
 ```sh
 > git arc list main..gcc9_universe
@@ -178,7 +178,7 @@ c9be458cee94 Accepted D31948: mana: Cast an unused value to void to quiet a warn
 
 ## 在分支上更新审查
 
-使用 `update` 子命令在分支上更新审查并不像其他命令那样直观。特别是，`update` 子命令无法确定与提交关联的审查是否已经是最新的（因此无需更新）。相反，如果为一个分支提供了审查列表，它将始终更新所有审查。`update` 子命令还会提示为每个提交输入描述。在处理分支时，通常更好的做法是，在单独修改每个提交后使用 `update` 子命令，而不是直接对整个分支运行该命令。
+使用 `update` 子命令在分支上更新审查并不像其他命令那样简单直接。特别是，`update` 子命令无法确定与提交关联的审查是否已经是最新的（因此无需更新）。相反，如果为一个分支提供了审查列表，它将始终更新所有审查。`update` 子命令还会提示为每个提交输入描述。在处理分支时，通常更好的做法是，在单独修改每个提交后使用 `update` 子命令，而不是直接对整个分支运行该命令。
 
 ## 完成审查并推送分支
 
@@ -190,16 +190,16 @@ c9be458cee94 Accepted D31948: mana: Cast an unused value to void to quiet a warn
 
 虽然 `git-arc` 在 `arc` 的基础上提供了一个简化的接口，但它也有一些自身的限制：
 
-- 匹配提交与现有审查需要提交日志的第一行与审查的标题一致。这意味着，如果更新了提交日志的第一行，则必须在 Phabricator 中手动更新审查标题，之后 `update`、`list` 或 `stage` 子命令才会识别该审查。
+- 匹配提交与现有审查需要提交日志的第一行与审查的标题一致。这意味着，如果某个提交已有审查，而你更新了它的提交日志第一行，则必须在 Phabricator 中手动更新审查标题，之后 `update`、`list` 或 `stage` 子命令才会识别该审查。
 
 - 类似地，`update` 子命令只能更新给定审查的补丁。如果提交日志消息已更改，它不会更新审查描述。
 
-- 如果在分支审查期间丢失了某些提交，`git-arc` 并不提供检测丢失提交或放弃关联审查的方法。放弃审查必须在 Phabricator 中进行。
+- 如果分支在审查期间有提交被丢弃，`git-arc` 并不提供察觉提交被丢弃或放弃关联审查的方法。放弃审查必须在 Phabricator 中进行。
 
 - 如果在分支审查期间添加了额外的提交，可以使用 `list` 子命令查找这些提交，使用 `create` 子命令创建审查。但是，`git-arc` 不提供自动调整 Phabricator 中父子关系的方法，也无法更新审查堆栈以匹配分支的新布局。这必须在 Phabricator 中手动完成。
 
-- `git-arc` 无法确定一个提交的审查是否已经过时（即该提交自审查创建或上次更新后是否已更新）。这样的功能将有助于在 `list` 子命令中标注过时的修订。它还可以使 `update` 子命令在使用修订范围时更有用，通过省略对未更改提交的更新。
+- `git-arc` 无法确定提交的审查是否过时（即该提交自审查创建或上次更新后是否已更新）。这样的功能将有助于在 `list` 子命令中标注过时的修订。通过省略对未更改提交的更新，它还可以让 `update` 子命令在处理修订范围时更有用。
 
 ---
 
-**JOHN BALDWIN** 是一位系统软件开发人员。在过去的 20 年里，他直接向 FreeBSD 操作系统提交更改，涉及内核的各个部分（包括 x86 平台支持、SMP、各种设备驱动程序以及虚拟内存子系统）和用户空间程序。除了编写代码，John 还曾在 FreeBSD 核心团队和发布工程团队工作。他还为 GDB 调试器和 LLVM 贡献过代码。John 与妻子 Kimberly 和三个孩子 Janelle、Evan 和 Bella 一起生活在加利福尼亚州的康科德市。
+**John Baldwin** 是系统软件开发人员。20 年来，他直接向 FreeBSD 操作系统提交更改，遍及内核的各个部分（包括 x86 平台支持、SMP、各种设备驱动程序以及虚拟内存子系统）和用户空间程序。除了编写代码，John 还曾在 FreeBSD 核心团队和发布工程团队任职。他还为 GDB 调试器和 LLVM 贡献过代码。John 与妻子 Kimberly、三个孩子 Janelle、Evan、Bella 一起生活在加利福尼亚州康科德市。

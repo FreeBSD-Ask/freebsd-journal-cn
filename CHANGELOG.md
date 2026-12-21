@@ -1,5 +1,15 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2021-0910 期 7 篇，全期完成；5 篇由子代理并行校订）
+  - `letter-from-the-foundation`：署名大写改正常；期刊加书名号（2 处）；“在软件上做更多贡献”改“做出更重要的软件贡献”；签名人名加粗并与职务分行
+  - `septoct-events-calendar`：署名大写改正常；日期范围统一为 –（11 月 8–9 日、18–19 日）；eventbrite 改 Eventbrite；“加入……参加”重复修正；“走廊讨论区”改“走廊交流环节”
+  - `freebsd-code-review-with-git-arc`：逐句校订（mostly mitigates 改“在很大程度上缓解”；补“仔细使用 `--head`”；properly formatted 改“格式正确的”；“Differential 修订版本”统一“Differential 修订”；“man 手册页”改“手册页”；**devel/gdb** 路径加粗；注意块补空格；署名与简介 John Baldwin 正常化并重写）
+  - `simple-usb-driver-for-freebsd`：逐段校订全文 451 行（颜色“随软件变化”改“独立于软件而变化”；“连接到主机”改“连接到本机”；“本地驱动”统一“原生驱动”；probe 句澄清；“机械膜键盘”改“机械薄膜键盘”；删多处无实义“一个”；“为了教育目的”改“出于教学目的”；`bsd.kmod.mk`、`USB_MODE_HOST` 加代码格式；“Setup 数据包”统一“设置数据包”；署名 Mariusz Zaborski；“提交者”改“提交权限”；“内核可能会崩溃”改“内核可能直接 panic”）
+  - `kernel-development-recipes`：逐句校订约 40 处（删“一个/一种”滥用与“地”字副词、“由于……因此”“当当前分支”等；238 行长句拆短；“后勤问题”改“如何导出源代码树的麻烦”；“在主机上恢复结果”改“取回结果”；“多达 822 个模块”改“共有 822 个模块”；worktree 统一“工作树”；`vmrun.sh` 加代码；**make(1)** “参数”改“标志”；署名与简介 Mark Johnston 正常化）
+  - `programmers-programming-potpourri`：逐句校订二十余处（keystrokes 由“命令”改“按键”；删擅自添加的“让人头疼”与《辛普森一家》；`chances are…just another supported tool`、multiple resolvers、JSON support、ls alternative 等漏译或走样处还原；managed transactions 统一“受管事务”；port 改 Port；署名 Benedict Reuschling）
+  - `weve-got-letters`：逐句校订（署名与简介 Michael W Lucas 正常化；Github 改 GitHub；裸命令 tar 去反引号；for your own satisfaction 改“自娱自乐”；choose your code’s next victim 改“选好你代码的下一位受害者”；source of truth 改“唯一权威的来源”；libraries taken too far 改“库用过头”；“改进文明”改“推动文明进步”；“编码者”改“写代码的人”；“喷射物”改“烂代码”）
+  - markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2015-0304 期 10 篇，全期完成）
   - `build-a-port`：删除英文源没有的重复摘要行；“从编译……开始”改“先编译”；“一段变量”改“一组变量”；maintainership 改“维护者制度”；“额外照顾”改“更细致的处理”；依赖句主语归位；poudriere 安装句区分 package 与命令
   - `zfs-best-practices`：JBOD 段“前部带 36 盘”更正为“存储头连接 3 个各 36 盘的 JBOD”；备份句、去重代价句、预留句（原句不完整）、市售硬盘、换页表述修正
