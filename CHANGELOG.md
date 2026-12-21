@@ -1,5 +1,17 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2017-0910 期 11 篇，全期完成）
+  - `a-comparison-of-unix-sandboxing-techniques`：全文手册页引用统一加粗（seccomp(2)、pledge(2)、capsicum(4)、chroot(2)、open(2)、openat(2)、clone(2) 等 40 余处）；`@{PROC}/[0-9]*/oom_score_adj`、`/var/tmp/*`、`/proc`、`/sys/class/net` 等路径改加粗；`CAP_*`、`O_RDONLY`/`O_RDWR`、`AT_FDCWD` 改行间代码；authority 统一译“权限”；Generic Software Wrappers 段补“无需系统特权”；“可能能”“基于严格的基础”“执行 open(2) 并 dup(2)”等句修正
+  - `the-evolution-of-freebsd-governance`：章节标题“向团队化发展”改“走进公司”（原文 Moves into Companies）；“版本工程”改“发布工程”；deadwood 统一“冗员”并去引号；Code of Conduct 去引号，改“行为准则（Code of Conduct）”；nontrivial 长句、视频会议议程句重写；public beta 译“公开测试阶段”；作者简介 4.2BSD FFS 与 CSRG 职称中文化；“总结”改“总结与结论”
+  - `from-microservices-to-monoliths`：movement 误译“移动”改“潮流”；zfs 统一 ZFS（3 处）；“每对之间”改“在每一对内部”；haproxy 通信主语修正；much much more、“一边……一边……”重写；very, very simple 补强调；`strace` 加代码标记；subversion/git 规范为 Subversion/Git；“一座湖畔”改“湖边”
+  - `freebsd-is-not-a-linux-distro`：self hosting 改“自举（self-hosting）”；end user per se 句重译；LLVM “order of magnitude increase”句修正；200/2,900 words 改“词”；“没有隔阂”改“没有壁垒”；fsck 句语法修正；ZFS 补“作为 Solaris 的一部分”；Capsicum 补“与 FreeBSD 一同构建”；删“期刊”多余加粗
+  - `freebsd-vs-linux-zfs`：parity“校验信息”改“奇偶校验信息”；reservation 改“预留”；next most useful 改“第二有用”；zpool 加密句、jailed 数据集句主语还原；BSD 许可证义务句按原文重译；删 GPL“强制性”；Jail 概念统一大写；补脚注标记 ¹²³⁴
+  - `siginfo-stay-in-the-dark`：keycombination away 句重译；补译 full documentation commit bit 的“完整”
+  - `events-calendar`：hackathon 改“黑客马拉松”
+  - `svn-update`：piggybacks 译法修正；“该系统调用”改“这些系统调用”
+  - `conference-report`、`letter-from-the-foundation`、`new-faces-of-freebsd` 逐段核对，无问题
+  - markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2020-0910 期 12 篇，全期完成）
   - `foundation-letter`：签名 Anne Dickison 加粗
   - `events-calendar`：`- 作者` 行上移至元数据区，署名大写改正常；末尾 YouTube 链接与正文接为一行

@@ -31,9 +31,9 @@
 
 - 在 LinuxKPI 中新增 kthread parking 支持。<https://svnweb.freebsd.org/changeset/base/320078>
 
-- 为 LinuxKPI 字符设备新增通用的 `kqueue()` 和 `kevent()` 支持。该实现允许创建 read 和 write 过滤器，并搭便车于 `poll()` 文件操作来决定过滤器何时触发。这种搭便车机制只需检查 `read()`、`write()` 或 `ioctl()` 系统调用是否返回 `EWOULDBLOCK` 或 `EAGAIN`，然后更新 `kqueue()` 轮询状态位。<https://svnweb.freebsd.org/changeset/base/319409>
+- 为 LinuxKPI 字符设备新增通用的 `kqueue()` 和 `kevent()` 支持。该实现允许创建 read 和 write 过滤器，并借助 `poll()` 文件操作来决定过滤器何时触发。这种借用机制只需检查 `read()`、`write()` 或 `ioctl()` 系统调用是否返回 `EWOULDBLOCK` 或 `EAGAIN`，然后更新 `kqueue()` 轮询状态位。<https://svnweb.freebsd.org/changeset/base/319409>
 
-- 改进 LinuxKPI 中的 `kqueue()` 支持。一些使用 `kqueue()` 的应用程序在事件驱动的文件描述符读取中未设置非阻塞 I/O 模式。这导致 LinuxKPI 内部的 kqueue 读写事件标志必须在下一次 read 和/或 write 系统调用之前更新，否则该系统调用可能阻塞。<https://svnweb.freebsd.org/changeset/base/319501>
+- 改进 LinuxKPI 中的 `kqueue()` 支持。一些使用 `kqueue()` 的应用程序在事件驱动的文件描述符读取中未设置非阻塞 I/O 模式。这导致 LinuxKPI 内部的 kqueue 读写事件标志必须在下一次 read 和/或 write 系统调用之前更新，否则这些系统调用可能阻塞。<https://svnweb.freebsd.org/changeset/base/319501>
 
 - 为 LinuxKPI 实现 64 位原子操作。<https://svnweb.freebsd.org/changeset/base/294521>
 
