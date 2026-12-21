@@ -1,5 +1,16 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2021-1112 期 8 篇，全期完成；5 篇由子代理并行校订）
+  - `letter-from-the-foundation`：署名大写改正常；期刊加书名号；“又是一年接近尾声”改“又一年即将结束”；签名人名加粗并与职务分行
+  - `events-calendar`：署名大写改正常；日期范围统一为 –（2 月 5–6 日、3 月 3–6 日）
+  - `open-channel-ssd`：逐句校订（补“每个芯片由若干 die 组成”“同一 die 内的 plane 一次性执行命令”“缓存大小经过计算”“设备返回写请求失败”“物理页备用区”等原文含义；`log-on-log` 由“日志重叠”改“日志套日志”；`IO` 统一 `I/O`；删滥用“一个”与“被”字句；署名与简介 Arka Sharma 正常化）
+  - `building-freebsd-communities`：逐句校订（`ego gamble` 改“拿自尊心赌博”；`than you expect` 由“而不是像你预期的那样”改“比你预想的多”；`human-based, moving parts` 由“人为因素”改“涉及的人和变动环节”；`sessions` 不再译“分会场”；`attendee` 改“参会者”；`before they showed up` 由“出发前”改“到场前”；`numberplate readers` 改“车牌识别器”；补译 `take heart`；`NYCBug` 改 `NYCBUG`；`unconference` 统一“非会议”；署名 Tom Jones 正常化）
+  - `27-years-with-the-perfect-os`：逐句校订约 25 处（补译此前漏掉的原文导语；`what’s more` 由“事实上”改“更重要的是”；`tens of thousands` 由“成千上万”改“数以万计”；`breaches` 改“入侵事件”；删滥用“一个”与被动句；署名与简介 Peter Czanik 正常化）
+  - `wip-cft-occambsd`：三轮逐句校订 + 一轮复查（署名 Tom Jones/Michael Dexter 正常化；“支持提供商”改“支持服务提供商”；`whether this is embedded or not` 改“无论是否为嵌入式构建”；`overwhelming` 由“过于庞大”改“不知所措”；`reason about` 由“推理”改“推敲”；`reports of success` 改“成功案例”；`see ... in action` 改“如何实际运作”；明确“Jail，以及 bhyve 和 Xen 管理程序”）
+  - `importing-a-zfs-zil-via-iscsi`：逐段校订（删“由于/有关/进行/被……”等句式；`one of the exercises` 改“其中一项实验”；`underlying` 改“底层的”；`hypotheses` 改“验证关于问题所在的各种假设”；`postgresql.conf`、`zfs send`、`COUNT(*)`、`geom_gate`、`rbd` 改用行间代码并去掉 `COUNT(\*)` 的转义；署名 Benedict Reuschling 正常化）
+  - `we-get-letters`：期刊加书名号；“被判失败的测试电子表格”改“因失败而被丢弃的测试电子表格”；简介人名加粗
+  - markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2021-0910 期 7 篇，全期完成；5 篇由子代理并行校订）
   - `letter-from-the-foundation`：署名大写改正常；期刊加书名号（2 处）；“在软件上做更多贡献”改“做出更重要的软件贡献”；签名人名加粗并与职务分行
   - `septoct-events-calendar`：署名大写改正常；日期范围统一为 –（11 月 8–9 日、18–19 日）；eventbrite 改 Eventbrite；“加入……参加”重复修正；“走廊讨论区”改“走廊交流环节”
