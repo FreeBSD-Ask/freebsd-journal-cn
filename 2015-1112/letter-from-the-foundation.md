@@ -11,4 +11,4 @@
 
 **George Neville-Neil**
 
-代表《FreeBSD 期刊》敬上
+代表《FreeBSD 期刊》编辑委员会敬上

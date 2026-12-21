@@ -91,7 +91,7 @@ brad@penelope:~> vagrant ssh
 
 默认情况下，所有 Vagrant base box 都有一个名为“vagrant”的用户，并预先配置好 ssh 密钥。通常在一个系统上存在已知用户和公开可用的 ssh 密钥是重大的安全漏洞。Vagrant 试图通过把 VM 配置为 NAT 模式、将 VM 隐藏在你本机 IP 地址之后来回应这一顾虑。这能阻止本机以外的任何人直接访问该虚拟机。虽然还可以采取其他安全措施更好地保护本地系统，但这已超出本文范围，此处不做讨论。
 
-关于 Vagrant 系统中 root 用户的另一重要提示：通常会包含 sudo 软件包并配置成允许“vagrant”用户执行任何需要的操作。但如果出于某种原因需要 root 密码，默认的 root 密码是“vagrant”。最新信息请始终参考 Vagrant 文档站点：<https://docs.vagrantup.com/v2/boxes/base.html>。
+关于 Vagrant 系统中 root 用户的另一重要提示：base box 通常会包含 sudo 软件包，并配置成允许“vagrant”用户执行任何需要的操作。但如果出于某种原因需要 root 密码，默认的 root 密码是“vagrant”。最新信息请始终参考 Vagrant 文档站点：<https://docs.vagrantup.com/v2/boxes/base.html>。
 
 好了，该装些工具开始了。首先安装 NGINX 和 VIM 软件包（以下命令需以 root 身份执行）：
 
@@ -99,7 +99,7 @@ brad@penelope:~> vagrant ssh
 # pkg install -y nginx vim
 ```
 
-安装完成后，验证 NGINX 能按预期启动并做一些测试：
+安装完成后，先验证 NGINX 能按预期启动，再做几项测试：
 
 ```sh
 # service onestart nginx

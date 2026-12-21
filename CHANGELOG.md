@@ -1,5 +1,15 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2015-1112 期 9 篇，全期完成）
+  - `the-bsd-router-project`：启动耗时句、误差线句修正；**projects/routing** 加粗
+  - `migrating-jail-management-from-warden-to-iocage`：“它本身”指代歧义改“ZFS 本身”
+  - `spotlight-on-the-foundation-gratitude`：“聆听展示了解”改“观看演示以了解”；available for 改“可供使用”；预算投入句、漏译的 you rely on 补出
+  - `this-month-in-freebsd`：reap 误译“收养”改“接管并回收”；“活动文件系统扩容”改“文件系统在线扩容”；“需要修构建”补全
+  - `using-vagrant-to-test-on-freebsd`：补 base box 主语；验证/测试句拆分
+  - `conference-report`：补 vBSDcon 的 Verisign 链接；“曾有过的兴趣”补“后来却遗忘”；场外闲谈句重构
+  - `letter-from-the-foundation`：补“编辑委员会”
+  - `ports-report`、`growing-freebsd-contributors-with-the-doc-lounge-concept` 重核无问题；markdownlint 0 问题
+
 - 2026.12.22（补遗复核：2022-0304 期 8 篇，全期完成；5 篇由子代理并行校订）
   - `letter-from-the-foundation`：“代表 Core Team”改“代表核心团队”；签名期刊加书名号
   - `events-calendar-1`：日期范围统一为 –（6 月 1–4 日、16–17 日、7 月 28–31 日）；“加入……参与”改“与……一起参加”；“一般问答”改“综合问答”；补 FreeBSD Fridays 链接行；YouTube 链接句补句号
