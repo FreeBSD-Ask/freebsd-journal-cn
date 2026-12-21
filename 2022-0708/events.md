@@ -9,7 +9,7 @@
 
 ## EuroBSDCon FreeBSD 开发者峰会
 
-2022 年 9 月 15-16 日
+2022 年 9 月 15–16 日
 
 奥地利维也纳
 
@@ -19,7 +19,7 @@
 
 ## EuroBSDCon 2022
 
-2022 年 9 月 15-18 日
+2022 年 9 月 15–18 日
 
 奥地利维也纳
 
@@ -29,7 +29,7 @@
 
 ## 落基山庆祝计算领域女性 2022
 
-2022 年 9 月 29-30 日
+2022 年 9 月 29–30 日
 
 美国科罗拉多州博尔德
 
@@ -37,7 +37,7 @@
 
 ## All Things Open
 
-2022 年 10 月 30 日 - 11 月 2 日
+2022 年 10 月 30 日–11 月 2 日
 
 美国北卡罗来纳州罗利
 
@@ -49,6 +49,6 @@ All Things Open 是美国东海岸规模最大的开源/开放技术/开放网�
 
 <https://wiki.freebsd.org/OfficeHours>
 
-与 FreeBSD 社区成员一起参加 FreeBSD Office Hours。从一般问答到基于主题的演示和教程，Office Hours 是获取 FreeBSD 相关问题答案的好途径。
+与 FreeBSD 社区成员一起参加 FreeBSD Office Hours。从综合问答到基于主题的演示和教程，Office Hours 是获取 FreeBSD 相关问题答案的好途径。
 
 往期节目可在 FreeBSD YouTube 频道观看：<https://www.youtube.com/c/FreeBSDProject>。

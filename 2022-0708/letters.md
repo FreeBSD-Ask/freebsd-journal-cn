@@ -43,7 +43,7 @@ ARC 比缓冲区缓存复杂得多，但它新得多。缓冲区缓存的发明�
 
 ---
 
-《PAM Mastery》 by Michael W Lucas
+《PAM Mastery》，Michael W Lucas 著
 
 可插拔认证模块（PAM）：威胁还是祸害？
 
