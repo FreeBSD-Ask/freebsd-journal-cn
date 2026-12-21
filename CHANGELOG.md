@@ -45,7 +45,7 @@
   - markdownlint 0 问题
 
 - 2026.12.21（补遗复核：2015-0708 期 11 篇，全期完成）
-  - `groupon-s-deal-on-freebsd`：补入框 1 的 DTrace 脚本（OCR 明显讹误 `tick-lsec`/`i—` 按 DTrace 语法更正为 `tick-1sec`/`i--`，注释译中文）；UBER 句、“最不紧张的一天”、`zpool scrub`、`pf.conf(5)` 并列、brick 术语、`socket(2)`、人员变更两句修正；框 2–5 的终端输出在现有 OCR 中残缺，无法可靠还原，暂缺
+  - `groupon-s-deal-on-freebsd`：补入框 1 的 DTrace 脚本（OCR 明显讹误 `tick-lsec`/`i—` 按 DTrace 语法更正为 `tick-1sec`/`i--`，注释译中文）；据全期 OCR 补入框 3、4、5 的 `zpool status` 输出；UBER 句、“最不紧张的一天”、`zpool scrub`、`pf.conf(5)` 并列、brick 术语、`socket(2)`、人员变更两句修正；框 2 的 `zpool iostat` 表因 OCR 列值残缺（如 `2 02K`）无法可靠还原，暂缺
   - `freebsd-the-isilon-experience`：stable 分支“最高”改“最新”；两处长句按原意重排
   - `reflections-on-freebsd-org-packages`：依赖方向颠倒修正（应为“依赖其更新 Port 的 Port”）；库依赖问句重写
   - `inside-the-freebsd-foundation`：Including 语义还原；“欢迎……作为”改“出任”；高效句重排；声明改“说法”；Google Compute Engine 保留英文；来源句主语修正
