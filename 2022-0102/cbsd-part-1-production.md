@@ -1,13 +1,13 @@
 # CBSD：第一部分——生产环境
 
 - 原文：[CBSD: Part 1-Production](https://freebsdfoundation.org/wp-content/uploads/2022/03/CBSD-Part-1-Production.pdf)
-- 作者：**OLEG GINZBURG**
+- 作者：**Oleg Ginzburg**
 
-2012 年，我在 Nevosoft 担任 IT 系统管理员，这是一家小型游戏开发公司，所有的服务器基础设施都基于 FreeBSD 构建。当时，没人听说过 Kubernetes 和 Docker，但得益于 FreeBSD Jail，公司的服务器因此受益：所有组件相互隔离，每个服务都使用独立的 Jail 容器。如今，FreeBSD 拥有十几个（甚至更多）容器编排程序，尽管在 2012 年时，选择并不广泛。那时有 ezjail，但它是为独立服务器提供的解决方案。我们的安装环境有三十到四十台物理服务器，每台服务器上运行着十到二十个容器。除了创建、删除、启动和克隆容器这些基本操作，公司的系统管理员还需要更高级的功能，如管理远程服务器上的容器、把容器从一台服务器迁移到另一台服务器，以及将容器保存为可移植镜像。他们通过编写简单的 shell 脚本实现了这些功能。然而，2013 年，公司因为需要在服务器上使用专有软件，开始迁移到 Linux。到那时，所有已编写的 shell 脚本在功能上已经与 ezjail 不相上下，某些情况下还多了独特的功能（例如最初有一个 TUI，即基于文本的用户界面），于是决定把这些脚本合并成一个集合，并以相同的名称发布到 FreeBSD Ports Tree 中。这标志着 CBSD 项目的开始。
+2012 年，我在 Nevosoft 担任 IT 系统管理员，这是一家小型游戏开发公司，所有的服务器基础设施都基于 FreeBSD 构建。当时没人知道 Kubernetes 和 Docker，但借助 FreeBSD Jail，公司的服务器受益匪浅：所有组件相互隔离，每个服务都使用独立的 Jail 容器。如今，FreeBSD 拥有十几个（甚至更多）容器编排程序，尽管在 2012 年时，选择并不广泛。当时有 ezjail 可用，但它面向的是独立服务器。我们的安装环境有三十到四十台物理服务器，每台服务器上运行着十到二十个容器。除了创建、删除、启动和克隆容器这些基本操作，公司的系统管理员还需要更高级的功能，如管理远程服务器上的容器、把容器从一台服务器迁移到另一台服务器，以及将容器保存为可移植镜像。这些功能都是通过编写简单的 shell 脚本实现的。然而，2013 年，公司因为需要在服务器上使用专有软件，开始迁移到 Linux。到那时，他们编写的所有 shell 脚本在功能上都与 ezjail 不相上下，某些情况下还提供了独特的功能（例如最初有一个 TUI，即基于文本的用户界面），于是决定把这些脚本合并成一个集合，并以相同的名称发布到 FreeBSD Ports Tree 中。这标志着 CBSD 项目的开始。
 
 ## 与其他管理系统的比较
 
-如今，FreeBSD 至少支持三十种用于管理容器和虚拟机的工具。在 FreeBSD 平台上有 bhyve，从这里开始，列表逐渐变长。2022 年是 CBSD 项目十周年——它持续更新并继续扩展。到目前为止，它是 FreeBSD 平台上最早的虚拟环境管理系统之一。虚拟环境不仅意味着基于 Jail 的容器化，还支持基于 bhyve、Xen 和 QEMU / NVMM 管理程序的虚拟机。
+如今，FreeBSD 至少支持三十种用于管理容器和虚拟机的工具。FreeBSD 平台上有 bhyve，从它开始，列表不断变长。2022 年是 CBSD 项目十周年——它保持更新并不断扩展。到目前为止，它是 FreeBSD 平台上最早的虚拟环境管理系统之一。虚拟环境不仅指基于 Jail 的容器化，还支持基于 bhyve、Xen 和 QEMU / NVMM 管理程序的虚拟机。
 
 该项目的开发基于以下概念和理念：
 
@@ -18,7 +18,7 @@
 
 > “简单就是终极的复杂。”——列奥纳多·达芬奇
 
-围绕 CBSD 已经出现了广泛的工具包：Web 界面、用于将任务传递给分布式 CBSD 节点的消息代理服务、API 服务以及用于与其交互的瘦客户端。
+围绕 CBSD 涌现了各种各样的工具：Web 界面、用于向分布式 CBSD 节点传递任务的消息代理服务、API 服务，以及与其交互的瘦客户端。
 
 最后，CBSD 是原生的 FreeBSD 产品，而不是 Linux 解决方案的移植尝试。
 
@@ -28,18 +28,18 @@
 
 ## 子项目
 
-CBSD 不仅是面向最终用户的产品，也是构建复杂解决方案时可用的组件：把创建和管理 CBSD 虚拟环境的工作委派给它，能节省大量工时。因此有多个独立的项目和发行版，用于展示 CBSD 工作如何被重用并了解相关实践：
+CBSD 不仅是面向最终用户的产品，也是构建复杂解决方案时可用的组件：把创建和管理 CBSD 虚拟环境的工作委派给它，能节省大量工时。因此有多个独立的项目和发行版，用于展示并深入了解 CBSD 成果如何复用：
 
 - Reggae（由 Goran Mekic 开发）使用 CBSD 自动化 DevOps 任务；
 - 发行包 [https://k8s-bhyve.convectix.com/](https://k8s-bhyve.convectix.com/)（k8s-bhyve）展示了在 bhyve 管理程序上快速（几秒到 1 分钟内）启动 Kubernetes 集群的能力；
-- 发行包 [https://clonos.convectix.com/](https://clonos.convectix.com/) 能够在 CBSD 上为 bhyve 容器和虚拟机构建 Web/UI 界面；
-- 发行包 [https://myb.convectix.com/](https://myb.convectix.com/)（MyBee）使用户能够通过 CBSD 操作云镜像，而无需使用 UI 和 CLI：可以通过向 CBSD API 发送 HTTP 请求（例如，使用 curl 工具）或使用 nubectl 瘦客户端（[https://github.com/bitcoin-software/nubectl](https://github.com/bitcoin-software/nubectl)）来获取虚拟机。
+- 发行包 [https://clonos.convectix.com/](https://clonos.convectix.com/) 能够在 CBSD 之上构建 Web/UI 界面，用于创建容器和 bhyve 虚拟机；
+- 发行包 [https://myb.convectix.com/](https://myb.convectix.com/)（MyBee）使用户能够通过 CBSD 操作云镜像，而无需使用 UI 和 CLI：可以通过向 CBSD API 发送一次 HTTP 请求（例如，使用 curl 工具），或使用 nubectl 瘦客户端（[https://github.com/bitcoin-software/nubectl](https://github.com/bitcoin-software/nubectl)）来获取虚拟机。
 
 ## CBSD 和 Jail 容器：实际应用
 
-下面我们更好地了解可用的 CBSD jail 操作方法。网站上有关于初始 CBSD 安装和自定义过程的描述，假设你已经有一个可运行的版本。设置容器的方式有多种：
+下面我们进一步了解可用的 CBSD Jail 操作方法。网站上介绍了初始 CBSD 安装和自定义过程，这里假设你已经有可运行的版本。设置容器的方式有多种：
 
-**选项 1**：命令行对话格式。这种方法不需要学习各种可能的 jail 参数，因为脚本会自动调取它们：
+**选项 1**：命令行对话格式。这种方法不需要学习各种可能的 Jail 参数，因为脚本会自动提示这些参数：
 
 cbsd jconstruct
 
@@ -51,7 +51,7 @@ cbsd jconstruct-tui
 
 ![jconstruct-tui 对话格式截图](../png/2022-0102/cbsd-part-1-production-02.png)
 
-这两种对话框的输出是生成文本配置文件，其中包含 jcreate 脚本的参数集合，你可以直接从 TUI 界面或命令行调用该脚本。
+这两种对话方式的输出都是生成的文本配置文件，其中包含 jcreate 脚本的参数集合；你可以直接从 TUI 界面或命令行调用该脚本。
 
 **选项 3**：使用配置文件或命令行参数。
 
@@ -83,30 +83,30 @@ cbsd jcreate jconf=<文件路径> ip4_addr="10.0.0.2" runasap=1
 
 **选项 4：类似 [Vagrant](https://www.vagrantup.com/) 的风格：CBSDfile**
 
-这是一种描述 CBSD 虚拟环境的标记方式，允许同时描述容器设置并在创建时执行自定义操作（例如，将文件复制到容器文件系统并配置服务）。尽管在一个 CBSD 文件中可以描述无限数量的环境，并通过调用 `cbsd up` 和 `cbsd destroy` 来创建和删除它们，但这种标记方式对于某些目录结构来说更为用户友好，通常每个目录仅描述一个环境，例如：[https://github.com/cbsd/cbsdfile-recipes/tree/master/jail](https://github.com/cbsd/cbsdfile-recipes/tree/master/jail)
+这是一种描述 CBSD 虚拟环境的标记方式，允许同时描述容器设置并在创建时执行自定义操作（例如，将文件复制到容器文件系统并配置服务）。尽管在一个 CBSD 文件中可以描述无限数量的环境，并通过调用 `cbsd up` 和 `cbsd destroy` 来创建和删除它们，但这种标记方式对某些目录结构很友好：一个目录只描述一个环境，例如：[https://github.com/cbsd/cbsdfile-recipes/tree/master/jail](https://github.com/cbsd/cbsdfile-recipes/tree/master/jail)
 
-此外，通过 CBSD 文件格式创建的环境的独特能力与本地环境以及通过 [CBSD API](https://www.bsdstore.ru/en/cbsd_api_ssi.html) 的环境无关。
+此外，通过 CBSD 文件格式创建的环境所具有的独特能力，与本地环境以及通过 [CBSD API](https://www.bsdstore.ru/en/cbsd_api_ssi.html) 创建的环境并不相同。
 
 ## Jail 模板
 
-我们不会详细讨论典型的容器工作操作，因为这些内容已经在 [网站](https://www.bsdstore.ru/en/docs.html) 上描述。我们将介绍一些 CBSD 项目的创新，旨在简化 jail 中的操作——特别是与容器模板相关的工作。模板是容器描述和配置的方法。容器可以导出为可移植镜像。容器可以包含标准运行时环境，但在大多数情况下，它们用于服务/应用程序的隔离和通过镜像分发。这种方式有其优缺点。容器方法的一些优点包括服务部署快、不影响基本系统，以及能够固定依赖项版本，确保应用程序正常运行。
+我们不会详细讨论典型的容器操作，因为这些内容在 [网站](https://www.bsdstore.ru/en/docs.html) 上已有描述。我们将介绍一些 CBSD 项目的创新，旨在简化 Jail 中的操作——特别是与容器模板相关的工作。模板是描述和配置容器的方法。容器可以导出为可移植镜像。容器可以包含标准运行时环境，但在大多数情况下，它们用于服务/应用程序的隔离和通过镜像分发。这种方式有其优缺点。容器方法的一些优点包括服务部署快、不影响基本系统环境，以及能够固定依赖项版本，确保应用程序正常运行。
 
-谈到这种方法的缺点，存在安全性问题，特别是当使用没有自包含构建脚本（模板）的容器或镜像时。这使得对容器中的软件进行更新变得困难（例如，修复 [0-day](<https://en.wikipedia.org/wiki/Zero-day_(computing)>) 漏洞），并且容易出现后门，这些后门可能是镜像收集者故意或无意留下的。考虑到安装某些软件的复杂性，通常会发现容器中配置的服务是手动放置的，或者丢失了组装说明。
+谈到这种方法的缺点，存在安全性问题，特别是当使用没有自包含构建脚本（模板）的容器或镜像时。这使得对容器中的软件进行更新变得困难（例如，修复 [0-day](<https://en.wikipedia.org/wiki/Zero-day_(computing)>) 漏洞），并且容易出现后门，这些后门可能是镜像收集者故意或无意留下的。考虑到安装某些软件的复杂性，经常会发现容器中配置的服务是手工部署的，或者组装说明已经丢失。
 
-另一个缺点是容器服务配置的复杂性。有些镜像可以通过环境变量配置有限数量的参数，尽管这并不总是足够的。例如动态配置，当需要为 WEB 服务器添加和配置多个虚拟主机（vhost）并在数据库管理系统（DBMS）中设置多个数据库时。对于这样的任务，有专门的软件类别，称为配置管理。该类别中最知名的产品包括 [Ansible](https://www.ansible.com/)、[Chef](https://www.chef.io/)、[Puppet](https://puppet.com/)、[Rex](https://www.rexify.org/) 和 [SaltStack](https://saltproject.io/)。然而，通常它们都针对经典环境优化。CBSD 可以结合配置管理器的全部功能和基于容器的方法，从而获得带有管理服务的容器。CBSD 中使用的模板有两种类型：
+另一个缺点是配置容器服务的复杂性。有些镜像可以通过环境变量配置有限数量的参数，尽管这并不总是足够的。一个例子是动态配置：需要为 WEB 服务器添加并配置多个虚拟主机（vhost），并在数据库管理系统（DBMS）中设置多个数据库。对于这样的任务，有专门的软件类别，称为配置管理。该类别中最知名的产品包括 [Ansible](https://www.ansible.com/)、[Chef](https://www.chef.io/)、[Puppet](https://puppet.com/)、[Rex](https://www.rexify.org/) 和 [SaltStack](https://saltproject.io/)。然而，它们通常都只针对经典环境做了优化。CBSD 可以将配置管理器的全部能力与基于容器的方法结合起来，从而得到带有管理服务的容器。CBSD 中使用的模板有两种类型：
 
-- 静态（经典）模板，主要仅包含安装软件。例如 CBSD 的 sambashare 容器模板。
+- 静态（经典）模板，基本上只负责安装软件。例如 CBSD 的 sambashare 容器模板。
 
 类似的模板可以在其他项目中找到：例如，Fockerfile 示例中的 [nginx](https://github.com/sadaszewski/focker/tree/8be1fcaf601cca6afd703f96b1f90946a9831ff3/example/gateway/nginx-http) 模板（[focker](https://github.com/sadaszewski/focker) 项目）：
 
 ```sh
 base: freebsd-latest
 steps:
- - run:
- - ASSUME_ALWAYS_YES=yes IGNORE_OSVERSION=yes pkg install nginx
+  - run:
+      - ASSUME_ALWAYS_YES=yes IGNORE_OSVERSION=yes pkg install nginx
 ```
 
-或者，这是 [BastilleBSD](https://bastillebsd.org/) 项目中 [RabbitMQ](https://github.com/BastilleBSD-Templates/rabbitmq/tree/e1a1275090c3d47b38402ab73941afb3c33cf3a6) 模板的示例，其中 CMD 文件的内容是：
+再比如，这是 [BastilleBSD](https://bastillebsd.org/) 项目中 [RabbitMQ](https://github.com/BastilleBSD-Templates/rabbitmq/tree/e1a1275090c3d47b38402ab73941afb3c33cf3a6) 模板的示例，其 CMD 文件的内容是：
 
 ```sh
 service rabbitmq restart
@@ -126,11 +126,11 @@ pkg install -y rabbitmq python27
 service rabbitmq restart
 ```
 
-还有更复杂的模板，涵盖了服务配置文件的复制，并且在某些情况下，配置过程还会用复杂的 sed/awk 结构处理。
+还有更复杂的模板，既要复制服务配置文件，在某些情况下还要在配置容器时用复杂的 sed/awk 结构处理。
 
 作为一般原则：
 
-a) 这是不可逆操作，为一次性操作而设计：无法回滚或更改配置，除非重新创建容器；
+a) 这是不可逆操作，专为一次性操作而设计：除非重新创建容器，否则无法回滚或更改配置；
 
 b) 这种模板对其维护要求很高：即使容器中的服务有小更新，源配置文件也可能会发生实质性变化；
 
@@ -138,29 +138,29 @@ c) 无法保证服务会正常运行，或者在配置错误的情况下无法�
 
 d) 在 sed/awk 操作和切换到使用配置管理程序之间，难以找到合适的界限。
 
-这是问题的解决方案，也是 CBSD 项目的主要信息：不要重复造轮子，而是在可能的情况下复用他人的成果。许多开发者维护着配置管理模块，因此我们建议为了节省时间，复用他们的成果来委派配置管理，并使用原生的工具来处理配置。为了实现这一目标，CBSD 从 2016 年起引入了 forms 脚本。CBSD 的 [Forms](https://www.bsdstore.ru/en/13.0.x/wf_imghelper_ssi.html) 功能用于获取和保存用户参数，以适合配置模块的 [YAML](https://en.wikipedia.org/wiki/YAML) 格式——一种特殊的中间件。CBSD 选择 Puppet 作为配置管理系统，但也可以使用其他任何框架。
+这是问题的解决方案，也是 CBSD 项目的核心理念：不要重复造轮子，而是在可能的情况下复用他人的成果。许多开发者维护着配置管理模块，因此我们建议为了节省时间，复用他们的成果来委派配置管理，并使用原生的工具来处理配置。为了实现这一目标，CBSD 从 2016 年起引入了 forms 脚本。CBSD 的 [Forms](https://www.bsdstore.ru/en/13.0.x/wf_imghelper_ssi.html) 功能用于获取和保存用户参数，以适合配置模块的 [YAML](https://en.wikipedia.org/wiki/YAML) 格式——一种特殊的中间件。CBSD 选用了 Puppet 作为配置管理系统，但也可以使用其他任何框架。
 
 ## 为使用模板准备 CBSD
 
-为了更好地理解，下面创建 jail1 容器，并将 [Redis](https://redis.io/) 服务模板应用到该容器。
+为了更清楚地说明，下面创建 jail1 容器，并将 [Redis](https://redis.io/) 服务模板应用到该容器。
 
-目前，预计 CBSD 已正确安装和配置：你可以启动容器，并且 `cbsd dhcpd` 命令会为客户端分配能够访问互联网的地址（例如通过 NAT）。这是容器中 pkg 操作和包安装的必要条件。
+目前，我们假设 CBSD 已正确安装和配置：你可以启动容器，并且 `cbsd dhcpd` 命令会为客户端分配能够访问互联网的地址（例如通过 NAT）。这是容器中 pkg 操作和包安装的必要条件。
 
-1. 必须安装 Git 来从公共仓库 <https://github.com/cbsd> 安装 CBSD 插件。如果尚未安装，安装 git（约 220 MB）或其轻量版 git-lite（约 40 MB）：
+1. 要从公共仓库 <https://github.com/cbsd> 安装 CBSD 插件，必须先安装 Git。如果尚未安装，请安装 git（约 220 MB）或其轻量版 git-lite（约 40 MB）：
 
 ```sh
 pkg install -y git-lite
 ```
 
-2. 从 CBSD 基础分发版中包含的配置文件创建系统容器 cbsdpuppet1。这一步需要在每个新的 CBSD 主机上执行一次：
+2. 从 CBSD 基础发行版自带的配置文件创建系统容器 cbsdpuppet1。这一步需要在每个新的 CBSD 主机上执行一次：
 
 ```sh
 cbsd jcreate jname=cbsdpuppet1 jprofile=cbsdpuppet
 ```
 
-cbsdpuppet1 容器不应运行，因为它只承担一项功能——它包含了 CBSD 用于配置容器的 [puppet7](https://www.freshports.org/sysutils/puppet7/) 安装包。
+cbsdpuppet1 容器不应运行，因为它只承担一项功能——它包含 CBSD 用于配置容器的 [puppet7](https://www.freshports.org/sysutils/puppet7/) 软件包。
 
-3. 安装 CBSD puppet 模块——这是可选功能，不包含在基本分发版中。该模块包含了经 CBSD 项目验证的 puppet 模块。这一步需要在每个新的 CBSD 主机上执行一次：
+3. 安装 CBSD Puppet 模块——这是可选功能，不包含在基础发行版中。该模块包含经 CBSD 项目验证的 Puppet 模块。这一步需要在每个新的 CBSD 主机上执行一次：
 
 ```sh
 cbsd module mode=install puppet
@@ -172,7 +172,7 @@ cbsd module mode=install puppet
 cbsd module mode=install forms-redis
 ```
 
-5. 创建容器，名称任意，在其中获取 Redis 服务，例如：jail1：
+5. 创建名称任意的容器，用来获取 Redis 服务，例如：jail1：
 
 ```sh
 cbsd jcreate jname=jail1 runasap=1
@@ -204,9 +204,9 @@ redis redis-serv 8910 7 tcp4 172.16.0.13:6379 *:*
 
 - 设置连接到 Redis 服务器的密码；
 
-- 将 maxmemory 参数设置为 4g；
+- 将 `maxmemory` 参数设置为 4g；
 
-- 将 maxmemory_policy 参数设置为 noeviction。
+- 将 `maxmemory_policy` 参数设置为 noeviction。
 
 应用新参数后，检查状态：
 
@@ -219,9 +219,9 @@ maxmemory 4g
 maxmemory-policy noeviction
 ```
 
-大多数 Puppet 模块会验证数据、配置文件和服务状态，以防止不正确的输入。因此，无效参数导致服务不可用的可能性，比静态模板要小得多。
+大多数 Puppet 模块会验证数据、配置文件和服务状态，所以无效参数导致服务不可用的可能性比静态模板小得多。
 
-现在已了解 TUI 界面，下面转向自动化。cbsd forms 允许通过环境变量接受模板的参数，从而省去交互式对话。为了查看某个特定模板接受哪些变量，可以使用参数 `vars` 并指明所需模块：
+现在我们熟悉了 TUI 界面，下面转向自动化。cbsd forms 允许通过环境变量接受模板的参数，从而省去交互式对话。为了查看某个特定模板接受哪些变量，可以使用参数 `vars` 并指明所需模块：
 
 ```sh
 ~ # cbsd forms module=redis vars
@@ -240,15 +240,15 @@ env H_PORT=9999 cbsd forms module=redis jname=jail1 inter=0
 
 ![CBSD 变量输出信息](../png/2022-0102/cbsd-part-1-production-04.png)
 
-这是模板工作结果导出的 CBSD 变量的输出信息。参数化格式可以通过掩码设置，掩码由配置文件 `forms_export_vars.conf` 在目录 `~cbsd/etc` 中定义。
+这是模块运行后导出的 CBSD 变量的信息输出。参数化格式可以通过掩码设置，掩码由 **~cbsd/etc** 目录中的配置文件 `forms_export_vars.conf` 定义。
 
 查看其默认值：
 
 [https://github.com/cbsd/cbsd/blob/v13.0.18/etc/defaults/forms_export_vars.conf](https://github.com/cbsd/cbsd/blob/v13.0.18/etc/defaults/forms_export_vars.conf)
 
-这些值可以自动导出到文件或各种服务发现服务，如 [Consul](https://www.consul.io/)。在这种情况下，你的集群会自动获取这些值，可以用于构建 SOA（面向服务的架构），但这是另一个话题。
+这些值可以自动导出到文件，或导出到 [Consul](https://www.consul.io/) 等各种服务发现系统。在这种情况下，你的集群会自动获取这些值，而这些值可用于构建 SOA（面向服务的架构），但这是另一个话题。
 
-除了 Redis，[这里](https://github.com/cbsd) 还有其他服务配置模板：命名为 `modules-forms-XXXX` 的仓库。例如，尝试使用以下模板：
+除了 Redis，[这里](https://github.com/cbsd) 还有其他服务配置模板，即命名为 `modules-forms-XXXX` 的仓库。例如，尝试使用以下模板：
 
 - modules-forms-memcached
 - modules-forms-mysql
@@ -261,14 +261,14 @@ env H_PORT=9999 cbsd forms module=redis jname=jail1 inter=0
 
 ## 它是如何工作的
 
-Puppet 模块（或任何其他类似系统）中的参数，99% 的情况下都采用值参数的形式，通常以 YAML 格式参数化。为了方便用户，CBSD 提供 TUI 界面来处理基本表单，在这个界面中，与 HTML 表单类似，可以存在以下元素：
+Puppet 模块（或任何其他类似系统）中的参数，99% 的情况下都采用值参数的形式，通常以 YAML 格式参数化。为了方便用户，CBSD 提供 TUI 界面来处理基本表单，在这个界面中，与 HTML 表单类似，可以有以下元素：
 
 - 单选按钮（布尔类型的值为 true/false、yes/no）；
 - 复选框元素；
 - 已知特定值的下拉菜单；
 - 用于用户输入的自定义输入框；
 
-为了让参数保持通用，CBSD forms 使用 [SQLite3](https://www.sqlite.org/index.html) 数据库，它是一种描述参数输入、存储输入值的表单。记录（写入）格式是通用的，既适用于 TUI 对话框的自动生成（CBSD forms），也适用于 WEB/HTML 表单（[ClonOS](https://clonos.convectix.com/)），如下例所示。下面使用 CBSD forms 所需的格式创建 SQLite3 数据库：
+为了让参数以通用的形式保存，CBSD forms 使用 [SQLite3](https://www.sqlite.org/index.html) 数据库，它是一个描述参数输入并存储输入值的表单。记录（写入）格式是通用的，既适用于 TUI 对话框的自动生成（CBSD forms），也适用于 WEB/HTML 表单（[ClonOS](https://clonos.convectix.com/)），如下例所示。下面使用 CBSD forms 所需的格式创建 SQLite3 数据库：
 
 ```sh
 sqlite3 /tmp/myforms.sqlite <<EOF
@@ -306,13 +306,13 @@ EOF
 
 下面详细说明这些行中的一些内容。其中最重要的表格列是：
 
-- `param` – 直接的参数名称，表示要获取的值；
+- `param` – 参数名本身，我们要获取的正是它的值；
 - `desc` – 相关的描述（如果适用）；
 - `def` – 默认值；
 - `new` – 用户输入的新值；
 - `type` – 字段类型：inputbox、delimiter、password、group_add、group_del、radio、checkbox。
 
-接下来的两行添加了两个参数，也就是我们希望获取的值：FreeBSD 和 DragonFlyBSD。每个参数都有自己的默认值，并且都使用 inputbox 字段格式，因此用户可以自由输入任意字符串。
+接下来的两行添加了两个参数，即 FreeBSD 和 DragonFlyBSD；我们想获取的正是它们的值。每个参数都有自己的默认值，并且都使用 inputbox 字段格式，因此用户可以自由输入任意字符串。
 
 在这个表单上运行 cbsd forms 脚本：
 
@@ -328,9 +328,9 @@ Redis 服务的表单结构更为复杂，因为它包含布尔类型和下拉�
 
 ![Redis 服务表单结构](../png/2022-0102/cbsd-part-1-production-07.png)
 
-以表格 [memory_policy_select](http://clonos.bsdstore.ru:81/phpliteadmin.php?database=%2Fusr%2Fjails%2Fvar%2Fdb%2Fredis.sqlite&table=memory_policy_select&fulltexts=0&numRows=30&action=row_view) 为例，这是 memory_policy 参数的选择类型变体表：
+以表格 [memory_policy_select](http://clonos.bsdstore.ru:81/phpliteadmin.php?database=%2Fusr%2Fjails%2Fvar%2Fdb%2Fredis.sqlite&table=memory_policy_select&fulltexts=0&numRows=30&action=row_view) 为例，这是 select 类型的 `memory_policy` 参数可选值表：
 
-![memory_policy 选择类型变体表](../png/2022-0102/cbsd-part-1-production-08.png)
+![memory_policy 参数可选值表](../png/2022-0102/cbsd-part-1-production-08.png)
 
 在 WEB 界面中，自动生成的表单（截图来自 ClonOS）如下所示：
 
@@ -352,13 +352,13 @@ TUI 界面提供了类似的选择：
 
 - 使用 nullfs 挂载 overlay 文件系统，将 cbsdpuppet1 系统容器中的 puppet7 包文件挂载到目标容器（jail1）的 **/tmp/XXX** 目录；
 - 将包含模块参数的 YAML 文件渲染到目标容器（jail1）；
-- 获取 puppet apply 指令，应用于可配置容器（jail1），以便从 **/tmp/XXX** 目录应用 puppet 清单。
+- 将 puppet apply 指令取到可配置容器（jail1）中，以便从 **/tmp/XXX** 目录应用 puppet 清单。
 
 例如，以下是应用参数时 nullfs 挂载点的样子：
 
 ![nullfs 挂载点截图](../png/2022-0102/cbsd-part-1-production-12.png)
 
-服务配置完成后，临时 nullfs 文件系统会被卸载，因为它们已经不再需要。因此，在上述示例中查看 jail1 容器内已安装的软件，不会看到 puppet7 包或它依赖的文件。
+服务配置完成后，临时 nullfs 文件系统会被卸载，因为它们不再需要。因此，在上述示例中查看 jail1 容器内已安装的软件，不会看到 puppet7 包或它依赖的文件。
 
 ```sh
 ~ # cbsd jexec jname=jail1 pkg info
@@ -366,13 +366,13 @@ pkg-1.17.4 Package manager
 redis-6.2.6 Persistent key-value database
 ```
 
-换句话说，使用 cbsdpuppet1 容器后，你无需在每个容器中安装 puppet7 和必要的依赖项——配置应用不依赖于目标容器中是否存在任何系统软件。
+换句话说，使用 cbsdpuppet1 容器后，你无需在每个容器中安装 puppet7 和必要的依赖项——所配置的应用不依赖于目标容器中是否存在任何系统软件。
 
 ## 尾声
 
-cbsd forms 是 CBSD 框架在处理基于 jail 的容器时最强大的功能之一，它在 CBSD 和配置管理器之间架起了桥梁。因此，CBSD 项目不再依赖 sed/awk 脚本支持和静态模板，而是为适当的 Puppet 模块贡献 FreeBSD 支持，即使该模块已经不再被维护：如果某个模块能够在 FreeBSD 环境中运行，你可以通过 cbsd forms 透明使用它。这对特定的 CBSD 用户和所有 FreeBSD 上的 Puppet 用户都有好处。如果你使用其他配置系统，可以通过 cbsd forms 脚本调用其他系统。
+cbsd forms 是 CBSD 框架在处理基于 Jail 的容器时最强大的功能之一，它在 CBSD 和配置管理器之间架起了桥梁。因此，CBSD 项目不再依赖 sed/awk 脚本支持和静态模板，而是为相应的 Puppet 模块贡献 FreeBSD 支持，即使该模块已停止支持：如果某个模块能够在 FreeBSD 环境中运行，你可以通过 cbsd forms 透明地使用它。这对特定的 CBSD 用户和所有 FreeBSD 上的 Puppet 用户都有好处。如果你使用其他配置系统，可以通过 cbsd forms 脚本调用其他系统。
 
-CBSD 项目支持基于现有模板的即用型镜像的变体和分发，你可以通过 CBSD 仓库使用 `cbsd repo` 和 `cbsd images`。请参阅内联文档和示例：
+CBSD 项目持续维护并分发基于现有模板的即用型镜像的各个变体，你可以通过 CBSD 仓库使用 `cbsd repo` 和 `cbsd images`。请参阅内联文档和示例：
 
 ```sh
 ~ # cbsd repo --help
@@ -383,4 +383,4 @@ CBSD 项目支持基于现有模板的即用型镜像的变体和分发，你可
 
 ---
 
-**OLEG GINZBURG** 生活在俄罗斯，担任 [X5 Retail group](https://x5.ru/en/) 的 DevOps 工程师。他自 ZX Spectrum（**译者注：英国公司 Sinclair Research 于 1982 年发布的个人电脑。**）以来便热爱计算机科学，是 Unix 和 FreeBSD 爱好者。他是 FreeBSD 的推广者，并参与多个项目：CBSD、[ClonOS](https://clonos.convectix.com/)、[MyB](https://myb.convectix.com/)、[K8Sbhyve](https://k8s-bhyve.convectix.com/) 和 [AdvanceBSD group](https://www.reddit.com/r/AdvanceBSD/)。
+**Oleg Ginzburg** 生活在俄罗斯，担任 [X5 Retail group](https://x5.ru/en/) 的 DevOps 工程师。他自 ZX Spectrum（**译者注：英国公司 Sinclair Research 于 1982 年发布的个人电脑。**）以来便热爱计算机科学，是 Unix 和 FreeBSD 爱好者。他是 FreeBSD 的推广者，并参与多个项目：CBSD、[ClonOS](https://clonos.convectix.com/)、[MyB](https://myb.convectix.com/)、[K8S-bhyve](https://k8s-bhyve.convectix.com/) 和 [AdvanceBSD group](https://www.reddit.com/r/AdvanceBSD/)。

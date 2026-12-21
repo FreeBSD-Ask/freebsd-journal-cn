@@ -1,5 +1,18 @@
 # 编辑日志
 
+- 2026.12.22（补遗复核：2022-0102 期 10 篇，全期完成；5 篇由子代理并行校订）
+  - `letter-from-the-foundation`：误作 H2 的欢迎句改回正文段落；Kristoff 改 Kristof；“又一篇章”改“又一篇”；签名加书名号
+  - `events-calendar`：日期范围统一为 –（7 月 28–31 日）；“一般问答”改“综合问答”；YouTube 链接句补句号
+  - `contributing-to-the-freebsd-ports-collection`：逐句校订（署名与简介 Mateusz Piotrowski 正常化；suspend 由“休眠”改“挂起”；“高效”改“效率”；“官方名称”改“官方术语”；“基于真实的故事”改“取材于真实故事”；拆长定语与被动句；`pkg-plist` 加代码；portedit、portfmt 去反引号；Porter’s 弯撇号改直撇号）
+  - `mingrone-revised`：全文逐段校订 582 行（补“禁用 **/etc/pkg/FreeBSD.conf** 中配置的默认仓库”这一漏译；`--ff-only` 段“派生自/数出/变基/将更改记录为新快照”；结论段重写；`PKG.CONF(5)` 改 `pkg.conf(5)`；“一级平台”统一“tier 1 平台”；“审查人”统一“审查者”；“特性分支”统一“功能分支”；为 `-i`、`HEAD~7`、`pick`、`squash` 等补行间代码；署名 Joseph Mingrone/Joe Mingrone 正常化；rum 脚本注释译为中文）
+  - `cbsd-part-1-production`：全文逐段校订 386 行（bhyve 仅修饰虚拟机；`param` 列释义；服务发现系统；Jail、Puppet 大小写；作者 Oleg Ginzburg；K8Sbhyve 改 K8S-bhyve；**~cbsd/etc** 路径加粗；`maxmemory` 等参数加代码；Fockerfile 代码块按原文恢复 YAML 缩进）
+  - `porting-openbsds-pf-syncookie-code-to-freebsds-pf`：逐句校订（“消耗大部分内存”；mostly mitigated 改“在很大程度上缓解”；different sequence number from ours 补“与我们的不同”；SYN flood 统一“SYN 洪水攻击”；in-flight 统一“在途”；`pf.conf` 加代码；署名与简介 Kristof Provost 正常化；删“一个”滥用与“性”字伪学术词）
+  - `wipcft-mkjail`：署名与简介正常化；docker 改 Docker；zfs 改 ZFS（2 处）；Dan Lagille 改 Dan Langille；“源代码树导入到 GitHub”改“源代码导入 GitHub”；`sh` 加代码
+  - `reuschling-practical-ports`：署名与简介正常化；引用块补空格；fsck 双关保留；“审阅”改“评论”；ACM Queue 句重写；bikeshed 改“自行车棚”；良宽诗句改“没有改变”
+  - `conferencereports`：逐句校订约 30 处（Katie McMillan、René Ladan 正常化；“贝湾”改“昆特湾”；“知名”改“老牌”；“卓越领导”改“卓越负责人”；“评审委员会”改“选拔委员会”；“团结”改“情谊”；“阳台”改“露台”；“计算科学”改“计算机科学”；Wordpress 改 WordPress；Sourceforge 改 SourceForge；`\*BSD` 改为加粗转义；PGDay Austria）
+  - `janfeb-letters`：署名与简介正常化；“才让我成为老头子”改“才让我算得上老头子”；删除重复的“打包基本系统是 FreeBSD 的恶龙”单行；守则统一“系统管理员守则第 32 条”
+  - markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2015-0708 期 11 篇，全期完成）
   - `groupon-s-deal-on-freebsd`：补入框 1 的 DTrace 脚本（OCR 明显讹误 `tick-lsec`/`i—` 按 DTrace 语法更正为 `tick-1sec`/`i--`，注释译中文）；UBER 句、“最不紧张的一天”、`zpool scrub`、`pf.conf(5)` 并列、brick 术语、`socket(2)`、人员变更两句修正；框 2–5 的终端输出在现有 OCR 中残缺，无法可靠还原，暂缺
   - `freebsd-the-isilon-experience`：stable 分支“最高”改“最新”；两处长句按原意重排

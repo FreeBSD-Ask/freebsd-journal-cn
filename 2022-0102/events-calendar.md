@@ -17,13 +17,13 @@ Open Source 101 是一场聚焦开源“基础”的单日大会。3 月 29 日�
 
 ## SCALE 19x
 
-2022 年 7 月 28-31 日
+2022 年 7 月 28–31 日
 
 美国加州洛杉矶
 
 <https://www.socallinuxexpo.org/scale/19x>
 
-SCaLE 19X——第 19 届年度南加州 Linux 大会——将于 2022 年 7 月 28-31 日在加州洛杉矶举行。SCaLE 是北美规模最大的社区主办的开源和自由软件大会，每年在大洛杉矶地区举行。Roller Angel 也会在会议期间主持一场 FreeBSD 工作坊。
+SCaLE 19X——第 19 届年度南加州 Linux 大会——将于 2022 年 7 月 28–31 日在加州洛杉矶举行。SCaLE 是北美规模最大的社区主办的开源和自由软件大会，每年在大洛杉矶地区举行。Roller Angel 也会在会议期间主持一场 FreeBSD 工作坊。
 
 ## FreeBSD Fridays
 
@@ -37,6 +37,6 @@ SCaLE 19X——第 19 届年度南加州 Linux 大会——将于 2022 年 7 月
 
 <https://wiki.freebsd.org/OfficeHours>
 
-与 FreeBSD 社区成员一起参加 FreeBSD Office Hours。从一般问答到基于主题的演示和教程，Office Hours 是获取 FreeBSD 相关问题答案的好途径。
+与 FreeBSD 社区成员一起参加 FreeBSD Office Hours。从综合问答到基于主题的演示和教程，Office Hours 是获取 FreeBSD 相关问题答案的好途径。
 
-往期节目可在 FreeBSD YouTube 频道观看：<https://www.youtube.com/c/FreeBSDProject>
+往期节目可在 FreeBSD YouTube 频道观看：<https://www.youtube.com/c/FreeBSDProject>。
