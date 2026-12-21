@@ -1,7 +1,7 @@
 # FreeBSD 的新面孔
 
 - 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2021/03/New-Faces.pdf)
-- 作者：**DRU LAVIGNE**
+- 作者：**Dru Lavigne**
 
 本栏目旨在聚焦近期获得 commit bit 的贡献者，向 FreeBSD 社区介绍他们。
 
@@ -15,7 +15,7 @@ Lutter：我出生在前捷克斯洛伐克。我父亲是电子爱好者，他�
 
 我收集老式计算机（尤其是 Sinclair 的 8 位计算机），也会把一些时间花在电气工程和电子学上。
 
-我住在首都布拉迪斯拉发（注：斯洛伐克首都），有两个孩子——8 岁的儿子正开始接触 Python；10 岁的女儿则更喜欢 LUA 语言。
+我住在首都布拉迪斯拉发，有两个孩子——8 岁的儿子正开始接触 Python；10 岁的女儿则更喜欢 LUA 语言。
 
 ## 你是如何第一次了解到 FreeBSD 的？FreeBSD 的哪些方面吸引了你？
 
@@ -25,14 +25,14 @@ FreeBSD 令我着迷的是，与 Linux 相比，它是一个紧凑的系统，�
 
 ## 你是如何成为一名提交者的？
 
-Lutter：使用 FreeBSD 越久，遇到的各个 Port 和基本系统中的 bug 就越多。随着时间推移（从 2004 年起），我开始提交 bug 报告并贡献补丁。直到去年年底，我才与 Sergey A. Osokin 谈起此事，提到有时我提交的 bug 报告长时间无人解决，而我也希望参与开发。Sergei 建议由他去打听一下。某天，我收到 René Ladan 的邮件，通知我已作为 Ports 提交者成为 FreeBSD 开发社区的一员。我非常高兴和荣幸。我要感谢 Sergey 让我有机会加入这个了不起的社区，还要感谢 Steve Wills 帮我解答那些出于好奇的问题。
+Lutter：使用 FreeBSD 越久，遇到的各个 Port 和基本系统中的 bug 就越多。随着时间推移（从 2004 年起），我开始提交 bug 报告并贡献补丁。直到去年年底，我才与 Sergey A. Osokin 谈起此事，提到有时我提交的 bug 报告长时间无人解决，而我也希望参与开发。Sergei 建议由他去打听一下。某天，我收到 René Ladan 的邮件，通知我已作为 Ports 提交者成为 FreeBSD 开发社区的一员。我非常高兴和荣幸。我要感谢 Sergey 让我有机会加入这个了不起的社区，还要感谢 Steve Wills 帮我解答我出于好奇提出的问题。
 
 ## 自从加入 FreeBSD 项目以来，你的经历如何？你有什么建议给那些有兴趣成为 FreeBSD 提交者的读者？
 
-Lutter：我已经为 FreeBSD 贡献补丁很长时间，因此见过提交者和提交过程如何运作，也了解代码评审如何进行（每个贡献者都应该学习使用 Phabricator）。因此，我的印象一直是积极的。通过建设性的讨论，任何尖锐的分歧都可以化解，同时也能从更有经验的提交者那里学到很多，反之亦然。
+Lutter：我已经为 FreeBSD 贡献补丁很长时间，因此见过提交者和提交过程如何运作，也了解代码评审如何进行（每个贡献者都应该学习使用 Phabricator）。所以我的印象一直是积极的。通过建设性的讨论，任何尖锐的分歧都可以化解，同时也能从更有经验的提交者那里学到很多，反之亦然。
 
 此外，阅读（并最终记住）《Port 开发者手册》和《提交者指南》中的信息也是个好主意。例如，我在其中找到了许多关于 Subversion 和基于它的流程（如 MFH 等）的信息。
 
 ---
 
-**DRU LAVIGNE** 是《BSD Hacks》和《The Best of FreeBSD Basics》的作者。
+**Dru Lavigne** 是《BSD Hacks》和《The Best of FreeBSD Basics》的作者。

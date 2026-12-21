@@ -1,7 +1,7 @@
 # Netflix Open Connect
 
 - 原文：[Netflix Open Connect](https://freebsdfoundation.org/wp-content/uploads/2021/03/Netflix-Open.pdf)
-- 作者：**GREG WALLACE**
+- 作者：**Greg Wallace**
 
 ## 概述
 
@@ -9,7 +9,7 @@ Netflix（纳斯达克股票代码：NFLX）是全球领先的流媒体娱乐服
 
 Open Connect 是负责将 Netflix 电视节目和电影传送给全球会员的全球网络。此类网络通常被称为内容分发网络（CDN），因为它的工作是将人们观看的内容放到他们附近，以高效地传递基于互联网的内容（通过 HTTP/HTTPS）。Open Connect 设备运行轻度定制的 FreeBSD 版本。<https://openconnect.netflix.com/Open-Connect-Overview.pdf>
 
-Netflix 拥有几位 FreeBSD 提交者，Open Connect 团队的其他成员也为上游贡献了代码。
+Netflix 雇有几位 FreeBSD 提交者，Open Connect 团队的其他成员也为上游贡献了代码。
 
 ## Open Connect 达到超过 100 Tb/s 的峰值流量
 
@@ -17,7 +17,7 @@ Netflix 拥有几位 FreeBSD 提交者，Open Connect 团队的其他成员也�
 
 他们可不缺娱乐。“史上每一部电影，任何语言，任何时间，不分昼夜。”
 
-客人惊愕地自言自语：“这怎么可能？”怎么可能呢！（继续往下读）。二十年后的今天，酒店电视成了最后一批提供“史上每一部电影”的设备。技术似乎不无讽刺意味。
+客人惊愕地自言自语：“这怎么可能？”怎么可能呢！（继续往下读）。二十年后的今天，酒店电视是最后仍在提供“史上每一部电影”的设备之一。技术似乎不无讽刺意味。
 
 在讨论流媒体娱乐和使其成为可能的技术的最新趋势时，Netflix 绝对是绕不开的话题。截至 2019 年 4 月，Netflix 美国目录包含 47,000 部电视节目和 4,000 部电影。Netflix 报告称，全球 Open Connect 网络在峰值时传送超过 100 Tb/s 的流量。根据 Sandvine 的数据，这约占 2019 年全球互联网总流量的 15%。
 
@@ -58,14 +58,14 @@ Open Connect CDN 的主力是 Open Connect Appliances，简称 OCA。这些设�
 
 ![Open Connect Appliance 设备图](../png/2021-0102/netflix-open-02.png)
 
-- 40Gb/s OCA 存储设备，具有 248TB 存储（2RU 机架形式）
+- 40Gb/s OCA 存储设备，具有 248TB 存储（2RU 规格）
   - FreeBSD
   - NGINX
   - BIRD 互联网路由守护进程
 
 ## 吞吐量效率
 
-这些 OCA 有多高效？使用 FreeBSD 和商用零件，Netflix 在配备 Intel 6122 CPU、96GB RAM 和 16TB NVMe 闪存的 1RU 机架中，以约 55% 的 CPU 占用率实现了 90 Gb/s 的 TLS 加密连接服务吞吐量。
+这些 OCA 有多高效？使用 FreeBSD 和商用部件，Netflix 在配备 Intel 6122 CPU、96GB RAM 和 16TB NVMe 闪存的 1RU 机架中，以约 55% 的 CPU 占用率实现了 90 Gb/s 的 TLS 加密连接服务吞吐量。
 
 由于目标是尽可能多地将代码提交到上游，所有 FreeBSD 用户都能受益于帮助 Netflix 实现这种性能的许多增强功能。其中一些贡献包括 NUMA 增强、异步 sendfile、内核 TLS、Pbuf 分配增强、“未映射”mbufs、I/O 调度、TCP 算法和 TCP 日志基础设施。
 
@@ -84,7 +84,7 @@ Open Connect CDN 的主力是 Open Connect Appliances，简称 OCA。这些设�
 
 ## 提高效率和隐私保护 — 内核 TLS
 
-为保护最终用户的隐私，Netflix 于 2016 年添加传输层安全性（TLS）。Jan Ozer 在《Streaming Media》杂志的文章中很好地总结了这一举措：
+为保护最终用户的隐私，Netflix 于 2016 年添加传输层安全（TLS）。Jan Ozer 在《Streaming Media》杂志的文章中很好地总结了这一举措：
 
 > Netflix 早就部署了 DRM 防盗版，并通过 HTTPS 在账户登录和任何管理操作中保护客户数据。但是，实际视频数据传输并未受保护，因此服务器和客户端之间通信中的任何信息都可能被黑客、网络管理员或 ISP 访问。这些信息可用于判断观众正在观看的内容，或许还有其他细节。
 
@@ -100,7 +100,7 @@ Open Connect CDN 的主力是 Open Connect Appliances，简称 OCA。这些设�
 
 **内核内 TLS Web 服务**
 
-在 2019 年 EuroBSD 演讲中，Drew Gallatin 和 Slava Shwartsman 展示了 kTLS 如何将带宽性能提升 50 Gb/s，同时降低 CPU 占用率。TLS 性能提升的下一个前沿是所谓的 NIC TLS，加密操作由硬件完成。如下图所示，这有望显著降低 CPU 利用率。
+在 2019 年 EuroBSDCon 演讲中，Drew Gallatin 和 Slava Shwartsman 展示了 kTLS 如何将带宽性能提升 50 Gb/s，同时降低 CPU 占用率。TLS 性能提升的下一个前沿是所谓的 NIC TLS，加密操作由硬件完成。如下图所示，这有望显著降低 CPU 利用率。
 
 ![内核 TLS 性能对比图](../png/2021-0102/netflix-open-06.png)
 
@@ -108,7 +108,7 @@ Open Connect CDN 的主力是 Open Connect Appliances，简称 OCA。这些设�
 
 原始（~2016）Netflix 100G NVMe 闪存设备
 
-**Netflix 使用 TLS 视频服务**
+**Netflix 使用 TLS 提供视频服务**
 
 ## 达到 200 Gb/s 的 NUMA 优化
 
@@ -147,4 +147,4 @@ NUMA 使 CPU 访问本地资源（例如内存）成本更低，访问连接到�
 
 ---
 
-**GREG WALLACE** 是一位自由职业的技术营销人员，自 2005 年以来一直与开源软件和社区合作。除了目前在 FreeBSD 基金会的工作外，Greg 还涉猎 Kubernetes、安全、DevOps 和路由。此前，他曾领导 Node.js、ODPi 和 Hyperledger 的营销工作。
+**Greg Wallace** 是一位自由职业的技术营销人员，自 2005 年以来一直与开源软件和社区合作。除了目前在 FreeBSD 基金会的工作外，Greg 还涉猎 Kubernetes、安全、DevOps 和路由。此前，他曾领导 Node.js、ODPi 和 Hyperledger 的营销工作。

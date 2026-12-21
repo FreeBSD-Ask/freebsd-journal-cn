@@ -1,7 +1,7 @@
 # Tarsnap 的 FreeBSD 集群
 
 - 原文：[Tarsnap’s FreeBSD Cluster](https://freebsdfoundation.org/wp-content/uploads/2021/03/Tarsnaps-FreeBSD.pdf)
-- 作者：**COLIN PERCIVAL**
+- 作者：**Colin Percival**
 
 ![Tarsnap 备份服务](../png/2021-0102/tarsnaps-freebsd-01.png)
 
@@ -9,9 +9,9 @@ Tarsnap 是一项在线备份服务，注重安全性——事实上，当我在
 
 ## 定制的 AMIs
 
-虽然 Tarsnap 使用的所有 EC2 实例都运行 FreeBSD，但从未从 FreeBSD 项目发布的“标准”FreeBSD Amazon Machine Images（AMIs）启动过。相反，我使用五年前创建的工具来构建轻度定制的 FreeBSD 镜像：“AMI Builder”AMI，适用于 FreeBSD 12.2-RELEASE，AMI ID 为 ami-085ee41974babf1f1，位于 us-east-1 EC2 区域。这些 AMI Builder 并不是 FreeBSD 项目提供的，而是我在每次发布后自行构建并发布的；希望将来能将这些集成到发布工程团队执行的构建过程中。
+虽然 Tarsnap 使用的所有 EC2 实例都运行 FreeBSD，但它们从来不是从 FreeBSD 项目发布的“标准”FreeBSD Amazon Machine Images（AMI）启动的。相反，我使用五年前创建的工具来构建轻度定制的 FreeBSD 镜像：“AMI Builder” AMI，适用于 FreeBSD 12.2-RELEASE，AMI ID 为 ami-085ee41974babf1f1，位于 us-east-1 EC2 区域。这些 AMI Builder 目前并不是 FreeBSD 项目提供的，而是我在每次发布后自行构建并发布的；希望将来能将这些集成到发布工程团队执行的构建过程中。
 
-为了创建“Tarsnap FreeBSD 12.2-RELEASE”镜像，我首先启动上述的 AMI Builder，然后大约等待 20 分钟，期间虚拟机启动并将（标准的）FreeBSD 12.2-RELEASE 安装到其虚拟磁盘上。然后将该磁盘挂载到 **/mnt/**，而挂载在 **/** 的 FreeBSD 系统则从内存磁盘运行，并已启动 sshd 进程。
+为了创建“Tarsnap FreeBSD 12.2-RELEASE”镜像，我首先启动上述的 AMI Builder，然后大约等待 20 分钟，期间虚拟机启动并将（标准的）FreeBSD 12.2-RELEASE 安装到其虚拟磁盘上。然后将该磁盘挂载到 **/mnt/**，同时挂载在 **/** 的 FreeBSD 系统从内存磁盘运行，并启动了 sshd 进程。
 
 待我可以通过 SSH 连接到 AMI Builder（像 EC2 中的其他 FreeBSD 镜像一样，使用我提供给 EC2 的 SSH 密钥和用户名 ec2-user），我就开始设置一些我希望在所有 Tarsnap 系统中使用的标准配置：
 
@@ -34,15 +34,15 @@ FreeBSD 项目提供了用于 Ports 树中软件的二进制软件包，大多�
 - 在某些情况下，我希望使用非默认的 Ports 选项。
 - 作为 FreeBSD 开发者，有时我会提交更新并希望立即使用它们，而不是等到下一个计划的软件包集发布。
 
-将来可能这两种情况都不再适用——也许我设置了非默认选项的 Ports 会获得提供我需要的功能的“flavors”，也许 FreeBSD 项目将来会在每次 Ports 更新时极其快速地构建软件包（但考虑到新的编译器发布速度不断加快且性能不断下降，这似乎不太可能）。在此期间，运行我自己的软件包构建既简单又方便。
+将来可能这两种情况都不再适用——也许我设置了非默认选项的 Ports 会获得提供我需要的功能的“flavors”，也许 FreeBSD 项目将来会在每次有 Port 更新时极其快速地构建软件包（但考虑到新的编译器发布速度不断加快、性能却不断下降，这似乎不太可能）。在此期间，运行我自己的软件包构建既简单又方便。
 
-我为此使用 poudriere，设置构建过程非常简单：安装 poudriere 后，只需运行 `poudriere ports -c` 和 `poudriere jail -c -j JAILNAME -v 12.2-RELEASE`。之后，我在 **/usr/local/etc/poudriere.d/make.conf** 中设置一些选项，并添加一个 cron 任务来运行 `poudriere bulk -f` **/root/pkgs-wanted**（其中列出了我需要的软件包），并使用 lighttpd 来提供生成的软件包。
+我为此使用 poudriere，设置构建过程非常简单：安装 poudriere 后，只需运行 `poudriere ports -c` 和 `poudriere jail -c -j JAILNAME -v 12.2-RELEASE`。之后，我在 **/usr/local/etc/poudriere.d/make.conf** 中设置一些选项，并添加一个 cron 任务来运行 `poudriere bulk -f /root/pkgs-wanted`（其中列出了我需要的软件包），再使用 lighttpd 来提供生成的软件包。
 
 在我使用的每月 15 美元的“t3.small”EC2 实例上，构建 Tarsnap 服务器上使用的完整软件包集大约需要 2 小时，但大多数软件包构建任务比这快得多，因为 poudriere 以增量方式运行，不会重新编译未更改的软件包。事实上，如果不是因为一个细节，我可能会使用更小的 EC2 实例：一些 C++ 编译在仅有 1 GB 内存的实例上会失败。
 
 ## Web 服务器
 
-Tarsnap 的“集群”包括两台非常轻量级的 Web 服务器，运行在 EC2“t3.nano”实例上。在一个 Web 框架和丰富的 Web 应用程序使得 JavaScript 函数调用成为常态的时代，Tarsnap 网站的特别之处可能在于其古老的设计：网站的公开部分完全是静态 HTML——除了一个用来包装内容、添加头部和导航部分的 shell 脚本外，其他完全是手写的——账户创建和管理代码由一些 CGI 脚本组成……这些脚本是用 C 语言编写的。虽然 CGI 脚本存在固有的性能问题——派生一个进程比在 Web 服务器上下文中运行代码或将请求转发到另一个长时间运行的守护进程要昂贵得多——但就 Tarsnap 而言，我倒希望用户多到让网站出现性能问题。
+Tarsnap 的“集群”包括两台负载很轻的 Web 服务器，运行在 EC2“t3.nano”实例上。在一个 Web 框架和丰富的 Web 应用程序使得 JavaScript 函数调用成为常态的时代，Tarsnap 网站的特别之处可能在于其古老的设计：网站的公开部分完全是静态 HTML——除了一个用来包装内容、添加头部和导航部分的 shell 脚本外，其他完全是手写的——账户创建和管理代码由一些 CGI 脚本组成……这些脚本是用 C 语言编写的。虽然 CGI 脚本存在固有的性能问题——派生一个进程比在 Web 服务器上下文中运行代码或将请求转发到另一个长时间运行的守护进程要昂贵得多——但就 Tarsnap 而言，我倒希望用户多到让网站出现性能问题。
 
 然而，Web 服务器也有一些稍微现代化的方面：TLS 流量通过 hitch 解密，以保持加密代码与 Web 服务器代码的隔离；TLS 证书通过 Let’s Encrypt 和 certbot 获取；TLS 私钥存储在 Amazon Elastic File System（即 NFS 文件系统）中。虽然 hitch、Let’s Encrypt 和 certbot 都很常见，但 Amazon EFS 的用法可能值得解释一下。
 
@@ -63,11 +63,11 @@ Tarsnap 的所有电子邮件都通过一台邮件服务器路由。包括：
 
 电子邮件通过两种方式到达邮件服务器：经由外部网络接口上的 25 端口，或经由连接 spiped 的 8025 端口，再通过环回接口的 25 端口到达 qmail。以这种方式使用 spiped 不仅加密了“内部”网络流量，还巧妙地解决了邮件中继的问题：任何通过环回接口到达 qmail 的邮件都可以安全地转发到其他域。
 
-由于我使用 qmail，自然使用 Dan Bernstein 的 ezmlm（及其扩展 ezmlm-idx）来管理 Tarsnap 的邮件列表。“tarsnap 公告”列表需要审核，但其他列表对任何订阅者开放；幸运的是，我没有遇到过恶意评论问题，到目前为止，垃圾邮件机器人似乎还不够聪明，无法在尝试发信之前先订阅邮件列表。
+由于我使用 qmail，自然使用 Dan Bernstein 的 ezmlm（及其扩展 ezmlm-idx）来管理 Tarsnap 的邮件列表。“tarsnap 公告”列表需要审核，但其余列表允许任何订阅者发帖；幸运的是，我没有遇到过恶意挑衅问题，到目前为止，垃圾邮件机器人似乎还不够聪明，无法在尝试发信之前先订阅邮件列表。
 
 Tarsnap 的邮件列表档案可通过 HTTP/HTTPS 访问。我使用 mhonarc 将 ezmlm-idx 中的邮件列表帖子转换为 HTML 格式；使用 lighttpd 向全世界提供这些内容；并使用 hitch 为那些需要的人添加 TLS 层。在这里，很难想象 TLS 带来了什么安全性：邮件列表帖子是公开的，传输的字节数足以唯一标识正在下载的页面；尽管如此，一些人仍然强烈倾向于使用 TLS，即使它没有任何实际用途。
 
-最后，外发邮件通过 shell 脚本发送，该脚本运行两个“qmail-remote”程序之一：原始的 qmail-remote，它通过 SMTP 直接发送邮件，或者我编写的“qmail-remote-ses”，它通过亚马逊的简单邮件服务（SES）发送邮件。不幸的是，将邮件送入收件箱变得越来越困难，因此对于交易邮件，我将任务交给亚马逊；以每千封邮件 0.10 美元的费用，亚马逊只需在送达率上稍好一些就能回本，尤其是对那些愿意付费注册的客户而言。另一方面，邮件服务器过于严格的用户不太可能订阅 Tarsnap 的邮件列表——因此，我依赖 qmail 和直接 SMTP 发送这些邮件流量并无问题。
+最后，外发邮件通过 shell 脚本发送，该脚本运行两个“qmail-remote”程序之一：原始的 qmail-remote，它通过 SMTP 直接发送邮件，或者我编写的“qmail-remote-ses”，它通过 Amazon Simple Email Service（SES）发送邮件。不幸的是，将邮件送入收件箱变得越来越困难，因此对于交易邮件，我将任务交给亚马逊；以每千封邮件 0.10 美元的费用，亚马逊只需在送达率上稍好一些就能回本，尤其是对那些愿意付费注册的客户而言。另一方面，邮件服务器过于严格的用户不太可能订阅 Tarsnap 的邮件列表——因此，我依赖 qmail 和直接 SMTP 发送这些邮件流量并无问题。
 
 ## 监控
 
@@ -93,7 +93,7 @@ spiped 实用程序本质上是一个以加密安全的方式将一个套接字�
 
 当然，除了前述的基础设施外，还有 Tarsnap 备份服务本身。它运行在可以称为“遗留”的系统上：由于它直接负责确保客户数据的安全——更不用说带来收入——我允许备份服务落后于其他系统（当然，安全方面除外）。目前，它使用的是较旧版本的 FreeBSD 和较旧的 EC2 实例类型——这一事实使它免受（最近新增的）ENA 网络接口驱动程序中的稳定性问题的影响，这些问题已在 FreeBSD-EN-20:11.ena Errata Notice 中得到修复——且唯一安装的第三方软件包是我在“Tarsnap FreeBSD AMI”中拥有的软件包——即那些让我能够安全连接进行管理的软件包，以及用于发送外发邮件的软件包。除此之外，唯一运行的代码是 Tarsnap 的专有代码——一些守护进程，以及用于内部性能监控和夜间计费的 cron 作业。
 
-随着时间的推移，我预计会在备份服务中使用更多开源代码——或者我应该说，我已经发布了开源代码，预计未来会在备份服务中使用。我围绕 Tarsnap 对元数据存储的需求设计了 kivaloo 数据存储，最初发布代码并在以后使用它才是有意义的。Tarsnap 将客户数据存储在 Amazon S3 中，但为了能够按需检索数据，有必要跟踪每个数据块存储的位置。这导致了一种数据存储使用模式——键和值大约为 40 字节的表——大多数数据存储系统对此优化不佳。
+随着时间的推移，我预计会在备份服务中使用更多开源代码——或者我应该说，我已经发布了开源代码，预计未来会在备份服务中使用。我围绕 Tarsnap 对元数据存储的需求设计了 kivaloo 数据存储，先发布代码、以后再使用，才说得通。Tarsnap 将客户数据存储在 Amazon S3 中，但为了能够按需检索数据，有必要跟踪每个数据块存储的位置。这导致了一种数据存储使用模式——键和值大约为 40 字节的表——大多数数据存储系统对此优化不佳。
 
 ## 未来方向
 
@@ -103,4 +103,4 @@ spiped 实用程序本质上是一个以加密安全的方式将一个套接字�
 
 ---
 
-**COLIN PERCIVAL** 自 2004 年起成为 FreeBSD 开发者，并于 2005 至 2012 年期间担任 FreeBSD 项目的安全官。2006 年，他创立了 Tarsnap 在线备份服务，并继续运营该服务。2019 年，因其将 FreeBSD 引入 EC2 的贡献，他被评为 Amazon Web Services Hero。
+**Colin Percival** 自 2004 年起成为 FreeBSD 开发者，并于 2005 至 2012 年期间担任 FreeBSD 项目的安全官。2006 年，他创立了 Tarsnap 在线备份服务，并继续运营该服务。2019 年，因其将 FreeBSD 引入 EC2 的贡献，他被评为 Amazon Web Services Hero。
