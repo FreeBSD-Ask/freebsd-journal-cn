@@ -1,5 +1,18 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2021-0304 期 10 篇，全期完成）
+  - `letter-from-the-foundation`：“这一次发行”改“这一个发行版”；“13.0 发行”加“版”；“特别专刊”改“《FreeBSD 期刊》特刊”
+  - `events-calendar`：署名大写改正常；“组织软件”改“日程管理软件”；日期范围统一为 –；eventbrite 改 Eventbrite
+  - `looking-to-the-future`：署名/简介大写改正常；“13.0 版本”等多处去“版本”；“工具的变革”改“工具的转变”；FreeBSD 手册加书名号；DocBook callouts 由“调用”改“标注”；MarkDown 改 Markdown；“规划后续系统”改“为未来的系统做规划”
+  - `freebsd-13-0-tool-chain`：逐句校订（“个别组件”改“各个组件”、补“仅面向 x86 和 PowerPC”、默认构建句还原、“内置 GCC”改“树内”、“对象文件”改“目标文件”、“Ports 和软件包集合”改“Ports 和软件包”、“库档案”改“库归档”、`.gcov` 加代码标记、期刊加书名号、CheriBSD“代码库”改“仓库”、署名正常化）
+  - `is-there-a-new-loader-in-freebsd-13-0`：逐句校订（删多余“的”、“由于”句调整、被动改主动、补译 Literally、“研究”改“接触”、“不起作用”改“效果不好”、unset 补“取消设置”、图注“与”改“带”、`VESA`/`ZFS` 大小写、Terminus 系列、ASCII 字符集、“0 至 7”、署名与简介正常化）
+  - `tcp-cubic-is-ready-to-take-flight`：逐句校订（“跨国”改“横跨全国”、“完整数据包”改“满尺寸数据包”、“传输的数据”改“注入的数据”、补译第 12 行插入语、多句去欧化、`cc_cubic` 加代码标记、图注合并、公式修正、署名正常化）
+  - `zstandard-compression-in-openzfs`：逐句校订（署名正常化、premier 补“首屈一指”、“压缩比适中”改“压缩比较高”、“性能”改“吞吐量”、recordsize 用代码、rebase 改“变基”、fast 级别回归原样、图表 `vs` 改“与”、“FreeBSD 12.2 中 ZFS”补“基本系统中的 ZFS”）
+  - `freebsd-vendor-summit`：署名/简介大写改正常；期刊加书名号；“不仅有录制”改“除了录制”；13.0/14.0 规划句去重复“和”；“社交小时”改“社交时段”
+  - `practical-ports-cant-git-enough`：署名/简介大写改正常；“主要版本”改“主要发行版”；Gitlab 统一为 GitLab；“中央真实来源”改“中央事实来源”；搭建句重写；流行原因句调整
+  - `we-get-letters`：逐句校订（署名/简介正常化、道歉段补“对你所做行为”、32 位计时器一句还原主语、release date 不再误译“即将上映”、journeyman 改“熟练”、a bunch of these 改“其中不少”等）
+  - markdownlint 0 问题
+
 - 2026.12.21（补账重核：2016-0910 期未入账 5 篇）
   - `freebsd-toolchain`：copy-free 误译“无版权限制”改“不受复制限制”；“执行的操作，编译器不会直接写入”句式调整；.d 文件句连用三个“包含”改写
   - `letter-from-the-foundation`：“那是最后一件事”习语改“那可是我最不想做的事”；“理事”统一为“董事”

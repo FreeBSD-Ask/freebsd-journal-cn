@@ -1,23 +1,23 @@
 # 活动日历
 
 - 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2021/05/Events-Calendar.pdf)
-- 作者：**ANNE DICKISON**
+- 作者：**Anne Dickison**
 
 截至 2021 年 9 月的 BSD 活动。如果有未在此处列出的 FreeBSD 相关活动，或对 FreeBSD 用户有意义的活动，请将详情发送至 <freebsd-doc@FreeBSD.org>。
 
-如果你的组织软件支持 iCalendar 格式，可订阅 FreeBSD 活动日历，其中包含此处列出的所有活动。
+如果你的日程管理软件支持 iCalendar 格式，可订阅 FreeBSD 活动日历，其中包含此处列出的所有活动。
 
 ## 2021 年 6 月 FreeBSD 开发者峰会
 
-6 月 9-11 日
+6 月 9–11 日
 
 线上
 
-欢迎参加 2021 年 FreeBSD 开发者峰会。这场线上活动将包含半天的会议环节，于 2021 年 6 月 9-11 日举行。活动免费参加，但需要通过 eventbrite 系统注册方可进入会议室。除厂商演讲外，我们还会安排讨论环节。更多信息可在 wiki 上找到。
+欢迎参加 2021 年 FreeBSD 开发者峰会。这场线上活动将包含半天的会议环节，于 2021 年 6 月 9–11 日举行。活动免费参加，但需要通过 Eventbrite 系统注册方可进入会议室。除厂商演讲外，我们还会安排讨论环节。更多信息可在 wiki 上找到。
 
 ## USENIX LISA21
 
-6 月 1-3 日
+6 月 1–3 日
 
 线上
 
@@ -25,7 +25,7 @@ LISA 是面向运维专业人士的顶尖大会，分享关于设计、构建、
 
 ## EuroBSDcon 2021
 
-9 月 16-19 日
+9 月 16–19 日
 
 奥地利维也纳
 
