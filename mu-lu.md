@@ -1,4 +1,4 @@
-# 目录
+# Table of contents
 
 * [FreeBSD 期刊](README.md)
 * [编辑日志](CHANGELOG.md)
@@ -228,7 +228,7 @@
 
 * [基金会来信](2023-0304/marapril-foundation-letter.md)
 * [活动日历](2023-0304/marapril-events-calendar.md)
-* [CheriBSD Port 和软件包](2023-0304/cheribsd-ports.md)
+* [CheriBSD Ports 和软件包](2023-0304/cheribsd-ports.md)
 * [让我们来试试 ChatGPT](2023-0304/gpt-practical-ports.md)
 * [GPU 直通](2023-0304/gpu-passthrough.md)
 * [会议报告：SCaLE20X](2023-0304/scale-conference-report.md)
