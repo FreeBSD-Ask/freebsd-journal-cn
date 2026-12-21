@@ -1,5 +1,17 @@
 # 编辑日志
 
+- 2026.12.22（补遗复核：2022-0506 期 9 篇，全期完成；5 篇由子代理并行校订）
+  - `mayjune-foundation-letter`：误作 H2 的欢迎句改回正文；Michal 改 Michał；《期刊》统一《FreeBSD 期刊》（3 处）；签名 Core Team 改“核心团队”，期刊加书名号，人名与职务之间补空行
+  - `events-calendarnew`：日期范围统一为 –（7 月 28–31 日、9 月 15–16 日、15–18 日、10 月 30 日–11 月 2 日）；“和……一起”改“与……一起”；“一般问答”改“综合问答”；YouTube 链接句补句号
+  - `bell-private-cloud`：全文逐段校订（备份主机“不对外转发流量”改“不接收转发的互联网流量”；温备份补“应用层”；VPS 补“成功就地克隆”；`remote hands` 改“远程支援”；hypervisor 统一“管理程序”；`host environments` 改“主机环境”；作者署名正常化；数据集路径加粗）
+  - `moritz-lldb`：逐句校订约 40 处（“集大成者”改“集大成之作”；“逐步执行”改“单步执行”；主线程标识符句修正；图 2、图 4 说明及事件乱序示例；删不必要被动句与“进行 + 名词”；native 统一“原生/非原生”；**ptrace(2)**、**lldb-server(1)** 保持加粗；**/dev/mem** 加粗；署名 Michał Górny、Kamil Rytarowski 正常化）
+  - `hiroki-ipv6`：逐段多轮校订（“第一部分”改“入门内容”；IPv6 与 IPv4 地址概念句、TCP/IP 应用使用方式句修正；“是，也不是”改“可以说有，也可以说没有”；清理“通过……来”“进行……通信”“不可全球路由”等；补“当前最佳实践”；统一“回环地址”；`IFDISABLED`、`nd6 options`、`inet6` 加行间代码；正文括号改全角；删除 6 处代码块行尾空格）
+  - `kernal-debugging`：逐句校订（末段补“对调试内核”；`swapped-out data` 改“换出的数据”；`little risk` 改“覆盖重要数据的风险很小”；简介 `most aspects` 改“大多数方面”；“安大略省的多伦多”修正；删“一个限制”“仅有内核转储本身”的重复；debugnet 双冒号长句改写；署名 Mark Johnston 正常化；**ftp/netdumpd** 路径加粗；裸命令 dumpon、netdumpd 去反引号）
+  - `practicalports`：逐句校订（“最后一个动作”改“最后几个动作之一”；学生句改为“学生助手在开发 NoSQL 数据库新版本”；maproot 段主客颠倒修正；“设置为 uid/gid 为 3000”去重复；补译 `Instead of Ceph`；“进行备份/挂载”“使得……更加”等改自然表达；裸命令 mount、nfsuserd 去反引号；署名与简介正常化）
+  - `wipcft-freebsd`：署名与简介正常化；关机跟踪句重写
+  - `letters`：“一个人不是愤世嫉俗或天真”改“人并非非‘愤世嫉俗’即‘天真’”；简介人名正常化；广告 `by` 改“著”
+  - markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2015-1112 期 9 篇，全期完成）
   - `the-bsd-router-project`：启动耗时句、误差线句修正；**projects/routing** 加粗
   - `migrating-jail-management-from-warden-to-iocage`：“它本身”指代歧义改“ZFS 本身”

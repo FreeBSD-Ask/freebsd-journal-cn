@@ -7,7 +7,7 @@
 
 ## SCALE 19x
 
-2022 年 7 月 28-31 日
+2022 年 7 月 28–31 日
 
 美国加州洛杉矶
 
@@ -16,12 +16,12 @@
 SCaLE 是北美规模最大的社区主办的开源和自由软件大会。
 
 - 7 月 29 日（星期五）参加 Roller Angel 的 FreeBSD 工作坊
-- 7 月 29-31 日前往基金会 502 号展位参观
+- 7 月 29–31 日前往基金会 502 号展位参观
 - 使用代码 BSD 可享受 50% 注册折扣
 
 ## EuroBSDCon FreeBSD 开发者峰会
 
-2022 年 9 月 15-16 日
+2022 年 9 月 15–16 日
 
 奥地利维也纳
 
@@ -31,7 +31,7 @@ SCaLE 是北美规模最大的社区主办的开源和自由软件大会。
 
 ## EuroBSDCon 2022
 
-2022 年 9 月 15-18 日
+2022 年 9 月 15–18 日
 
 奥地利维也纳
 
@@ -41,7 +41,7 @@ SCaLE 是北美规模最大的社区主办的开源和自由软件大会。
 
 ## All Things Open
 
-2022 年 10 月 30 日 - 11 月 2 日
+2022 年 10 月 30 日–11 月 2 日
 
 美国北卡罗来纳州罗利
 
@@ -53,6 +53,6 @@ All Things Open 是美国东海岸规模最大的开源/开放技术/开放网�
 
 <https://wiki.freebsd.org/OfficeHours>
 
-和 FreeBSD 社区成员一起参加 FreeBSD Office Hours。从一般问答到基于主题的演示和教程，Office Hours 是获取 FreeBSD 相关问题答案的好途径。
+与 FreeBSD 社区成员一起参加 FreeBSD Office Hours。从综合问答到基于主题的演示和教程，Office Hours 是获取 FreeBSD 相关问题答案的好途径。
 
-往期节目可在 FreeBSD YouTube 频道观看：<https://www.youtube.com/c/FreeBSDProject>
+往期节目可在 FreeBSD YouTube 频道观看：<https://www.youtube.com/c/FreeBSDProject>。

@@ -1,7 +1,7 @@
 # 进行中的工作/征求反馈：FreeBSD 启动性能
 
 - 原文：[WPT/CFT: FreeBSD Boot Performance](https://freebsdfoundation.org/wp-content/uploads/2022/06/WIPCFT-FreeBSD.pdf)
-- 作者：**TOM JONES**、**MITCHELL HORNE**
+- 作者：**Tom Jones**、**Mitchell Horne**
 
 对我们许多人来说，FreeBSD 系统启动所需的时间主要取决于机器从开机到通过系统固件进入加载程序（loader）所花费的时间。在服务器硬件上，初始化系统并进入加载程序的第一阶段可能需要几分钟。在这种环境中，很难过多操心 FreeBSD 启动过程中的几秒钟。
 
@@ -49,7 +49,7 @@ TSLOG 带来了 FreeBSD 启动过程的显著改进。自 Colin 在 2017 年开�
 
 ![BootTrace 启用后输出日志示例](../png/2022-0506/wipcft-freebsd-03.png)
 
-通过将 sysctl `kern.bootrace.shutdown_trace` 设置为 `1` 并关闭系统，可以进行关机跟踪。关机跟踪是一个相当困难的问题。关机过程结束时，系统已经关闭，你无法再从中获取启动性能跟踪的信息。为了解决这个问题，BootTrace 会将关机日志记录到系统的控制台。要恢复该日志，你需要一个能够记录发送到它的消息的控制台（例如串口）。
+通过将 sysctl `kern.bootrace.shutdown_trace` 设置为 `1` 并关闭系统，可以进行关机跟踪。关机跟踪是一个相当困难的问题。关机过程结束时，系统已经关闭，你没有可提取这些信息的系统。为了解决这个问题，BootTrace 会将关机日志记录到系统的控制台。要恢复该日志，你需要一个能够记录发送到它的消息的控制台（例如串口）。
 
 我测试系统的日志如下所示：
 
@@ -71,4 +71,4 @@ FreeBSD 启动过程的改进永远没有终点。随着时间的推移，服务
 
 ---
 
-**TOM JONES** 希望基于 FreeBSD 的项目能够获得应有的关注。他住在苏格兰东北部，并提供 FreeBSD 咨询服务。
+**Tom Jones** 希望基于 FreeBSD 的项目能够获得应有的关注。他住在苏格兰东北部，并提供 FreeBSD 咨询服务。
