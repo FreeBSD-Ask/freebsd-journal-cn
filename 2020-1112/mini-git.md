@@ -1,11 +1,11 @@
 # FreeBSD Git 快速入门
 
 - 原文：[FreeBSD mini-Git Primer](https://freebsdfoundation.org/wp-content/uploads/2021/01/Mini-Git.pdf)
-- 作者：**WARNER LOSH**
+- 作者：**Warner Losh**
 
 FreeBSD 项目已开始从 Subversion 迁移到 Git。这一举措筹划了一年多，是 FreeBSD 持续改进工作流程的下一步。项目希望 Git 更庞大的生态系统能帮助改进持续集成（CI）流程，让补丁提交更便捷，整体提高项目质量。
 
-本文面向这样的用户：下载 FreeBSD 源码、做本地修改，偶尔也向项目贡献修改。它将介绍 FreeBSD 在 Git 方面的使用，适用于已经大致熟悉 Git 基础知识的读者。在可能的情况下，本文会提供更深入的 Git 资料。网上有许多 Git 入门指南，其中 Git Book 是比较好的参考资料。
+本文面向这样的用户：下载 FreeBSD 源码、做本地修改，偶尔也向项目贡献修改。它将介绍 FreeBSD 在 Git 方面的使用，适用于已经大致熟悉 Git 基础知识的读者。在可能的情况下，本文会提供更深入的 Git 资料。网上有许多 Git 入门指南，其中 Git Book 讲得比较好。
 
 ## 跟进 FreeBSD src 代码库的最新动态
 
@@ -19,21 +19,20 @@ FreeBSD 项目已开始从 Subversion 迁移到 Git。这一举措筹划了一�
 
 ### 代码库
 
-目前有两个代码库，它们的提交哈希不同。旧的 GitHub 代码库与新的 cgit 代码库类似。然而，由于 GitHub 代码库中存在大量错误，在迁移到 Git 作为项目的最终事实来源时，我们不得不重新导出数据。
+目前有两个代码库，它们的提交哈希不同。旧的 GitHub 代码库与新的 cgit 代码库类似。然而，GitHub 代码库中存在大量错误，在把 Git 仓库确立为项目事实来源的迁移过程中，我们不得不重新导出数据。
 
-GitHub 代码库地址：
-[https://github.com/freebsd/freebsd.git](https://github.com/freebsd/freebsd.git)
+GitHub 代码库地址：<https://github.com/freebsd/freebsd.git>
 
 新的正式代码库地址：
 
-- HTTPS 方式：[https://git.freebsd.org/src.git](https://git.freebsd.org/src.git)
+- HTTPS 方式：<https://git.freebsd.org/src.git>
 - SSH 方式：`ssh://anonssh@git.freebsd.org/src.git`
 
 在以下命令中，这些地址将被表示为 `$URL`。
 
->**注意**
+> **注意**
 >
->FreeBSD 项目并未使用 Git 子模块（submodules），因为它们不适用于我们的工作流程和开发模式。我们如何跟踪第三方应用程序的变更在其他地方有详细讨论，并且对于一般用户而言无需关心。
+> FreeBSD 项目并未使用 Git 子模块（submodules），因为它们不适用于我们的工作流程和开发模式。我们如何跟踪第三方软件的变更在其他地方有详细讨论，普通用户通常也无需关心。
 
 ### 完整克隆（Deep Clone）
 
@@ -45,7 +44,7 @@ GitHub 代码库地址：
 
 以上命令用于执行完整克隆。`branch` 应该是前一节中列出的分支之一。如果是 `main/master` 分支，则可以省略。`目录` 是可选参数，指定克隆后的存放位置（默认为克隆的代码库名称，如 `freebsd` 或 `src`）。
 
-如果你对历史记录感兴趣、计划做本地修改，或者需要在多个分支上工作，完整克隆是最佳选择。此外，这种方式也最容易保持代码库的最新状态。如果你只对某个分支的历史感兴趣，并且磁盘空间有限，可以使用参数 `--single-branch` ，仅下载指定分支的历史记录（但某些合并提交可能不会引用被合并的分支，这对某些需要详细历史记录的用户来说可能很重要）。
+如果你对历史记录感兴趣、计划做本地修改，或者需要在多个分支上工作，完整克隆是最佳选择。此外，这种方式也最容易保持代码库的最新状态。如果你只对某个分支的历史感兴趣，并且磁盘空间有限，可以使用参数 `--single-branch`，仅下载指定分支的历史记录（但某些合并提交可能不会引用被合并的分支，对需要完整历史细节的用户来说，这一点可能很重要）。
 
 ### 浅克隆（Shallow Clone）
 
@@ -110,7 +109,7 @@ git checkout -b
 HEAD is now at 08b8197a742a hook gpiokeys.4 to the build
 ```
 
-最后一行来自于所检出的哈希值及该提交的第一行提交信息。Git 允许使用最短唯一前缀来缩写哈希值，但 Git 本身在显示哈希值时可能不太一致，有时会显示不同的位数。
+最后一行的内容由所检出的哈希值和该提交信息的第一行生成。Git 允许使用最短唯一前缀来缩写哈希值，但 Git 本身在显示哈希值时可能不太一致，有时会显示不同的位数。
 
 ## 二分查找（Bisecting）
 
@@ -123,14 +122,14 @@ HEAD is now at 08b8197a742a hook gpiokeys.4 to the build
 - [A Beginner’s Guide to Git Bisect: The Process of Elimination](https://www.metaltoad.com/blog/beginners-guide-git-bisect-process-elimination)
 - [Git 官方文档：git-bisect](https://git-scm.com/docs/git-bisect)
 
-Git 的 `man` 手册对 `git bisect` 可能遇到的问题有很好的描述，例如：如何处理无法编译的版本、如何使用不同于 `good` 和 `bad` 的标记等，这些内容本文不会涵盖。
+Git 的 man 手册对 `git bisect` 可能遇到的问题有很好的描述，例如：如何处理无法编译的版本、如何使用不同于 `good` 和 `bad` 的标记等，这些内容本文不会涵盖。
 
 使用 `git bisect start` 命令可以开始二分查找过程。接下来，你需要指定一个范围：
 
 - `git bisect good XXXXXX` 告诉 Git 某个版本是正常的（即没有问题）。
 - `git bisect bad XXXXX` 告诉 Git 某个版本是有问题的（通常 `bad` 版本是 `HEAD`，即当前检出的最新版本）。
 
-通常，`bad` 版本几乎总是 `HEAD`，而 `good` 版本是你上次正常运行的版本。
+`bad` 版本几乎总是 `HEAD`，而 `good` 版本是你上次检出的那个版本。
 
 ### 如何查找上次检出的版本
 
@@ -141,7 +140,7 @@ Git 的 `man` 手册对 `git bisect` 可能遇到的问题有很好的描述，�
 a8163e165c5b (upstream/master) HEAD@{1}: checkout: moving from b6fb97efb682994f59b21fe4efb3fcfc0e5b9eeb to master  
 ```
 
-显示我将工作树移动到 master 分支（`a816...`），然后从上游更新到 `5ef0...`。在本例中，`bad` 版本是 `HEAD`（或 `5ef0bd68`），`good` 版本是 `a8163e165`。从输出中可以看出，`HEAD@{1}` 也通常可以使用，但如果在更新之后又对 Git 树做了其他操作，然后才发现要做二分查找，这种方法可能并不可靠。
+显示我将工作树移动到 master 分支（`a816...`），然后从上游更新到 `5ef0...`。在本例中，`bad` 版本是 `HEAD`（或 `5ef0bd68`），`good` 版本是 `a8163e165`。从输出中可以看出，`HEAD@{1}` 通常也可以用，但如果你在更新之后、发现要做二分查找之前又对 Git 树做了其他操作，这种方法就未必可靠。
 
 回到 `git bisect`。先设置 `good` 版本，然后设置 `bad` 版本（顺序无关紧要）。设置 `bad` 版本后，Git 会提供一些关于二分查找过程的统计信息：
 
@@ -153,25 +152,21 @@ Bisecting: 1722 revisions left to test after this (roughly 11 steps)
 [c427b3158fd8225f6afc09e7e6f62326f9e4de7e] Fixup r361997 by balancing parens. Duh.
 ```
 
-然后，你需要构建并安装该版本。如果该版本是好的，输入 `git bisect good`，否则输入 `git bisect bad`。每执行一步，你都会看到类似上面的消息。当找到问题的提交后，将 `bad` 版本报告给开发者（或者自己修复 bug 并提交补丁）。使用 `git bisect reset` 结束二分查找过程，并返回到最初的位置（通常是 `main` 分支的最新提交）。如前所述，[Git bisect 官方手册](https://git-scm.com/docs/git-bisect) 是一个很好的参考，尤其是当遇到问题或特殊情况时。
+然后，你需要构建并安装该版本。如果该版本是好的，输入 `git bisect good`，否则输入 `git bisect bad`。每执行一步，你都会看到类似上面的消息。找到出问题的提交后，把那个 `bad` 版本报告给开发者（或者自己修复 bug 并提交补丁）。使用 `git bisect reset` 结束二分查找过程，并返回到最初的位置（通常是 `main` 分支的最新提交）。如前所述，[Git bisect 官方手册](https://git-scm.com/docs/git-bisect) 是一个很好的参考，尤其是当遇到问题或特殊情况时。
 
 ## 关于 Ports 树
 
 Ports 树的操作方式相同，只是分支名称不同，仓库位置也不同。
 
-GitHub 镜像地址为：
-[https://github.com/freebsd/freebsd-ports.git](https://github.com/freebsd/freebsd-ports.git)
+GitHub 镜像地址为：<https://github.com/freebsd/freebsd-ports.git>
 
-cgit 镜像地址目前为：
-[https://cgit-beta.freebsd.org/ports.git](https://cgit-beta.freebsd.org/ports.git)
+cgit 镜像地址目前为：<https://cgit-beta.freebsd.org/ports.git>
 
-正式的 Git 仓库地址将是：
-[https://git.freebsd.org/ports.git](https://git.freebsd.org/ports.git) 或
-`ssh://anonssh@git.freebsd.org/ports.git`（视你选择的传输方式而定）。
+正式的 Git 仓库地址将是：<https://git.freebsd.org/ports.git> 或 `ssh://anonssh@git.freebsd.org/ports.git`（视你选择的传输方式而定）。
 
 计划在 2021 年第一季度末将 Ports 仓库从 Subversion 迁移到 Git。
 
-和 Ports 一样，当前的分支分别是 `master` 和 `main`。每个季度的分支命名方式与 FreeBSD 的 svn 仓库相同。由于转换工具的 bug，在 Ports svn 仓库迁移到 Git 时，可能会像 src 和 doc 仓库一样重新计算提交哈希值。
+Ports 仓库当前的分支也分别是 `master` 和 `main`。每个季度的分支命名方式与 FreeBSD 的 svn 仓库相同。由于转换工具的 bug，在 Ports svn 仓库迁移到 Git 时，可能会像 src 和 doc 仓库一样重新计算提交哈希值。
 
 ## 处理本地更改
 
@@ -195,7 +190,7 @@ cgit 镜像地址目前为：
 
 在 Git 中，保持本地分支比在 Subversion 中要容易得多。在 Subversion 中，你需要合并提交并解决冲突。这虽然可行，但可能导致混乱的历史记录，使得上游合并变得困难，或者在需要复现时难以操作。Git 也支持合并（merge），但仍然存在这些问题。合并是一种管理分支的方法，但它是最不灵活的方式。
 
-除了合并，Git 还支持 rebase（变基）概念，可以避免这些问题。`git rebase` 命令会在父分支的更新位置重新应用该分支的所有提交。本节将介绍使用 rebase 处理最常见的情况。
+除了合并，Git 还支持 rebase（变基）概念，可以避免这些问题。`git rebase` 命令会在父分支上更靠前的位置重放该分支的所有提交。本节将介绍使用 rebase 处理最常见的情况。
 
 ### 创建一个分支
 
@@ -224,11 +219,11 @@ index 7378268867ef..cfc3f4342531 100644
 % git commit ls.c
 ```
 
-提交时，Git 会打开编辑器，让你输入提交说明。填写提交说明后，你就拥有了 Git 仓库中的一个本地分支。按照 FreeBSD 手册中的指引，你可以像平时一样构建和安装它。与其他版本控制系统不同，Git 需要你显式指定要提交的文件。在上面的示例中，我直接在 `git commit` 命令行中指定了文件，但你也可以使用 `git add`，许多更深入的 Git 教程都会介绍这种方法。
+提交时，Git 会打开编辑器，让你输入提交说明。填写提交说明后，你就在 Git 仓库里有了自己的本地分支。按照 FreeBSD 手册中的指引，你可以像平时一样构建和安装它。与其他版本控制系统不同，Git 需要你显式指定要提交的文件。在上面的示例中，我直接在 `git commit` 命令行中指定了文件，但你也可以使用 `git add`，许多更深入的 Git 教程都会介绍这种方法。
 
 ## 该是更新的时候了
 
-当你需要引入新版本时，几乎与没有分支时相同。你会像之前一样更新，但在更新之前有一个额外的命令，更新之后还有一个命令。以下假设你从未修改过的树开始操作。重要的是变基时用一棵干净的树（Git 通常要求这样）。
+当你需要引入新版本时，几乎与没有分支时相同。你会像之前一样更新，但在更新之前有一个额外的命令，更新之后还有一个命令。以下假设你从一棵未修改过的树开始操作。变基务必从干净的树开始（Git 通常要求这样）。
 
 ```sh
 % git checkout main
@@ -236,7 +231,7 @@ index 7378268867ef..cfc3f4342531 100644
 % git rebase -i main no-color-ls
 ```
 
-这将弹出一个编辑器，列出其中的所有提交。在这个例子中，不要做任何更改。这通常是在更新基准时你正在做的事情（尽管你也可以使用 `git rebase` 命令来整理你在分支中的提交）。
+这将弹出一个编辑器，列出其中的所有提交。在这个例子中，不要做任何更改。这通常就是更新基线时要做的事（不过你也可以用 `git rebase` 命令整理分支里的提交）。
 
 完成上述操作后，你已经将 `ls.c` 的提交从旧版本的 FreeBSD 移动到较新的版本了。
 
@@ -255,7 +250,7 @@ To abort and get back to the state before "git rebase", run "git rebase --abort"
 Could not apply 646e0f9cda11... no color ls
 ```
 
-看起来很吓人。如果你打开编辑器，你会看到这实际上是一个典型的三方合并冲突解决方法，你可能已经从其他源代码管理系统中熟悉这种方式（`ls.c` 其余部分已省略）：
+看起来很吓人。如果你打开编辑器，你会看到这实际上是典型的三方合并冲突解决场景，你可能已经从其他源代码管理系统中熟悉这种方式（`ls.c` 其余部分已省略）：
 
 ```c
 <<<<<<< HEAD
@@ -285,13 +280,13 @@ Could not apply 646e0f9cda11... no color ls
 
 这告诉 Git `ls.c` 已经被更改，并继续变基操作。由于出现了冲突，你将被踢入编辑器，更新提交信息（如果有必要）。如果提交信息仍然准确，直接退出编辑器。
 
-如果在变基过程中卡住了，别慌张。`git rebase --abort` 会将你带回到干净的状态。不过，重要的是从未修改过的树开始。
+如果在变基过程中卡住了，别慌张。`git rebase --abort` 会将你带回到干净的状态。不过，你应当从一棵未修改过的树开始。
 
-更多相关信息，可以参考 [FreeCodeCamp 的 Git Merge 和 Git Rebase 终极指南](https://www.freecodecamp.org/news/the-ultimate-guide-to-gitmerge-and-git-rebase/)，它提供了相当详尽的处理方法，是处理偶尔出现但对本指南来说太晦涩的问题的好资源。
+更多相关信息，可以参考 [FreeCodeCamp 的 Git Merge 和 Git Rebase 终极指南](https://www.freecodecamp.org/news/the-ultimate-guide-to-git-merge-and-git-rebase/)，它给出了相当详尽的处理方法，是本指南无法覆盖、但偶尔会遇到的晦涩问题的好资源。
 
 ### 切换到另一个 FreeBSD 分支
 
-如果你希望从 `stable/12` 切换到当前分支，并且你有一个深度克隆，那么下面的操作就足够了：
+如果你希望从 `stable/12` 切换到当前分支，并且你有一个完整克隆，那么下面的操作就足够了：
 
 ```sh
 % git checkout main
@@ -306,37 +301,37 @@ Could not apply 646e0f9cda11... no color ls
 % git rebase -i stable/12 no-color-ls --onto main
 ```
 
-上面的操作会切换到 `no-color-ls` 分支。然后，为它创建一个新的名字 (`no-color-ls-stable-12`)，以防你需要回到该分支。接着，你将变基到 `main` 分支。这将找到当前 `no-color-ls` 分支上的所有提交（直到与 `stable/12` 分支合并的位置），然后将它们重播到 `main` 分支，创建一个新的 `no-color-ls` 分支（这就是为什么我让你创建一个占位符名字）。
+上面的操作会切换到 `no-color-ls` 分支。然后，为它创建一个新的名字（`no-color-ls-stable-12`），以防你需要回到该分支。接着，你将变基到 `main` 分支。这会找到当前 `no-color-ls` 分支上的所有提交（直到与 `stable/12` 分支汇合的位置），然后把它们重放到 `main` 分支，在那里创建一个新的 `no-color-ls` 分支（这就是为什么我让你创建一个占位符名字）。
 
 ### 从现有的 Git 克隆迁移
 
-如果你基于之前的 Git 转换或本地 git-svn 转换来工作，迁移到新的仓库可能会遇到问题，因为 Git 对两者之间的连接没有任何认知。
+如果你基于之前的 Git 转换或本地 git-svn 转换来工作，迁移到新的仓库可能会遇到问题，因为 Git 完全不知道两者之间的联系。
 
-如果你没有很多本地更改，最简单的方法是将你的更改 cherry-pick 到新的基础分支：
+如果你没有很多本地更改，最简单的方法是将你的更改 cherry-pick 到新的基线：
 
 ```sh
 % git checkout main
-% git cherry-pick 老分支..你的分支
+% git cherry-pick old_branch..your_branch
 ```
 
 或者，你也可以通过变基来做相同的事情：
 
 ```sh
-% git rebase --onto main master 你的分支
+% git rebase --onto main master your_branch
 ```
 
-如果你有很多更改，你可能更愿意执行一次合并操作。这个想法是创建一个合并点，将 `老分支` 的历史和新的事实来源（`main`）合并在一起。
+如果你有很多更改，你可能更愿意执行一次合并操作。这个想法是创建一个合并点，将 `old_branch` 的历史和新的事实来源（`main`）合并在一起。
 
-我们计划发布一组 SHA1 对应的列表，但如果你在本地做转换，可以通过两个父分支上都有的相同提交来找出对应关系：
+我们计划发布一组成对的 SHA1 列表，但如果你在本地做转换，可以通过两个父分支上都有的相同提交来找出对应关系：
 
 ```sh
-% git show 老分支
+% git show old_branch
 ```
 
-你将看到一个提交信息，现在在新分支中搜索该信息：
+记住这条提交信息，再到新分支中搜索它：
 
 ```sh
-% git log --grep="commit message on 老分支" freebsd/main
+% git log --grep="commit message on old_branch" freebsd/main
 ```
 
 你会在新的 `main` 分支上获得一个 SHA1，接着从这个 SHA1 创建一个辅助分支（在这个例子中我们称其为 `stage`）：
@@ -348,11 +343,11 @@ Could not apply 646e0f9cda11... no color ls
 然后执行合并操作：
 
 ```sh
-% git merge -s ours -m "Mark old branch as merged" 老分支
+% git merge -s ours -m "Mark old branch as merged" old_branch
 ```
 
-这样，你就可以在任何顺序下合并你的工作分支或 `main` 分支，且不会出现问题。最终，当你准备将你的工作提交回 `main` 时，你可以变基到 `main`，也可以把所有内容合并成一个提交，压掉中间历史。
+这样，你就可以按任意顺序合并你的工作分支或 `main` 分支，且不会出现问题。最终，当你准备将工作提交回 `main` 时，可以变基到 `main`，也可以把所有内容合并成一个压缩提交。
 
 ---
 
-**WARNER LOSH** 是奈飞的高级软件工程师，已经成为 FreeBSD 的贡献者 20 余年。Warner 改进了 FreeBSD 中的多个系统——例如引导加载程序。在加入奈飞之前，他曾制作闪存驱动器并测量原子钟的精度。他的代码仍然在测量一些用于生成 UTC 的时钟！
+**Warner Losh** 是奈飞的高级软件工程师，成为 FreeBSD 贡献者已有 20 余年。Warner 改进了 FreeBSD 中的多个系统——例如引导加载程序。在加入奈飞之前，他曾制作闪存驱动器并测量原子钟的精度。他的代码仍然在测量一些用于生成 UTC 的时钟！
