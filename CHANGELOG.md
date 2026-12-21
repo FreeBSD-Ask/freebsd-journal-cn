@@ -1,5 +1,18 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2021-0708 期 10 篇，全期完成；5 篇由子代理并行校订）
+  - `julyaugust-foundation-letter`：署名大写改正常；六期《FreeBSD 期刊》加书名号；“乐于听到”补主语“我们”；卸任句补“应得的休息”；签名加书名号
+  - `events-calendar`：作者名正常化；四场活动日期补回年份；地点补全“美国华盛顿州西雅图”“美国北卡罗来纳州罗利”；POSI 段删原文没有的“（OSI）”；开源峰会段消除悬垂主语；Office Hours 段去重复；`episodes` 改“往期节目”
+  - `a-straight-path-to-the-freebsd-desktop`：逐句校订（`graphics/drmfbsd13-kmod` 改 `graphics/drm-fbsd13-kmod`；IBM/联想 ThinkPad 支持方向还原；Nvidia 条目补“二进制、不含开源代码”；睡眠/恢复统一“挂起/恢复”；受信平台模块改“可信平台模块”；QT 改 Qt；Macbook 改 MacBook；署名 VERMADEN 改 Vermaden）
+  - `human-interface-device-hid-support-in-freebsd-13`：逐句校订（“游戏杆”统一“摇杆”；HID 采用句重写；历史段去重复与被动；“HID 用法”统一“HID Usage”；“只需几行代码”按原文改“只需二十几行代码”；hcons 条目改“消费者页面（即多媒体键）驱动”；署名 Vladimir Kondratyev）
+  - `the-panfrost-driver`：逐句校订（“作业由图形驱动程序组成”改“生成”；“直到 2019 年 3 月”改“截至”；libdrm 包装器补“围绕 drm ioctl 调用”；base tree 改“基本系统源码树”；直接渲染模块改“直接渲染管理器”；“本地指令”改“原生指令”；`iommu_pmap.c` 加行间代码；Morello 开发板统一；署名正常化）
+  - `updating-freebsd-from-git`：子代理已完成全文修订但未及报告即超时；经复核后接手收尾，并将“深度克隆”统一为“完整克隆”（6 处）。其余约 52 处修订包括：开篇与分支名称段重写、仓库地址与哈希说明、克隆与更新命令说明、`git bisect` 全段、rebase 冲突示例与分支迁移全段；GitHub 提交链接去掉 PDF 折行插入的连字符
+  - `julyaugust-new-faces`：署名与简介正常化；“我的 VPS 提供商”改“我当时使用的 VPS 提供商”；“基本系统和 Ports 系统的分离”改“基本系统与 Ports 之间的分离”；“总体上来说”改“总的来说”
+  - `practical-ports`：署名与简介正常化；《FreeBSD 手册》加书名号；删除译者添加的 Alfred/蝙蝠侠注释
+  - `julyaugust-book-review`：《FreeBSD Journal》改《FreeBSD 期刊》；Handbook 统一为《FreeBSD 手册》（2 处）；“Beastie 长出犄角”句；“其它”改“其他”（2 处）；“用 UFS”改“使用 UFS”；“生命跨越二十年”改“历史跨越二十年”；“装过多年电脑”改“组装过多年电脑”；简介网站改为链接
+  - `we-get-letters`：补作者元数据；System 76 改 System76；“Shootout”改“大比拼”（与后文“开枪打烂”呼应）；简介大写改正常
+  - markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2015-0102 期 11 篇，全期完成）
   - `bringing-up-mips`：`ips_all_but_self` 按 FreeBSD 源码更正为 `ipi_all_but_self`
   - `getting-involved`：翻译影响句还原为“设想影响”；testimonial 改“用户评价与案例研究”；“开发资源节省”改写
