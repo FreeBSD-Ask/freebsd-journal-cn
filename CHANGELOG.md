@@ -1,5 +1,14 @@
 # 编辑日志
 
+- 2026.12.21（补遗复核：2023-0304 期 7 篇，全期完成）
+  - `gpu-passthrough`：guest 统一译“客户机”（原“虚拟机操作系统/虚拟机 BIOS”混用）；shadowed 误译“映射”改“复制（影子化）”；compact flash 还原 CompactFlash；补作者简介前的 `---`；inherently high-risk、in-process/timely、“这两种形式的支持都很相似”等欧化句重写；删去与正文重复的加粗摘句；`bhyve` 代码块中 PDF 折行造成的 `\ my-vm` 拆为续行
+  - `cheribsd-ports`：标题 Port → Ports（含 SUMMARY.md 同步）；“联编系统”改“构建系统”；baseline operating system 改“基线操作系统”（区别于基本系统）；`freebsd32`/`MACHINE_ARCH`/`imgact_binmisc` 等改行间代码；PDF 折行段落与参考文献 URL 断行合并；若干机翻句重写
+  - `gpt-practical-ports`：RAID10 改 RAID-10 并补译“创建 RAID-10 时需要它”；stackoverflow 规范为 Stack Overflow；“第二双人工眼睛”改“AI 的第二双眼睛”；“看了看……我又有了想法”、程序员自负句、作弊者句等重写；说话人标签半角冒号改全角
+  - `marapril-events-calendar`：co-located 改“同场举办”
+  - `marapril-letters`：“嗜甲菌真菌群落”改“甲癣真菌群落”；retainer 改“常年顾问”
+  - `marapril-foundation-letter`、`scale-conference-report` 逐段核对，无问题
+  - markdownlint 0 问题
+
 - 2026.12.21（补遗复核：2021-0102 期 9 篇，全期完成）
   - `foundation-letter`：称呼“和你们许多人一样”改“和许多人一样”；结尾“祝大家”改“祝你”；签名人名与职务分行
   - `events-calendar`：APRICOT 标题补 2021；日期范围统一为 –（1–4 日、13–21 日）；“50 多个国家的众多全球顶尖……”补“众多”
