@@ -1,5 +1,10 @@
 # 编辑日志
 
+- 2026.12.22（逐篇复核：2022-1112 期 11 篇，全期完成）
+  - 5 篇先行修订：`reuschling-icinga`、`stolfa-dtrace`、`baldwin-ddb`、`reuschling-promethius`、`sato-ipv6-part4`（本轮补正上标空格、脚注锚点与“全局唯一”）
+  - 本次补完：`jones-activitymonitor`（“基本网页”标题层级 H3→H2、交付句改写）；`letters`（删除与正文重复的摘引段）；`events-calendar`（补译 available、widest possible）；`book-review`（书名与副标题保留英文原题、“摆脱”与“确保”等语义还原）；`novdec-foundation-letter`（称呼去掉多余的 H2）；`evans-conference-report`（演讲题名去中文夹注）
+  - markdownlint 0 问题
+
 - 2026.12.22（新一轮复核第一批：2019-1112《虚拟网络》、2020-0102《Jail VNET》、2025-456《Overlord》部分）
   - `2019-1112/arranging-your-virtual-network-on-freebsd`：`vm Stop` 改小写 `vm stop`（3 处）；dnsmasq 配置块补回 `EOF`；`sockstat` 输出恢复表头与 FD 列
   - `2020-0102/jail-vnet-by-examples`：补回 `netstat … | wc -l` 的输出 `479`；`16GB` 按原文改 `16Gb`；`will panic` 改肯定句“会 panic”

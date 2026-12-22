@@ -126,9 +126,9 @@ exit
 
 脚本收集的第一组信息来自支持 libxo 的 FreeBSD 工具。Libxo 是 FreeBSD 非常强大的特性——支持的基本系统工具可以原生输出 JSON 格式的数据。我们获取了 `ps`、`vmstat` 和 `netstat` 的输出。这使我们能够显示进程、虚拟内存系统信息以及网络统计信息，如接口速率。脚本中的第二组信息直接来自 sysctl 接口。目前，我们获取了 `kern.cp_time(s)`、CPU 数量、主机名、负载平均值和内存的基本统计信息。每项信息都必须通过 `printf` 手动打包成 JSON 对象。所有这些信息最终构建为 JSON 对象，并在简单的响应头之后由脚本打印出来。`inetd` 然后将其反馈到连接的套接字，并作为 HTTP 响应的主体返回给客户端。
 
-### 基本网页
+## 基本网页
 
-`activitymonitor.sh` 脚本在内部嵌入了小型网页，当没有请求数据 URL 时，它会返回这个页面。页面包含头部、一些画布供 JavaScript 绘制图表，以及用于显示 `top` 风格进程列表的 `pre` 块。它还嵌入了让所有功能得以实现的 JavaScript。HTML 页面（和 JavaScript）被追加到脚本的末尾，并用 “INDEX START” 标签标记。`activitymonitor.sh` 在自身中搜索该标签，并将标签后的所有内容作为要交付的内容，使用 `sed` 截取。
+`activitymonitor.sh` 脚本在内部嵌入了小型网页，当没有请求数据 URL 时，它会返回这个页面。页面包含头部、一些画布供 JavaScript 绘制图表，以及用于显示 `top` 风格进程列表的 `pre` 块。它还嵌入了让所有功能得以实现的 JavaScript。HTML 页面（和 JavaScript）被追加到脚本的末尾，并用 “INDEX START” 标签标记。`activitymonitor.sh` 会搜索自身找到该标签，再用 `sed` 截取标签之后的所有内容作为返回内容。
 
 ## 一些 JavaScript
 
