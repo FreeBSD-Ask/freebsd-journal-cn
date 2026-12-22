@@ -86,7 +86,7 @@ Firecracker 提供的少数模拟设备之一（与 Virtio 块和网络设备等
 
 - `lapic_init` 中有迭代 100000 次的循环，用来校准 `lapic_read_icr_lo` 的执行时间；将其缩减到迭代 1000 次可减少 10 毫秒。
 - `ns8250_drain` 在每次读取字符后调用 `DELAY`；改为检查 `LSR_RXRDY`，仅在无可读字符时才调用 `DELAY`，减少了 27 毫秒。
-- FreeBSD 使用 CPUID 叶，大多数虚拟化程序用它广播 TSC 和本地 APIC 时钟频率；而与 VMWare、QEMU 和 EC2 不同，Firecracker 没有实现这个。为 Firecracker 添加对此 CPUID 叶的支持可将 FreeBSD 引导时间减少 20 毫秒。
+- FreeBSD 使用 CPUID 叶，大多数管理程序用它公布 TSC 和本地 APIC 时钟频率；而与 VMWare、QEMU 和 EC2 不同，Firecracker 没有实现这个。为 Firecracker 添加对此 CPUID 叶的支持可将 FreeBSD 引导时间减少 20 毫秒。
 - FreeBSD 将 `kern.nswbuf`（控制为各种临时目的分配的缓冲区数量）设为 256，不论系统大小；将其改为 `32 * mp_ncpus` 可将小型（1 CPU）虚拟机的引导时间减少 5 毫秒。
 - FreeBSD 的 `mi_startup` 函数，用于启动机器无关的系统初始化例程，使用冒泡排序对其调用的函数排序；虽然考虑到当时需要排序的例程数量很少，在 90 年代这么做是合理的，但现在有 1000 多个这样的例程，冒泡排序变得很慢。将其替换为快速排序可节省 2 毫秒。（在出版时尚未提交。）
 - FreeBSD 的 `vm_mem` 初始化例程为所有可用物理内存初始化 `vm_page` 结构。即使在 128 MB RAM 的相对较小的 VM 上，这也意味着要初始化 32768 个这样的结构，需要几毫秒。将此代码改为在内存分配使用时“惰性”初始化 `vm_page` 结构可节省 2 毫秒。（在出版时尚未提交。）

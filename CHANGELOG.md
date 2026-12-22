@@ -1,5 +1,14 @@
 # 编辑日志
 
+- 2026.12.23（逐篇复核：2023-0708 期，部分完成）
+  - `jones-interview`：legacy 统一“遗产”（原“财富”）、“IA64 Port”改“移植”、可加载内核模块主语、流程句、治理体系
+  - `percival-firecracker`：hypervisor 统一“管理程序”（原“虚拟化程序”）
+  - `julyaugust23-letters`：necessary evil 改“必要之恶”
+  - `julyaugust-foundation-letter`：“月刊”改“合刊”（本刊为双月刊）
+  - `gallatin-memoriam`：补“之一”（原读作“最多产”）
+  - `pizzamiglio` 的 job/task 区分、Nomad 字段名格式等待续
+  - markdownlint 0 问题
+
 - 2026.12.22（逐篇复核：2023-0506 期，部分完成）
   - `freebsd-timeline`：补回 4.3BSD-Tahoe、DTrace、Capsicum、Clang/LLVM、Poudriere 五个整条漏译条目；补 1993 年定名日期；6.0 版补 802.11 与 1:1 线程；7.0 补 SCTP；13.0 更正为“内核 TLS offload”；结尾补两句；手册页与路径加粗。PF 条目按英文源恢复 2006（源文自身与 5.3-RELEASE 的年份矛盾，如实保留）
   - `sato-japan`：封面图替代文字更正为 PC-8001 并补 CC-BY-2.0 署名；“我经常被问到”改为“我经常问别人”；**config(8)** 加粗；补“之一”两处
