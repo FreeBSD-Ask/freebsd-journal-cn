@@ -1,5 +1,11 @@
 # 编辑日志
 
+- 2026.12.22（逐篇复核：2023-0506 期，部分完成）
+  - `freebsd-timeline`：补回 4.3BSD-Tahoe、DTrace、Capsicum、Clang/LLVM、Poudriere 五个整条漏译条目；补 1993 年定名日期；6.0 版补 802.11 与 1:1 线程；7.0 补 SCTP；13.0 更正为“内核 TLS offload”；结尾补两句；手册页与路径加粗。PF 条目按英文源恢复 2006（源文自身与 5.3-RELEASE 的年份矛盾，如实保留）
+  - `sato-japan`：封面图替代文字更正为 PC-8001 并补 CC-BY-2.0 署名；“我经常被问到”改为“我经常问别人”；**config(8)** 加粗；补“之一”两处
+  - `leyhey-timeflies`：waiting in the wings、hardly any Unix、DNS zone、pull teeth、语序、fought、not much fun、单数 core member、for the better、`troff` 等 9 处
+  - 待续：`jones-installing`、`kamp-yorkshire` 已核对待应用；rabson、losh、mckusick、lucas、jones-lawrence、dawidek、neville、foundationletter 尚未处理
+
 - 2026.12.22（逐篇复核：2022-1112 期 11 篇，全期完成）
   - 5 篇先行修订：`reuschling-icinga`、`stolfa-dtrace`、`baldwin-ddb`、`reuschling-promethius`、`sato-ipv6-part4`（本轮补正上标空格、脚注锚点与“全局唯一”）
   - 本次补完：`jones-activitymonitor`（“基本网页”标题层级 H3→H2、交付句改写）；`letters`（删除与正文重复的摘引段）；`events-calendar`（补译 available、widest possible）；`book-review`（书名与副标题保留英文原题、“摆脱”与“确保”等语义还原）；`novdec-foundation-letter`（称呼去掉多余的 H2）；`evans-conference-report`（演讲题名去中文夹注）
