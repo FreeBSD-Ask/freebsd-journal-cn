@@ -100,6 +100,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 德国应用科学型高校（Hochschule für angewandte Wissenschaften / University of Applied Sciences）统一译为 "应用技术大学"，如 "达姆施塔特应用技术大学"（h_da）、"明斯特应用技术大学"（FH Münster）；不写 "应用科技大学"、"应用科学大学"。非德国同类院校按各自官方中文名处理（如赫尔辛基都市应用科学大学）
 - 本节未列出的术语，以 FreeBSD 官方文档与中文社区通行译法为准；新增术语先补入本节再使用
 - "Google Summer of Code"（GSoC）三种译法等价：**谷歌 Summer of Code**、**谷歌编程之夏**、**编程之夏**（"Google" 已单独翻译为 "谷歌"，"GSoC" 为英文缩写）。**避免重复**：同一句或同一段中 "谷歌" 只能出现一次，禁止 "谷歌编程之夏（谷歌 Summer of Code）" 这类 "谷歌" 重复形式；首次提及可用 "谷歌 Summer of Code（GSoC）" 或 "谷歌编程之夏（GSoC）" 引入 GSoC 缩写，后续提及择一使用。禁止机械替换，需根据上下文选择形式。
+- "guest" 统一译为 "客户机"（与 host "主机" 相对），"guest operating system" 写 "客户机操作系统"，不写 "虚拟机操作系统"；"guest BIOS" 写 "客户机 BIOS"。
+- "super page" 统一译为 "超级页"，不写 "大页"。
+- 英文 "the Nth annual X" 写 "第 N 届 X"，不写 "第 N 届年度 X"（"年度" 与 "届" 重复）。
+- 书名原则上保留英文原题（如《FreeBSD Device Drivers》）；若全文统一使用某个通行中文版书名，则同一篇文章内保持一致，不得一处中文名、一处英文名。
+- 英文源有署名而中文元数据区缺作者行时，补 `- 作者：**姓名**`；书评可按体例写作 `- 审阅：**姓名**`。
+- PDF 兜底源中，段落与 URL 的折行必须合并为一行；终端输出、表格等数值若 OCR 残缺到无法可靠辨认，不得猜填，应在 CHANGELOG 记录缺口并说明原因。
 
 ### CJK 空格
 
