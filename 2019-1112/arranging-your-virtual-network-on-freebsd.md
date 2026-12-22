@@ -131,26 +131,10 @@ root@aliaspot:~ # service sshd start
 ...
 root@aliaspot:~ # exit
 root@jailhost:~ # sockstat -4lj aliaspot
-LOCAL ADDRESS
-FOREIGN ADDRESS
-root
-sshd
-7324
-tcp4
-192.168.0.3:22
-*:*
-root
-sendmail
-7183
-tcp4
-192.168.0.3:25
-*:*
-root
-syslogd
-7102
-udp4
-192.168.0.3:514
-*:*
+USER     COMMAND    PID  FD PROTO LOCAL ADDRESS    FOREIGN ADDRESS
+root     sshd       7324  3 tcp4 192.168.0.3:22   *:*
+root     sendmail   7183  3 tcp4 192.168.0.3:25   *:*
+root     syslogd    7102  5 udp4 192.168.0.3:514  *:*
 root@jailhost:~ # pot destroy -Fp aliaspot
 ===>
 Destroying pot aliaspot
@@ -705,6 +689,7 @@ bind-interfaces
 local-service
 dhcp-authoritative
 dhcp-range=10.1.1.10,10.1.1.20
+EOF
 root@jailhost:~ # service dnsmasq enable
 dnsmasq enabled in /etc/rc.conf
 root@jailhost:~ # service dnsmasq start
@@ -765,7 +750,7 @@ root@jailhost:~ #
 当前配置中，“vnetcage”可以 ssh 到“guest”：
 
 ```sh
-root@jailhost:~ # vm Stop guest
+root@jailhost:~ # vm stop guest
 Sending ACPI shutdown to guest
 root@jailhost:~ # vm switch private services on
 root@jailhost:~ # vm switch list
@@ -1333,7 +1318,7 @@ guest-a FreeBSD-12.1-RELEASE-amd64-bootonly.iso
 root@jailhost-a:~ # vm console guest-a
 ... （将 vtnet1 的 IP 设为 10.0.111.13/24，默认网关设为 10.0.111.1）
 root@jailhost-a:~ # sysrc vm_list+="guest-a"
-root@jailhost-a:~ # vm Stop guest-a
+root@jailhost-a:~ # vm stop guest-a
 ```
 
 启动 VM 并测试连接（注意公共流量如何通过 VXLAN 111 发送并在网关主机 NAT，因为网关主机配置为默认网关）：
@@ -1592,7 +1577,7 @@ guest-b FreeBSD-12.1-RELEASE-amd64-bootonly.iso
 root@jailhost-b:~ # vm console guest-b
 ... （将 vtnet1 的 IP 设为 10.0.222.23/24，默认网关设为 10.0.222.1）
 root@jailhost-b:~ # sysrc vm_list+="guest-b"
-root@jailhost-b:~ # vm Stop guest-b
+root@jailhost-b:~ # vm stop guest-b
 ```
 
 启动 VM 并测试连接（注意公共流量如何通过 VXLAN 222 发送并在网关主机 NAT，因为网关主机配置为默认网关）：

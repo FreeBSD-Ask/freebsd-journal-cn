@@ -1,5 +1,11 @@
 # 编辑日志
 
+- 2026.12.22（新一轮复核第一批：2019-1112《虚拟网络》、2020-0102《Jail VNET》、2025-456《Overlord》部分）
+  - `2019-1112/arranging-your-virtual-network-on-freebsd`：`vm Stop` 改小写 `vm stop`（3 处）；dnsmasq 配置块补回 `EOF`；`sockstat` 输出恢复表头与 FD 列
+  - `2020-0102/jail-vnet-by-examples`：补回 `netstat … | wc -l` 的输出 `479`；`16GB` 按原文改 `16Gb`；`will panic` 改肯定句“会 panic”
+  - `2025-456/overlord-deploy-jails-as-fast-as-you-code`：已核对出 `vm.yml` 等 YAML 代码块缩进与英文源不符（顶层键被缩进到 `datacenters.main` 下），因需整体重排，留待下一步逐个核对原图后修正；`192.168.8.1/24` 等 IP 加粗等待改项一并处理
+  - 待续项：`2019-1112` 的 reboot 位置与缺失的 console 演示、`vm switch list` 表格；`2020-0102` 的 `flags=…<A,B>` 逗号空格、top 输出 PID 等
+
 - 2026.12.22（补遗复核：2022-0910 期 11 篇，全期完成；5 篇由子代理并行校订）
   - `foundation-letter`：误作 H2 的欢迎句改回正文；签名 Core Team 改“核心团队”，补空行
   - `events`：日期范围统一为 –（11 月 3–4 日、2 月 4–5 日）；`hallway track` 改“走廊交流环节”；“一般问答”改“综合问答”；“高度开发者导向”改“高度面向开发者”

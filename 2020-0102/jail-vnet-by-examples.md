@@ -730,7 +730,7 @@ epair54b
 
 ## Jail 比 VM 轻多少？
 
-让我们使用 PC Engines APU2 这样的小型设备（4 核 AMD GX-412TC SOC 1Ghz、4GB 内存、16GB 闪存）。在这台设备上，我们能启动多少个运行真实进程（用 bird 通过 OSPF 通告每个 Jail 的 loopback）的 Jail？
+让我们使用 PC Engines APU2 这样的小型设备（4 核 AMD GX-412TC SOC 1Ghz、4GB 内存、16Gb 闪存）。在这台设备上，我们能启动多少个运行真实进程（用 bird 通过 OSPF 通告每个 Jail 的 loopback）的 Jail？
 
 jail1
 jail2
@@ -864,6 +864,7 @@ Number of LSAs in DB:   481
 
 ```sh
 # jexec jail1 netstat -4rn | grep UGH1 | wc -l
+       479
 ```
 
 此项测试的当前系统限制源于所有 bird 进程消耗的 4GB 内存。
@@ -886,7 +887,7 @@ Mem: 1177M Active, 454M Inact, 2816K Laundry, 1891M Wired, 17M Buf, 395M Free
  7832 root          1  20    0    20M  7260K select   2   0:03   0.33% bird
 ```
 
-下面是删除/清理所有 Jail 的脚本，但你应该重启系统，因为清理过程中系统可能会 panic：
+下面是删除/清理所有 Jail 的脚本，但你应该重启系统，因为清理过程中系统会 panic：
 
 ```sh
 #!/bin/sh
