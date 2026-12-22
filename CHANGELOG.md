@@ -4,7 +4,12 @@
   - `freebsd-timeline`：补回 4.3BSD-Tahoe、DTrace、Capsicum、Clang/LLVM、Poudriere 五个整条漏译条目；补 1993 年定名日期；6.0 版补 802.11 与 1:1 线程；7.0 补 SCTP；13.0 更正为“内核 TLS offload”；结尾补两句；手册页与路径加粗。PF 条目按英文源恢复 2006（源文自身与 5.3-RELEASE 的年份矛盾，如实保留）
   - `sato-japan`：封面图替代文字更正为 PC-8001 并补 CC-BY-2.0 署名；“我经常被问到”改为“我经常问别人”；**config(8)** 加粗；补“之一”两处
   - `leyhey-timeflies`：waiting in the wings、hardly any Unix、DNS zone、pull teeth、语序、fought、not much fun、单数 core member、for the better、`troff` 等 9 处
-  - 待续：`jones-installing`、`kamp-yorkshire` 已核对待应用；rabson、losh、mckusick、lucas、jones-lawrence、dawidek、neville、foundationletter 尚未处理
+  - `jones-installing`：加速卡时态、年代剧布景、CD 收录、硬件概述、终端电阻、install 目标、X 显示、`adduser` 裸命令等 12 处
+  - `rabson-early-ports`：SKI 移植方向更正、committer 统一“提交者”
+  - `lucas-letters`：警告方向更正、“或者不能”改“也未必”
+  - `dawidek-zfs-2`：2,000 湖泊去“多”、“爱情初见”改“一见钟情”
+  - `neville-nevil-history`：晚宴地点、两三百名开发者、“就站在我左边”、答应主语等
+  - 待续：`kamp-yorkshire`（已核对待应用）；`davis-cambridge`、`maste` 由并行会话处理
 
 - 2026.12.22（逐篇复核：2022-1112 期 11 篇，全期完成）
   - 5 篇先行修订：`reuschling-icinga`、`stolfa-dtrace`、`baldwin-ddb`、`reuschling-promethius`、`sato-ipv6-part4`（本轮补正上标空格、脚注锚点与“全局唯一”）
