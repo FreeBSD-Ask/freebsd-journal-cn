@@ -9,7 +9,9 @@
   - `lucas-letters`：警告方向更正、“或者不能”改“也未必”
   - `dawidek-zfs-2`：2,000 湖泊去“多”、“爱情初见”改“一见钟情”
   - `neville-nevil-history`：晚宴地点、两三百名开发者、“就站在我左边”、答应主语等
-  - 待续：`kamp-yorkshire`（已核对待应用）；`davis-cambridge`、`maste` 由并行会话处理
+  - `kamp-yorkshire`、`losh-early-unix`、`jones-lawrence-interview`：吸引新客户句、反汇编、VM 革命、核心团队选举、协议栈、栈上参数、牧猫等
+  - `mckusick-secret`：licensed 改“广泛授权”、mitigate 改“缓解”、“发布”改“发行版”、Ports 集统一 Ports、GNU 通用公共许可证、指代修正
+  - 仅余 `davis-cambridge`、`maste` 两篇由并行会话处理
 
 - 2026.12.22（逐篇复核：2022-1112 期 11 篇，全期完成）
   - 5 篇先行修订：`reuschling-icinga`、`stolfa-dtrace`、`baldwin-ddb`、`reuschling-promethius`、`sato-ipv6-part4`（本轮补正上标空格、脚注锚点与“全局唯一”）
