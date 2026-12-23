@@ -1,5 +1,19 @@
 # 编辑日志
 
+- 2026.12.23（在途改动收尾提交：图上文本、图序归位与 2015-0506 补遗）
+  - `2023-0506/maste`：五张图的替代文字由 `![image]` 与正文孤立说明行合并为单行 alt（AWS Graviton、Ampere “Mount Jade”、树莓派 4、微软 Arm 开发套件、Pine A64 LTS）
+  - `2023-0506/davis-cambridge`：`davis-cambridge-2` 替代文字由 `![image]` 改为“搭载 ARM Morello 原型处理器的开发板”
+  - `2023-0708`：`pizzamiglio` 区分 nomad 的 job（作业）与 task（任务），`job`/`args`/`port_map`/`network`/`service`/`count` 等字段名改用反引号；`reuschling-practical-ports` 两张 AdGuard 截图补写实际画面描述；`stephan-conference-report` 两张会议照片补写实际画面描述
+  - `2023-0910`：`custom-poudriere-packages-in-your-own-repository`、`pep-517-python-packagings-new-world-order` 与 `wazuh-and-mitre-caldera-using-freebsd-jails`（11 张）替代文字由 `![image]` 改为画面内容描述；`wazuh-and-mitre-caldera-7` 经 OCR 复读修正为“jail-test 操作处于 running 状态……链接表 6 条记录状态均为 SUCCESS，Link Output 列多为 No output”（原描述易误读为页面展示了运行输出）
+  - `2023-1112`：`kick-me-now-with-webhooks` 补回被删的两张截图（GitHub 添加 webhook 界面、webhook 请求记录），`linuxboot-booting-freebsd-from-linux` 补回 LinuxBoot 引导流程图
+  - `2025-101112`：`universal-flash-storage-on-freebsd` 图 1 与图 2 的图片引用互换归位，使“UFS 系统模型示意图”对应正文“图 1. UFS 系统模型”、“UFS 分层架构示意图”对应“图 2. UFS 分层架构”
+  - `2026-010203`：`2026-events-calendar-2` 的 BSDCan 配图由 `-03` 更正为 `-04`（原 `-03` 为多出的重复图，已删除），alt 补为“BSDCan 2026 标识”
+  - `2015-0506/measure-twice-code-once`：按 `en/2015-0506-measure-twice-code-once/` 原文补入图 1 实验室搭建照片，以及图 2（iperf3 TCP 基线，10 行 9.41/9.42 Gbits/sec）、图 3（pkt-gen 源端 64 字节，14,697,768 等四行）、图 4（pkt-gen 目的端，11,943,109 等四行）三段真实终端输出，绝对数值已逐项与英文源核对一致
+  - 图片目录：`png/2015-0506/` 新增（图 1 与图 12）；`png/2023-0506/sato-japan-1-zh.png` 保留待定（原图为日文时间轴，中文重制版未被引用）；`png/2024-0910/` 将 `-graphic` 内容并入 `-1` 并删除冗余文件；`png/2022-0304/events-calendar-1-01.pdf` 删除（该文无图片引用）
+  - 图片完整性修复：`png/2023-0304/cheribsd-ports-02`、`-03`、`gpu-passthrough-01`、`-02` 四张在仓库中原为 zlib 校验失败的损坏文件，替换为可正常解码的同图版本；`cheribsd-ports-01` 新旧两版均损坏，改用官方 `CheriBSD_ports.pdf`（按 HTTP Range 完整取回 2,329,720 字节，校验 `%%EOF`、11 页可读）第 17 页内嵌图重建，图像内容即正文所述“CheriBSD 的软件包构建过程”。全库 510 张 PNG 现已全部通过 zlib 解码校验
+  - `AGENTS.md`：新增 HTML 表格为唯一允许例外的条款（仅限表格本体、Markdown 无法无损表达时、须在 CHANGELOG 逐条登记、单元格居中）
+  - markdownlint 0 问题
+
 - 2026.12.23（逐篇复核：2023-0708 期，部分完成）
   - `jones-interview`：legacy 统一“遗产”（原“财富”）、“IA64 Port”改“移植”、可加载内核模块主语、流程句、治理体系
   - `percival-firecracker`：hypervisor 统一“管理程序”（原“虚拟化程序”）

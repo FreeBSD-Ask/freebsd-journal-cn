@@ -42,7 +42,7 @@
 
 本次活动与 BSDCan 2026 同期举办，为期两天，内容包括开发者讨论会、厂商演讲和工作组讨论。
 
-![BSDCan](../png/2026-010203/2026-events-calendar-2-03.png)
+![BSDCan 2026 标识](../png/2026-010203/2026-events-calendar-2-04.png)
 
 ## BSDCan 2026
 

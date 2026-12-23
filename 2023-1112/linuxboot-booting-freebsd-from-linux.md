@@ -31,6 +31,8 @@ Google 的 NERF 项目由 Ron Minnich 领导，演变成了 LinuxBoot 项目：�
 
 结果是一个支持多种引导加载器的模块化系统。初始化 CPU 的最早阶段由 CPU 特定和引导加载器特定的代码处理。LinuxBoot 定义了哪些系统部件在此阶段初始化，哪些延迟到 Linux 内核处理。这种设置允许 CPU 厂商继续提供仅含二进制的 blob 来初始化底层时钟、内存控制器、辅助核心等现代 CPU 运行所需的部件。EDK2、coreboot、U-Boot 和 slim boot 都支持这些协议，因此 Linux 内核可以在所有这些平台上引导，而不需要任何特殊代码。LinuxBoot 还提供了 u-root——一个用 Go 编写的 ramfs 构建器，用于查找和加载最终操作系统，以及一些操作固件镜像的工具。这些工具的使用方法将在本文第二部分介绍。
 
+![LinuxBoot 引导流程](../png/2023-1112/linuxboot-booting-freebsd-from-linux-1.jpg)
+
 来源：[https://www.linuxboot.org](https://www.linuxboot.org)
 
 虽然未能完全用 Linux 替换整个引导加载器，但 LinuxBoot 将保留的部分降到了最低。例如，对于 UEFI，只保留了初始化处理器、缓存和 RAM 的 Pre-EFI Initialization（PEI）阶段以及 UEFI 运行时服务。

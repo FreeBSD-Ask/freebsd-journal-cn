@@ -372,4 +372,8 @@ webhook_options=" \
 - content-type application/json
 - 共享密钥，如示例中的 `n0decaf`
 
+![在 GitHub 上添加 webhook](../png/2023-1112/kick-me-now-with-webhooks-1.png)
+
 在 GitHub 端创建 webhook 后，你应该能够确认成功接收到事件，然后在下次推送代码时，可以在 GitHub 网站上查看 GitHub 发送的请求以及你的守护进程提供的响应。
+
+![GitHub 上的 webhook 请求记录](../png/2023-1112/kick-me-now-with-webhooks-2.png)

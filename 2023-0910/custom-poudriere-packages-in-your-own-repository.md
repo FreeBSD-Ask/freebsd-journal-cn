@@ -1,6 +1,6 @@
 # 在你自己的仓库中定制 Poudriere 软件包
 
-![image](../png/2023-0910/custom-poudriere-packages-1.png)
+![Poudriere 题图：堆叠的木桶版画](../png/2023-0910/custom-poudriere-packages-1.png)
 
 - 原文：[Custom Poudriere Packages in Your Own Repository](https://freebsdfoundation.org/our-work/journal/browser-based-edition/13099/custom-poudriere-packages-in-your-own-repository)
 - 作者：**BENEDICT REUSCHLING**

@@ -37,6 +37,8 @@
 
 Conductor 系统是一小套 Python 库，用于在测试期间协调各系统。典型测试设置见图 1，其中三台主机用于测试数据包转发。主机 lynx1 通过 rabbit3（DUT）的 cxl0 接口向 rabbit3 发送数据包。数据包由 rabbit3 从其 cxl1 接口转发出去，由 lynx3 计数。Conductor 用于协调这些过程。Conductor 从一台主控主机 zoo 上运行，zoo 位于管理网络上，图中未显示。Conductor 联系每台主机上的 player 程序，分四个阶段执行命令，以可复现的方式运行测试场景。Setup 阶段加载设备驱动、设置路由表项，并用初始 ping 命令确保 ARP 表为测试做好准备。设置完成后，Run 阶段启动数据包生成器的源与汇。可以给命令设置超时，这样没有内置超时的程序也能在预设秒数后被强制退出。Collection 阶段复制测试结果，包括日志文件、数据包捕获、其他与测试相关的输出。最后，Shutdown 阶段移除 Setup 阶段加载到内核的路由与驱动，把系统恢复到测试前的初始状态。
 
+![图 1：实验室测试搭建。lynx1 为数据包源，rabbit3 为被测设备，lynx3 为接收端，三者经 cxl0/cxl1 万兆接口背靠背相连，底部为控制网络](../png/2015-0506/measure-twice-code-once-01.png)
+
 ## 内核数据包转发
 
 FreeBSD 操作系统中，通过基础网络栈、各种防火墙转发数据包这一领域，正适合性能分析与改进。数据包转发是性能工作的良好候选，原因有几方面。首先，有简单、定量的性能度量——每秒数据包数。其次，工作负载的生成与测量都在被测系统（我们称之为 Device Under Test，DUT）之外。数据包的外部生成与接收意味着 DUT 只做我们在测试中关心的工作，而不是把周期耗费在开销上（见图 2）。
@@ -47,9 +49,42 @@ FreeBSD 操作系统中，通过基础网络栈、各种防火墙转发数据包
 
 最简单也最常见的网络测试之一是单流 TCP 数据包。我们用 `iperf3` 程序在测试实验室内为 TCP 建立了简单基线。每次测试持续 10 秒，带宽几乎无变化。图 2 所示输出是 `iperf` 的输出，每秒报告一次整个 10 秒运行的带宽。
 
+**图 2：iperf3 的 TCP 基线性能**
+
+```sh
+[  5]   0.00-1.00   sec  1.09 GBytes   9.41 Gbits/sec
+[  5]   1.00-2.00   sec  1.10 GBytes   9.41 Gbits/sec
+[  5]   2.00-3.00   sec  1.10 GBytes   9.41 Gbits/sec
+[  5]   3.00-4.00   sec  1.10 GBytes   9.41 Gbits/sec
+[  5]   4.00-5.00   sec  1.10 GBytes   9.41 Gbits/sec
+[  5]   5.00-6.00   sec  1.10 GBytes   9.42 Gbits/sec
+[  5]   6.00-7.00   sec  1.10 GBytes   9.41 Gbits/sec
+[  5]   7.00-8.00   sec  1.10 GBytes   9.41 Gbits/sec
+[  5]   8.00-9.00   sec  1.10 GBytes   9.41 Gbits/sec
+[  5]   9.00-10.00  sec  1.10 GBytes   9.41 Gbits/sec
+```
+
 不应当只用 TCP 测试网络设备，理由有很多。与其他协议不同，TCP 试图尽可能高效地使用底层网络，并在出现错误时调整行为。虽然这对普通用户是好事，但它不会暴露某款网络软件或设备的粗糙之处。作为简单基线，它是不错的起点，但有误导性，因为这一项测试可能让我们以为系统能在所有情况下转发 10 Gbps，实则不然。
 
 测试负责转发数据包的系统（如交换机、路由器和防火墙）时，我们要测量能跨越 DUT 的数据包数量。此类测试使用网络层数据包，其中传输协议（如 TCP 或 UDP）大多无关紧要。在通过 DUT 传递数据包之前，我们在两块背靠背连接的网卡之间建立了原始基线。10G 网络理论上每秒可传输略多于 1400 万个 64 字节数据包。我们想确定在加入任何其他软件层之前，我们的系统能发送和接收多少数据包。我们用 netmap [5] 的 `pkt-gen` 程序从 lynx1 经背靠背链路向 rabbit3 发送 64 字节数据包。源端的部分输出见图 3，目的端见图 4。我们用 `pkt-gen` 是因为它使用 **netmap(4)** 驱动，让我们能以接近线速发送和接收数据包。
+
+**图 3：pkt-gen 源端输出，64 字节数据包**
+
+```sh
+827.257743 main_thread [1512] 14697768 pps (14726664 pkts in 1001966 usec)
+828.259812 main_thread [1512] 14668997 pps (14699332 pkts in 1002068 usec)
+829.261742 main_thread [1512] 14695277 pps (14723654 pkts in 1001931 usec)
+830.263743 main_thread [1512] 14685547 pps (14714933 pkts in 1002001 usec)
+```
+
+**图 4：pkt-gen 目的端输出，64 字节数据包**
+
+```sh
+866.466039 main_thread [1512] 11943109 pps (11955136 pkts in 1001007 usec)
+867.468024 main_thread [1512] 11946111 pps (11969824 pkts in 1001985 usec)
+868.469126 main_thread [1512] 11942020 pps (11955180 pkts in 1001102 usec)
+869.471027 main_thread [1512] 11939957 pps (11962655 pkts in 1001901 usec)
+```
 
 初始测试表明，DUT 无法在其 10G 接口上完全吸收最小尺寸的以太网帧（64 字节）。在源与 DUT 之间发送一系列数据包表明，128 字节或更长的数据包都能被 `pkt-gen` 正确接收。完整的数据包尺寸扫描结果见表 1。通过使用 `pkt-gen` 与 netmap，我们能够直接向网卡写数据包并直接从网卡读数据包，而数据包不经过操作系统的任何网络处理软件，从而为底层硬件与驱动能达到的能力给出了良好的基线测量。一旦为网卡与主机建立了基线，我们就测量操作系统在接口间转发数据包的能力。
 
@@ -88,11 +123,58 @@ FreeBSD 操作系统中，通过基础网络栈、各种防火墙转发数据包
 
 通过内核正常数据包转发路径（`ether_input()` 与 `ether_output()` 之间）的调用图见图 5。图 5 中的输出是用 DTrace [1] 采集的，展示数据包转发期间调用 `ether_output()` 时其上方的栈。通过内核转发数据包时，每个数据包都要在所示每个函数中经历若干测试，每个函数都为转发的每个数据包增加开销。
 
+**图 5：正常 IP 数据包转发调用图**
+
+```sh
+ether_input()
+netisr_dispatch_src()
+ether_nh_input()
+ether_demux()
+netisr_dispatch_src()
+ip_input()
+ip_forward()
+ip_output()
+ether_output()
+```
+
 为改进系统的数据包转发性能，2003 年加入了快速路径例程 `ip_fastforward()`，其中许多检查被推迟到我们知道可以转发数据包之后。任何名义上正确且不发往本机的数据包都直接转发，不再接受进一步检查。在转发场景下，`ip_input()` 与 `ip_forward()` 会检查的许多属性（如数据包选项）从不出现。把这些昂贵操作推迟到典型数据包会被转发之后，降低了每数据包开销，提升了整体性能。
+
+**图 6：快速数据包转发调用图**
+
+```sh
+ether_input()
+netisr_dispatch_src()
+ether_nh_input()
+ether_demux()
+ip_fastforward()
+ether_output()
+```
 
 借助 DTrace，我们能通过记录数据包到达 `ether_input()` 与经 `ether_output()` 离开的时刻来测量数据包穿越系统所花时间。我们运行 D 脚本 30 秒来记录这两个调用之间的时间。这 30 秒内，DUT 承受了一连串 512 字节 UDP/IP 数据包——这正是表 2 与表 3 中正常转发与快速转发差异较大的数据包尺寸。
 
+**图 7：每数据包纳秒数，正常转发**
+
+```sh
+              value  ------------- Distribution ------------- count
+                512 |                                         0
+               1024 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  1414505
+               2048 |@                                        35478
+               4096 |                                         481
+               8192 |                                         0
+```
+
 图 7 展示了不启用快速转发（基线情况）下 `ether_input()` 与 `ether_output()` 之间时间的直方图。图 8 展示了同样脚本、同样数据包流下启用快速转发的情况。注意，落入 1024 桶的时间远多于其他任何桶。每数据包处理时间的降低直接带来了表 3 中所示的更高 PPS。
+
+**图 8：每数据包纳秒数，快速路径**
+
+```sh
+              value  ------------- Distribution ------------- count
+                512 |                                         0
+               1024 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  1721837
+               2048 |@                                        41287
+               4096 |                                         490
+               8192 |                                         0
+```
 
 表 3：IP 快速数据包转发
 
@@ -112,6 +194,32 @@ FreeBSD 操作系统中，通过基础网络栈、各种防火墙转发数据包
 DUT 以背靠背方式置于源与汇之间，与图 1 中 lynx1、rabbit3、lynx3 的设置类似。所选操作系统内核不含昂贵的调试开销。特别是 FreeBSD 11——这是开发中的活跃主干——使用了 GENERIC-NODEBUG 内核，以便关闭那些有助于调试 SMP 系统的特性（如用于跟踪锁序反转的 WITNESS 系统）。随后通过每个 DUT 发送一系列数据包，并在汇主机处测量（图 8）。
 
 每次测试所用的规则集在功能上几乎相同。OpenBSD 规则集见图 9，pfSense 与 FreeBSD 规则集相同，见图 10。Linux 规则集见图 11。每个规则集把 DUT 设置为对经 10G 接口穿越系统的数据包执行网络地址转换（NAT）。由于 NAT 要求系统修改通过 DUT 的每个数据包，它是软件栈性能的良好测试。
+
+**图 9：OpenBSD pf 规则集**
+
+```sh
+set limit states 100000000
+match out on ix0 from 198.18.0.0/24 to any nat-to ix0
+pass in quick all keep state
+pass out quick all keep state
+```
+
+**图 10：FreeBSD 与 pfSense 规则集**
+
+```sh
+set limit states 100000000
+nat on ix0 from 198.18.0.0/24 to any -> ix0
+pass in quick all keep state
+pass out quick all keep state
+```
+
+**图 11：Linux iptables**
+
+```sh
+iptables -t nat -A POSTROUTING -j MASQUERADE -s 198.18.0.0/24 -o enp4s0f0
+iptables -t filter -A FORWARD -j ACCEPT -m conntrack --ctstate ESTABLISHED,RELATED
+iptables -t filter -A FORWARD -j ACCEPT
+```
 
 第一组测量测试了 DUT 在仅使用主机八个可用核中的一颗、且禁用 NAT 过滤的情况下转发数据包的能力。不带 NAT 转发数据包为后续测试提供了对照基线。表 4 所示结果可以让我们大致了解 DUT 的单核数据包转发能力。这组测试中，pfSense 表现最佳，Linux 最差——pfSense 转发的数据包是 Linux 的两倍多，也是标准 FreeBSD 11 安装的两倍。pfSense 是按防火墙而非通用操作系统来构建的，我们在此可见它针对自身职责调校得当。
 
@@ -158,6 +266,8 @@ DUT 以背靠背方式置于源与汇之间，与图 1 中 lynx1、rabbit3、lyn
 | OpenBSD 5.6 | 186,865 | 187,523 | N/A |
 
 所有结果的完整对比见图 12。每个柱形顶部给出测得的每秒数据包数，X 轴标签指示测量时过滤是开启还是关闭、DUT 使用单核还是多核。
+
+![图 12：PF 完整性能对比。各组柱形自左至右依次为 pfSense 2.2、FreeBSD 11-CURRENT、OpenBSD 5.6、CentOS 7，分别对应无过滤单核、有过滤单核、无过滤多核、有过滤多核四种场景](../png/2015-0506/measure-twice-code-once-12.png)
 
 ## 结论
 

@@ -105,25 +105,15 @@ AArch64 最初在可用硬件方面存在一些明显的缺口，特别是与中
 
 将 FreeBSD/arm64 带入一级架构状态需要大量时间和资源。64 位 Arm 生态系统在服务器市场上占据了重要的份额，并且没有放缓的迹象。FreeBSD 将通过这个一级架构平台从服务器市场中获益。
 
-![image](../png/2023-0506/maste-1.png)
+![AWS Graviton 处理器芯片](../png/2023-0506/maste-1.png)
 
-AWS Graviton
+![Ampere “Mount Jade” 服务器](../png/2023-0506/maste-2.png)
 
-![image](../png/2023-0506/maste-2.png)
+![树莓派 4 单板计算机](../png/2023-0506/maste-3.png)
 
-Ampere “Mount Jade”
+![微软 Arm 开发套件](../png/2023-0506/maste-4.png)
 
-![image](../png/2023-0506/maste-3.png)
-
-树莓派 4
-
-![image](../png/2023-0506/maste-4.png)
-
-微软 Arm 开发套件
-
-![image](../png/2023-0506/maste-5.png)
-
-Pine A64 LTS
+![Pine A64 LTS 单板计算机](../png/2023-0506/maste-5.png)
 
 ---
 

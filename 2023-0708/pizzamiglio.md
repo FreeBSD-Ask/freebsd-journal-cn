@@ -92,9 +92,9 @@ Minipot 是适用于测试的配置，但不适用于生产环境安装，因为
 
 在 [Klara 网站](https://klarasystems.com/articles/cluster-provisioning-with-nomad-and-pot-on-freebsd/) 上有一篇关于如何安装 minipot 的详细指南。
 
-## 调度任务
+## 调度作业
 
-minipot 初始化完成且所有服务运行后，我们可以使用以下任务描述文件在 nomad 中启动一个任务。
+minipot 初始化完成且所有服务运行后，我们可以使用以下作业描述文件在 nomad 中启动一个作业。
 
 ```sh
  job "nginx-minipot" {
@@ -143,19 +143,19 @@ minipot 初始化完成且所有服务运行后，我们可以使用以下任务
  }
 ```
 
-上述 job 节描述了 nomad 调度任务所需的所有细节。任务“nginx-minipot”（1）包含名为“group1”的组（4），组里包含名为“www1”的任务（9）。
+上述 `job` 节描述了 nomad 调度作业所需的所有细节。作业“nginx-minipot”（1）包含名为“group1”的组（4），组里包含名为“www1”的任务（9）。
 
-任务“www1”是 pot 容器（10），镜像注册表是 potluck（23），pot 镜像是 nginx（24），版本是 1.1.13（25）。指定任务基于 pot 驱动后，编排器会将该任务调度到支持 pot 的客户端。在我们的例子中，服务器和客户端是同一台机器。
+任务“www1”是 pot 容器（10），镜像注册表是 potluck（23），pot 镜像是 nginx（24），版本是 1.1.13（25）。指定任务基于 pot 驱动后，编排器会将该作业调度到支持 pot 的客户端。在我们的例子中，服务器和客户端是同一台机器。
 
-与通常使用 rc 脚本引导的 Jail 相比，我们将直接执行 nginx（26），不需要任何额外的服务。args 参数（27）很重要，让 nomad 能正确跟随容器生命周期并捕获其日志。Pot 将负责初始化网络和所需的一切。
+与通常使用 rc 脚本引导的 Jail 相比，我们将直接执行 nginx（26），不需要任何额外的服务。`args` 参数（27）很重要，让 nomad 能正确跟随容器生命周期并捕获其日志。Pot 将负责初始化网络和所需的一切。
 
-port_map 节（28）和网络节（6）表示 nginx 将在 Jail 中监听 80 端口，但 nomad 客户端将使用不同的端口（“http”），由 nomad 服务器动态分配。
+`port_map` 节（28）和 `network` 节（6）表示 nginx 将在 Jail 中监听 80 端口，但 nomad 客户端将使用不同的端口（“http”），由 nomad 服务器动态分配。
 
-服务节（11）提供了 nomad 用于将服务注册到 consul 的信息。在我们的例子中，任务“www1”实现了服务“hello-web”（11），将使用 nomad 服务器分配的端口“http”（14）注册到 consul。对于 IP 地址，nomad 服务器将使用 nomad 客户端的 IP 地址，该地址在调度期间确定。
+`service` 节（11）提供了 nomad 用于将服务注册到 consul 的信息。在我们的例子中，任务“www1”实现了服务“hello-web”（11），将使用 nomad 服务器分配的端口“http”（14）注册到 consul。对于 IP 地址，nomad 服务器将使用 nomad 客户端的 IP 地址，该地址在调度期间确定。
 
-在我们的例子中，任务还配置了 tcp 健康检查，consul 将每 5 秒运行一次，以确定实例的健康状态。
+在我们的例子中，作业还配置了 tcp 健康检查，consul 将每 5 秒运行一次，以确定实例的健康状态。
 
-这个任务描述需要保存为文件（即 nginx.job），任何用户都可以通过命令启动服务。
+这个作业描述需要保存为文件（即 nginx.job），任何用户都可以通过命令启动服务。
 
 ```sh
 $ nomad job nginx.job
@@ -165,7 +165,7 @@ $ nomad job nginx.job
 
 ### 检查 nomad
 
-任务被调度后，可以通过命令行检查部署状态：
+作业被调度后，可以通过命令行检查部署状态：
 
 ```sh
 $ nomad jobs allocs nginx-minipot
@@ -192,7 +192,7 @@ IPv6 地址是 nomad 客户端的地址。
 $ sudo pot show
 ```
 
-作为命令行的替代方案，nomad 服务器也配置为提供功能强大的 web UI，可以通过 **localhost:4646** 访问。在 UI 中可以看到“nginx-minipot”任务，并导航查看集群、分配、客户端等所有信息。
+作为命令行的替代方案，nomad 服务器也配置为提供功能强大的 web UI，可以通过 **localhost:4646** 访问。在 UI 中可以看到“nginx-minipot”作业，并导航查看集群、分配、客户端等所有信息。
 
 通过 nomad，我们可以直接看到所有容器的状态。进入分配页面后，点击“exec”按钮即可在运行中的容器里启动 **/bin/sh** shell。
 
@@ -232,7 +232,7 @@ $ curl http://hello-web.minipot:8080
 
 ### 水平扩展
 
-要查看编排器的实际运作，我们现在只需将任务文件（第 5 行）中的 count 从 1 改为 2，并重新提交任务。
+要查看编排器的实际运作，我们现在只需将作业文件（第 5 行）中的 `count` 从 1 改为 2，并重新提交作业。
 
 ```sh
 $ nomad run nginx.job
@@ -254,7 +254,7 @@ $ nomad run nginx.job
 
 为了停止我们的示例，我们建议执行以下拆除操作：
 
-- 停止 nomad 任务（`$ nomad stop nginx-minipot`）
+- 停止 nomad 作业（`$ nomad stop nginx-minipot`）
 - 停止 traefik（`$ sudo service traefik stop`）
 - 停止 nomad（`$ sudo service nomad stop`）
 - 停止 consul（`$ sudo service consul stop`）

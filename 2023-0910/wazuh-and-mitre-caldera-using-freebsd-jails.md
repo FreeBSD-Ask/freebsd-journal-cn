@@ -1,6 +1,6 @@
 # Wazuh 和 MITRE Caldera 在 FreeBSD Jail 中的使用
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-1.png)
+![Wazuh 与 MITRE Caldera 题图](../png/2023-0910/wazuh-and-mitre-caldera-1.png)
 
 - 原文：[Wazuh and MITRE Caldera Using FreeBSD Jails](https://freebsdfoundation.org/our-work/journal/browser-based-edition/13099/wazuh-and-mitre-caldera-using-freebsd-jails)
 - 作者：**ALONSO CÁRDENAS**
@@ -112,7 +112,7 @@ Password  :  @ugEwZHpUJ8a7oCsc1rxJKd3/hlk=
 
 检查 wazuh-dashboard 服务是否就绪。尝试使用 Web 浏览器连接到 `https://11.1.0.2:5601/app/wazuh`。
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-2.png)
+![Wazuh 仪表盘登录页，使用 FreeBSD 标志与 OpenSearch Dashboards 登录表单](../png/2023-0910/wazuh-and-mitre-caldera-2.png)
 
 ### 部署 Wazuh 代理
 
@@ -139,7 +139,7 @@ Password  :  @ugEwZHpUJ8a7oCsc1rxJKd3/hlk=
 
 对于每个代理（agent01、agent02、agent03、agent04 和 agent05），重复此命令，使用不同的 IP 地址（11.1.0.3、11.1.0.4、11.1.0.5 和 11.1.0.6），并更改系统版本（13.2-RELEASE 或 14.0-RC1）。完成后，我们将能够在 wazuh-dashboard 的“Agents”窗口中查看已连接代理的列表。
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-3.png)
+![Wazuh 代理管理页面，列出 agent01 至 agent05 与两台 bhyve 虚机共 7 个代理均为活跃状态](../png/2023-0910/wazuh-and-mitre-caldera-3.png)
 
 最后，在每个代理上安装 `net/curl`。此工具将用于下载与 MITRE Caldera 交互的载荷。
 
@@ -193,11 +193,11 @@ Password  :  1TPza2NLp0h1scaZ2uA=
 
 测试 MITRE Caldera 服务是否就绪。尝试使用 Web 浏览器连接到 `https://11.1.0.2:8443/`。
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-4.png)
+![MITRE Caldera 登录页，深色界面上方为山峰标志](../png/2023-0910/wazuh-and-mitre-caldera-4.png)
 
 如果 MITRE Caldera 服务在线，我们继续在每个代理上下载并运行 sandcat 载荷。这样，MITRE Caldera 将能够在每个 jail 中运行测试。
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-5.png)
+![Caldera 部署代理页面，平台选中 freebsd，下方给出下载并运行 sandcat 载荷的命令](../png/2023-0910/wazuh-and-mitre-caldera-5.png)
 
 ```sh
 # appjail cmd jexec agent01 sh -c 'curl -k -s -X POST -H "file:sandcat.go" -H
@@ -223,7 +223,7 @@ available data encoders=base64, plain-text
 
 在不同的终端会话中，为每个代理重复前面的命令，只更改 jail 的名称（agent01、agent02、agent03、agent04 和 agent05）。完成这些任务后，我们将在 MITRE Caldera Agents 窗口中看到可用代理的列表。
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-6.png)
+![Caldera 代理列表，5 个 agent 主机均为 alive、trusted 状态，权限为 Elevated](../png/2023-0910/wazuh-and-mitre-caldera-6.png)
 
 添加（潜在的链接按钮）并在不同的代理上运行一些模拟测试。以下四个测试将在 wazuh-manager 中生成警报：
 
@@ -232,17 +232,17 @@ available data encoders=base64, plain-text
 3) 在 FreeBSD 系统上创建用户账户（T1136.001）
 4) 创建本地账户（FreeBSD）（T1078.003）
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-7.png)
+![Caldera 操作详情页：jail-test 操作处于 running 状态，显示 Select an operation 下拉框与 Run 1 Link 按钮，下方链接表 6 条记录状态均为 SUCCESS，Link Output 列多为 No output](../png/2023-0910/wazuh-and-mitre-caldera-7.png)
 
 完成模拟操作后，我们在 wazuh-dashboard 控制台中验证每个测试生成的警报。
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-8.png)
+![Wazuh 安全事件列表，按 MITRE ATT&CK 的 Technique 与 Tactic 字段列出告警及 Rule ID](../png/2023-0910/wazuh-and-mitre-caldera-8.png)
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-9.png)
+![Wazuh 安全事件总览仪表盘，显示认证失败 67 次、认证成功 1 次等统计](../png/2023-0910/wazuh-and-mitre-caldera-9.png)
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-10.png)
+![Wazuh 的 MITRE ATT&CK 仪表盘，显示 Top tactics 与告警随时间演化曲线](../png/2023-0910/wazuh-and-mitre-caldera-10.png)
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-11.png)
+![Wazuh 的 NIST 800-53 仪表盘，显示 Top requirements over time 与告警总数](../png/2023-0910/wazuh-and-mitre-caldera-11.png)
 
 ## 结论
 
