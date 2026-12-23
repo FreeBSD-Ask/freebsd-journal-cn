@@ -43,6 +43,10 @@ FreeBSD 在这个复杂的世界中处于什么位置？我们面前有哪些挑
 
 在我们面前的诸多挑战中，视频驱动处于核心位置。驱动分为三部分：内核、Mesa 和 X.Org 的“DDX”（`xf86-video-*`）。
 
+![图形栈分层示意图：自下而上为 Kernel video driver、X.Org's DDX 与 X.Org server、Mesa driver，最上层为 APPLICATIONS](../png/2014-1112/video-drivers-01.png)
+
+**图 1：图形栈的分层结构**
+
 驱动的话题太多，本文仅限于讨论我们需要在内核和 Mesa 上解决的部分问题。其他问题正在推进，后续文章会讨论其他方面。
 
 作为铺垫，本文先介绍一些概念。XDC 的报告已发布在图形团队博客上，这里不再赘述。

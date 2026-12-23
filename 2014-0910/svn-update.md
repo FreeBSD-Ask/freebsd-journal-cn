@@ -23,16 +23,16 @@ FreeBSD 10.1 中的 **bhyve(8)** 将支持 32 位 FreeBSD 客户机虚拟机，�
 
 ## 扩展的 ARM 平台支持
 
-FreeBSD 10.1 在 FreeBSD 10.1 引入的 ARM 平台支持基础上，新增了对若干系统、内核更新和用户态更新。
+FreeBSD 10.1 在 FreeBSD 10.0 引入的 ARM 平台支持基础上，新增了对若干系统、内核更新和用户态更新的支持。
 
 除以下引用的提交外，还新增了对以下主板的支持：
 
-- COLIBRI
-- IMX53-QSB
-- RADXA
 - CHROMEBOOK
+- COLIBRI
 - COSMIC
+- IMX53-QSB
 - QUARTZ
+- RADXA
 - WANDBOARD
 
 此外，还添加了对称多处理（SMP）支持，所有支持 SMP 的主板的内核配置文件现在默认启用 SMP。

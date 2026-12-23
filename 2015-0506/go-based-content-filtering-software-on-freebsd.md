@@ -174,6 +174,14 @@ PID USERNAME THR PRI NICE SIZE RES STATE C TIME WCPU COMMAND
 
 图 1 展示了程序未优化时的内存使用情况，图 2 展示了若干优化后的内存使用情况。
 
+![图 1：优化前的内存使用情况](../png/2015-0506/go-based-content-filtering-software-on-freebsd-1.png)
+
+**图 1：优化前的内存使用情况**
+
+![图 2：优化后的内存使用情况](../png/2015-0506/go-based-content-filtering-software-on-freebsd-2.png)
+
+**图 2：优化后的内存使用情况**
+
 我们实施了若干其他改进，例如学习 URL/域名，从而不必每次都在 HTTP 响应体中检查禁用与加权词组。学习模式特性按以下方式加入：
 
 ```go
@@ -317,6 +325,14 @@ net.inet.tcp.maxtcptw = 4000
 由于硬件规模较小，我们得在 Redis 配置文件中将 tcp-backlog 设置改为 4096。本案例中，我们也用 `http_load-03feb2015`（并行与速率测试）（18）对 Dansguardian 与 Shuultuur 做了 HTTP 负载测试。
 
 测试结果与在服务器上测试时观察到的情况相似。与之前的测试一样，两项测试中 Shuultuur 的性能在多数情况下都高于 Dansguardian。图 3 与图 4 分别展示了 Shuultuur 在 http_load 速率测试与并行测试期间的内存使用情况。
+
+![图 3：速率测试](../png/2015-0506/go-based-content-filtering-software-on-freebsd-3.png)
+
+**图 3：速率测试**
+
+![图 4：并行测试](../png/2015-0506/go-based-content-filtering-software-on-freebsd-4.png)
+
+**图 4：并行测试**
 
 测试期间，我们抓取了 Shuultuur 与 Dansguardian 的 top 报告，如下所示。
 

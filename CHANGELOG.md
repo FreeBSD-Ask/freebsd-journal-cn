@@ -1,5 +1,17 @@
 # 编辑日志
 
+- 2026.12.24（用户提供 6 期原刊 PDF：2014-0910、2014-1112、2015-0102、2015-0506、2015-0708、2015-0910）
+  - 用户将 `FreeBSD Journal 2014.09-10.pdf`、`2014.11-12.pdf`、`2015.01-02.pdf`、`2015.05-06.pdf`、`2015.07-08.pdf`、`2015.09-10.pdf` 放入 `en/` 根目录。六份均校验完整：文件尾含 `%%EOF`，页数 41/45/47/70/43/41，有文本层（10.6–18.6 万字符），含位图 374–1117 张
+  - 这六期正是 flipbook 时代（`catalog.tsv` 中仅有 `flipbook` 链接）的 6 期，此前英文源只能是 archive.org 的 OCR 全文，现已具备原刊矢量文本与原始位图，可支撑逐句校对与取图
+  - `2014-1112/video-drivers`：按原刊 PDF 第 7 页提取「图形栈的分层结构」一图（`png/2014-1112/video-drivers-01.png`，1910×630，300dpi 裁切），插入正文“驱动分为三部分：内核、Mesa 和 X.Org 的 DDX”之后。原版版式为：APPLICATIONS 全宽，X.Org server 与 Mesa driver 并列，X.Org's DDX 在左，Kernel video driver 全宽。此前的「待补图」缺口闭合
+  - `2015-0506/go-based-content-filtering-software-on-freebsd`：按原刊 PDF 第 20、25 页提取图 1–4（`png/2015-0506/` 新增 4 张，300dpi），插入正文对应段落。原文该文有 4 处图号引用却无任何配图，属漏图
+  - `2014-0910` 期逐句对照 PDF 原文校对 10 篇，修正 3 处：
+    - `svn-update`：原译「FreeBSD 10.1 在 FreeBSD 10.1 引入的 ARM 平台支持基础上」句内版本号自相矛盾，据原文改为「在 FreeBSD 10.0 引入」；主板支持列表按原文改回字母序（CHROMEBOOK、COLIBRI、COSMIC、IMX53-QSB、QUARTZ、RADXA、WANDBOARD）
+    - `science-systems-and-freebsd`：`hwpmc` 由反引号改为裸写（原文为普通名词「硬件性能计数器（hwpmc）」，非手册页引用）；`fsck` 保留反引号（与 2014-0304 等同题材一致）
+    - `ule` 篇复核等式 1–3：经渲染原刊第 22、25 页比对，等式 1、2 为分式排版（`scaling factor` 在分子），原译文「缩放因子 /（睡眠 / 运行）」正确，本次一度误改为乘号，已回退；等式 3 的 `(insq_index + priority – minimum_batch_priority) % NQUEUE` 与原版一致
+  - `2014-0910` 其余复核无需改动：`lldb`（GDB 3.5/6.1.1、GPLv3、2010 WWDC、NCSA 许可、命令对照表、r267399 等逐项一致）、`why-set-up-pf`（SA-14:19.tcp、131072、`nicname`、`192.168.103/24` 等原文本有写法照留）、`ports-report`（2014Q3、1.3.7、20 周年、约 2,000 次提交）、`this-month-in-freebsd`（23/44/38/37 条、12,000/21,000/24,500；原文 `Kyua test suite LLDP debugger` 为上游笔误，译文按语义拆为「Kyua 测试套件和 LLDB 调试器」）、`conference-report`、`events-calendar`、`foundation-letter`
+  - markdownlint 0 问题
+
 - 2026.12.23（在途改动收尾提交：图上文本、图序归位与 2015-0506 补遗）
   - `2023-0506/maste`：五张图的替代文字由 `![image]` 与正文孤立说明行合并为单行 alt（AWS Graviton、Ampere “Mount Jade”、树莓派 4、微软 Arm 开发套件、Pine A64 LTS）
   - `2023-0506/davis-cambridge`：`davis-cambridge-2` 替代文字由 `![image]` 改为“搭载 ARM Morello 原型处理器的开发板”
