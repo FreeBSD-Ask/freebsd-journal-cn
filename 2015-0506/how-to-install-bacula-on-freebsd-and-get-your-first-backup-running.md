@@ -318,7 +318,7 @@ Messages {
 }
 ```
 
-与 `bacula-dir.conf` 一样，**Name** 与 **Password** 代表凭据。但这里 **Name** 与 **Password** 标识哪个 Director 可以联系此 Director。两者合起来是与这个 `bacula-fd` 通信所需的凭据。它会存在两处：
+与 `bacula-dir.conf` 一样，**Name** 与 **Password** 代表凭据。但这里 **Name** 与 **Password** 标识哪个 Director 可以联系此 `bacula-fd`。两者合起来是与这个 `bacula-fd` 通信所需的凭据。它会存在两处：
 
 1. 此 `bacula-fd.conf` 中，让此 `bacula-fd` 知道接受什么凭据
 2. 在 `bacula-dir.conf` 中，让 `bacula-dir` 知道联系此 `bacula-fd` 时出示什么凭据。
@@ -1088,8 +1088,7 @@ OK to run? (yes/mod/no):
 OK to run? (yes/mod/no): yes
 Job queued. JobId=5
 *m
-10-Jan 21:20 MyBaculaDirector JobId 5: Start Restore Job RestoreFiles.
-2015-15 01-10_21.20.07_04
+10-Jan 21:20 MyBaculaDirector JobId 5: Start Restore Job RestoreFiles.2015-01-10_21.20.07_04
 10-Jan 21:20 MyBaculaDirector JobId 5: Using Device "MyFirstStorageDevice" to read.
 *m
 10-Jan 21:20 MyBaculaStorage JobId 5: Ready to read from volume

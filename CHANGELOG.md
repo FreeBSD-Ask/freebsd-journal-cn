@@ -1,5 +1,15 @@
 # 编辑日志
 
+- 2026.12.24（2015-0506 期逐句对照原刊 PDF，12 篇）
+  - `go-based-content-filtering-software-on-freebsd`：补译两张完整的性能对比表（原刊第 21、23 页 Table 1「Performance test result (Server)」与 Table 2「Performance test result (APU)」，各 15 项指标 × 4 列：请求数、最大并行、平均每连接字节数、每秒请求数、连接耗时、首响应耗时、超时次数、错误字节计数及 HTTP 200/301/302/403/404/500/503 响应码）。原文正文明确写有「Table 1 shows the comparison…」，中文版此前既无表也无该句，属成段漏译；数值经 pymupdf 按坐标聚类逐格复核。同时补回正文引导句「表 1 展示了 http_load 并行测试与速率测试结果的对比」与「图 3 与图 4 分别展示了……」一句
+  - `how-to-install-bacula-on-freebsd-and-get-your-first-backup-running`：`RestoreFiles.2015-01-10_21.20.07_04` 在译文中被折行且误作 `2015-15 01-10_21.20.07_04`，按原刊第 43 页还原为完整作业名；`bacula-fd.conf` 一节「**Name** 与 **Password** 标识哪个 Director 可以联系此 Director」逻辑自相矛盾，据原文 `identify one Director which can contact this Director` 改为「标识哪个 Director 可以联系此 `bacula-fd`」。其余逐句与代码块（`bacula-dir.conf`、`bacula-fd.conf`、`bacula-sd.conf`、`bconsole.conf`、Pool、Schedule、`bconsole` 的 status/run/restore 全量输出、diff 段）均与原刊一致
+  - `freebsd-foundation-updates`：`Swinburne University of Technology` 的校名按该校官方简体中文名作「斯威本科技大学」，与 2014-0102 `this-month-in-freebsd`、2014-0910 `science-systems-and-freebsd`、2021-0304 `tcp-cubic-is-ready-to-take-flight` 的既有译法统一（此前作「斯威本大学」）
+  - `conference-report`：补回漏译的照片说明一段（原刊 `Photos left to right: visiting the Yasukuni Shrine; one of several tables at the closing dinner; tables with 25 embedded platforms that could run NetBSD; locating the conference venue.`）
+  - `book-review`：版本信息按原刊 `3rd edition (October 18, 2014)` 补上月份，作「2014 年 10 月第 3 版」；`ISBN 159-3275897`、248 页、OpenBSD 5.6 / FreeBSD 10.0 / NetBSD 6.1、ALTQ → 新优先级与队列机制等逐项一致
+  - `measure-twice-code-once`：全部 7 张表、图 5/图 6 调用图、图 7/图 8 DTrace 直方图、图 9–11 规则集、图 2/图 3/图 4 命令输出、致谢与参考 [1]–[5]、两位作者简介逐项复核一致，无需改动
+  - `this-month-in-freebsd`（Julio Merino 访谈）、`svn-update`、`ports-report`、`events-calendar`、`foundation-letter`、`freebsd-project-grant-proposal-submission` 逐句复核一致，无需改动
+  - markdownlint 0 问题
+
 - 2026.12.24（2015-0102 期逐句对照原刊 PDF，11 篇）
   - `bringing-up-mips`：补上图 3「DE4 闪存布局」的缺失图注（原刊 `Fig. 3 Layout of the DE4 Flash.`，图 1、2、4–7 原本均有图注）；DTS 代码块逐行核对一致；`mips_init`、`mips_postboot_fixup`、`cpu_mp_setmaxid`、`platform_start_ap`、`spin_entry`、DIP 开关、0x100000/0x2000000 地址等逐项核对无误；致谢与参考 [1]–[7] 一致
   - `arm64`：31 个 64 位通用寄存器、四个异常级别 EL0–EL3、Cortex-A53/A57、Project Denver、Foundation Model、PE+ 格式与 `objcopy`、semihosting、AT 指令、GICv2、pl011 UART、`setjmp`/`longjmp`、4-MB 内嵌镜像等逐项一致；2013 年 9 月 ARM ARM 发布、2014 年 11 月成为基金会项目的时间线正确

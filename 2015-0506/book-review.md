@@ -6,7 +6,7 @@
 *The Book of PF: A No-Nonsense Guide to the OpenBSD Firewall*
 
 - Peter N.M. Hansteen
-- No Starch Press，2014 年第 3 版
+- No Starch Press，2014 年 10 月第 3 版
 - ISBN 159-3275897
 - 248 页
 
