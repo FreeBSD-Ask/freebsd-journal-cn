@@ -1,5 +1,18 @@
 # 编辑日志
 
+- 2026.12.24（2014-1112 期逐句对照原刊 PDF，10 篇）
+  - `video-drivers`：图 1 已按原刊第 7 页提取并插入（见上一条），正文逐句复核无需改动（25 年用户态历史、Mesa 9.1/9.2/10.x、X.Org server 1.15、DRM PRIME、udev/libdevq、Piglit 等逐项一致）
+  - `no-more-printfs-digging-into-the-kernel-with-dtrace`：全文与全部代码块（dtmalloc、`self->` 变量、Perl 后处理、`udp_attach` 映射、`vn_fullpath1`、推测追踪、`memstr`）逐一比对一致，含 `pmc_syscall_handler+0x1fb6`、`kern.ps_arg_cache_limit=256`、`nspec=32`、`strsize=4096` 等数值
+  - `pfsense-a-3-hour-tour`：逐句核对一致（30 万活跃安装、15 个月开发、xxhash 提升 3%、ixgbe 55 万 pps、strongSwan 16 线程/2 万隧道、RFC 4106/4543、2013 年 9 月 15 日、8.3 于 2014 年 4 月 30 日 EOL、192.168.128.10/129/130 网段、混合与禁用出站 NAT）
+  - `book-review`：书名沿用通行的中文版《HTTPS 权威指南：在服务器和 Web 应用上部署 SSL/TLS 和 PKI》，正文与元数据（2014 年 8 月 1 日、528 页、ISBN 978-1907117046、Feisty Duck）与原文一致
+  - `conference-report`：Grace Hopper 2014 逐项一致（8,500 人、Shafi Goldwasser、Satya Nadella 争议、午餐桌面话题）
+  - `ports-report`：4,694 次提交、1,039 份问题报告、ruby 2.0、cmake 3.0.2、gmake 4.1、qt 5.3.2、kde 4.14.2、Fedora 10 → CentOS 6、`@dirrm`/`@dirrmtry`/`@cwd` 弃用等均一致
+  - `this-month-in-freebsd`：21 周年、10.1 于 11 月 14 日发布、vt(4)、autofs(5)、UDP Lite、VAAI 四原语、bhyve 选项 `-U/-e/-C/-H`、VirtIO 三项改进、7 款 ARM 主板、6 个 TI 驱动、bookmarks、`vfs.zfs.min_auto_ashift`、`restore(8)`、`vfs.zfs.arc_average_blocksize`、`bsdinstall(8)` 与 LZ4 等逐项一致
+  - `events-calendar`：2015 年第一季度四项（FOSDEM 1 月 31 日–2 月 1 日、SCALE 2 月 19–22 日、GREAT WIDE OPEN 3 月 3–4 日、AsiaBSDCon 3 月 12–15 日）与原文一致
+  - `foundation-letter`：Jan Koum 100 万美元捐赠、2015 年选题（存储与文件系统、服务、云、FreeBSD 11）等一致
+  - `svn-update`：本篇原文即为致谢短文（发布工程团队感谢 10.1-RELEASE 贡献者），译文与之相符
+  - markdownlint 0 问题
+
 - 2026.12.24（用户提供 6 期原刊 PDF：2014-0910、2014-1112、2015-0102、2015-0506、2015-0708、2015-0910）
   - 用户将 `FreeBSD Journal 2014.09-10.pdf`、`2014.11-12.pdf`、`2015.01-02.pdf`、`2015.05-06.pdf`、`2015.07-08.pdf`、`2015.09-10.pdf` 放入 `en/` 根目录。六份均校验完整：文件尾含 `%%EOF`，页数 41/45/47/70/43/41，有文本层（10.6–18.6 万字符），含位图 374–1117 张
   - 这六期正是 flipbook 时代（`catalog.tsv` 中仅有 `flipbook` 链接）的 6 期，此前英文源只能是 archive.org 的 OCR 全文，现已具备原刊矢量文本与原始位图，可支撑逐句校对与取图
