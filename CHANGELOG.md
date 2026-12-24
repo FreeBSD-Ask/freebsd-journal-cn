@@ -1,5 +1,19 @@
 # 编辑日志
 
+- 2026.12.24（2015-0102 期逐句对照原刊 PDF，11 篇）
+  - `bringing-up-mips`：补上图 3「DE4 闪存布局」的缺失图注（原刊 `Fig. 3 Layout of the DE4 Flash.`，图 1、2、4–7 原本均有图注）；DTS 代码块逐行核对一致；`mips_init`、`mips_postboot_fixup`、`cpu_mp_setmaxid`、`platform_start_ap`、`spin_entry`、DIP 开关、0x100000/0x2000000 地址等逐项核对无误；致谢与参考 [1]–[7] 一致
+  - `arm64`：31 个 64 位通用寄存器、四个异常级别 EL0–EL3、Cortex-A53/A57、Project Denver、Foundation Model、PE+ 格式与 `objcopy`、semihosting、AT 指令、GICv2、pl011 UART、`setjmp`/`longjmp`、4-MB 内嵌镜像等逐项一致；2013 年 9 月 ARM ARM 发布、2014 年 11 月成为基金会项目的时间线正确
+  - `this-month-in-freebsd`（采访 Glen Barber）：33 岁、6.1-RC1、Dell Inspiron b120、9 小时构建、8 小时镜像传播、4.2 TB 磁盘、三台预配置虚拟机、`release.conf`、cam(4) 回归决策等逐项一致
+  - `getting-involved`：24,400 个应用、1993 年项目成立、21 年社区、Coverity Prevent、两条款 BSD 许可证、`@freebsdblogs`、`bsdnow.tv`/`bsdtalk.org`、`#freebsd` 标签等一致
+  - `a-journey-from-adoption-to-contribution`：Verisign、2012 年 MeetBSD、2013 年 vBSDcon、BSDCan 2013 开发者峰会、四个 bug 编号（172963、176446、183659、185043）、`github.com/verisign/freebsd`、ATLAS 平台、Julien Charbon 成为提交者等一致
+  - `book-review`：书名《FreeBSD 操作系统设计与实现》（第二版）、2014/1989 年、Robert Love 对照、soft updates、SELinux 与 Type Enforcement、NFSv4 ACL、Capsicum、859 页、ISBN 978-0-321-96897-5、Pearson Education、Rik Farrow 的经历（1983 年入门、UnixWorld 技术编辑顾问、USENIX tutorial manager）等一致
+  - `conference-report`：meetBSD California 2014、WhatsApp 的 Rick Reed、600M 月活、1.4 亿并发、440K 连接/秒、1.1M 消息/秒、Jordan Hubbard《FreeBSD: The Next 10 Years》、pipecut、IPWars、Netflix 的 34.2% 互联网流量等一致
+  - `svn-update`：r270675/r276917/r276918/r271982/r272274/r275732/r273331/r274246 修订号、Fedora Core 10 2.6.16 与 CentOS 6 2.6.18、`canmount=off`、AES-ICM/AES-GCM、gre 与 me 模块拆分等一致
+  - `ports-report`：llvm/clang 3.5.0、xorg-server 1.14、gnome 3.14.2、enlightenment 0.19.2、pkg 1.4、Perl 5.18、PostgreSQL 9.3、22 次 exp-run、jmg@/jmmv@/truckman@、Muhammad Rahman、motoyuki@、miwi@ 与 20,000 次提交、ak@ 与 sunpoet@、3,778 次提交、1,157 份问题报告、`DEFAULT_VERSIONS` 覆盖写法等一致
+  - `events-calendar`：2015 年 SCALE 2 月 19–22 日、AsiaBSDCon 3 月 12–15 日、LinuxFest Northwest 4 月 25–26 日、BSDCan 6 月 10–13 日等一致
+  - `foundation-letter`：2015 年新举措、2014 年 1/2 月刊文章上线、欧洲增值税与 Apple 取消自动续订等一致
+  - markdownlint 0 问题
+
 - 2026.12.24（2014-1112 期逐句对照原刊 PDF，10 篇）
   - `video-drivers`：图 1 已按原刊第 7 页提取并插入（见上一条），正文逐句复核无需改动（25 年用户态历史、Mesa 9.1/9.2/10.x、X.Org server 1.15、DRM PRIME、udev/libdevq、Piglit 等逐项一致）
   - `no-more-printfs-digging-into-the-kernel-with-dtrace`：全文与全部代码块（dtmalloc、`self->` 变量、Perl 后处理、`udp_attach` 映射、`vn_fullpath1`、推测追踪、`memstr`）逐一比对一致，含 `pmc_syscall_handler+0x1fb6`、`kern.ps_arg_cache_limit=256`、`nspec=32`、`strsize=4096` 等数值
