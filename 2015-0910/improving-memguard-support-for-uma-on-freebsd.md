@@ -37,9 +37,9 @@ MemGuard 还可在使用 MG_GUARD_AROUND 选项时检测内存越界。开启该
 
 | 工具 | 分配类型 | 读前未初始化 | 释放后使用 | 内存越界 |
 | :--- | :------: | :----------: | :--------: | :------: |
-| INVARIANTS | Malloc/UMA | 可能 | 写入 | 可能 |
-| RedZone | Malloc | | 写入 | 写入 |
-| MemGuard | Malloc/UMA | | 读/写 | 读/写 |
+| INVARIANTS | Malloc/UMA | 可能 | 写入 | |
+| RedZone | Malloc | | | 写入 |
+| MemGuard | Malloc/UMA | 可能 | 读/写 | 读/写 |
 
 表 1：三种内核调试选项及其保护类型。2011 年，glebius 添加了对 UMA（通用内存分配器）的支持，使 MemGuard 的覆盖范围大于 RedZone（后者只保护 malloc type）。表 1 比较了这些内核调试选项及其保护类型。
 

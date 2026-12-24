@@ -3,7 +3,7 @@
 - 原文：[Events Calendar](http://issue.freebsdfoundation.org/publication/?m=33057&i=270887&p=42)
 - 作者：**Dru Lavigne**
 
-截至 2015 年 10 月，将举办以下 BSD 相关会议。关于这些活动和本地用户组会议的更多信息，请访问 <http://www.bsdevents.org>。
+接下来两个月（截至 2015 年 10 月）将举办以下 BSD 相关会议。关于这些活动和本地用户组会议的更多信息，请访问 <http://www.bsdevents.org>。
 
 ## vBSDCon
 

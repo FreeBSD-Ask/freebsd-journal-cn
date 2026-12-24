@@ -46,6 +46,8 @@
 
 换个说法：如果比特腐烂代表干草堆里的一根针，那么每隔一捆干草有一根针可接受吗？每两捆干草中一根针呢？翻转的比特导致问题的概率有多大？每季度给每捆干草添加一打新针怎么样？会有人注意或在意吗？如果我们把干草堆的比喻从缝纫针换成附近诊所的用过的皮下注射针，你的组织对风险的胃口会改变吗？谢了，不用了。无知不是福，我们需要的是数据库存储层的确定性，而非概率和运气。
 
+CMU/FB 闪存论文的另一个有趣发现包含在第 4 节中，值得注意的是，720GB SSD 的早期故障期在写入约 3TB 数据后开始消退。考虑到 RAID 和每台主机仅 8 个 SSD，这意味着当前一代 SSD 在投入生产前应有烧录程序，写入略超 24TB 的数据。随着技术变得更加健壮，我不确定这个建议是否仍然准确。
+
 为运维环境提供一些背景：Groupon 的核心业务是提供令客户愉悦的电商体验。业务本身要求运营效率、可靠性和正确性。截至 2015 年第一季度的过去 12 个月中，Groupon 的总交易额（gross billings）为 63 亿美元。仅 2015 年第一季度我们就售出了 5400 万件商品（商品数反映取消和退款前售出的代金券和产品），截至 2015 年第一季度累计售出超过 8 亿件商品。截至第一季度末，我们月均独立访客超过 1.6 亿，超过 80% 的客户会回到网站再次购买（ForeSee Groupon 客户满意度研究，2015 年 3 月——Groupon 委托）。
 
 这一业务的很大一部分将落在这个新平台上，所以正确性是我们不能不确定的事情。我们需要为未来做规划，并接受：在处理大量数据时，理论上可能发生的事情就会发生，而且会以可预测的速率发生。为了保证 PB 级数据在各种应用（它们可能有也可能没有能力校验自己的数据）上的信息保真度，我们需要某种方式来缓解 SSD 带来的已识别风险。
@@ -81,61 +83,19 @@ DTrace 支持，加上轻松构建定制内核的能力和 **poudriere(1)** 的�
 框 1：
 
 ```sh
-#!/usr/sbin/dtrace -s
-
-#pragma D option quiet
-#pragma D option bufsize=8m
-#pragma D option switchrate=10hz
-#pragma D option dynvarsize=16m
-
-/* 参见 /usr/src/sys/kern/uipc_mqueue.c 中的 vop_read_args。
- * 另见 sys/uio.h。
- */
-
-dtrace:::BEGIN
-{
-    i = 60;
-}
-
-profile:::tick-1sec
-/i > 0/
-{
-    i--;
-}
-
-profile:::tick-1sec
-/i == 0/
-{
-    exit(0);
-}
-
-vfs::vop_read:entry, vfs::vop_write:entry
-{
-    self->ts[stackdepth] = timestamp;
-    this->size = args[1]->a_uio->uio_resid;
-    this->name = probefunc == "vop_read" ? "read" : "write";
-    @iosizel[execname, this->name] = quantize(this->size);
-}
-
-vfs::vop_read:return, vfs::vop_write:return
-/this->ts = self->ts[stackdepth]/
-{
-    this->name = probefunc == "vop_read" ? "read" : "write";
-    @latl[execname, this->name] = quantize(timestamp - this->ts);
-    self->ts[stackdepth] = 0;
-}
-
-profile:::tick-15sec
-{
-    printf("-Tick 15 -\n\n");
-    printf("Latencies (ns)\n\n");
-    printa("%s %s latency (ns)\n%@d\n", @latl);
-    printf("10 sizes (bytes)\n\n");
-    printa("%s %s bytes\n%@d\n", @iosizel);
-    printf("-\n\n");
-    trunc(@latl);
-    trunc(@iosizel);
-}
+# dtrace -s vfs-io-postgres.d
+Latencies (ns)
+postgres Write
+              value  ------------- Distribution ------------- count
+               1024 |                                         0
+               2048 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@          1325
+               4096 |@@@@@@                                   267
+               8192 |@@                                       72
+              16384 |                                         0
+              32768 |                                         0
+              65536 |                                         19
+             131072 |                                         2
+             262144 |                                         0
 ```
 
 对于旋转锈盘来说还不错。是不是有人忘了说 ZFS 也可以非常非常快？
@@ -145,6 +105,37 @@ profile:::tick-15sec
 > **提示**
 >
 > 做基准测试和其他炫技性测试来证明系统并不脆弱，同时增强信心、对抗焦虑。例如，把一台配有 Fusion IO 卡的 Linux 主机上的随机写工作负载移到 FreeBSD 和 ZFS 上，只给 zpool 16 块旋转磁盘。建议：把一个超过 10 万条 ganglia 指标的写入流指向 RRD 文件（见下页框 2）。
+
+框 2：
+
+```sh
+# zpool iostat tank 1
+              capacity     operations    bandwidth
+pool        alloc   free    read  write  read  write
+----------  -----  -----  ------  -----  ----  -----
+tank        958G   9.94T      0    210K  1022   330M
+tank        958G   9.94T      1    207K  4.99K  326M
+tank        958G   9.94T     32   30.5K  79.9K  46.9M
+tank        958G   9.94T     22   9.62K   202K  15.9M
+tank        958G   9.94T     15   10.2K   169K  16.5M
+tank        958G   9.94T     36   10.5K   198K  14.9M
+tank        958G   9.94T      6   10.8K  39.4K  17.4M
+tank        958G   9.94T     12    189K   209K   298M
+tank        958G   9.94T      1    210K  7.96K   340M
+tank        958G   9.94T     10    218K  23.0K   355M
+tank        958G   9.94T      2    224K  4.49K   359M
+tank        958G   9.94T      6    228K  12.5K   367M
+tank        958G   9.94T      7    140K  53.4K   225M
+tank        958G   9.94T      9   26.9K  40.9K  44.0M
+tank        958G   9.94T      0   9.43K      0  13.9M
+tank        958G   9.94T      0   9.69K      0  16.3M
+tank        958G   9.94T      1   74.0K  3.49K   120M
+tank        958G   9.94T      6    226K  17.0K   366M
+tank        958G   9.94T      0    225K      0   385M
+tank        958G   9.94T      0    176K      0   515M
+tank        958G   9.94T      0   84.7K      0   382M
+tank        958G   9.94T      0   39.6K      0   163M
+```
 
 一周内，大多数人在 FreeBSD 和 Linux 之间转换的个人“罗塞塔石碑”完成了 50%，再过两周接近 80%。每个人都相当自信，他们的肌肉记忆在压力下在 FreeBSD 上和在 Linux 上一样有效。事实证明，FreeBSD 是一个出色的跨界平台，无需在脑海中重新映射 **top(1)** 到 **prstat(1)** 这类基础命令，就能掌握 ZFS 和 DTrace。基础命令的流畅性是使这种过渡成为可能的原因之一。关于 **pf.conf(5)** 中 include 的文件名限制，或堆栈其他组件的古怪问题会被上报处理，但它们通常是在 FreeBSD 中积极使用各种功能的副产品。
 
@@ -182,7 +173,7 @@ scan: scrub in progress since Mon Jun 14 04:30:54 2015
 框 5：
 
 ```sh
-$ zpool status tank
+% zpool status tank
 pool: tank
 state: ONLINE
 scan: scrub in progress since Tue Jun 16 15:52:26 2015
@@ -196,7 +187,65 @@ scan: scrub in progress since Tue Jun 16 15:52:26 2015
 
 在组织中引入技术变更，必须妥善处理随之而来的人员变动。考虑那些将成为长期参与者或所产生技术变更所有者的个人需求，应是整个变更过程的首要目标。经历这一变更的人在完全认同并适应变更之前，会经历一系列阶段。当并非所有受益者都参与了研究或决策过程时尤其如此（这在大型组织中经常发生）。我们采用的模型围绕处理公告和介绍、个人焦虑、建立技术和组织接受度，然后实现稳定的生产力和运营收益。考虑引入外部培训来填补理解的空白（其中许多可能超越特定操作系统的细节，我们为更广泛的受众这样做了，效果很好——感谢 Rich 和 Dru），举办小型研讨会，甚至分享“战争故事”。一旦考虑到组织变更，技术变更的成果对我们来说令人信服，工具箱中的额外工具被证明是有价值的，并缓解了我们规划假设中识别的风险（见框 6）。能在微秒级别监控 IO 性能，并拥有自动的比特腐烂自愈？是的，谢谢。哦，还有，睡个好觉。我们确实如此。
 
-CMU/FB 闪存论文的另一个有趣发现包含在第 4 节中，值得注意的是，720GB SSD 的早期故障期在写入约 3TB 数据后开始消退。考虑到 RAID 和每台主机仅 8 个 SSD，这意味着当前一代 SSD 在投入生产前应有烧录程序，写入略超 24TB 的数据。随着技术变得更加健壮，我不确定这个建议是否仍然准确。
+框 6：
+
+```sh
+#!/usr/sbin/dtrace -s
+
+#pragma D option quiet
+#pragma D option bufsize=8m
+#pragma D option switchrate=10hz
+#pragma D option dynvarsize=16m
+
+/* 参见 /usr/src/sys/kern/uipc_mqueue.c 中的 vop_read_args。
+ * 另见 sys/uio.h。
+ */
+
+dtrace:::BEGIN
+{
+    i = 60;
+}
+
+profile:::tick-1sec
+/i > 0/
+{
+    i--;
+}
+
+profile:::tick-1sec
+/i == 0/
+{
+    exit(0);
+}
+
+vfs::vop_read:entry, vfs::vop_write:entry
+{
+    self->ts[stackdepth] = timestamp;
+    this->size = args[1]->a_uio->uio_resid;
+    this->name = probefunc == "vop_read" ? "read" : "write";
+    @iosize1[execname, this->name] = quantize(this->size);
+}
+
+vfs::vop_read:return, vfs::vop_write:return
+/this->ts = self->ts[stackdepth]/
+{
+    this->name = probefunc == "vop_read" ? "read" : "write";
+    @lat1[execname, this->name] = quantize(timestamp - this->ts);
+    self->ts[stackdepth] = 0;
+}
+
+profile:::tick-15sec
+{
+    printf("--- Tick 15 --------------------------------\n\n");
+    printf("Latencies (ns)\n\n");
+    printa("%s %s latency (ns)\n%@d\n", @lat1);
+    printf("IO sizes (bytes)\n\n");
+    printa("%s %s bytes\n%@d\n", @iosize1);
+    printf("--------------------------------------------\n\n");
+    trunc(@lat1);
+    trunc(@iosize1);
+}
+```
 
 ---
 

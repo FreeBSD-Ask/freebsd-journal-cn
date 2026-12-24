@@ -1,5 +1,28 @@
 # 编辑日志
 
+- 2026.12.25（全库图片改为原图，不做汉化重制）
+  - 按用户决定：放弃图片汉化，一律使用原刊原图。全库排查确认仅一张汉化重制图 `png/2023-0506/sato-japan-1-zh.png`（`2023-0506/sato-japan.md` 图 1 引用），已删除该文件，并把引用改回原图 `../png/2023-0506/sato-japan-1.png`
+  - 全库 `-zh`、`中文`、`汉化` 命名的图片资产扫描：除上述一张外无其他；`png/` 现存 600 个文件均为原图
+  - 此前记忆中的“图片中文化采用整块重绘保持版式完全一致”流水线已按用户本次决定废止，后续新增图片一律取原刊原图
+
+- 2026.12.25（2015-0708 期逐句对照原刊 PDF，11 篇）
+  - `groupon-s-deal-on-freebsd`：原文实有 6 个“框”（Box 1–6），中文版只译出 3 个且编号整体错位——把本该是框 6 的 D 脚本标成框 1，缺框 1 的 DTrace 直方图、缺框 2 的 `zpool iostat`。现已按原刊重新编排补齐：框 1 为 `# dtrace -s vfs-io-postgres.d` 的 `postgres Write` 延迟直方图（桶值 1024/2048/4096/8192/16384/32768/65536/131072/262144，计数 0/1325/267/72/0/0/19/2/0），框 2 为 22 行 `# zpool iostat tank 1` 输出（pool tank、alloc 958G、free 9.94T，逐行 operations/bandwidth 数值经 pymupdf 按坐标逐格复核），框 3–5 为三次 `zpool status`（`scrub repaired 4.50K in 53h44m ... Tue May 26 21:36:26 2015`、`6.14T scanned out of 108T at 16.8M/s`、`1.58G scanned out of 1.17T at 5.56M/s, 61h9m to go`），框 6 为完整 D 脚本。框 5 提示符按原刊改为 `%`（原译作 `$`）；D 脚本内聚合名与输出标签按原刊订正为 `@iosize1`/`@lat1`、`IO sizes`、`--- Tick 15 ---`。正文所有对框号的引用随之归位
+  - `events-calendar`：原译“截至 2015 年 10 月，将举办以下 BSD 相关会议”与原文 `The following BSD-related conferences will take place in the next 2 months` 不符，改为“接下来两个月（截至 2015 年 10 月）”
+  - `inside-the-freebsd-foundation`：21 处修订，均以原文为依据。主要的几处事实与规范问题——“第 12 届年度 BSDCan”改“第 12 届 BSDCan”（项目规范：the Nth annual X 不写“第 N 届年度 X”）；“支持 DTrace 和 hwpmc 性能分析”改为“对 DTrace 和 hwpmc 性能分析的支持”（原译“支持”只辖 DTrace，语义错位）；“ELF 工具链项目”按全书统一改“ELF Tool Chain 项目”；“现在已有超过 14,000 个第三方软件包成功构建，正在修改以使另外 5,000 个……”改为“如今，超过 14,000 个第三方软件包可以成功构建；为让另外 5,000 个或更多软件包也能构建，相关改动正在进行”（原译“正在修改”主语缺失）；“一位首次参加 BSD 大会的与会者和差旅资助获得者”改为“一位首次参加 BSD 大会、也获得差旅资助的与会者”（原文为同一人两种身份，原译读作两人）；“跳过……”类型的长定语拆为后置短句。SNIA 写法统一为“SNIA 存储开发者大会”（第 72 行原作 `SNIA SDC`）
+  - `reflections-on-freebsd-org-packages`：18 处修订。事实性问题一处——“Poudriere 必须在重建时采取积极态度”系 `Poudriere must be aggressive with its rebuilds` 误译，改为“只能对重建采取激进策略”。其余为欧化汉语修正（“这是……的唯一方式”改“办法”避免与“方式”重复；“另一种替代方法”双重同义堆叠；“重新学习所有错误”丢失 relearning 的贬义，改“重学其他系统的种种错误”）。另有子代理引入的口语化“没法一夜之间解决”“把系统压垮”“这一招”已按书面语改回“无法在一夜之间解决”“使系统过载”“这一做法”
+  - `freebsd-the-isilon-experience`：按用户批准做轻度润色（仅针对欧化汉语，不改口语、不加俗语）。主要修正：`每个节点都是一台功能完备的、基本标配的服务器级系统` 拆掉双“的”；`我们利用了这一点` 因原文 `We took advantage of this` 改为 `我们利用了这一特点`；`我们不是唯一利用这一点的公司` 改 `这样做的公司不止我们一家`；`看似……看似` 等重复结构合并；“其结果……”类长定语拆为后置短句。时间线（2013 年加入 Isilon、2014 年初启动、2014 年 8 月下旬挂载 OneFS、9 月中旬首次自动测试、2015 年 4 月 1 日合入 OneFS head）与全部数字经原刊逐项核对无误
+  - `svn-update`、`foundation-letter`、`ports-report`、`book-review`、`conference-report`、`this-month-in-freebsd` 逐句核对一致，无需改动
+  - markdownlint 0 问题
+
+- 2026.12.25（2015-0910 期逐句对照原刊 PDF，11 篇）
+  - `events-calendar`：原译“截至 2015 年 11 月。11 月将举办以下 BSD 相关会议。”是残句（句号断开），改为“11 月将举办以下 BSD 相关会议（截至 2015 年 11 月）”
+  - `improving-memguard-support-for-uma-on-freebsd`：表 1 单元格整体错位一列，按原刊 PDF 第 18 页词框坐标复核后还原——`INVARIANTS` 行应为 `Malloc/UMA | 可能 | 写入 | （空）`（原译“内存越界”列多出一个“可能”），`RedZone` 行应为 `Malloc | （空）| （空）| 写入`（原译“写入”串到了“释放后使用”列），`MemGuard` 行应为 `Malloc/UMA | 可能 | 读/写 | 读/写`（原译缺“可能”）。另：PDF 原件把 `UMA_ZONE_REFCNT` 误印为 `UMA_ZONE_REFCONT`（原文自身笔误），译文保留正确拼写
+  - `zfs-and-boot-environments`：`beadm list` 表格前后状态不一致。回滚一节的表格是 `beadm activate 10.1-p10` 之后的输出，`default` 应为 `N`、`10.1-p10` 应为 `R`（原译已正确）；但 `beadm activate` 之前的第三次 `beadm list` 表格中，`10.1-p10` 原译作 `R`，按原刊第 14 页应为 `-`（此时尚未激活）。已改回 `-` 并同步调整列宽使管道符对齐
+  - `cloudabi`：`ENOTCAPABLE` 按代码标识符加反引号（原译裸写）；`capabilities 模式` 首次出现改为“能力模式（capability mode）”，与全书术语统一；其余为轻度欧化汉语修正（“扩展性逊于线性”→“扩展性比线性差”、“省去多少启动代码”等保留原意）
+  - `freebsd-virtualization-options`：轻度修订 6 处（“运维者”→“运维人员”、“安全往往是容器化的事后补丁”→“安全往往是容器化事后才想到的事”、“在单一 FreeBSD 主机上”→“在单台 FreeBSD 主机上”等），`no surprise` 译“毫不令人意外”与原文一致保留
+  - `book-review`、`conference-report`、`foundation-letter`、`ports-report`、`svn-update`、`this-month-in-freebsd` 逐句核对一致，无需改动。其中 `svn-update` 的 `jexec(8)` 新标志：原文 OCR 作 `-I`，译文作 `-l`，经核对 **jexec(8)** 实际标志确为 `-l`（丢弃登录类环境变量），译文正确
+  - markdownlint 0 问题
+
 - 2026.12.24（2015-0506 期逐句对照原刊 PDF，12 篇）
   - `go-based-content-filtering-software-on-freebsd`：补译两张完整的性能对比表（原刊第 21、23 页 Table 1「Performance test result (Server)」与 Table 2「Performance test result (APU)」，各 15 项指标 × 4 列：请求数、最大并行、平均每连接字节数、每秒请求数、连接耗时、首响应耗时、超时次数、错误字节计数及 HTTP 200/301/302/403/404/500/503 响应码）。原文正文明确写有「Table 1 shows the comparison…」，中文版此前既无表也无该句，属成段漏译；数值经 pymupdf 按坐标聚类逐格复核。同时补回正文引导句「表 1 展示了 http_load 并行测试与速率测试结果的对比」与「图 3 与图 4 分别展示了……」一句
   - `how-to-install-bacula-on-freebsd-and-get-your-first-backup-running`：`RestoreFiles.2015-01-10_21.20.07_04` 在译文中被折行且误作 `2015-15 01-10_21.20.07_04`，按原刊第 43 页还原为完整作业名；`bacula-fd.conf` 一节「**Name** 与 **Password** 标识哪个 Director 可以联系此 Director」逻辑自相矛盾，据原文 `identify one Director which can contact this Director` 改为「标识哪个 Director 可以联系此 `bacula-fd`」。其余逐句与代码块（`bacula-dir.conf`、`bacula-fd.conf`、`bacula-sd.conf`、`bconsole.conf`、Pool、Schedule、`bconsole` 的 status/run/restore 全量输出、diff 段）均与原刊一致
