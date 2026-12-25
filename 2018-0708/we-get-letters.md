@@ -1,6 +1,7 @@
 # 读者来信
 
-作者：**Michael W. Lucas**（<letters@freebsdjournal.org>）
+- 原文：[Letters](https://freebsdfoundation.org/wp-content/uploads/2018/08/We-Get-Letters.pdf)
+- 作者：**Michael W. Lucas**（<letters@freebsdjournal.org>）
 
 嗨 Michael，
 
@@ -16,9 +17,9 @@ FreeBSD 基金会主席
 
 这是个糟糕的主意。简直糟糕透顶。这是互联网时代。没人读读者来信专栏、建议专栏或类似的东西。我们有 Stack Exchange 和各种让人求助的地方。
 
-FreeBSD 有很多地方可以去寻求具体帮助。系统自带帮助，在 man 页面中。许多类 Unix 操作系统做出了荒谬的决定，将 man 页面单独捆绑，FreeBSD 随系统附带手册。实际上，你无法不安装手册。当然，你可以构建一个不包含手册的 FreeBSD，但要做到这一点需要阅读大量 man 页面。
+FreeBSD 有很多地方可以去寻求具体帮助。系统自带帮助，就在手册页里。许多类 Unix 操作系统做出了荒谬的决定，把手册页单独打包，FreeBSD 则随系统附带手册。实际上，你无法不安装手册。当然，你可以构建一个不包含手册的 FreeBSD，但要做到这一点需要阅读大量手册页。
 
-人们说手册不是教程，他们没错。这就是 FreeBSD 有 Handbook 和大量文章的原因。与 man 页面不同，你可以选择不在 FreeBSD 主机上安装它们。你可以在线浏览所有文档，地址是 <https://docs.freebsd.org>。
+人们说手册不是教程，他们没错。这就是 FreeBSD 有 Handbook 和大量文章的原因。与手册页不同，你可以选择不在 FreeBSD 主机上安装它们。你可以在线浏览所有文档，地址是 <https://docs.freebsd.org>。
 
 新用户可以从 FAQ（Frequently Asked Questions）文件开始，其中包含几十个问题和答案。它涵盖从硬件兼容性到 ZFS 的所有内容，虽然“The FreeBSD Funnies”中的一些段子已经严重过时——如今内存中不再有什么划痕了，1996 年就修复了那个 bug——文档的其余部分坚如磐石。现在看来，我意识到它对新用户多么有用。我仍记得当我理解为什么 **du(1)** 和 **df(1)** 对磁盘空间使用给出不同答案时的那种顿悟感。花一个小时阅读 FAQ 会给新用户带来一次又一次的顿悟。
 
@@ -67,7 +68,7 @@ Michael，
 
 好吧，好吧。我们来走一遍。用户有一个问题。一个真正独特的问题，邮件列表档案、论坛中都找不到。互联网上唯一模糊提到这个问题的参考在一个 darknet 站点上，以西伯利亚语写成。他们确实真诚地遇到了麻烦。
 
-在任何人能帮助这个用户之前，他们必须有用地描述他们的问题。这意味着他们必须发送完整的问题描述。大多数撰写求助请求的人都不会费心提供 `uname -a` 的输出和 `dmesg.boot` 的副本。他们不会麻烦自己提供实际错误输出或 **/var/log/messages** 的内容。或者他们“有用”地剥离了他们认为不相关的内容，比如在他们的 Web 服务器日志中贯穿始终的“PHP 正在转储核心”消息。
+在任何人能帮助这个用户之前，他们必须提供有用的问题描述。这意味着他们必须发送完整的问题描述。大多数撰写求助请求的人都不会费心提供 `uname -a` 的输出和 `dmesg.boot` 的副本。他们不会麻烦自己提供实际错误输出或 **/var/log/messages** 的内容。或者他们“有用”地剥离了他们认为不相关的内容，比如在他们的 Web 服务器日志中贯穿始终的“PHP 正在转储核心”消息。
 
 还有一件事。人们希望得到与 FreeBSD 无关的帮助。他们知道这与 FreeBSD 无关。然而他们却向 FreeBSD 邮件列表发消息？我是说，这太粗鲁了。
 
@@ -101,6 +102,6 @@ George，
 
 ---
 
-**Michael W. Lucas** 担任系统管理员超过 20 年。他的最新著作包括 SSH Mastery 第二版、Ed Mastery、Absolute FreeBSD 第三版和《git commit murder》。
+**Michael W. Lucas** 担任系统管理员超过 20 年。他的最新著作包括《SSH Mastery》第二版、《Ed Mastery》、《Absolute FreeBSD》第三版和《git commit murder》。
 
 了解更多，请访问 <https://mwl.io>。

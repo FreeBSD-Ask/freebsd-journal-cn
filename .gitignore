@@ -1,7 +1,7 @@
 # File: .gitignore
 # Created by https://www.toptal.com/developers/gitignore/api/windows,linux,node,yarn,vue,vuejs
 # Edit at https://www.toptal.com/developers/gitignore?templates=windows,linux,node,yarn,vue,vuejs
-
+*.mimosa*
 ### Linux ###
 *~
 

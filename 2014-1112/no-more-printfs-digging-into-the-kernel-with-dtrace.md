@@ -1,9 +1,9 @@
 # 告别 printf：用 DTrace 深入内核
 
-- 原文：[No More Printfs: Digging into the Kernel with DTrace](https://freebsdfoundation.org/our-work/journal/browser-based-edition/video-drivers/)
+- 原文：[No More Printfs: Digging into the Kernel with DTrace](http://issue.freebsdfoundation.org/publication/?m=33057&i=237975&p=14)
 - 作者：**Mark Johnston**
 
-DTrace 是一款通用性能分析与追踪工具，最初由 Sun Microsystems 为 Solaris 开发，后来移植到许多其他操作系统。FreeBSD 最近几个主要版本都包含了 DTrace 实现，从 FreeBSD 9.2 和 10.0 起内核已默认在 GENERIC 中启用 DTrace 支持。
+DTrace 是一款通用性能分析与追踪工具，最初由 Sun Microsystems 为 Solaris 开发，后来移植到许多其他操作系统。FreeBSD 最近几个主要版本都包含了 DTrace 实现，从 FreeBSD 9.2 和 10.0 起，GENERIC 内核配置默认启用 DTrace 支持。
 
 DTrace 是窥探 FreeBSD 内核内部运作的利器；它的动态特性让开发者和系统管理员无需像其他许多内核调试工具那样耗时重新编译内核并重启，就能回答各种问题。因此，DTrace 应当是每位内核开发者工具箱中的常备工具。但和任何工具一样，DTrace 也有自身的局限和问题；了解这些局限并掌握规避方法很重要。
 
@@ -62,17 +62,16 @@ dtmalloc DTrace provider 为内存分配事件定义探测点，并为每种 mal
 # dtrace -n 'dtmalloc:::malloc {@[probefunc] = count()}'
 ```
 
-该程序在按 Ctrl-C 结束时，会按分配次数从多到少打印活跃的 malloc type 名：
+该程序在按 Ctrl-C 结束时，会按分配次数排序打印活跃的 malloc type 名：
 
 ```sh
-...
 jnewblk                                732
 newblk                                 732
 temp                                   918
 jsegdep                               1381
 rpc                                   3358
 iov                                   3443
-NFS_fh                                5817
+NFS fh                                5817
 ```
 
 值得注意的是 temp type——它用于不绑定任何特定内核子系统的短命分配。把这条单行命令扩展为按秒记录并展示最活跃的 malloc type 也很有用：
@@ -93,7 +92,7 @@ tick-1s
 在较新版本的 FreeBSD 上，可以用 DTrace 新的 aggpack 选项查看各子系统的分配请求大小分布：
 
 ```sh
-# dtrace -n 'dtmalloc:::malloc {@[probefunc] = quantize(args [3]);}' -x aggpack
+# dtrace -n 'dtmalloc:::malloc {@[probefunc] = quantize(args[3]);}' -x aggpack
 ```
 
 如果某子系统泄漏了 `malloc()` 分配的内存，可以借助 dtmalloc 和 fbt provider 定位导致泄漏的代码路径。考虑这样一个简单场景：运行一个使用 **pmc(3)** 的测试后，观察到 **hwpmc(4)** 在卸载时泄漏内存（通过控制台消息）。
@@ -139,7 +138,7 @@ fbt::free:return, fbt::contigfree:return
 }
 ```
 
-以 `pmc` 为参数运行时，该脚本会为每次 pmc 内存分配打印栈回溯以及所分配内存的地址；当 pmc 内存被释放时，打印其地址。脚本利用线程局部变量（以 `self->` 为前缀）在连续探测点之间保存状态。`dtmalloc::pmc:malloc` 探测点触发时，设置线程局部变量，让 DTrace 在 **malloc(9)** 返回时打印栈。同样，释放内存时记录被释放地址，以便确认类型正确后记录。**free(9)** 返回时把 `self->addr` 重置为 0 很重要，这保证 DTrace 释放与该变量关联的动态存储。
+以 `pmc` 为参数运行时，该脚本会为每次 pmc 内存分配打印栈回溯以及所分配内存的地址；当 pmc 内存被释放时，打印其地址。脚本利用线程局部变量（以 `self->` 为前缀）在连续探测点之间保存状态。`dtmalloc::pmc:malloc` 探测点触发时，设置线程局部变量，让 DTrace 在 **malloc(9)** 返回时打印栈。同样，释放内存时我们会记下被释放的地址，确认类型无误后再输出。**free(9)** 返回时把 `self->addr` 重置为 0 很重要，这保证 DTrace 释放与该变量关联的动态存储。
 
 注意该脚本没有插桩 **realloc(9)**：**realloc(9)** 底层是通过 **malloc(9)** 分配新块、把原块内容复制到新块、再释放原块来实现的。因此如果 **realloc(9)** 分配的块泄漏了，我们会在最后一次 **realloc(9)** 调用时打印栈回溯。
 
@@ -164,7 +163,7 @@ foreach my $key (keys %stacks) {
 }
 ```
 
-把这段脚本作用在 D 脚本输出上会得到：
+把这段脚本用于 D 脚本的输出，会得到：
 
 ```sh
 hwpmc.ko`pmc_syscall_handler+0x1fb6
@@ -180,13 +179,13 @@ kernel`0xffffffff809342cb
 
 ```sh
 # kgdb
-...
+
 (kgdb) list *pmc_syscall_handler+0x1fb6
 ```
 
-结果位于 PMC_OP_PMCALLOCATE 处理函数中，该函数负责分配 PMC。既然定位了泄漏内存的来源，找到内存泄漏的根因就大有希望了。
+结果位于 `pmc_op_pmcallocate` 处理函数中，该函数负责分配 PMC。既然定位了泄漏内存的来源，找到内存泄漏的根因就大有希望了。
 
-继续之前，值得再细看上面的 D 脚本。另一种做法是在 D 脚本里用按分配地址索引的关联数组跟踪内存（去）分配。这种方式也有用，但有几点不足：
+继续之前，值得再细看上面的 D 脚本。另一种做法是在 D 脚本里用按分配地址索引的关联数组跟踪内存的分配与释放。这种方式也有用，但有几点不足：
 
 - DTrace 为全局变量预留的内存是固定的。如果被追踪的子系统有大量长期分配，DTrace 可能存不下。
 - DTrace 没有把栈回溯存入变量的简便方法；下面这种写法是不允许的：
@@ -202,11 +201,11 @@ fbt::malloc:return, fbt::contigmalloc:return
 
 不过可以把 `stack()` 函数的输出作为聚合键。
 
-- 后处理更灵活。如果被追踪的子系统总有若干未释放的分配，就要小心区分它们和泄漏的内存。给后处理方案加时间戳很直接；而在关联数组里存额外数据会增加开销——既增加探测点动作的执行时间，也增加存储所需的内存。
+- 后处理更灵活。如果被追踪的子系统总有若干未释放的分配，就要小心区分它们和泄漏的内存。扩展后处理方案、为每次分配加上时间戳也很直接；而在关联数组里存额外数据会增加开销——既增加探测点动作的执行时间，也增加存储所需的内存。
 
 ## 建立关联
 
-用 DTrace 构建监控工具时，一个常见难点是所需数据可能散落在多个探测点。考虑按进程监控 UDP 流量的任务。自然的起点是用 `udp:::send` 和 `udp:::receive` 探测点统计字节数或包数。但 FreeBSD 上这些探测点的参数无法识别负责流量的进程。变量 `curthread` 在这里也帮不上忙——数据包从套接字缓冲区到网络接口之间一般由 **netisr(4)** 线程处理，这些是专门负责网络数据包协议处理的专用中断优先级线程：
+用 DTrace 构建监控工具时，一个常见难点是所需数据可能散落在多个探测点。考虑按进程监控 UDP 流量的任务。自然的起点是用 `udp:::send` 和 `udp:::receive` 探测点统计字节数或包数。但 FreeBSD 上这些探测点的参数无法识别负责流量的进程。变量 `curthread` 在这里也帮不上忙——数据包从套接字缓冲区到网络接口之间一般由 **netisr(4)** 线程处理，这些专门的中断优先级线程负责网络数据包的协议处理：
 
 ```sh
 # dtrace -n 'udp:::receive {printf("%s", curthread->td_name);}'
@@ -245,7 +244,7 @@ fbt::in_pcbdetach:entry
 }
 ```
 
-然后在 UDP 探测点中，用 PCB 地址在 procs 数组中查找：
+然后在 UDP 探测点中，用 PCB 地址在 `procs` 数组中查找：
 
 ```d
 udp:::send, udp:::receive
@@ -255,7 +254,7 @@ udp:::send, udp:::receive
 }
 ```
 
-当然，如果套接字在脚本运行前已经创建，该脚本无法记录其 PID。除了在 `udp_attach()` 和 `udp_detach()` 中更新 procs 数组，还可以在进程对 UDP 套接字执行 I/O 时顺手更新映射：
+当然，如果套接字在脚本运行前已经创建，该脚本无法记录其 PID。除了在 `udp_attach()` 和 `udp_detach()` 中更新 `procs` 数组，还可以在进程对 UDP 套接字执行 I/O 时顺手更新映射：
 
 ```d
 fbt::sosend_dgram:entry, fbt::soreceive:entry
@@ -265,7 +264,7 @@ fbt::sosend_dgram:entry, fbt::soreceive:entry
 }
 ```
 
-这样我们假设的监控工具既能处理长连接，也能轻松处理简短的 DNS 查询。
+这样，我们设想中的监控工具处理长连接就和处理简短的 DNS 查询一样轻松了。
 
 这种通过构建查找表来收集信息的通用技巧相当强大，不过需要你对内核及各数据结构之间的关系有一定了解。另一个应用是把文件路径映射到 vnode。vnode 是 FreeBSD 内核中文件在内存中的表示，用于在文件被访问时缓存各种信息。但用于查找文件的文件系统路径存储在另一个缓存——name cache 中。路径并不与 vnode 存在一起，所以给定一个 vnode，在 D 脚本中没有直接的方法找到关联路径。但我们可以挂钩 name cache 查找函数，以 vnode 地址为键构建映射表：
 
@@ -314,7 +313,6 @@ syscall::execve:return
 在 FreeBSD 系统上运行 execsnoop（或本例）可能产生一些看起来吓人的警告：
 
 ```sh
-...
 cc --version
 sh -c echo 3.4.1 | awk -F. '{print $1 * 10000 + $2 * 100 + $3;}'
 awk -F. {print $1 * 10000 + $2 * 100 + $3;}
@@ -362,7 +360,7 @@ syscall::execve:return
 
 这段脚本用到了 DTrace 几个不那么常见的特性。首先是变量 `self->argv` 与多个 D 函数配合使用，这是 DTrace 推测追踪特性的应用——它让我们能在尚不确定是否需要某份数据时先把它捕获下来。这里我们用 `kern_execve()` 的参数提取程序参数，但不能在 `fbt::kern_execve:entry` 探测点直接打印，因为系统调用可能失败。解决办法是先推测性地追踪参数；等确认系统调用成功后再打印，否则就丢弃这份字符串。
 
-推测涉及四个 D 函数。首先用 `speculation()` 分配一个推测缓冲区，把句柄存入 `self->argv` 线程局部变量，作为参数传给其他推测函数。`speculate()` 为该探测点余下部分启用推测追踪——数据采集动作的输出暂存到推测缓冲区以备后用。最后，`commit()` 和 `discard()` 分别把推测数据存入 DTrace 的输出缓冲区或丢弃。DTrace 只能分配固定数量的推测缓冲区；可用选项 `nspec`（如上例所示）调整可用缓冲区数量。DTrace 推测追踪特性的完整文档见 [4]。
+推测涉及四个 D 函数。首先用 `speculation()` 分配一个推测缓冲区，把句柄存入 `self->addr` 线程局部变量，作为参数传给其他推测函数。`speculate()` 为该探测点余下部分启用推测追踪——数据采集动作的输出暂存到推测缓冲区以备后用。最后，`commit()` 和 `discard()` 分别把推测数据存入 DTrace 的输出缓冲区或丢弃。DTrace 只能分配固定数量的推测缓冲区；可用选项 `nspec`（如上例所示）调整可用缓冲区数量。DTrace 推测追踪特性的完整文档见 [4]。
 
 本例另一个不常见之处是 `memstr()` D 函数。撰写本文时该函数为 FreeBSD 独有，专门为处理 FreeBSD 内核中参数字符串的内存布局而添加。比如字符串 `wc -w article.txt` 会被存储为：
 
@@ -374,7 +372,7 @@ w   c   \   -   w   \   a   r   t   i   c   l   e   .   t   x   t   \
 
 ## 结语
 
-希望上述例子能稍稍证明 DTrace 的适应能力。和任何自省工具一样，DTrace 也有能力边界；在函数调用级追踪内核执行和子程序参数确实是强大的特性，但单凭它窥探运行中的内核、回答其行为问题往往不够。此外，在任意内核上下文中追踪这一能力对探测点动作施加了许多限制。另一方面，DTrace 提供了许多特性来解决或至少绕过这些限制，FreeBSD 和 illumos 对 DTrace 的持续开发也在不断扩大它的用途。
+希望上述例子能稍稍证明 DTrace 的适应能力。和任何自省工具一样，DTrace 也有能力边界；在函数调用级追踪内核执行和子程序参数确实是强大的特性，但单凭它窥探运行中的内核、回答其行为问题往往不够。此外，能在任意内核上下文中追踪，也对探测点动作施加了许多限制。另一方面，DTrace 提供了许多特性来解决或至少绕过这些限制，FreeBSD 和 illumos 对 DTrace 的持续开发也在不断扩大它的用途。
 
 ---
 

@@ -1,6 +1,6 @@
 # 活动日历
 
-- 原文标题：Events Calendar — Through December
+- 原文：[Events Calendar](http://issue.freebsdfoundation.org/publication/?m=33057&i=230897&p=40)
 - 作者：**Dru Lavigne**
 
 以下 BSD 相关会议定于 2014 年最后一个季度举行。这些活动以及本地用户组会议的更多信息，可访问 <http://www.bsdevents.org>。

@@ -1,5 +1,7 @@
 # 最佳安全实践
 
+- 原文：[Best Security Practices](https://freebsdfoundation.org/wp-content/uploads/2018/06/Best-Security-Practices.pdf)
+
 我们在谈论安全。每个人都喜欢安全。
 
 黑客！盗窃！大屏幕上显示着坏家伙们把流量从一个国家路由到另一个国家的虚线！一队、二队、红队、蓝队！这让你心跳加速，甚至不用从椅子上站起来。
@@ -36,7 +38,7 @@ root: flunkies@mwl.io
 
 ## 更新检查
 
-曾经，给 FreeBSD 应用安全补丁的唯一方法是从源代码构建操作系统。有经验的人可以只构建受影响的部分，避免构建整个树，但对于像 OpenSSL 这样深入各处的软件，这做法很可疑。但手动应用安全补丁最糟糕的不是构建，而是知道有补丁可用并确定底层问题是否影响你的主机。
+曾经，给 FreeBSD 应用安全补丁的唯一方法是从源代码构建操作系统。有经验的人可以只构建受影响的部分，避免整树构建；但对于像 OpenSSL 这样嵌入各处的软件，这么做很可疑。手动打补丁最糟糕的还不是构建，而是要弄清补丁是否可用、底层问题是否影响你的主机。
 
 **freebsd-update(8)** 程序为大多数 FreeBSD 用户极大地简化了安全补丁。安全补丁和升级只需要简单的命令。最重要的是，**freebsd-update(8)** 会告诉你是否有补丁可用。在 root 的 crontab 中添加一个检查安全更新的作业。
 
@@ -48,13 +50,13 @@ root: flunkies@mwl.io
 
 当你发现一组新的安全补丁时，去查看相应的安全公告。总会有的。看看这个问题对你影响有多严重。你是需要在午餐时打补丁，还是可以等到下班后或维护日？还是你需要因为 OpenSSL……再次重新签发所有 TLS 安全证书？
 
-一旦你了解问题有多严重以及它对你的影响有多即时，就可以应用这些补丁。验证你有良好的备份。如果使用 ZFS，创建一个新的引导环境以便轻松回退。（虽然我从未遇到过 **freebsd-update(8)** 安全补丁出问题的情况，但我做系统管理员太久，不能不准备退路。）现在可以应用补丁了。
+一旦你了解问题有多严重以及它对你的影响有多紧迫，就可以应用这些补丁。验证你有良好的备份。如果使用 ZFS，创建一个新的启动环境以便轻松回退。（虽然我从未遇到过 **freebsd-update(8)** 安全补丁出问题的情况，但我做系统管理员太久，不能不准备退路。）现在可以应用补丁了。
 
 ```sh
 # freebsd-update install
 ```
 
-你会被提示重启。根据打补丁的内容，freebsd-update 可能会告诉你重启并再次运行 `freebsd-update install`。遵循其指示。
+程序会提示你重启。根据打补丁的内容，freebsd-update 可能会告诉你重启并再次运行 `freebsd-update install`。遵循其指示。
 
 **freebsd-update(8)** 检查还会通知你 FreeBSD 版本是否过了生命周期终止日期。这使得升级到更新版本至关重要。**freebsd-update(8)** 使更新到新版本变得容易，但它不会为你执行下载。它不知道你想升级到哪个版本。你是要运行 FreeBSD 11.5，还是跳到 12.1？这是一个只有你能做的决定。选择一个版本并用标志 `-r` 指定它。
 
@@ -62,7 +64,7 @@ root: flunkies@mwl.io
 # freebsd-update upgrade -r 12.1-RELEASE
 ```
 
-烦人的是，版本名称必须与官方版本名称大小写一致。不是 12.1-release，而是 12.1-RELEASE。你将被提示比较主机上已更改的几个关键配置文件。决定是保留还是放弃更改。程序下载更新，然后你需要用另一个 `freebsd-update install` 命令安装它们。对于完整版本升级，你肯定需要重启并再次运行 `install` 命令。
+烦人的是，版本名称必须与官方版本名称大小写一致。不是 12.1-release，而是 12.1-RELEASE。程序会提示你比较主机上已更改的几个关键配置文件。决定是保留还是放弃更改。程序下载更新，然后你需要用另一个 `freebsd-update install` 命令安装它们。对于完整版本升级，你肯定需要重启并再次运行 `install` 命令。
 
 如果你从源代码构建 FreeBSD 而不是使用 freebsd-update，那也没问题。我相信你有你的理由，它们可能——可能——甚至是合理的。只要确保你的环境能尽快在网络中分发升级。这通常通过在一个集中主机上构建，并让其他服务器 NFS 挂载 **/usr/src** 和 **/usr/obj** 以便快速安装来实现。
 
@@ -90,7 +92,7 @@ WWW: https://vuxml.FreeBSD.org/freebsd/8719b935-8bae-41ad-92ba-3c826f651219.html
 5 problem(s) in the installed packages found.
 ```
 
-我们有几个软件包存在安全问题。CVE 标识符让你查找确切的缺陷及其影响。你可以用这些信息确定这些漏洞是否会影响你的环境。最简单的修复方法是查看 FreeBSD 是否有通过 `pkg upgrade` 升级的软件包。如果使用 ZFS，在升级软件包之前创建一个引导环境。这样可以轻松回退任何更改。
+我们有几个软件包存在安全问题。CVE 标识符让你查找确切的缺陷及其影响。你可以用这些信息确定这些漏洞是否会影响你的环境。最简单的修复方法是查看 FreeBSD 是否有通过 `pkg upgrade` 升级的软件包。如果使用 ZFS，在升级软件包之前创建一个启动环境。这样可以轻松回退任何更改。
 
 ```sh
 # pkg upgrade
@@ -147,4 +149,4 @@ pass in on $ext_if proto icmp
 
 ---
 
-**MICHAEL W LUCAS** 著有多本 FreeBSD 书籍，包括《Absolute FreeBSD》和《FreeBSD Mastery》系列。更多信息见 <www.michaelwlucas.com>。
+**MICHAEL W LUCAS** 著有多本 FreeBSD 书籍，包括《Absolute FreeBSD》和《FreeBSD Mastery》系列。更多信息见 <https://www.michaelwlucas.com>。

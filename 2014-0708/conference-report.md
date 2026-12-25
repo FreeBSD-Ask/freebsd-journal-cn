@@ -1,15 +1,15 @@
 # 会议报告
 
-- 原文：[Conference Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization/conference-report/)
+- 原文：[Conference Report](https://freebsdfoundation.org/wp-content/uploads/2014/07/Conference-Report.pdf)
 - 作者：**Michael Dexter**
 
 BSDCan 2014 与往年一样令人难忘，但今年的活动有一个主题比其他任何东西都更为突出：**协调**（COORDINATION）。在我参与社区的十几年里，从未见过各 BSD 项目之间有过如此活跃的对话。从互相赞赏到建设性的批评，来自各项目的开发者在会场和 BSDCan 极为宝贵的走廊交流中彼此深入互动。
 
 ## bhyve 与跨项目协作
 
-以我十分关心的项目说起：Peter Grehan 在 FreeBSD DevSummit 上宣布 bhyve 虚拟机监控器即将支持 NetBSD，从而完善对 OpenBSD、NetBSD 和 Linux 虚拟机的支持。我想不出有比这更好的方式让开发者亲眼看到每个操作系统的运作方式并相互校验代码。感谢 Peter、Neel Natu、John Baldwin 和所有帮助 bhyve 成为 FreeBSD 中如此实用功能的人。
+以我十分关心的项目说起：Peter Grehan 在 FreeBSD DevSummit 上宣布 bhyve 管理程序即将支持 NetBSD，从而完善对 OpenBSD、NetBSD 和 Linux 虚拟机的支持。我想不出有比这更好的方式让开发者亲眼看到每个操作系统的运作方式并相互校验代码。感谢 Peter、Neel Natu、John Baldwin 和所有帮助 bhyve 成为 FreeBSD 中如此实用功能的人。
 
-延续协调精神，微软 Hyper-V 团队的 Abhishek Gupta 也来到现场，与开发者探讨如何确保 FreeBSD 成为 Hyper-V 的一流客户操作系统。听上去微软为 FreeBSD 投入的开发者数量甚至比 Intel 还要多！bhyve 和 Hyper-V 共同构成令人瞩目的原生操作系统虚拟机监控器，而且请放心，bhyve 中的 Windows 虚拟机支持正在积极开发中。
+延续协调精神，微软 Hyper-V 团队的 Abhishek Gupta 也来到现场，与开发者探讨如何确保 FreeBSD 成为 Hyper-V 的一流客户操作系统。听上去微软为 FreeBSD 投入的开发者数量甚至比 Intel 还要多！bhyve 和 Hyper-V 共同构成令人瞩目的原生操作系统管理程序，而且请放心，bhyve 中的 Windows 虚拟机支持正在积极开发中。
 
 ## OpenZFS 与文档冲刺
 

@@ -1,5 +1,7 @@
 # 基金会来信
 
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2019/11/Letter-From-the-Foundation.pdf)
+
 ## 来自编辑委员会主席
 
 欢迎阅读 9/10 月刊的 FreeBSD 期刊。过去几个月活动频繁，包括三场会议和 12.1 版本发布流程的最后阶段。开发者和用户 9 月初在华盛顿特区附近的弗吉尼亚北部参加了 vBSDCon 2019，两周后又参加了在利勒哈默尔举行的 EuroBSDCon 2019。10 月中旬，开发者再次在加利福尼亚州圣克拉拉参加了开发者和厂商峰会。正如 Brad Alexander 所述，会议是 FreeBSD 社区成员相互联系的绝佳场所。一些悬而未决数月的 bug，在会议上只需几小时就能解决，因为面对面交流的效率大增。FreeBSD 期刊作者和编辑委员会成员会参加许多这样的会议，很高兴能与你们当面交流。你可以在 FreeBSD 活动页面 <https://www.freebsd.org/events/events.html> 以及 FreeBSD 基金会活动页面 <https://www.freebsdfoundation.org/news-and-events/upcoming-events/> 找到即将举办的活动列表。

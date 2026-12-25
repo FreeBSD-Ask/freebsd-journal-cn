@@ -1,9 +1,9 @@
 # LLDB
 
-- 原文标题：LLDB in FreeBSD — The Search for a New Debugger
+- 原文：[LLDB](http://issue.freebsdfoundation.org/publication/?m=33057&i=230897&p=14)
 - 作者：**Ed Maste**
 
-FreeBSD 区别于其他开源操作系统的一个特征，是“基本系统”（base system）的概念——一个集成核心，作为整体进行开发、维护、测试和发布。基本系统的主要组件包括内核、用户态库、系统二进制文件和开发工具链——而工具链中的一个关键组件就是调试器。
+FreeBSD 区别于其他开源操作系统的一个特征，是“基本系统”（base system）的概念——一个集成核心，作为一个整体开发、维护、测试并发布。基本系统的主要组件包括内核、用户态库、系统二进制文件和开发工具链——而工具链中的一个关键组件就是调试器。
 
 GNU 调试器 GDB 长期以来一直担任基本系统的调试器。1993 年，第一个 FreeBSD 发布版就包含了 GDB 3.5。此后的每个发布版都包含某个版本的 GDB。项目跟踪 GDB 的开发超过十年，许多不同的贡献者将新版本纳入 FreeBSD 源码树。
 
@@ -19,7 +19,7 @@ GNU 调试器 GDB 长期以来一直担任基本系统的调试器。1993 年，
 
 随后，在 2010 年的全球开发者大会（WWDC）上，Apple 宣布他们有自己的调试器项目 LLDB。该项目于同年 6 月开源，次年成为 Apple IDE Xcode 的默认调试器。LLDB 采用伊利诺伊大学/NCSA 许可证，这是一种宽松的、类似 BSD 的许可证，与 FreeBSD 项目的许可理念完美契合。
 
-此后，LLDB 已超越了 Apple 项目的范畴，来自 Intel 和谷歌等公司内部的开源团队，以及 FreeBSD、Debian 和其他独立开源项目都做出了重要贡献。多人参与了 LLDB 的 FreeBSD 移植，我们的计划是让它成为 FreeBSD 基本系统的标准调试器。
+此后，LLDB 超越了 Apple 项目的范畴，来自 Intel 和谷歌等公司内部的开源团队，以及 FreeBSD、Debian 和其他独立开源项目都做出了重要贡献。多人参与了 LLDB 的 FreeBSD 移植，我们的计划是让它成为 FreeBSD 基本系统的标准调试器。
 
 ## LLDB 设计
 
@@ -29,7 +29,7 @@ LLDB 构建为 LLVM 编译器基础设施项目和 Clang 前端之上的一组�
 
 LLDB 致力于在各处允许自定义，让用户能定制调试体验。变量和值显示、类型格式化器、摘要信息、命令、提示符和别名都可以配置。
 
-与 Clang 和 LLVM 一样，LLDB 在同一个调试器二进制文件中固有地支持多种 CPU 架构和平台。例如，同一个调试器可以用来本地调试 FreeBSD/amd64 应用、检查来自 FreeBSD/MIPS 系统的核心转储文件，以及远程调试在 Linux 上调试服务器下运行的应用。还可以在同一个调试器中同时运行多个调试会话。
+与 Clang 和 LLVM 一样，LLDB 在同一个调试器二进制文件中本身就支持多种 CPU 架构和平台。例如，同一个调试器可以本地调试原生的 FreeBSD/amd64 应用、检查来自 FreeBSD/MIPS 系统的核心转储文件，也能远程调试在 Linux 调试服务器下运行的应用。还可以在同一个调试器中同时运行多个调试会话。
 
 作为调试器框架，LLDB 设计为可嵌入或被其他项目使用。IDE 和图形前端可以使用 C++ API 轻松集成并扩展 LLDB 的功能。还提供了完整的脚本 API，目前支持 Python 绑定。Python 可在 LLDB 内部的命令行中使用，用于在断点后控制执行，以及实现新命令。脚本接口也可用于外部使用；Python 脚本可以创建调试器对象，然后用它来检查和控制被调试程序的状态、求值表达式等。
 
@@ -61,7 +61,7 @@ Breakpoint 1: where = ls`main + 33 at ls.c:163, address = 0x00000000004023f1
 部分 GDB 和 LLDB 命令对比：
 
 | 操作 | GDB | LLDB |
-| ---- | --- | ---- |
+| :--: | :-: | :--: |
 | 无参数启动进程 | `(gdb) run` `(gdb) r` | `(lldb) process launch` `(lldb) run` `(lldb) r` |
 | 带参数 args 启动进程 | `(gdb) run args` `(gdb) r args` | `(lldb) process launch -- args` `(lldb) r args` |
 | 在新终端窗口中启动进程 | 无 | `(lldb) process launch --tty -- args` |
@@ -152,7 +152,7 @@ LLDB 内置支持语言运行时和库使用的多种高级数据结构格式。
 (lldb) type category disable gnu-libstdc++
 (lldb) expression str
 (string) $2 = {
-  _M_dataplus = {_M_p  = "This is a string."}
+  _M_dataplus = {_M_p = "This is a string."}
 }
 ```
 
@@ -166,7 +166,7 @@ LLDB 还可以在命中断点后调用脚本。然后脚本可以控制程序状
 
 ## FreeBSD 中的 LLDB 路线图
 
-LLDB FreeBSD 移植的持续开发工作直接在 LLDB 仓库中进行。它目前在 amd64 架构上运行良好，支持基于实时和核心转储文件的用户态调试。MIPS 架构也存在核心转储调试支持。结合谷歌正在进行的 CPU 支持工作和 FreeBSD 社区正在开展的工作，我们预计将支持 x86、ARM、MIPS 和 PowerPC CPU 架构的 64 位和 32 位版本。
+LLDB FreeBSD 移植的持续开发工作直接在 LLDB 仓库中进行。它目前在 amd64 架构上运行良好，既支持在线用户态调试，也支持基于核心转储文件的用户态调试。MIPS 架构也支持核心转储调试。结合谷歌正在进行的 CPU 支持工作和 FreeBSD 社区正在开展的工作，我们预计将支持 x86、ARM、MIPS 和 PowerPC CPU 架构的 64 位和 32 位版本。
 
 2014 年谷歌编程之夏（GSoC）项目交付了 FreeBSD 内核调试支持的概念验证；在将其集成到 LLDB 之前，还需要进一步工作来完善。
 
@@ -174,6 +174,10 @@ LLDB 项目中正在开发的一个关键组件是远程调试桩。它允许在
 
 LLDB 源码树的快照会偶尔导入 FreeBSD-Current。LLDB 尚未默认构建，但可以通过在运行 `make buildworld` 之前向 **/etc/src.conf** 添加 `WITH_LLDB=yes` 来启用，如 FreeBSD Handbook 中所述。
 
-FreeBSD 基本系统的一个复杂之处在于它不包含 Python，因此 LLDB 快照目前构建时不带脚本支持。它仍然可用，但结果是一些更有趣和高级的功能不可用。我们正在评估不同的方法来解决这个问题，可能将脚本接口迁移到运行时而非编译时选项。这将允许通过简单地安装 Python 软件包或 Port 来启用 LLDB 的所有 Python 功能。
+FreeBSD 基本系统有一个麻烦：它不包含 Python，因此 LLDB 快照目前构建时不带脚本支持。它仍然可用，但因此一些更有趣、更高级的功能无法使用。我们正在评估不同的方法来解决这个问题，可能将脚本接口迁移到运行时而非编译时选项。这将允许通过简单地安装 Python 软件包或 Port 来启用 LLDB 的所有 Python 功能。
 
 我们预计在不久的将来将 FreeBSD 基本系统中的 Clang 和 LLVM 更新到 3.5 版本。LLDB 将同时更新，然后我们预计将默认启用其构建。
+
+---
+
+**Ed Maste** 负责 FreeBSD 基金会的项目开发，并在剑桥大学计算机实验室担任工程支持职务。他也是当选的 FreeBSD 核心团队成员。除 FreeBSD 和 LLDB 外，他还为 QEMU、Open vSwitch 等多个开源项目做出贡献。他与妻子 Anna 和儿子 Pieter、Daniel 居住在加拿大基奇纳。

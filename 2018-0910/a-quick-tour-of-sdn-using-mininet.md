@@ -1,14 +1,15 @@
 # 使用 Mininet 快速浏览 SDN
 
-从 20 世纪 90 年代中期开始，我就不间断地使用 FreeBSD 和 Linux。多年来我运行过许多不同的 Linux 发行版，最近专注于 CentOS。我也有大量 Mac OS X 和 NetBSD 的使用经验，并尝试过许多其他 BSD 平台。作为坚信开放标准价值的不可知论者，我喜欢熟悉 POSIX 世界的所有选项，以便随时为工作选择最佳工具。
+- 原文：[A Quick Tour of SDN Using Mininet](https://freebsdfoundation.org/wp-content/uploads/2018/10/A-Quick-Tour-of-SDN-Using-Mininet.pdf)
+- 作者：**Ayaka Koshibe**
 
-作者：**Ayaka Koshibe**
+从 20 世纪 90 年代中期开始，我就不间断地使用 FreeBSD 和 Linux。多年来我运行过许多不同的 Linux 发行版，最近专注于 CentOS。我也有大量 Mac OS X 和 NetBSD 的使用经验，并尝试过许多其他 BSD 平台。作为坚定的不可知论者，我信奉开放标准的价值，喜欢熟悉 POSIX 世界的所有选项，以便随时为工作选择最佳工具。
 
 从最基本的意义上说，软件定义网络（Software-Defined Networking，SDN）可以视为一种构建网络的方法，使其能够像单一逻辑实体一样被管理。基于 SDN 的网络通常由可编程的白盒交换机和软件交换机构建，并由控制应用程序管理，这些应用程序利用对网络的全局视图来协调交换机协同工作。对于习惯于“经典”网络（按设备逐个配置，其行为由分布式网络协议决定）的人来说，结果可能看起来相当陌生。网络模拟器是更好地理解这些网络行为和组装方式的有用工具。
 
 ## Mininet
 
-Mininet 是相当知名的基于 SDN 的网络模拟器，因与 OpenFlow（SDN 黎明时期的网络控制协议）的关联而普及。它最近也被加入到了 Ports 中。以此为契机，这里以 SDN 入门的形式快速介绍 Mininet。
+Mininet 是相当知名的基于 SDN 的网络模拟器，因与 OpenFlow（SDN 黎明时期的网络控制协议）的关联而普及。它最近也加入了 Ports。以此为契机，这里以 SDN 入门的形式快速介绍 Mininet。
 
 开始之前：Mininet 依赖 VIMAGE 来模拟网络主机，因此希望跟随操作的读者需要一台支持 VIMAGE 的主机。移植版的 Mininet 也不支持原版的全部功能，目前仍在开发中。它在清理时也比较激进，所以最好不要在用于托管其他 jail 或 Open vSwitch 实例的机器上运行。
 
@@ -100,7 +101,7 @@ torus 也接受两个值，linear 接受一个。
 
 ## 用 Mininet 编写脚本
 
-Mininet 也可作为 Python 库集合，用于编写实验脚本。需要注意的是，这些示例脚本保持原始形式（很可能无法在 FreeBSD 上运行），包中包含几个示例脚本，演示如何创建自定义拓扑、网络组件和实验。与其他附带示例的应用程序一样，它们应该位于 **/usr/local/share/examples/mininet/** 下。但作为小示例，以下脚本定义了类似于 `mn` 默认拓扑的自定义拓扑，使用主机 h1 ping h2 的地址，然后退出：
+Mininet 也可作为 Python 库集合，用于编写实验脚本。需要说明的是，包中附带的几个示例脚本保持原样（很可能无法在 FreeBSD 上运行），它们演示如何创建自定义拓扑、网络组件和实验。与其他附带示例的应用程序一样，它们应该位于 **/usr/local/share/examples/mininet/** 下。但作为小示例，以下脚本定义了类似于 `mn` 默认拓扑的自定义拓扑，用主机 h1 去 ping h2 的地址，然后退出：
 
 ```python
 from mininet.topo import Topo

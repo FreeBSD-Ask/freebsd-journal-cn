@@ -1,6 +1,7 @@
 # Kirk McKusick 访谈
 
-作者：Allan Jude 和 Benedict Reuschling
+- 原文：[Interview with Kirk McKusick](https://freebsdfoundation.org/wp-content/uploads/2020/01/An-Interview-With-Kirk-McKusick.pdf)
+- 作者：**Allan Jude 和 Benedict Reuschling**
 
 FreeBSD 期刊编辑委员会认为，BSD Now 系列中一些精彩访谈或许会让读者感兴趣，因为它们反映了访谈进行时技术的状态。这里我们转录并节选了 2018 年 Allan Jude 和 Benedict Reuschling 对 Kirk McKusick 的访谈。
 
@@ -72,7 +73,7 @@ FreeBSD 期刊编辑委员会认为，BSD Now 系列中一些精彩访谈或许�
 
 **Benedict**：特别是在这次会议上，我们也物色到了新人，嗯，这家伙可能是个不错的源码 committer 人选，或者给他点权限试试。
 
-**Kirk**：FreeBSD 相对 Linux 的一个优势，是我们懂得要不断吸纳新人。Linux 顶层的人正在老化，看这种更替会如何进行将很有意思。
+**Kirk**：FreeBSD 相对 Linux 的一个优势，是我们懂得要不断吸纳新人。Linux 顶层的人正在老化，看这种更替如何发展将很有意思。
 
 Linus Torvalds 退休时，谁会上去？怎么上？
 
@@ -140,7 +141,7 @@ Linus Torvalds 退休时，谁会上去？怎么上？
 
 **Benedict**：你得回去看看，是的。
 
-**Kirk**：好在 Rick Macklin 做了大量 NFS 早期工作，从那以后基本也是他在精心维护。David Greenman 最早负责 VM 系统，后来 Alan Cox 把它带到了你百万年也想不到的地步。Jeff Roberson 现在做很多 UFS 的工作。
+**Kirk**：好在 Rick Macklem 做了大量 NFS 早期工作，从那以后基本也是他在精心维护。David Greenman 最早负责 VM 系统，后来 Alan Cox 把它带到了你百万年也想不到的地步。Jeff Roberson 现在做很多 UFS 的工作。
 
 所以我可以坐在一边说：哦！你应该试试这么做。
 

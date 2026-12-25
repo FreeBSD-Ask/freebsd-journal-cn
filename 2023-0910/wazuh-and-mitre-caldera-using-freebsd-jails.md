@@ -1,9 +1,9 @@
 # Wazuh 和 MITRE Caldera 在 FreeBSD Jail 中的使用
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-1.png)
+![Wazuh 与 MITRE Caldera 题图](../png/2023-0910/wazuh-and-mitre-caldera-1.png)
 
-- 原文链接：<https://freebsdfoundation.org/wp-content/uploads/2023/11/Cardenas.pdf>
-- 作者：ALONSO CÁRDENAS
+- 原文：[Wazuh and MITRE Caldera Using FreeBSD Jails](https://freebsdfoundation.org/our-work/journal/browser-based-edition/13099/wazuh-and-mitre-caldera-using-freebsd-jails)
+- 作者：**ALONSO CÁRDENAS**
 - 译者：Canvis-Me & ChatGPT
 
 在信息安全管理中，每天都需要越来越多支持实施控制的基础设施。组织中最常用的工具之一是 SIEM（安全信息与事件管理）。SIEM 通过在集中地点收集和分析普通消息、警告通知和日志文件，帮助实时识别攻击或攻击趋势。
@@ -12,7 +12,7 @@
 
 FreeBSD 为我们提供了支持信息安全控制实施的各种活动的应用程序和工具。Jail 是 FreeBSD 的强大特性，能让你创建隔离的环境，非常适合与信息安全或网络安全相关的任务，帮助保持干净的主机环境，使用脚本或工具（如 AppJail）自动化部署任务，模拟安全环境以分析，以及测试工具，能最快地部署安全解决方案。
 
-在这篇文章中，我们将专注于部署两个开源工具，当结合使用时，可以补充由红队和蓝队执行的培训练习。它基于《使用 CALDERA 和 [Wazuh](https://wazuh.com/blog/adversary-emulation-with-caldera-and-wazuh/) 进行对抗仿真》这篇文章，但使用了 FreeBSD、AppJail（Jail 管理）、Wazuh 和 MITRE Caldera。
+在这篇文章中，我们将专注于部署两个开源工具，它们结合使用时，可以补充红队和蓝队开展的培训练习。它基于《使用 CALDERA 和 [Wazuh](https://wazuh.com/blog/adversary-emulation-with-caldera-and-wazuh/) 进行对抗仿真》这篇文章，但使用了 FreeBSD、AppJail（Jail 管理）、Wazuh 和 MITRE Caldera。
 
 这项工作的主要目标是提升 FreeBSD 作为信息安全或网络安全有用平台的知名度。
 
@@ -28,19 +28,19 @@ Wazuh 在 FreeBSD 上的移植由 [Michael Muenz](mailto:m.muenz@gmail.com) 发�
 
 ## MITRE Caldera
 
-[MITRE Caldera](https://caldera.mitre.org/) 是旨在轻松自动化对抗仿真、协助手动红队行动并自动化事件响应的网络安全平台。它建立在 MITRE ATT&CK© 框架上，是 MITRE 的活跃研究项目。
+[MITRE Caldera](https://caldera.mitre.org/) 是旨在轻松自动化对抗仿真、协助手动红队行动并自动化事件响应的网络安全平台。它建立在 MITRE ATT&CK® 框架上，是 MITRE 的活跃研究项目。
 
 MITRE Caldera（[security/caldera](https://cgit.freebsd.org/ports/tree/security/caldera/)）于 2023 年 4 月加入了 Ports 树。该 Port 包括对 [MITRE Caldera 原子插件](https://github.com/mitre/atomic) 使用的 [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) 项目的支持。
 
 ## AppJail
 
-[AppJail](https://github.com/DtxdF/AppJail) 是完全由 **sh(1)** 和 C 编写的框架，用于使用 FreeBSD Jail 创建隔离的、便携的、易于部署的环境，这些环境的行为类似应用程序。AppJail 的有趣特性之一是 [AppJail-Makejails](https://github.com/AppJail-makejails) 格式。它是文本文档，包含构建 jail 的所有指令。Makejail 是构建 jail、配置它、安装应用程序、配置它们等过程的又一层抽象。
+[AppJail](https://github.com/DtxdF/AppJail) 是完全用 **sh(1)** 和 C 编写的框架，用于使用 FreeBSD Jail 创建隔离的、便携的、易于部署的环境，这些环境的行为类似应用程序。AppJail 的有趣特性之一是 [AppJail-Makejails](https://github.com/AppJail-makejails) 格式。它是文本文档，包含构建 jail 的所有指令。Makejail 是构建 jail、配置它、安装应用程序、配置它们等过程的又一层抽象。
 
 ## 准备
 
 在部署 Wazuh 和 MITRE Caldera 之前，需要先处理一些最低要求。在本文中，我使用 FreeBSD 14.0-RC1-amd64 作为主机系统 `# pkg install appjail-devel #` 以包含 AppJail 添加的最新功能。
 
-将锚点放入 pf.conf 中：
+将锚点放入 `pf.conf` 中：
 
 ```sh
 # cat << "EOF" >> /etc/pf.conf
@@ -86,7 +86,7 @@ wazuh-net 11.1.0.0 24 11.1.0.255 11.1.0.1 11.1.0.1 11.1.0.254 254 -
 
 ## 部署
 
-### 部署 Wazuh AIO（全一体）
+### 部署 Wazuh AIO（多合一）
 
 Wazuh makejail 将创建并配置 jail，其中包含 Wazuh SIEM 使用的所有组件（wazuh-manager、wazuh-server、wazuh-indexer 和 wazuh-dashboard）。目前在 Ports 中为 4.5.2 版本。
 
@@ -112,7 +112,7 @@ Password  :  @ugEwZHpUJ8a7oCsc1rxJKd3/hlk=
 
 检查 wazuh-dashboard 服务是否就绪。尝试使用 Web 浏览器连接到 `https://11.1.0.2:5601/app/wazuh`。
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-2.png)
+![Wazuh 仪表盘登录页，使用 FreeBSD 标志与 OpenSearch Dashboards 登录表单](../png/2023-0910/wazuh-and-mitre-caldera-2.png)
 
 ### 部署 Wazuh 代理
 
@@ -137,9 +137,9 @@ Password  :  @ugEwZHpUJ8a7oCsc1rxJKd3/hlk=
 -j agent01 -- --network wazuh-net --agent_ip 11.1.0.3 --agent_name agent01 --server_ip 11.1.0.2 --enrollment @ugEwZHpUJ8a7oCsc1rxJKd3/hlk=
 ```
 
-对于每个代理（agent01、agent02、agent03、agent04 和 agent05），重复此命令，使用不同的 IP 地址（11.1.0.3、11.1.0.4、11.1.0.5 和 11.1.0.6），并更改系统版本（13.2-RELEASE 或 14.0-RC1）。完成后，我们将能够在 wazuh-dashboard 的 “Agents” 窗口中查看已连接代理的列表。
+对于每个代理（agent01、agent02、agent03、agent04 和 agent05），重复此命令，使用不同的 IP 地址（11.1.0.3、11.1.0.4、11.1.0.5 和 11.1.0.6），并更改系统版本（13.2-RELEASE 或 14.0-RC1）。完成后，我们将能够在 wazuh-dashboard 的“Agents”窗口中查看已连接代理的列表。
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-3.png)
+![Wazuh 代理管理页面，列出 agent01 至 agent05 与两台 bhyve 虚机共 7 个代理均为活跃状态](../png/2023-0910/wazuh-and-mitre-caldera-3.png)
 
 最后，在每个代理上安装 `net/curl`。此工具将用于下载与 MITRE Caldera 交互的载荷。
 
@@ -166,7 +166,7 @@ Password  :  @ugEwZHpUJ8a7oCsc1rxJKd3/hlk=
 # appjail makejail -f gh+alonsobsd/caldera-makejail -o osversion=13.2-RELEASE -j caldera -- --network wazuh-net --caldera_ip 11.1.0.10
 ```
 
-就像 wazuh 的创建和配置过程一样，它将在以下示例中显示为 MITRE Caldera 生成的凭据：
+就像 wazuh 的创建和配置过程一样，它将在以下示例中显示 MITRE Caldera 生成的凭据：
 
 ```sh
 ################################################
@@ -193,11 +193,11 @@ Password  :  1TPza2NLp0h1scaZ2uA=
 
 测试 MITRE Caldera 服务是否就绪。尝试使用 Web 浏览器连接到 `https://11.1.0.2:8443/`。
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-4.png)
+![MITRE Caldera 登录页，深色界面上方为山峰标志](../png/2023-0910/wazuh-and-mitre-caldera-4.png)
 
 如果 MITRE Caldera 服务在线，我们继续在每个代理上下载并运行 sandcat 载荷。这样，MITRE Caldera 将能够在每个 jail 中运行测试。
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-5.png)
+![Caldera 部署代理页面，平台选中 freebsd，下方给出下载并运行 sandcat 载荷的命令](../png/2023-0910/wazuh-and-mitre-caldera-5.png)
 
 ```sh
 # appjail cmd jexec agent01 sh -c 'curl -k -s -X POST -H "file:sandcat.go" -H
@@ -223,7 +223,7 @@ available data encoders=base64, plain-text
 
 在不同的终端会话中，为每个代理重复前面的命令，只更改 jail 的名称（agent01、agent02、agent03、agent04 和 agent05）。完成这些任务后，我们将在 MITRE Caldera Agents 窗口中看到可用代理的列表。
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-6.png)
+![Caldera 代理列表，5 个 agent 主机均为 alive、trusted 状态，权限为 Elevated](../png/2023-0910/wazuh-and-mitre-caldera-6.png)
 
 添加（潜在的链接按钮）并在不同的代理上运行一些模拟测试。以下四个测试将在 wazuh-manager 中生成警报：
 
@@ -232,17 +232,17 @@ available data encoders=base64, plain-text
 3) 在 FreeBSD 系统上创建用户账户（T1136.001）
 4) 创建本地账户（FreeBSD）（T1078.003）
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-7.png)
+![Caldera 操作详情页：jail-test 操作处于 running 状态，显示 Select an operation 下拉框与 Run 1 Link 按钮，下方链接表 6 条记录状态均为 SUCCESS，Link Output 列多为 No output](../png/2023-0910/wazuh-and-mitre-caldera-7.png)
 
 完成模拟操作后，我们在 wazuh-dashboard 控制台中验证每个测试生成的警报。
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-8.png)
+![Wazuh 安全事件列表，按 MITRE ATT&CK 的 Technique 与 Tactic 字段列出告警及 Rule ID](../png/2023-0910/wazuh-and-mitre-caldera-8.png)
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-9.png)
+![Wazuh 安全事件总览仪表盘，显示认证失败 67 次、认证成功 1 次等统计](../png/2023-0910/wazuh-and-mitre-caldera-9.png)
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-10.png)
+![Wazuh 的 MITRE ATT&CK 仪表盘，显示 Top tactics 与告警随时间演化曲线](../png/2023-0910/wazuh-and-mitre-caldera-10.png)
 
-![image](../png/2023-0910/wazuh-and-mitre-caldera-11.png)
+![Wazuh 的 NIST 800-53 仪表盘，显示 Top requirements over time 与告警总数](../png/2023-0910/wazuh-and-mitre-caldera-11.png)
 
 ## 结论
 

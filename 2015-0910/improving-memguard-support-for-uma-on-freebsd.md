@@ -1,11 +1,11 @@
 # 改进 FreeBSD 上 MemGuard 对 UMA 的支持
 
-- 原文：[Improving MemGuard Support for UMA on FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/cloudabi/)
+- 原文：[Improving MemGuard Support for UMA on FreeBSD](http://issue.freebsdfoundation.org/publication/?m=33057&i=278309&p=16)
 - 作者：**Luke Chang-Hsien Tsai**
 
 ## 1. 背景
 
-FreeBSD 内核中有两种主要的动态内存分配方式：malloc type 与 UMA zone。malloc type 使用 `malloc()`、`realloc()` 与 `free()` 函数分配与释放内存，这些函数与用户态中的对应函数类似。UMA zone 比 malloc type 更灵活。实际上，任何 malloc type 都实现于某一 UMA zone 之中。
+FreeBSD 内核中有两种主要的动态内存分配方式：malloc type 与 UMA zone。malloc type 使用 `malloc()`、`realloc()` 与 `free()` 函数分配与释放内存，这些函数与用户态中的对应函数类似。UMA zone 比 malloc type 更灵活。实际上，任何 malloc type 都实现于某个 UMA zone。
 
 然而，在内核中使用动态内存分配时常出现三类 bug，这些 bug 在测试期间通常难以发现，到发布代码中却成为安全 bug [1,2,3]：
 
@@ -23,7 +23,7 @@ INVARIANTS 是开发者添加的一组检测，用于发现错误条件。2002 �
 
 ### 1.2 RedZone
 
-2006 年，pjd 增加了检测内存越界的机制。在 `malloc()` 中，栈回溯保存在缓冲区中。还在缓冲区前后各分配了 16 字节、值为 0x42 的额外缓冲区。在 `free()` 中，检查这两段 16 字节。若值不再是 0x42，则存在缓冲区溢出或下溢。保存的栈回溯与当前回溯将被打印以供调试。
+2006 年，pjd 增加了检测内存越界的机制。在 `malloc()` 中，栈回溯保存在缓冲区中。还在缓冲区前后各分配了 16 字节、值为 0x42 的额外缓冲区。在 `free()` 中，检查这两段 16 字节。若值不再是 0x42，则存在缓冲区溢出或下溢。保存的栈回溯与当前回溯会被打印出来以供调试。
 
 RedZone 的内存越界检测率优于 MemGuard，但 RedZone 只能保护 malloc-type 内存。RedZone 与 MemGuard 不兼容。若内存由 MemGuard 分配，RedZone 无法保护该内存。
 
@@ -31,15 +31,15 @@ RedZone 的内存越界检测率优于 MemGuard，但 RedZone 只能保护 mallo
 
 2005 年，bmilekic 添加了 MemGuard 用于检测释放后写入 bug。一组内核内存被预留供 MemGuard 使用。当内存被释放时，`free()` 通过 `vm_map_protect()` 将内存页设为只读。被释放的内存归还到 MemGuard 的预留内存集中。对此已释放内存的进一步写入将导致 panic。当被释放的内存再次被分配时，`malloc()` 将内存页设为可读写。
 
-2010 年，mdf 增强了 MemGuard，使其能检测释放后读取 bug。当内存被分配时，`malloc()` 使用 `vm_map_findspace()` 在 MemGuard 的 vm map 中查找内核虚拟地址，并使用 `kmem_back()` 分配物理地址。当内存被释放时，`free()` 使用 `vm_map_delete()` 释放物理地址。该机制相比前一版本大幅减少了物理内存使用。该机制不仅能检测释放后写入 bug，还能检测释放后读取 bug。若对已释放内存有进一步访问，将引发页错误违规。
+2010 年，mdf 增强了 MemGuard，使其能检测释放后读取 bug。当内存被分配时，`malloc()` 使用 `vm_map_findspace()` 在 MemGuard 的 vm map 中查找内核虚拟地址，并使用 `kmem_back()` 分配物理地址。当内存被释放时，`free()` 使用 `vm_map_delete()` 释放物理地址。该机制相比前一版本大幅减少了物理内存使用。该机制不仅能检测释放后写入 bug，还能检测释放后读取 bug。若对已释放内存有进一步访问，会触发页错误（page fault）。
 
-MemGuard 还可在使用 MG_GUARD_AROUND 选项时检测内存越界。开启该选项后，MemGuard 为每次内存分配添加两个保护页。一个保护页置于分配内存之前，另一个置于之后。保护页分配内核虚拟内存但不分配物理内存。若发生内存越界并访问到保护页，将引发页错误违规。由于当分配大小小于一页时内存溢出比下溢更常见，MemGuard 将缓冲区置于页末尾附近，增加检测内存溢出的机会。虽然 RedZone 的内存越界检测率更佳，但它只能检测内存越界写入（MemGuard 能检测内存越界读取）。
+MemGuard 还可在使用 MG_GUARD_AROUND 选项时检测内存越界。开启该选项后，MemGuard 为每次内存分配添加两个保护页。一个保护页置于所分配内存之前，另一个置于所分配内存之后。保护页分配内核虚拟内存但不分配物理内存。若发生内存越界并访问到保护页，会触发页错误（page fault）。分配大小小于一页时，内存溢出比下溢更常见，因此 MemGuard 将缓冲区置于页末尾附近，以增加检测内存溢出的机会。虽然 RedZone 的内存越界检测率更佳，但它只能检测内存越界写入（MemGuard 能检测内存越界读取）。
 
 | 工具 | 分配类型 | 读前未初始化 | 释放后使用 | 内存越界 |
 | :--- | :------: | :----------: | :--------: | :------: |
-| INVARIANTS | Malloc/UMA | 可能 | 写入 | 可能 |
-| RedZone | Malloc | | 写入 | 读/写 |
-| MemGuard | Malloc/UMA | | 读/写 | 写入 |
+| INVARIANTS | Malloc/UMA | 可能 | 写入 | |
+| RedZone | Malloc | | | 写入 |
+| MemGuard | Malloc/UMA | 可能 | 读/写 | 读/写 |
 
 表 1：三种内核调试选项及其保护类型。2011 年，glebius 添加了对 UMA（通用内存分配器）的支持，使 MemGuard 的覆盖范围大于 RedZone（后者只保护 malloc type）。表 1 比较了这些内核调试选项及其保护类型。
 
@@ -68,13 +68,13 @@ UMA 在其他操作系统中也称为 zone 或 slab 分配器。可为某个 str
 
 ### 3.2 带 UMA_ZONE_PCPU 标志的 zone
 
-这些 zone 分配给每 CPU 计数器使用。例如，zone“64 pcpu”创建时大小为 8 字节。除计数器外，每个 CPU 还有一个 struct pcpu。当该 zone 受 MemGuard 保护时，仅分配计数器本身，因而会误报内存溢出。应将大小加上 `sizeof(pcpu) * mp_ncpu`。
+这些 zone 用于每 CPU 计数器。例如，zone“64 pcpu”创建时大小为 8 字节。除计数器外，每个 CPU 还有一个 struct pcpu。当该 zone 受 MemGuard 保护时，仅分配计数器本身，因而会误报内存溢出。应将大小加上 `sizeof(pcpu) * mp_ncpu`。
 
-### 3.3 带 M_WAIT_OK 的 realloc()
+### 3.3 带 M_WAITOK 的 realloc()
 
-当前 MemGuard 中，当 `realloc()` 调用由 MemGuard 分配的内存缓冲区时，会调用 `memguard_alloc()` 分配另一块内存。但若 `memguard_alloc()` 失败，即便带 M_WAIT_OK 标志，`realloc()` 仍返回 NULL。这可能导致 `realloc()` 调用者 panic。
+当前 MemGuard 中，当对由 MemGuard 分配的内存缓冲区调用 `realloc()` 时，会调用 `memguard_alloc()` 分配另一块内存。但若 `memguard_alloc()` 失败，即便带 M_WAITOK 标志，`realloc()` 仍返回 NULL。这可能导致 `realloc()` 调用者 panic。
 
-我们更改了行为。若带 M_WAIT_OK 标志的 `realloc()` 调用 `memguard_alloc()` 失败，则改为调用普通 `malloc()`。
+我们更改了行为。若带 M_WAITOK 标志的 `realloc()` 调用 `memguard_alloc()` 失败，则改为调用普通 `malloc()`。
 
 ### 3.4 锁已初始化
 
@@ -83,13 +83,13 @@ UMA 的 init() 函数通常初始化所分配对象中的锁。但当内存看�
 此问题有两种解决方案：
 
 - 在 `lock_init()` 之前 `bzero()` 所分配的内存
-- 在 `lock_init()` 中使用 LO_NEW 标志。锁初始化时可用标志 `_NEW` 实现。`mtx_init()` 使用 MTX_NEW 标志。`rm_init()` 使用 RM_NEW 标志。`rw_init()` 使用 RW_NEW 标志。`sx_init()` 使用 SX_NEW 标志。
+- 在 `lock_init()` 中使用 `LO_NEW` 标志，即锁初始化时传入 `_NEW` 标志。`mtx_init()` 使用 MTX_NEW 标志。`rm_init()` 使用 RM_NEW 标志。`rw_init()` 使用 RW_NEW 标志。`sx_init()` 使用 SX_NEW 标志。
 
 ### 3.5 不支持的 zone
 
 即便有上述修改，仍有一些 zone 无法受 MemGuard 保护。
 
-**UMA_ZONE_REFCONT**：这些 zone 使用 struct vm_page 的 union plinks 中某字段存储引用计数。MemGuard 使用同一字段存储请求大小与分配大小。这些 zone 的功能与 MemGuard 冲突。
+**UMA_ZONE_REFCNT**：这些 zone 使用 struct vm_page 的 union plinks 中某字段存储引用计数。MemGuard 使用同一字段存储请求大小与分配大小。这些 zone 的功能与 MemGuard 冲突。
 
 **UMA_ZFLAG_BUCKET 与 UMA_ZONE_VM**：这些 zone 与 bucket 及 VM 一起使用。当这些 zone 受 MemGuard 保护时，会导致递归锁问题。
 
@@ -105,7 +105,7 @@ MemGuard 是动态检测工具，需要测试用例触发 bug。内核编译是 
 
 ### 4.2 g_eli_auth_run() 与 g_eli_crypto_run() 中的释放后使用
 
-geli 模块中的两个函数 `g_eli_auth_run()` 与 `g_eli_crypto_run()` 存在释放后使用 bug [5]。这些函数调用 `crypto_dispatch()` 发送加密请求。此处存在竞态条件。最后一个子 bio 被服务后，bp 在 `g_vfs_done()` 中被释放。
+geli 模块中的两个函数 `g_eli_auth_run()` 与 `g_eli_crypto_run()` 存在释放后使用 bug [5]。这些函数调用 `crypto_dispatch()` 发送加密请求。此处存在竞态条件。最后一个子 bio 处理完毕后，bp 在 `g_vfs_done()` 中被释放。
 
 如图 4 所示，函数 `g_eli_auth_run()` 与 `g_eli_crypto_run()` 使用了已释放的 bp。向已释放的 bp 设置错误值可能导致内存损坏。
 
@@ -127,7 +127,7 @@ geli 模块中的两个函数 `g_eli_auth_run()` 与 `g_eli_crypto_run()` 存在
 
 MemGuard 在动态检测内存错误方面十分有效。本工作解决了当前 MemGuard 实现中的若干问题。在编译内核与运行回归测试用例时发现了四个新 bug，使 MemGuard 成为开发与测试时非常好用的工具。
 
-我们需要更多测试用例以扩大覆盖范围。目前尚未通过 MemGuard 发现内存越界 bug。我们将使用 fuzzer 工具注入垃圾数据进行更多测试。
+我们需要更多测试用例以扩大覆盖范围。目前尚未通过 MemGuard 发现内存越界 bug。我们将使用 fuzzer 工具注入垃圾数据做更多测试。
 
 ## 参考文献
 
@@ -147,4 +147,4 @@ MemGuard 在动态检测内存错误方面十分有效。本工作解决了当�
 
 **作者简介**
 
-Luke Chang-Hsien Tsai（蔡易修）毕业于台湾交通大学，获计算机科学硕士学位。他自 2012 年起成为 FreeBSD 开发者。工作中他开发新功能并改进 ZFS 性能。业余时间他向 FreeBSD 项目提交补丁，主要在 DTrace 与安全领域。
+**Luke Chang-Hsien Tsai** 毕业于台湾的国立交通大学，获计算机科学硕士学位。他自 2012 年起成为 FreeBSD 开发者。工作中他开发新功能并改进 ZFS 性能。业余时间他向 FreeBSD 项目提交补丁，主要在 DTrace 与安全领域。

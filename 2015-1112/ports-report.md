@@ -1,6 +1,6 @@
 # Ports 报道
 
-- 原文：[Ports Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/migrating-jail-management-from-warden-to-iocage/)
+- 原文：[Ports Report](https://freebsdfoundation.org/wp-content/uploads/2015/11/Ports-Report.pdf)
 - 作者：**Frederic Culot**
 
 9 月至 10 月期间，Ports 领域的活跃度与夏季基本持平，整体并不算高。话虽如此，我们很高兴看到几位新 committer 加入项目。此外，本期内一些主要的 Port 也得到更新，升级时可能需要按后文所述谨慎处理。
@@ -16,9 +16,9 @@
 - Kenji Takefu，由 hrs@ 与 mat@ 担任导师；
 - Carlos Puga Medina，由 junovitch@、amdmi3@、feld@ 担任导师。
 
-两人都已为 FreeBSD 贡献不少：Kenji 自 2006 年以来提交了 300 多份问题报告，Carlos 维护着 30 多个 Port。两份实至名归的 commit 权限——恭喜二位！
+两人都已为 FreeBSD 贡献不少：Kenji 自 2006 年以来提交了 300 多份问题报告，Carlos 维护过 30 多个 Port。两份实至名归的 commit 权限——恭喜二位！
 
-此外，部分 commit 权限因超过 18 个月未活跃而被代为保管（fluffy@、lioux@、lippe@、simon@）。
+此外，部分 commit 权限因超过 18 个月未活跃而进入代管状态（fluffy@、lioux@、lippe@、simon@）。
 
 ## 数据统计
 
@@ -26,7 +26,7 @@
 
 ## 重要 Ports 更新
 
-一如既往，antoine@ 进行了大量 exp-run（共 22 次），以检查主要 Port 的更新是否安全。这些重要更新中，以下亮点值得一提：
+一如既往，antoine@ 跑了大量 exp-run（共 22 次），以检查主要 Port 的更新是否安全。这些重要更新中，以下亮点值得一提：
 
 - CMake 更新至 3.3.1
 - ffmpeg 更新至 2.8

@@ -1,10 +1,11 @@
 # 活动日历
 
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2018/08/Events-Calendar.pdf)
 - 作者：**ANNE DICKISON** 与 **DRU LAVIGNE**
 
 以下 BSD 相关会议将于 2018 年 8 月和 9 月举行。
 
-## USENIX Security ‘18
+## USENIX Security '18
 
 8 月 15–17 日
 
@@ -42,7 +43,7 @@
 
 <https://fosscon.us>
 
-一年一度的自由及开源软件会议，在宾夕法尼亚州费城举行，FOSSCON 汇聚了来自各个领域的自由及开源软件用户。
+FOSSCON 是一年一度的自由及开源软件会议，在宾夕法尼亚州费城举行，汇聚了来自各个领域的自由及开源软件用户。
 
 ## OpenZFS 开发者峰会
 
@@ -52,7 +53,7 @@
 
 <http://open-zfs.org/wiki/OpenZFS_Developer_Summit>
 
-第六届年度 OpenZFS 开发者峰会将于 2018 年 9 月 10-11 日在旧金山举行。与往届一样，本次活动旨在促进 OpenZFS 工作的跨社区讨论，并推动一些已提议的项目取得进展。本次为期 2 天的活动包括一天的演讲和一天的编程马拉松。
+第六届年度 OpenZFS 开发者峰会将于 2018 年 9 月 10-11 日在旧金山举行。与往届一样，本次活动旨在促进 OpenZFS 工作的跨社区讨论，并推动一些已提议的项目取得进展。本次为期 2 天的活动包括一天的演讲和一天的黑客马拉松。
 
 ## EuroBSDCon 2018
 

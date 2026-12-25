@@ -1,5 +1,6 @@
 # Ports 报告
 
+- 原文：[Ports Report](https://freebsdfoundation.org/wp-content/uploads/2016/03/Ports-Report.pdf)
 - 作者：**Frederic Culot**
 
 2015 年 11–12 月期间，问题修复方面的工作异常活跃。在此期间，我们欣然欢迎 miwi@ 回归，并将 ian@ 的提交权限扩展到 Ports 仓库。同时，一些重要的 Port 也更新了，升级时可能需要谨慎对待，详见下文。
@@ -19,7 +20,7 @@ antoine@ 像往常一样执行了大量 exp-run（共 21 次），以检查主�
 
 11 月，我们欣然恢复了 miwi@ 的提交权限，因为他又有时间参与 Ports 工作；12 月，我们也将 ian@ 的提交权限扩展到 Ports 树，方便他更新 Port u-boot。
 
-部分提交权限因超过 18 个月无活动而被收回保管（jhay@、max@、sumikawa@、alexey@、sperber@）。遗憾的是，nox@ 的提交权限被撤销，因为他已去世。Juergen Lock 对 FreeBSD 的贡献，可在我们的纪念页面查阅简要回顾。（<https://www.freebsd.org/doc/en/articles/contributors/contribdevelinmemoriam.html>）
+部分提交权限因超过 18 个月无活动而进入代管状态（jhay@、max@、sumikawa@、alexey@、sperber@）。遗憾的是，nox@ 的提交权限被撤销，因为他已去世。Juergen Lock 对 FreeBSD 的贡献，可在我们的纪念页面查阅简要回顾。（<https://www.freebsd.org/doc/en/articles/contributors/contribdevelinmemoriam.html>）
 
 ## 统计数据
 
@@ -44,7 +45,7 @@ grep -B1 AFFECTS /usr/ports/UPDATING
 要随时获知 Port 是否需要更新，可以将以下命令加入 crontab，让 portsnap（参见 <https://www.freebsd.org/doc/handbook/ports-using.html>）每日更新 Ports 树，并发送一封包含所有过时软件包的邮件。
 
 ```sh
-0 0 1 * * root portsnap cron update && pkg version -vl'<'
+0 1 * * * root portsnap cron update && pkg version -vl'<'
 ```
 
 ---

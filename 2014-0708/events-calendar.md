@@ -1,6 +1,6 @@
 # 活动日历
 
-- 原文：[Events Calendar](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization/events-calendar/)
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2014/07/Events-Calendar.pdf)
 - 作者：**Dru Lavigne**
 
 以下 BSD 相关会议定于 2014 年第三季度举行，活动持续至十月。

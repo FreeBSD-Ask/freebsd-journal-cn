@@ -1,6 +1,7 @@
 # 使用 Ezjail 进行高级 Jail 管理
 
-作者：**Andrew Fengler**
+- 原文：[Advanced Jail Management with Ezjail](https://freebsdfoundation.org/wp-content/uploads/2019/09/Advanced-Jail-Management-With-EZJail.pdf)
+- 作者：**Andrew Fengler**
 
 Jail 是现代系统管理员的强大工具。它们允许轻量级容器化，让你能轻松隔离服务，保持物理宿主机整洁。
 
@@ -106,4 +107,4 @@ Jail 是每个系统管理员工具箱里都该有的出色工具，不管是出
 
 ---
 
-**ANDREW FENGLER** 是 ScaleEngine Inc.（一家视频 CDN）的系统管理员。他负责管理一支横跨全球的服务器队伍，其中大部分运行 FreeBSD。
+**Andrew Fengler** 是 ScaleEngine Inc.（一家视频 CDN）的系统管理员。他负责管理一支横跨全球的服务器队伍，其中大部分运行 FreeBSD。

@@ -1,11 +1,13 @@
 # 基金会来信
 
-- 原文：[Letter From the Foundation](https://freebsdfoundation.org/wp-content/uploads/2016/10/Letter-from-the-Foundation.pdf)
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2016/10/Letter-From-the-Foundation.pdf)
 - 作者：**George Neville-Neil**
 
 有些代际梗我们无法回避。对于我们这些看着（或至少看过）电影《This is Spinal Tap》长大的人来说，数字 11 总会让人想到本月来信标题那句台词：“这个调到 11。”
 
 FreeBSD 的第 11 个主版本现已发布，John Baldwin 在本期文章中介绍了 11 中的新内容与亮点。23 年间发布 11 个完整操作系统的主版本是一项重大成就。多年来，数以千计的人参与了文档、Ports 和源代码树的工作，更多的人则在桌面、服务器、笔记本电脑和嵌入式系统上使用、改造和部署这些代码。能走到今天这一步，对于我们这些持续为 FreeBSD 工作的人来说堪称奇迹。这就是为什么我想略微偏离通常的来信主题，谈谈一群正致力于帮助 FreeBSD 项目并需要你帮助的人。
+
+多数读者知道，《FreeBSD 期刊》不仅依靠你们的订阅，更主要依靠 FreeBSD 基金会支持，而我是基金会董事之一。我加入基金会董事会，是因为我知道自己可以运用非技术能力，以工程师通常不会采用的方式帮助 FreeBSD 社区，包括制作这本杂志、编写教学与市场材料，以及筹款。我在这里想和大家谈的，正是筹款这件事。
 
 ## FreeBSD 基金会
 
@@ -21,7 +23,7 @@ FreeBSD 基金会通过资助 FreeBSD 生态系统的多个不同部分来支持
 
 我知道许多期刊读者在科技公司工作。其中相当一部分——我假设是大多数——所在的公司每天都在以某种方式使用 FreeBSD。这正是我们需要你的地方。请帮助我们把 FreeBSD 基金会与你合作或了解的、对 FreeBSD 持续成功有兴趣的公司连接起来。无论通过我本人（<gnn@freebsdfoundation.org>），还是基金会的执行董事（<deb@freebsdfoundation.org>），这些联系对于 FreeBSD 基金会和 FreeBSD 项目的持续成功都绝对必要。
 
-我知道我所要求的，对那些在工程一线工作的人来说可能并不自然。“和管理层谈话？！那是最后一件事……”因此我们在 <https://www.freebsdfoundation.org/donate/donation-letter/> 这个网页上提供了一些建议，告诉你如何开启那段对话。
+我知道我所要求的，对那些在工程一线工作的人来说可能并不自然。“和管理层谈话？！那可是我最不想做的事……”因此我们在 <https://www.freebsdfoundation.org/donate/donation-letter/> 这个网页上提供了一些建议，告诉你如何开启那段对话。
 
 ---
 
@@ -31,4 +33,4 @@ FreeBSD 基金会通过资助 FreeBSD 生态系统的多个不同部分来支持
 
 FreeBSD 期刊主编
 
-FreeBSD 基金会董事会理事
+FreeBSD 基金会董事

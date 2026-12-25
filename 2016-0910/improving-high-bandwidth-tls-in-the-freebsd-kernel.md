@@ -1,9 +1,9 @@
 # 提升 FreeBSD 内核中的高带宽 TLS
 
-- 原文：[Improving High-Bandwidth TLS in the FreeBSD Kernel](https://freebsdfoundation.org/wp-content/uploads/2016/10/Improving-High-Bandwidth-TLS-in-the-FreeBSd-Kernel.pdf)
+- 原文：[Improving High-Bandwith TLS in the FreeBSD Kernel](https://freebsdfoundation.org/wp-content/uploads/2016/10/Improving-High-Bandwidth-TLS-in-the-FreeBSd-Kernel.pdf)
 - 作者：**Randall Stewart** 和 **Scott Long**
 
-在 2015 年的论文《Optimizing TLS for High-Bandwidth Applications in FreeBSD》中，我们展示了 TLS 加密对 Netflix OpenConnect 设备（OCA）[1] 上高带宽视频服务的开销，并探索了通过内核内加密降低该开销的方法。结果表明这一概念可行，但只获得了较小的性能提升。本文描述了此后为降低加密开销所做的改进，并比较了几种不同批量加密实现的性能。
+在 2015 年的论文《Optimizing TLS for High-Bandwidth Applications in FreeBSD》中，我们展示了 TLS 加密在 Netflix OpenConnect 设备（OCA）[1] 上进行高带宽视频服务时的开销，并探索了通过内核内加密降低该开销的方法。结果表明这一概念可行，但只获得了较小的性能提升。本文描述了此后为降低加密开销所做的改进，并比较了几种不同批量加密实现的性能。
 
 ## 引言
 
@@ -45,7 +45,7 @@ compile-with "/usr/local/bin/yasm -g dwarf2 -f elf64 ${INTELISAINCLUDES} -o ${.T
 - nginx 调用 TLS 代码时没有在 **sendfile(2)** 调用中传入正确的标志。这意味着热点内容未正确缓存。
 - 处理时常常遍历 mbuf 链以获取加密地址；这种对 mbuf 链表的持续遍历增加了开销并进一步污染了 CPU 缓存。
 
-我们决定向新密码传入指针数组，指定加密的源和目标，即 iovec。这个 iovec 数组在 sendfile 调用的初始设置阶段填充，每个页面为 I/O 设置时填充，从而消除了遍历 mbuf 链表的需要。我们还重新设计了 mbuf 分配例程，使其能在分配时包含这个新的“mbuf map”。
+我们决定向新密码传入指针数组，指定加密的源和目标，即 iovec。这个 iovec 数组在 sendfile 调用的初始设置阶段、每个页面为 I/O 进行设置时填充，从而消除了遍历 mbuf 链表的需要。我们还重新设计了 mbuf 分配例程，使其能在分配时包含这个新的“mbuf map”。
 
 由于大部分数据都要加密，我们还设计了新的特殊 mbuf zone，分配时开销更小。典型的单页 mbuf 需要三次独立分配（一次给 mbuf，一次给引用计数，一次给页面）。我们重新设计，使页面和 mbuf 成为不可分割的单元，FreeBSD 的 UMA 在其初始化例程中一起分配页面和 mbuf，UMA 构造函数仅用于重置该绑定实体内的指针。我们还将引用计数嵌入 mbuf。这需要在复制时做一些小技巧（直到所有副本释放后才真正释放原始 mbuf），但证明在减少 mbuf 开销方面相当有效。
 
@@ -65,48 +65,47 @@ compile-with "/usr/local/bin/yasm -g dwarf2 -f elf64 ${INTELISAINCLUDES} -o ${.T
 - Rev F Flash（SSD）缓存平台，CPU E5-2697v2，2.7GHz，24 核（超线程），CPU 类型为 Ivy Bridge Xeon。
 - Rev N Flash（SSD）缓存平台，CPU E5-2697v3，2.6GHz，28 核（超线程），CPU 类型为 Haswell Xeon。
 
-每组结果将标记为 Rev H、Rev F 或 Rev N 和所进行的测试。我们展示繁忙时段大约一小时的流量。为视觉清晰，图中图例已移除；绿色 x 图为带宽（Gbps），红色 + 图为 CPU 系统使用率（百分比）。
+每组结果将标记为 Rev H、Rev F 或 Rev N 和所做的测试。我们展示繁忙时段大约一小时的流量。为视觉清晰，图中图例已移除；绿色 x 图为带宽（Gbps），红色 + 图为 CPU 系统使用率（百分比）。
 
 在图 1 中我们看到只使用 OpenSSL 时的情况。我们设置的 CPU 限制是标准的 80%；然而存储缓存受磁盘限制，CPU 命中 60% 到 65%，性能上限约为 12–12.5Gbps 的服务流量。sendfile 特性带来了相当大的改进，如接下来两图所示。BoringSSL 在内核中使用 sendfile 的结果见图 2。CPU 使用稍多（55%–70% CPU 利用率），总体输出性能提升至 15–16Gbps。这正是我们使用 sendfile 调用简化 I/O 所期望的。
 
-![Figure 1：Rev H 上使用 OpenSSL 的性能（基线）](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-01.png)
+![图 1：Rev H 上使用用户空间 OpenSSL 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-01.png)
 
-![Figure 2：Rev H 上内核 sendfile 配合 BoringSSL 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-02.png)
+![图 2：Rev H 上内核 sendfile 配合 BoringSSL 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-02.png)
 
 作为最终比较，我们部署了 ISA 库，同样在内核中使用 sendfile。结果见图 3，显示了又一次改进，使我们达到 18Gbps，但通常维持在 16–16.5Gbps 左右。
 
-![Figure 3：Rev H 上内核 sendfile 配合 ISA-L 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-03.png)
+![图 3：Rev H 上内核 sendfile 配合 ISA-L 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-03.png)
 
 图 4 是 OpenSSL，这次 CPU 达到最大值。这是因为 SSD 的 I/O 能力显著更高，我们不再遇到 Rev H 中看到的磁盘限制。我们看到平均 80% CPU 运行时，维持在 22 到 23Gbps 之间。这为我们提供了比较任何改进的基线。
 
-![Figure 4：Rev F 上使用 OpenSSL 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-04.png)
+![图 4：Rev F 上使用用户空间 OpenSSL 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-04.png)
 
 图 5 是使用内核加密配合 sendfile 和 BoringSSL 的结果。这里我们能在维持 80% CPU 利用率目标的同时保持 25 到 25.5Gbps。
 
-![Figure 5：Rev F 上内核 sendfile 配合 BoringSSL 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-05.png)
+![图 5：Rev F 上内核 sendfile 配合 BoringSSL 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-05.png)
 
 图 6 中的 ISA 库使我们在之前结果的基础上略有改进，同样达到约 25–25.5Gbps，但倾向于停留在范围的高端。
 
-![Figure 6：Rev F 上内核 sendfile 配合 ISA-L 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-06.png)
+![图 6：Rev F 上内核 sendfile 配合 ISA-L 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-06.png)
 
 Rev F 和 Rev H 都是 Ivy Bridge 机器（v2 CPU）。我们预期 Haswell 机器（v3 CPU）性能更好。Rev N 在下一组图中显示了有希望的结果。有趣的是，图 7 中的 OpenSSL 结果未达到 80% 的 CPU 目标。检查机器健康统计后发现，SSD 在约 29–30Gbps 达到最大值，这正是我们在图中看到维持的水平。
 
-![Figure 7：Rev N 上使用 OpenSSL 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-07.png)
+![图 7：Rev N 上使用用户空间 OpenSSL 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-07.png)
 
 图 8 中我们达到了接口的最大容量 35.5–36Gbps，CPU 倾向于维持在 53% 左右，有一次突发至 57%。
 
-![Figure 8：Rev N 上内核 sendfile 配合 BoringSSL 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-08.png)
+![图 8：Rev N 上内核 sendfile 配合 BoringSSL 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-08.png)
 
 ISA 库结果见图 9，与 BoringSSL 情况类似，区别在于 CPU 使用倾向于维持在 50.5% 左右。结果汇总在表 I 中。
 
-![Figure 9：Rev N 上内核 sendfile 配合 ISA-L 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-09.png)
+![图 9：Rev N 上内核 sendfile 配合 ISA-L 的性能](../png/2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel-09.png)
 
-| RevF | RevH | RevN |
-| :--: | :--: | :--: |
-| cpu% | BW | cpu% |
-| Baseline | 60–65 | 12–12.5 |
-| BoringSSL | 55–70 | 15–16 |
-| ISA-L | 55–70 | 15–16.5 |
+| 方案 | Rev F cpu% | Rev F BW | Rev H cpu% | Rev H BW | Rev N cpu% | Rev N BW |
+| :--: | :--------: | :------: | :--------: | :------: | :--------: | :------: |
+| Baseline | 80 | 22–23 | 60–65 | 12–12.5 | 70–75 | 29–30 |
+| BoringSSL | 80 | 25–25.5 | 55–70 | 15–16 | 53 | 35.5–36 |
+| ISA-L | 80 | 25.5 | 55–70 | 15–16.5 | 50.5 | 35.5–36 |
 
 表 I. 密码比较图
 
@@ -126,11 +125,10 @@ ISA 库结果见图 9，与 BoringSSL 情况类似，区别在于 CPU 使用倾�
 
 本文最初于 2016 年 3 月在 AsiaBSDCon 发表后不久，Intel 公开发布了 E5-v4（Broadwell Xeon）系列 CPU。我们当时已在 TLS 工作负载下评估这些 CPU 的预发布样品，但由于硬件的预发布性质，无法在论文中包含结果。我们还开始尝试使用 Mellanox ConnectX-4 100Gb 以太网适配器替代 40Gb 适配器，以及 HGST SN100 NVMe 驱动器替代 SATA SSD 存储。
 
-2697-v4 CPU 将 CPU 核心数提升至 16，比 v3 前代增加 2 个核心。更重要的是，v4 系列新增了缓存分配技术（CAT），允许操作系统对 L2 和 L3 缓存中数据页的保留进行细粒度控制。这很有吸引力，因为我们的工作负载下通过 CPU 的大部分数据是 TLS 数据，一旦加密阶段结束就永远不会被 CPU 直接检查，通常也不会被重用。将这些数据标记为不可缓存意味着有限的缓存资源可用于 OS 数据和控制结构，而不是一次性的 TLS 数据。支持 CAT 策略只需对内核中的 TLS 套接字层进行直接的代码修改。结果见表 II。
+2697-v4 CPU 将 CPU 核心数提升至 16，比 v3 前代增加 2 个核心。更重要的是，v4 系列新增了缓存分配技术（CAT），允许操作系统对 L2 和 L3 缓存中数据页的保留做细粒度控制。这很有吸引力，因为我们的工作负载下通过 CPU 的大部分数据是 TLS 数据，一旦加密阶段结束就永远不会被 CPU 直接检查，通常也不会被重用。将这些数据标记为不可缓存意味着有限的缓存资源可用于 OS 数据和控制结构，而不是一次性的 TLS 数据。支持 CAT 策略只需对内核中的 TLS 套接字层进行直接的代码修改。结果见表 II。
 
-| | 不带 SSL | | 带 SSL | | 带 SSL + CAT | |
-| :--: | :--: | :--: | :--: | :--: | :--: | :--: |
-| | Gbps | cpu% | Gbps | cpu% | Gbps | cpu% |
+| 机型 | 不带 SSL Gbps | 不带 SSL cpu% | 带 SSL Gbps | 带 SSL cpu% | 带 SSL + CAT Gbps | 带 SSL + CAT cpu% |
+| :--: | :-----------: | :-----------: | :---------: | :---------: | :---------------: | :---------------: |
 | E5-2697-v3 | 89 | 80 | 55 | 80 | – | – |
 | E5-2697-v4 | 93 | 80 | 58 | 80 | 62 | 80 |
 
@@ -139,6 +137,22 @@ ISA 库结果见图 9，与 BoringSSL 情况类似，区别在于 CPU 使用倾�
 这些结果基于表 I 的数据，显著区别在于得益于升级到 100Gb 网络接口，CPU 现在是性能的限制因素，而不是网络端口带宽。表中未显示的一个重要数据点是，v4 CPU 也在用户空间 OpenSSL 且无内核数据路径的基线配置下进行了测试。在该配置中，CPU 满载前仅达到 26Gbps。因此，基线与优化配置之间的差异代表 v4 CPU 上性能提升 136%，相比 v3 CPU 基线提升 106%。我们将相对于 v3 的较低增益归因于额外的 CPU 核心造成了更多的资源和缓存争用。
 
 结果表明，设计和部署运行 FreeBSD 的系统是可行的，该系统可以使用适度的硬件组件将 2x40Gbps 或 1x100Gbps 网络附件填充到合理容量，且全部为 TLS 流量。性能研究在 2016 年继续进行，相关结果将在后续论文中分享。
+
+## 参考资料
+
+[1] Netflix, “Netflix Open Connect,” <https://openconnect.netflix.com/en/>. (2016)
+
+[2] T. Dierks, E. Rescorla. “The Transport Layer Security (TLS) Protocol Version 1.2,” RFC 5246. (August 2008)
+
+[3] M. Watson. “HTTPS performance experiments for large scale content distribution,” <https://lists.w3.org/Archives/Public/www-tag/2015Apr/0027.html>. (April 2015)
+
+[4] R. Stewart, J. M. Gurney, S. Long. “Optimizing TLS for High-Bandwidth Applications in FreeBSD,” <https://people.freebsd.org/~rrs/asiabsd_2015_tls.pdf>. (March 2015)
+
+[5] D. A. McGrew, J. Viega. “The Galois/Counter Mode of Operation (GCM),” <http://csrc.nist.gov/groups/ST/toolkit/BCM/documents/proposedmodes/gcm/gcm-spec.pdf>. (2005)
+
+[6] Google, “BoringSSL,” <https://boringssl.googlesource.com/boringssl/>. (2016)
+
+[7] Intel, “Optimizing Storage Solutions Using the Intel Intelligent Storage Accelerations Library,” <https://software.intel.com/en-us/articles/optimizing-storage-solutions-using-the-intel-intelligent-storage-acceleration-library/>. (2015)
 
 ---
 

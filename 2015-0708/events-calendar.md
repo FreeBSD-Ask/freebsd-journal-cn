@@ -1,8 +1,9 @@
 # 活动日历
 
-- 原文：[Events Calendar](https://freebsdfoundation.org/our-work/journal/browser-based-edition/freebsd-in-the-enterprise/)
+- 原文：[Events Calendar](http://issue.freebsdfoundation.org/publication/?m=33057&i=270887&p=42)
+- 作者：**Dru Lavigne**
 
-未来两个月将举办以下 BSD 相关会议。关于这些活动和本地用户组会议的更多信息，请访问 <http://www.bsdevents.org>。
+接下来两个月（截至 2015 年 10 月）将举办以下 BSD 相关会议。关于这些活动和本地用户组会议的更多信息，请访问 <http://www.bsdevents.org>。
 
 ## vBSDCon
 
@@ -12,7 +13,7 @@
 
 <http://vBSDcon.com>
 
-第二届两年一度的 vBSDCon 大会将在雷斯顿的 Sheraton 酒店举行。本次活动以一天的 FreeBSD 开发者峰会开始，随后是两天的演讲和 BOF 会议。本次活动期间还提供 BSDA 认证考试和 BSDP 实验 beta 考试。此活动需要注册。
+两年一届的 vBSDCon 大会今年已是第二届，将在雷斯顿的 Sheraton 酒店举行。本次活动以一天的 FreeBSD 开发者峰会开始，随后是两天的演讲和 BOF 会议。本次活动期间还提供 BSDA 认证考试和 BSDP 实验 beta 考试。此活动需要注册。
 
 ## womENcourage
 
@@ -22,7 +23,7 @@
 
 <http://womencourage.acm.org/>
 
-本会议旨在为计算机科学及相关领域的女性提供交流和探索职业机会的平台。男性和女性均欢迎参加。FreeBSD 项目的若干成员将参加关于开源益处的专题讨论，其中一位还将举办一场开源入门的研讨会。招聘会现场还将设有 FreeBSD 展位。此活动需要注册。
+本会议旨在为计算机科学及相关领域的女性提供交流平台，探索职业机会。男性和女性均欢迎参加。FreeBSD 项目的若干成员将参加关于开源益处的专题讨论，其中一位还将举办一场开源入门的研讨会。招聘会现场还将设有 FreeBSD 展位。此活动需要注册。
 
 ## Open Help
 
@@ -42,7 +43,7 @@ Open Help 汇聚了开源文档和支持领域的领军人物、对基于社区�
 
 <https://2015eurobsdcon.org/>
 
-欧洲主要的 BSD 大会今年在斯德哥尔摩大学举行。将有为期两天的开发者峰会、两天的教程、两天的演讲、参加 BSDA 认证考试的机会。此活动需要注册。Paul Vixie 将发表今年的主题演讲。
+欧洲主要的 BSD 大会今年在斯德哥尔摩大学举行。届时将有为期两天的开发者峰会、两天的教程、两天的演讲，以及参加 BSDA 认证考试的机会。此活动需要注册。Paul Vixie 将发表今年的主题演讲。
 
 ## OhioLinuxFest
 
@@ -52,7 +53,7 @@ Open Help 汇聚了开源文档和支持领域的领军人物、对基于社区�
 
 <https://ohiolinux.org/>
 
-这是第 13 届年度 Ohio LinuxFest。博览会区将设有 FreeBSD 展位，并有若干与 FreeBSD 相关的演讲。此活动需要注册，但免费。
+这是第 13 届 Ohio LinuxFest。博览会区将设有 FreeBSD 展位，并有若干与 FreeBSD 相关的演讲。此活动需要注册，但免费。
 
 ## BSDCon Brasil
 
@@ -90,8 +91,8 @@ Grace Hopper 计算机领域女性大会是世界上规模最大的女性技术�
 
 加利福尼亚州旧金山
 
-<http://open-zfs.org/wiki/OpenZFS_Developer_Summit_2015>
+<http://open-zfs.org/wiki/OpenZFS_Developer_Summit_2Q15>
 
-第三届年度 OpenZFS 开发者峰会将在旧金山举行，恰逢 ZFS 开源 10 周年。邀请所有 OpenZFS 开发者参加。此活动需要注册。
+第 3 届 OpenZFS 开发者峰会将在旧金山举行，恰逢 ZFS 开源 10 周年。邀请所有 OpenZFS 开发者参加。此活动需要注册。
 
 你知道有 FreeBSD 期刊读者可能感兴趣的会议、活动或事件吗？请将日历条目发送至 <editor@freebsdjournal.com>。

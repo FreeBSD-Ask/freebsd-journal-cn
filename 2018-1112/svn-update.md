@@ -1,6 +1,7 @@
 # SVN 动态
 
-作者：**Steven Kreuzer**
+- 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2019/01/svn-Update.pdf)
+- 作者：**Steven Kreuzer**
 
 最近我遇到了一件令人兴奋的事。某天晚上，我在 **/usr/src** 中运行 `svn up`，启动构建，然后上床睡觉。第二天早上醒来时，发现笔记本停在提示符下，要求我登录到 FreeBSD 13.0 工作站。这只能意味着一件事。我们目前正处于 FreeBSD 12.0 发布周期中！
 
@@ -68,7 +69,7 @@ cap_fileargs 是一个 Casper 服务，帮助沙箱化需要访问文件系统�
 
 <https://svnweb.freebsd.org/changeset/base/340832>
 
-移除设备必须是 ACPI 方法电池才能作为电池受支持的要求。现在要求设备位于 battery devclass 中，并实现 get_status 和 get_info 函数。这允许非 ACPI 方法电池受支持。
+移除设备必须是 ACPI 方法电池才能作为电池受支持的要求。现在要求设备位于 battery devclass 中，并实现 get_status 和 get_info 函数。这也让非 ACPI 方法电池得到支持。
 
 ## 允许将本地内核模块作为内核构建的一部分构建
 

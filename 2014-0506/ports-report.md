@@ -1,13 +1,13 @@
 # Ports 报告
 
-- 原文：[Ports Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking/ports-report/)
+- 原文：[Ports Report](https://freebsdfoundation.org/wp-content/uploads/2014/05/Ports-Report.pdf)
 - 作者：**Thomas Abthorpe**
 
 Ports 报告是对 Ports 基础设施近期活动的汇总，涵盖 Ports 领域的新闻、技巧与窍门。
 
 ## 新增 Ports Committers
 
-只要你专注贡献 Ports 树，其他提交者就会注意到你，进而提议授予你 commit 权限，这样他们就不再需要替你做工作 [sic]。我们最近加入 Ports Committers 行列的是 Jost Meixner。Jost 兴趣广泛，包括维护 FreeBSD 的 Linux Ports。
+作为 Ports 树的专注贡献者，其他提交者会注意到你，进而提议授予你 commit 权限，这样他们就不再需要替你做工作 [sic]。我们最近加入 Ports Committers 行列的是 Jost Meixner。Jost 兴趣广泛，包括维护 FreeBSD 的 Linux Ports。
 
 ## portmgr-lurker 项目的新成员
 
@@ -42,7 +42,7 @@ WARN: Consider to set DEVELOPER=yes in /etc/make.conf
 - <http://fb.me/portmgr> —— 点赞
 - <http://twitter.com/freebsd_portmgr> —— 关注
 - <http://blogs.freebsdish.org/portmgr/> —— 我们的博客
-- <https://plus.google.com/u/0/communities/108335846196454338383> —— 在 G+ +1 我们
+- <https://plus.google.com/u/0/communities/108335846196454338383> —— 在 G+ 上 +1 我们
 
 ## 给准 Port 开发者的提示
 

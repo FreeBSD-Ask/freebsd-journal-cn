@@ -1,6 +1,6 @@
 # SVN 动态
 
-- 原文：[svn update](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking/svn-update/)
+- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2014/05/svn-Update.pdf)
 - 作者：**Glen Barber**
 
 又到了一年中的这个时候——FreeBSD 发布工程团队已开始 9.3-RELEASE 的发布周期。本期 svn 更新涵盖 9.3-RELEASE 中可期的内容，并介绍 FreeBSD 源代码树中其他活跃分支的亮点。
@@ -11,17 +11,17 @@
 
 stable/9 基本系统中的 BIND DNS 服务器更新至 9.9.5 版本。该软件更新的发布说明见：<https://lists.isc.org/pipermail/bind-announce/2014-January/000896.html>。
 
-## Bhyve 的 ZFS 引导支持：head@r262331
+## bhyve 的 ZFS 引导支持：head@r262331
 
 <http://svnweb.freebsd.org/base?view=revision&revision=r262331>
 
-**bhyve(8)** hypervisor 现在支持从 ZFS 数据集引导虚拟机，从而支持纯粹的“root on ZFS”虚拟机。此前只能从 UFS 文件系统引导。
+**bhyve(8)** 管理程序现在支持从 ZFS 数据集引导虚拟机，从而支持纯粹的“root on ZFS”虚拟机。此前只能从 UFS 文件系统引导。
 
 ## urndis(4) 支持：stable/9@r262362
 
 <http://svnweb.freebsd.org/base?view=revision&revision=r262362>
 
-**urndis(4)** 驱动已加入 stable/9。该驱动最初在 head/ 中通过修订 r261541、r261543 和 r261544 提供，提供基于远程 NDIS 的以太网访问，使手机和平板等移动设备能通过 USB tethering 提供网络访问。**urndis(4)** 驱动在 stable/10 中自修订 r262363 起可用。该驱动应支持任何 USB RNDIS 提供者，例如 Android 设备上的那些。**urndis(4)** 驱动从 OpenBSD 移植而来。
+**urndis(4)** 驱动已加入 stable/9。该驱动最初在 head/ 中通过修订 r261541、r261543 和 r261544 提供，提供基于远程 NDIS 的以太网访问，使手机和平板等移动设备能通过 USB 网络共享提供网络访问。**urndis(4)** 驱动在 stable/10 中自修订 r262363 起可用。该驱动应支持任何 USB RNDIS 提供者，例如 Android 设备上的那些。**urndis(4)** 驱动从 OpenBSD 移植而来。
 
 ## ext4 文件系统支持：stable/9@r262564
 
@@ -51,7 +51,7 @@ Radeon KMS 驱动从 head/ 合并而来。它支持内核模式设置（KMS）�
 
 <http://svnweb.freebsd.org/base?view=revision&revision=r264106>
 
-将 FreeBSD/arm 镜像作为发布流程一部分进行构建的初步支持已合并至 stable/10。该变更将允许 FreeBSD 发布工程团队发布可用 **dd(1)** 写入 SD 卡的 ARM 镜像。目前已支持 BeagleBone Black、树莓派、PandaBoard、WandBoard Quad 和 ZedBoard。
+把 FreeBSD/arm 镜像纳入发布流程构建的初步支持已合并至 stable/10。该变更将允许 FreeBSD 发布工程团队发布可用 **dd(1)** 写入 SD 卡的 ARM 镜像。目前已支持 BeagleBone Black、树莓派、PandaBoard、WandBoard Quad 和 ZedBoard。
 
 FreeBSD/arm 镜像构建支持在 head/ 中以修订 r262810 加入，并使用 Tim Kientzle 编写的 Crochet 作为后端构建系统。head/ 和 stable/10 分支的每周镜像发布在 FreeBSD FTP 镜像：<ftp://ftp.FreeBSD.org/pub/FreeBSD/snapshots/ISO-IMAGES/arm/armv6/>。该工作由 Glen Barber 在 FreeBSD 基金会赞助下完成。
 
@@ -61,4 +61,6 @@ FreeBSD/arm 镜像构建支持在 head/ 中以修订 r262810 加入，并使用 
 
 作为发布构建流程的一部分，用 **xz(1)** 压缩的安装镜像现在可用，对那些拥有 **xz(1)** 解压工具的人而言可缩短整体 ISO 下载时间。在近期内，未压缩镜像仍将提供，因此没有 **xz(1)** 解压工具的人无需担心。压缩镜像支持最初在 head/ 中以修订 r264027 加入，并以修订 r264245 合并至 stable/10。
 
-作为爱好者，Glen Barber 自 2007 年前后深度参与 FreeBSD 项目。此后他参与了多项工作，最近的岗位让他能专注于系统管理和发布工程。Glen 居住在美国宾夕法尼亚州。
+---
+
+**Glen Barber** 自 2007 年前后深度参与 FreeBSD 项目。此后他参与了多项工作，最近的岗位让他能专注于系统管理和发布工程。Glen 居住在美国宾夕法尼亚州。

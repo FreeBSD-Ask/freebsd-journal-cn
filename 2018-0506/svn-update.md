@@ -1,6 +1,7 @@
 # SVN 动态
 
-作者：**Steven Kreuzer**
+- 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2018/06/svn-Update.pdf)
+- 作者：**Steven Kreuzer**
 
 11.2-RELEASE 代码冻结目前生效，到你阅读本文时，应该已有 `releng/11.2`。预计在 2018 年 6 月 27 日左右看到发布公告，并开始准备升级，因为 FreeBSD 11.1 将于 2018 年 9 月 30 日到达生命周期终点。
 
@@ -16,7 +17,7 @@
 
 这与现有的 gzip 压缩支持类似，但 zstd 通常更快且压缩率更好。必须通过在内核配置文件中添加 `ZSTDIO` 来配置对此功能的支持。**dumpon(8)** 的新选项 `-Z` 用于配置内核转储的 zstd 压缩。**savecore(8)** 现在能识别并保存带 `.zst` 扩展名的 zstd 压缩内核转储。
 
-## 为 zfs_getpages() 添加后读/预读支持
+## 为 zfs_getpages() 添加后读与预读支持
 
 <https://svnweb.freebsd.org/changeset/base/329363>
 
@@ -50,7 +51,7 @@ NFSv4.1 RFC 规定 `OPEN_SHARE_ACCESS_WANT` 位可以设置在 OpenDowngrade 的
 
 <https://svnweb.freebsd.org/changeset/base/332119>
 
-此缓存自 CSRG 导入以来就存在，但没有明显用途。当然，`setlogin()` 很少被调用，但 `getlogin()` 的调用也应该不频繁。所需的失效在 aarch64、arm、mips、amd riscv 上未实现，因此如果在 `setlogin()` 之前调用 `getlogin()`，更新永远不会发生。
+此缓存自 CSRG 导入以来就存在，但没有明显用途。当然，`setlogin()` 很少被调用，但 `getlogin()` 的调用也应该不频繁。所需的失效在 aarch64、arm、mips、amd64、riscv 上未实现，因此如果在 `setlogin()` 之前调用 `getlogin()`，更新永远不会发生。
 
 ## 移除对 Arcnet 协议的支持
 

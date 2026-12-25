@@ -1,31 +1,31 @@
 # bhyve ATA/ATAPI 仿真
 
-- 原文：[bhyve ATA/ATAPI Emulation](https://freebsdfoundation.org/wp-content/uploads/2016/06/bhyve-ATA-Emulation.pdf)
+- 原文：[bhyve ATA Emulation](https://freebsdfoundation.org/wp-content/uploads/2016/06/bhyve-ATA-Emulation.pdf)
 - 作者：**Teaca Ionut-Alexandru**、**Mihai Carabas**、**Peter Grehan**
 
-bhyve 的 ATA/ATAPI 仿真是更宏大项目的一部分，旨在确保 FreeBSD Hypervisor（bhyve）与旧版本 FreeBSD 客户机的向后兼容性。目前 bhyve hypervisor 为驱动器和 atapi 设备仿真 AHCI 标准。为了支持 FreeBSD 4 等没有 ahci 驱动的客户机，需要仿真 ATA/ATAPI 控制器。
+bhyve 的 ATA/ATAPI 仿真是更宏大项目的一部分，旨在确保 FreeBSD 管理程序（bhyve）与旧版本 FreeBSD 客户机的向后兼容性。目前 bhyve 管理程序为驱动器和 atapi 设备仿真 AHCI 标准。为了支持 FreeBSD 4 等没有 ahci 驱动的客户机，需要仿真 ATA/ATAPI 控制器。
 
 ## 引言
 
 本文介绍通过主机 PCI 适配器连接到 PCI 总线的通用 ATA 驱动控制器仿真。ATA 控制器和主机适配器都是我们从头设计和开发的实现的一部分。使用这个仿真器，我们仿真一个 ATA 磁盘控制器，供 bhyve 虚拟机中的客户机 ATA 驱动使用。
 
-目前 bhyve 支持 FreeBSD 8.0 发布以来的任何 i386/amd64 版本。标准 AHCI 模式自 FreeBSD 8.0 起即开箱即用。本文的范围是提供客户机操作系统与 FreeBSD 4/5 等旧版本的兼容性方案。因此，需要在 bhyve hypervisor 中仿真 ATA 主机适配器标准，以支持仅有 ATA 控制器驱动的客户机操作系统。
+目前 bhyve 支持 FreeBSD 8.0 发布以来的任何 i386/amd64 版本。标准 AHCI 模式自 FreeBSD 8.0 起即开箱即用。本文旨在提出一种方案，让客户机操作系统兼容 FreeBSD 4/5 等旧版本。因此，需要在 bhyve 管理程序中仿真 ATA 主机适配器标准，以支持仅有 ATA 控制器驱动的客户机操作系统。
 
-我们先介绍 ATA 仿真相关的已有工作，以及从头编写此驱动的动机。接着概述 bhyve hypervisor 中的设备仿真。大多数设备在用户空间的 **usr.sbin/bhyve** 中仿真。其他设备，如可编程中断控制器（PIC）和定时器，在内核的 **vmm/io** 中实现。bhyve 中仿真的设备分两类：ISA 和 PCI 设备。ISA 设备包括 UART 控制器和 RTC（实时时钟）控制器。PCI 设备的一部分由 virtio 类构成，包含 block、net 和 rng（来自 **/dev/random** 的随机熵）子类。AHCI 控制器也是 bhyve 中仿真的 PCI 设备。我们的 ATA 主机适配器实现将作为 PCI 设备通过向 PCI 控制器注册来仿真。它同样在 bhyve hypervisor 中仿真。
+我们先介绍 ATA 仿真相关的已有工作，以及从头编写此驱动的动机。接着概述 bhyve 管理程序中的设备仿真。大多数设备在用户空间的 **usr.sbin/bhyve** 中仿真。其他设备，如可编程中断控制器（PIC）和定时器，在内核的 **vmm/io** 中实现。bhyve 中仿真的设备分两类：ISA 和 PCI 设备。ISA 设备包括 UART 控制器和 RTC（实时时钟）控制器。PCI 设备的一部分由 virtio 类构成，包含 block、net 和 rng（来自 **/dev/random** 的随机熵）子类。AHCI 控制器也是 bhyve 中仿真的 PCI 设备。我们的 ATA 主机适配器实现将作为 PCI 设备通过向 PCI 控制器注册来仿真。它同样在 bhyve 管理程序中仿真。
 
 我们介绍 bhyve 的一些通用信息，以及与 ATA 仿真相关的 PATA、SATA、AHCI、PCI 等技术标准。
 
-ATA（AT Attachment）定义了存储设备内部连接到主机系统的物理、电气、传输和命令协议 [4]。可以是并行 ATA（PATA）或串行 ATA（SATA）接口标准。并行 ATA（PATA）是传统的 AT Attachment，是连接硬盘、软盘驱动器和光盘驱动器等存储设备的接口标准 [7]。串行 ATA 取代了旧的 AT Attachment 标准，相比旧接口有诸多优势：线缆尺寸和成本更小（7 根导线而非 40 或 80 根）、原生热插拔、通过更高信号速率实现更快的数据传输，以及通过可选的 I/O 队列协议实现更高效的传输 [8]。
+ATA（AT Attachment）定义了存储设备内部连接到主机系统的物理、电气、传输和命令协议 [4]。接口标准可以是并行 ATA（PATA）或串行 ATA（SATA）。并行 ATA（PATA）是传统的 AT Attachment，是连接硬盘、软盘驱动器和光盘驱动器等存储设备的接口标准 [7]。串行 ATA 取代了旧的 AT Attachment 标准，相比旧接口有诸多优势：线缆尺寸和成本更小（7 根导线而非 40 或 80 根）、原生热插拔、通过更高信号速率实现更快的数据传输，以及通过可选的 I/O 队列协议实现更高效的传输 [8]。
 
 高级主机控制器接口（AHCI）是串行 ATA 磁盘驱动器控制器的主机适配器。此规范定义了高级主机控制器接口的功能行为和软件接口，它是一种硬件设备，用于软件与串行 ATA 设备之间的接口通信。AHCI 是 PCI 类设备，在系统主机内存和串行 ATA 设备之间传输数据 [1]。
 
 并行 ATA 协议也有主机适配器控制器接口。ATA/ATAPI 主机适配器标准规定了使用直接内存访问协议的主机系统与存储设备之间的 AT Attachment 接口。AT Attachment 接口可用于任何具有 PCI 总线且存储设备连接到处理器的主机系统 [2]。
 
-## bhyve Hypervisor 结构概览
+## bhyve 管理程序结构概览
 
-bhyve 是 BSD hypervisor 的缩写，是被引入 FreeBSD 操作系统的 hypervisor/虚拟机管理器。它类似于 Linux KVM，运行在宿主操作系统上，依赖 Intel VTx、扩展页表和 VirtIO 网络及存储驱动等现代 CPU 特性。
+bhyve 是 BSD 管理程序的缩写，是 FreeBSD 操作系统引入的管理程序/虚拟机管理器。它类似于 Linux KVM，运行在宿主操作系统上，依赖 Intel VT-x、扩展页表和 VirtIO 网络及存储驱动等现代 CPU 特性。
 
-bhyve 由 vmm.ko 可加载内核模块、libvmmapi 库以及 bhyve、bhyveload 和 bhyvectl 工具组成。使用这些工具前，必须先加载 vmm.ko 模块。bhyveload 工具帮助从磁盘镜像加载 FreeBSD 内核。例如，`/usr/sbin/bhyveload -m 256 -d ./vm0.img vm0`。它会显示 FreeBSD 加载器界面，你应该能看到设备 **/dev/vmm/vm0**。
+bhyve 由 `vmm.ko` 可加载内核模块、libvmmapi 库以及 bhyve、bhyveload 和 bhyvectl 工具组成。使用这些工具前，必须先加载 `vmm.ko` 模块。bhyveload 工具帮助从磁盘镜像加载 FreeBSD 内核。例如，`/usr/sbin/bhyveload -m 256 -d ./vm0.img vm0`。它会显示 FreeBSD 加载器界面，你应该能看到设备 **/dev/vmm/vm0**。
 
 bhyve 工具用于启动具有 2 个 vCPU、与前面相同的 256M 内存和 tap0 网络接口的虚拟机。
 
@@ -45,9 +45,9 @@ PCI 仿真器将（总线、插槽、功能）组合映射到 pci_devinst 结构
 
 ## 相关工作
 
-bhyve hypervisor 中没有其他仿真 ATA 主机适配器标准的相关实现。GXemul 框架中实现了 ATA 控制器仿真器，该框架支持全系统计算机架构仿真。然而，由于使用不同的应用程序接口与系统其余部分通信，且使用 C++ 语言编写，几乎不可能将其移植到 bhyve 源代码树。但我们可以使用此软件更好地理解其中实现的 ATA 协议，如 PIO、DMA，或有关 ATA 命令的其他信息。
+bhyve 管理程序中没有其他仿真 ATA 主机适配器标准的相关实现。GXemul 框架中实现了 ATA 控制器仿真器，该框架支持全系统计算机架构仿真。然而，由于使用不同的应用程序接口与系统其余部分通信，且使用 C++ 语言编写，几乎不可能将其移植到 bhyve 源代码树。但我们可以使用此软件更好地理解其中实现的 ATA 协议，如 PIO、DMA，或有关 ATA 命令的其他信息。
 
-bhyve 中实现了高级主机控制器接口标准的仿真。为了理解 AHC 标准仿真中使用的机制，需要对此实现进行文档说明。
+bhyve 中实现了高级主机控制器接口标准的仿真。为了理解 AHC 标准仿真中使用的机制，需要为这个实现补上文档。
 
 为捕获发送到 AHCI 控制器的主机命令，bhyve 中的 pci_ahci 模块注册了两个处理程序，`pci_ahci_write` 和 `pci_ahci_read`，每当主机软件试图通过 BAR 寄存器寻址 ahci 设备时就会调用它们。基本上，这些回调从 baridx = 5 寄存器计算的地址加上偏移量读/写值。这些回调的实现取决于接口控制器（ahci/ata/atapi）。它们通过访问 prdt 中的 iovec 数组并写入 diskdev 文件描述符来仿真。命令完成时，会调用 ioctl 系统调用仿真中断。I/O 请求通过这些回调创建。blockif_req 请求由 blockif 线程在 `ata_ioreq_cb` 回调中处理。`ata_ioreq_cb` 例程通过对 vmm 的 ioctl 系统调用完成。
 
@@ -72,7 +72,7 @@ DMA 读/写请求由 `ahci_handle_dma` 实现处理，它基于物理区域描�
 
 每个驱动器可以是 ATA 或 ATAPI。
 
-我们的 PCI ATA 适配器仿真 FreeBSD 代码库中 **sys/dev/ata/ata-pci.c** 下的 ATA 旧版驱动。对 ATA 旧版驱动调查后，我们发现它只支持一个通道，即只有两个驱动器。更多细节请参阅 **sys/dev/ata/ata-pci.c** 驱动设备中的 `int_ata_legacy(device_t dev)` 函数。
+我们的 PCI ATA 适配器为 FreeBSD 代码库中 **sys/dev/ata/ata-pci.c** 下的 ATA 旧版驱动仿真控制器硬件。对 ATA 旧版驱动调查后，我们发现它只支持一个通道，即只有两个驱动器。更多细节请参阅 **sys/dev/ata/ata-pci.c** 驱动设备中的 `int_ata_legacy(device_t dev)` 函数。
 
 考虑到这些，我们选择使用以下参数配置 ATA 仿真器：
 
@@ -106,7 +106,7 @@ ATA 仿真器的设计基于事件驱动架构，事件代表仿真器寄存器�
 
 ### LBA 28 位寻址
 
-逻辑块寻址通过对扇区进行线性映射来定义磁盘设备上数据的寻址。这意味着块通过整数索引定位，第一个块是 LBA 0，第二个是 LBA 1，以此类推。读/写命令无论使用 PIO 还是 DMA 数据传输协议，都使用 28 位来寻址一个扇区。因此，28 位寻址支持的最大尺寸是 2^28 × 512 字节 = 128 GB，因为一个逻辑扇区的尺寸是 512 字节。为支持 LBA 28 位寻址，ATA 标准使用 LBA 组寄存器和 Device 寄存器中的前 4 位，映射如下：LBA Low=LBA(7:0)、LBA Mid=LBA(15:8)、LBA High=LBA(23:16)、Device(3:0)=LBA(27:24)。
+逻辑块寻址把扇区线性映射成编号，以此定位磁盘上的数据。这意味着块通过整数索引定位，第一个块是 LBA 0，第二个是 LBA 1，以此类推。读/写命令无论使用 PIO 还是 DMA 数据传输协议，都使用 28 位来寻址一个扇区。因此，28 位寻址支持的最大尺寸是 2^28 × 512 字节 = 128 GB，因为一个逻辑扇区的尺寸是 512 字节。为支持 LBA 28 位寻址，ATA 标准使用 LBA 组寄存器和 Device 寄存器中的前 4 位，映射如下：LBA Low=LBA(7:0)、LBA Mid=LBA(15:8)、LBA High=LBA(23:16)、Device(3:0)=LBA(27:24)。
 
 ## 实现
 
@@ -114,15 +114,15 @@ ATA 仿真器的设计基于事件驱动架构，事件代表仿真器寄存器�
 
 ### 初始化
 
-ATA 适配器的初始化在 `pci_ata_init` 函数中开始，打开后备文件作为磁盘存储。仿真器将处理的 PIO 和 DMA 命令会导致对后备映像文件描述符的读写调用。每个 IDE 控制器作为 PCI 总线上的一个设备出现。如果类代码是 0x01（大容量存储控制器）且子类代码是 0x1（IDE），则此设备是 IDE 设备。PCI 适配器实现了 PCI 标准类型配置头寄存器集的一个子集。首先，`PCIR_DEVICE` 和 `PCIR_VENDOR` 寄存器分别设置为 0x8211 和 0x1283——一个 Waldo ATA 控制器。PCI 类代码必须通过设置 Base-class、Sub-class Codes 为以下值来配置：01h – Mass Storage 和 01h – IDE。编程接口代码应正确处理，设置 `PCIP_STORAGE_IDE_MASTERDEV` 位以指示适配器可进行总线主控操作，并设置 `PCIP_STORAGE_IDE_MODEPRIM` 或 `PCIP_STORAGE_IDE_MODESEC` 位以选择 ATA 通道。在 ATA 主机仿真器的初始化函数中，必须分配 BAR 寄存器。IDE 设备只使用六个 BAR 中的五个。PCI BAR0 和 BAR2 表示主和次通道的基地址。PCI BAR1 和 BAR3 表示主和次通道控制寄存器的基地址。PCI 基地址寄存器 BAR4 是 ATA 总线主控 I/O 寄存器的基地址。初始化通过为每个 ATA 通道保留适当的 IRQ 编号完成。
+ATA 适配器的初始化在 `pci_ata_init` 函数中开始，打开后备文件作为磁盘存储。仿真器将处理的 PIO 和 DMA 命令会导致对后备映像文件描述符的读写调用。每个 IDE 控制器作为 PCI 总线上的一个设备出现。如果类代码是 0x01（大容量存储控制器）且子类代码是 0x1（IDE），则此设备是 IDE 设备。PCI 适配器实现了 PCI 标准类型配置头寄存器集的一个子集。首先，`PCIR_DEVICE` 和 `PCIR_VENDOR` 寄存器分别设置为 0x8211 和 0x1283——一个 Waldo ATA 控制器。PCI 类代码必须通过设置 Base-class、Sub-class Codes 为以下值来配置：01h – Mass Storage 和 01h – IDE。编程接口代码应正确处理，设置 `PCIP_STORAGE_IDE_MASTERDEV` 位，表示适配器能做总线主控操作，并设置 `PCIP_STORAGE_IDE_MODEPRIM` 或 `PCIP_STORAGE_IDE_MODESEC` 位以选择 ATA 通道。在 ATA 主机仿真器的初始化函数中，必须分配 BAR 寄存器。IDE 设备只使用六个 BAR 中的五个。PCI BAR0 和 BAR2 表示主和次通道的基地址。PCI BAR1 和 BAR3 表示主和次通道控制寄存器的基地址。PCI 基地址寄存器 BAR4 是 ATA 总线主控 I/O 寄存器的基地址。初始化通过为每个 ATA 通道保留适当的 IRQ 编号完成。
 
 ### 设备寻址注意事项
 
-当向两个设备的寄存器写入值时，主机通过 Device 寄存器中的 DEV 位区分两者。数据在先前从主机传输过来的命令的指引下，并行地传输到或自主存至设备缓冲区。设备执行所有必要的操作，将数据正确写入或读出介质。当两个设备连接在同一条线上时，命令并行写入两个设备，除 EXECUTE DEVICE DIAGNOSTIC 命令外，只有被选中的设备执行命令。写入设备控制寄存器时，无论选中哪个设备，两个设备都会响应。当 DEV 位清零时，选中设备 0。当 DEV 位置一时，选中设备 1。当两个设备连接到线缆时，一个设为设备 0，另一个设为设备 1 [6]。
+当向两个设备的寄存器写入值时，主机通过 Device 寄存器中的 DEV 位区分两者。数据在先前从主机传输过来的命令的指引下，并行地在主机内存与设备缓冲区之间传输。设备执行所有必要的操作，将数据正确写入或读出介质。当两个设备连接在同一根线缆上时，命令并行写入两个设备，除 EXECUTE DEVICE DIAGNOSTIC 命令外，只有被选中的设备执行命令。写入设备控制寄存器时，无论选中哪个设备，两个设备都会响应。当 DEV 位清零时，选中设备 0。当 DEV 位置一时，选中设备 1。当两个设备连接到线缆时，一个设为设备 0，另一个设为设备 1 [6]。
 
 ### 软件复位协议
 
-在某些时刻，客户机驱动会对 ATA 控制器进行软件复位。一种情况是客户机驱动在通道中寻找 ATA/ATAPI 存在的迹象。为复位控制器，驱动在 `ATA_CONTROL` 寄存器中写入 `ATA_A_RESET` 位。为仿真此操作，ATA 仿真器在 `ATA_ERROR` 寄存器中设置 `ATA_E_ILI` 位，在 `ATA_STATUS` 寄存器中设置 `ATA_S_READY` 位。更多细节和更好理解，请查看 **sys/dev/ata/ata-lowlevel.c** FreeBSD 驱动中的 `ata_generic_reset` 函数。
+在某些时刻，客户机驱动会对 ATA 控制器做软件复位。一种情况是客户机驱动在通道中寻找 ATA/ATAPI 存在的迹象。为复位控制器，驱动在 `ATA_CONTROL` 寄存器中写入 `ATA_A_RESET` 位。为仿真此操作，ATA 仿真器在 `ATA_ERROR` 寄存器中设置 `ATA_E_ILI` 位，在 `ATA_STATUS` 寄存器中设置 `ATA_S_READY` 位。欲了解更多细节并加深理解，请查看 **sys/dev/ata/ata-lowlevel.c** FreeBSD 驱动中的 `ata_generic_reset` 函数。
 
 ### PIO 数据输入命令协议
 
@@ -136,13 +136,13 @@ PIO 数据输出协议用于将一个或多个数据块从主存传输到磁盘�
 
 DMA 协议用于将一个或多个数据块从主存传输到磁盘设备，或从磁盘设备传输到主存。它与使用此协议的命令密切相关，因为这些命令负责传输参数（如扇区数和块磁盘中的偏移量）。有一个包含 READ DMA、WRITE DMA 等使用此协议的命令的 DMA 类。在进一步说明之前，我们先介绍 DMA 事务的概念。DMA 事务基本上包含三部分：READ/WRITE DMA 命令、启动，以及最终的 DMA 过程停止。发出其中一个命令后，主机驱动通过向仿真器提供物理区域描述符表（PRDT）的地址并设置 ATA 总线主控命令寄存器中的 Start/Stop Bus Master 位来启动 DMA 事务。
 
-仿真器获取客户机内存空间中的物理地址，需要将其转换到 bhyve 进程内存空间。为此，仿真器使用 `paddr_guest2host` 函数，该函数以客户机地址为参数，返回指向主机内存空间的指针。PRD 表包含若干物理区域描述符（PRD），描述参与数据传输的客户机内存区域。每个 PRD 条目有 8 字节，指定数据将传输到/来的位置。前 4 字节表示物理客户机内存区域的地址；接下来 2 字节指定要传输到/从该区域的字节数。条目的物理地址使用 `paddr_guest2host` 以与 PRDT 地址相同的方式转换到 bhyve 地址空间。如果最后一个字节的第 7 位置位，则表示表结束。此时，仿真器遍历条目，准备将由块实例执行的块请求。块请求基本上包含一个 iovec 结构数组，每个 iovec 结构指示 PRD 表中的一个条目。块请求准备好后，在块实例的上下文中执行，即对与块关联的文件描述符进行写或读操作。客户机驱动通过触发中断收到传输完成通知，因为它必须通过清除 ATA 总线主控命令寄存器中的 Start/Stop Bus Master 位来发起事务的最后阶段。此时，仿真器验证事务状态，设置状态寄存器以指示传输是否成功完成，并最终将事务标记为已完成。
+仿真器获取客户机内存空间中的物理地址，需要将其转换到 bhyve 进程内存空间。为此，仿真器使用 `paddr_guest2host` 函数，该函数以客户机地址为参数，返回指向主机内存空间的指针。PRD 表包含若干物理区域描述符（PRD），描述参与数据传输的客户机内存区域。每个 PRD 条目有 8 字节，指定数据将传输到/来的位置。前 4 字节表示物理客户机内存区域的地址；接下来 2 字节指定要传输到/从该区域的字节数。条目的物理地址使用 `paddr_guest2host` 以与 PRDT 地址相同的方式转换到 bhyve 地址空间。如果最后一个字节的第 7 位置位，则表示表结束。此时，仿真器遍历条目，准备将由块实例执行的块请求。块请求基本上包含一个 iovec 结构数组，每个 iovec 结构指示 PRD 表中的一个条目。块请求准备好后，在块实例的上下文中执行，即对与块关联的文件描述符读写。传输完成后，仿真器触发中断通知客户机驱动，而客户机驱动必须清除 ATA 总线主控命令寄存器中的 Start/Stop Bus Master 位，以启动事务的最后阶段。此时，仿真器验证事务状态，设置状态寄存器以指示传输是否成功完成，并最终将事务标记为已完成。
 
 ### 命令描述
 
 在 FreeBSD 中，ATA 命令在 **sys/dev/ata/ata-lowlevel.c** 驱动中实现。此驱动直接控制我们的 ATA 控制器仿真器。为更好地理解命令结构，我们查看了客户机驱动中与 ATA 命令相关的一些函数：`ata_generic_command`、`ata_tf_write`、`ata_wait`。
 
-ATA 命令首先选择主/从驱动器，等待控制器清除 `ATA_S_BUSY` 寄存器。准备好发出命令时，驱动通过在 `ATA_CONTROL` 寄存器中设置 `ATA_A_4BIT` 位来启用中断，并继续进行一些写寄存器操作，如 `ATA_FEATURE`、`ATA_COUNT`、`ATA_SECTOR`、`ATA_CYL_LSB`、`ATA_CYL_MSB`、`ATA_DRIVE`，以配置命令参数。实际上，ATA 命令通过向 `ATA_COMMAND` 寄存器写入代码来向控制器发出。仿真器将这些参数保存到其内部数据结构中，并用于确定命令的含义。命令完全仿真后，应触发中断通知客户机驱动。
+ATA 命令首先选择主/从驱动器，等待控制器清除 `ATA_S_BUSY` 寄存器。准备好发出命令时，驱动通过在 `ATA_CONTROL` 寄存器中设置 `ATA_A_4BIT` 位来启用中断，并继续做一些写寄存器操作，如 `ATA_FEATURE`、`ATA_COUNT`、`ATA_SECTOR`、`ATA_CYL_LSB`、`ATA_CYL_MSB`、`ATA_DRIVE`，以配置命令参数。实际上，ATA 命令通过向 `ATA_COMMAND` 寄存器写入代码来向控制器发出。仿真器将这些参数保存到其内部数据结构中，并用于确定命令的含义。命令完全仿真后，应触发中断通知客户机驱动。
 
 ATA 仿真器中实现的命令满足 ATA 6 标准支持的通用特性集命令。下面描述一些已实现的 ATA 命令。
 
@@ -193,7 +193,7 @@ ada1 8.0 GB ATA Hard Disk (BHYVE ATA IDE DISK)
 
 目前，客户机 FreeBSD 虚拟机可以安装在 ada0 或 ada1 上，并使用 ATA 仿真器无限制地运行。唯一的限制是磁盘尺寸，由于 LBA 28 位寻址，最大为 128 GB。
 
-尽管虚拟机在 ATA 磁盘上的完整安装证明了 ATA 仿真器的正确性，但仍进行了严格验证的测试。使用与代码清单 3 类似的方法，改变 BLOCK_SIZE 和 MAX_SECTORS 变量，以不同的块尺寸覆盖整个磁盘。所有测试均通过，证明了实现的正确性。
+尽管虚拟机在 ATA 磁盘上的完整安装证明了 ATA 仿真器的正确性，但仍做了一组测试，以充分验证。使用与代码清单 3 类似的方法，改变 BLOCK_SIZE 和 MAX_SECTORS 变量，以不同的块尺寸覆盖整个磁盘。所有测试均通过，证明了实现的正确性。
 
 ```sh
 dd bs=$BLOCK_SIZE count=1 if=/dev/random of=tests/testX
@@ -215,7 +215,7 @@ inside: 102400 kbytes in 0.781721 s = 130993 kB/s
 
 代码清单 4：传输速率
 
-尽管 AHCI 和 ATA 磁盘驱动控制器完全不同，且不使用相同的传输数据协议，但测量 AHCI 模块的性能并将其与我们的 ATA 仿真器进行比较仍然很有意义。当我们在 AHCI 驱动控制的分区上使用 diskinfo 工具执行相同过程时，得到以下传输速率（见代码清单 5）。
+尽管 AHCI 和 ATA 磁盘驱动控制器完全不同，且不使用相同的传输数据协议，但测量 AHCI 模块的性能、再与我们的 ATA 仿真器对比，仍然很有意义。当我们在 AHCI 驱动控制的分区上使用 diskinfo 工具执行相同过程时，得到以下传输速率（见代码清单 5）。
 
 ```sh
 outside: 102400 kbytes in 0.326701 s = 313436 kB/s
@@ -225,11 +225,11 @@ inside: 102400 kbytes in 0.348496 s = 293834 kB/s
 
 代码清单 5：AHCI 传输速率
 
-这些结果是预期的，因为 AHCI 标准使用 UDMA6 数据传输协议，对硬件设备要求 300MB/s 的传输速率，远高于 WDMA2 数据协议规定的 16.7MB/s。但 AHCI 仿真具有更好传输速率的主要原因是它使用 LBA 48 位寻址模式，这使得每次 DMA 事务可以传输更多数据扇区（65536），减少了主机驱动与磁盘仿真器之间通信的开销。
+这些结果在预料之中，因为 AHCI 标准使用 UDMA6 数据传输协议，对硬件设备要求 300MB/s 的传输速率，远高于 WDMA2 数据协议规定的 16.7MB/s。但 AHCI 仿真具有更好传输速率的主要原因是它使用 LBA 48 位寻址模式，这使得每次 DMA 事务可以传输更多数据扇区（65536），减少了主机驱动与磁盘仿真器之间通信的开销。
 
 ## 结论与后续工作
 
-本文介绍了一个在 PCI 附件下仿真 ATA 磁盘驱动控制器的模型。我们将其集成到 bhyve 中，并实现了 ATA-6 标准支持的通用特性集命令。实现经过验证测试，并测量了性能，与 AHCI 仿真进行了比较。还有另一种选择，即 ATA 仿真器可以作为 PCI-ISA 总线的子设备。对于旧版操作系统，ATA 的实用性将大大提高，因为引导加载器能够使用它，因为 I/O 端口和 IRQ 将位于固定位置。后续工作旨在实现作为 PCI-ISA 附件的 ATA 仿真，并将其合并到最终代码库中。
+本文介绍了一个在 PCI 附件下仿真 ATA 磁盘驱动控制器的模型。我们将其集成到 bhyve 中，并实现了 ATA-6 标准支持的通用特性集命令。实现经过验证测试，并测量了性能，与 AHCI 仿真做了比较。还有另一种选择，即 ATA 仿真器可以作为 PCI-ISA 总线的子设备。对于旧版操作系统，ATA 的实用性将大大提高：引导加载器能够使用它，因为 I/O 端口和 IRQ 将位于固定位置。后续工作旨在实现作为 PCI-ISA 附件的 ATA 仿真，并将其合并到最终代码库中。
 
 ## 参考文献
 
@@ -261,4 +261,4 @@ Mihai Carabas 是布加勒斯特理工大学研究虚拟化的博士生。他为
 
 **Peter Grehan**
 
-Peter Grehan 是 FreeBSD 提交者，从 DEC Ultrix 时代起就以某种形式使用 BSD 衍生操作系统。他与 Neel Natu 共同开发并维护 bhyve hypervisor。
+Peter Grehan 是 FreeBSD 提交者，从 DEC Ultrix 时代起就以某种形式使用 BSD 衍生操作系统。他与 Neel Natu 共同开发并维护 bhyve 管理程序。

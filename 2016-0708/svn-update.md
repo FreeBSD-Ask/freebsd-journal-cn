@@ -1,9 +1,9 @@
 # SVN 动态
 
-- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2016/08/svn-update.pdf)
+- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2016/08/svn-Update.pdf)
 - 作者：**Steven Kreuzer**
 
-撰写本文时，11.0-RELEASE 的代码冻结期已经开始，待你读到此文时，head 将被冻结，为 9 月 2 日的目标发布日期做准备。即便我们快速接近那个日期，仍能看到大量开发，新的激动人心的功能每日都在加入。以下是过去两个月部分改进的小样本，但我鼓励你浏览 `svn log`，查看在高性能存储子系统、低延迟网络、安全性以及对 RISC-V、ARM 和 PowerPC 等异构架构的改进支持方面的持续工作。
+撰写本文时，11.0-RELEASE 已进入代码冻结前的缓冲期（code slush），待你读到此文时，head 将被冻结，为 9 月 2 日的目标发布日期做准备。即便我们快速接近那个日期，仍能看到大量开发，每天都有令人兴奋的新功能加入。以下是过去两个月部分改进的一小部分示例，但我鼓励你浏览 `svn log`，查看在高性能存储子系统、低延迟网络、安全性以及对 RISC-V、ARM 和 PowerPC 等非主流架构的改进支持方面的持续工作。
 
 ## 原生 PCI Express 热插拔支持
 
@@ -11,11 +11,11 @@
 
 ## bhyve 中的原生图形支持
 
-bhyve hypervisor 在 FreeBSD 10.0 中首次引入时，FreeBSD 社区的兴奋之情可感可知。很长一段时间里，FreeBSD 可用的虚拟化方案都颇有不足，但当一款 BSD 许可的 hypervisor 成为基本系统的一部分后，情况很快改变。最初只支持串行控制台，缺乏图形控制台模拟能力，但在 r300829（<https://svnweb.freebsd.org/base?view=revision&revision=300829>）中加入了原生图形支持。这增加了对原始帧缓冲设备、PS2 键盘/鼠标、XHCI USB 控制器和 USB 平板设备的模拟。还提供了简单的 VNC 服务器用于键盘/鼠标输入和图形输出。借助合适的 UEFI 镜像，可在图形模式下安装并运行 FreeBSD、Windows 和 Linux 客户机，使用 UEFI/GOP 帧缓冲。
+bhyve 管理程序在 FreeBSD 10.0 中首次引入时，FreeBSD 社区的兴奋之情可感可知。很长一段时间里，FreeBSD 可用的虚拟化方案都颇有不足，但当一款 BSD 许可的管理程序成为基本系统的一部分后，情况很快改变。最初只支持串行控制台，缺乏图形控制台模拟能力，但在 r300829（<https://svnweb.freebsd.org/base?view=revision&revision=300829>）中加入了原生图形支持。这增加了对原始帧缓冲设备、PS/2 键盘/鼠标、XHCI USB 控制器和 USB 数位板的模拟。还提供了简单的 VNC 服务器用于键盘/鼠标输入和图形输出。借助合适的 UEFI 镜像，可在图形模式下安装并运行 FreeBSD、Windows 和 Linux 客户机，使用 UEFI/GOP 帧缓冲。
 
 ## ZFS 故障管理守护进程
 
-很高兴地说，等待终于结束了！自几年前该项目首次宣布以来，凡是熟悉 zpool 命令的人都在等待 r300906（<https://svnweb.freebsd.org/base?view=revision&revision=300906>）；**zfsd(8)** 已导入 head，这是一个处理 ZFS 池中硬盘故障的守护进程。**zfsd(8)** 让 FreeBSD 能够在磁盘事件发生时捕获并处理，并能自动管理热备件和发布物理路径的驱动器槽位中的替换件。管理几 TB 到数 PB 数据的存储管理员现在应该能稍微安心地入睡了。
+很高兴地说，等待终于结束了！自几年前该项目首次宣布以来，凡是熟悉 zpool 命令的人都在等待 r300906（<https://svnweb.freebsd.org/base?view=revision&revision=300906>）；**zfsd(8)** 已导入 head，这是一个处理 ZFS 池中硬盘故障的守护进程。**zfsd(8)** 让 FreeBSD 能够在磁盘事件发生时捕获并处理，并能自动管理热备件和提供物理路径的驱动器槽位中的替换件。管理几 TB 到数 PB 数据的存储管理员现在应该能稍微安心地入睡了。
 
 ## bsdinstall/zfsboot 的 GPT+BIOS+GELI 安装现使用 GELIBOOT
 
@@ -23,7 +23,7 @@ FreeBSD 十多年前就引入了使用 GELI 进行全盘加密的支持，但仍
 
 ## Skein 哈希算法
 
-Skein 作为 ZFS 校验和算法的支持在 r289422（<https://svnweb.freebsd.org/base?view=revision&revision=289422>）中引入，但当时未连接，因为 FreeBSD 缺少 Skein 实现。Skein 哈希算法在 r300921（<https://svnweb.freebsd.org/base?view=revision&revision=300921>）中加入，并已连接到用户空间（libmd、libcrypt、**sbin/md5**）和内核（crypto.ko）。未来的提交也会在 ZFS 中启用此哈希功能。
+对 Skein 作为 ZFS 校验和算法的支持在 r289422（<https://svnweb.freebsd.org/base?view=revision&revision=289422>）中引入，但当时并未接入，因为 FreeBSD 缺少 Skein 实现。Skein 哈希算法在 r300921（<https://svnweb.freebsd.org/base?view=revision&revision=300921>）中加入，并已接入用户空间（libmd、libcrypt、**sbin/md5**）和内核（crypto.ko）。未来的提交也会在 ZFS 中启用此哈希功能。
 
 ## head/contrib 更新
 

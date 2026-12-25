@@ -1,6 +1,6 @@
 # FreeBSD 上基于 Go 的内容过滤软件
 
-- 原文：[Go-based Content Filtering Software on FreeBSD](https://freebsdfoundation.org/our-work/journal/browser-based-edition/measure-twice-code-once/)
+- 原文：[Go-based Content Filtering Software on FreeBSD](http://issue.freebsdfoundation.org/publication/?m=33057&i=263272&p=16)
 - 作者：**Ganbold Tsagaankhuu**、**Esbold Unurkhaan**、**Erdenebat Gantumur**
 
 Go 是一门较新的编程语言——与 C、C++、Java 等许多编程语言相比而言。它具备许多实用特性，在多数情况下比其中一些语言更具生产力。而 FreeBSD 历史悠久，已证明是当今最可靠、最强大的操作系统。本文将讨论在 FreeBSD 上用 Go 开发软件的问题、优势、劣势与常见陷阱。我们选择内容过滤软件作为目标，并将项目命名为 Shuultuur。Shuultuur 是一个蒙古语词汇，意思是“过滤器”。
@@ -27,7 +27,7 @@ Go 不需要额外的库来处理并发，因为它已是编程语言特性的�
 
 - FreeBSD 的网络栈坚实而快速（8）。
 
-- 选择 FreeBSD 的优势之一是其 Port 与 package 系统，使安装和部署所需的应用程序和软件十分便捷。
+- 选择 FreeBSD 的优势之一是其 Ports 与 package 系统，使安装和部署所需的应用程序和软件十分便捷。
 
 - 存在 NanoBSD 等便利工具，可用于轻松制作定制的 FreeBSD 镜像。
 
@@ -35,13 +35,13 @@ Go 不需要额外的库来处理并发，因为它已是编程语言特性的�
 
 - 我们还使用了以下开源软件：
 
-- goproxy 为 Go 提供可定制的 HTTP 代理库。它支持常规 HTTP 代理、通过 CONNECT 的 HTTPS、用“中间人”式攻击“劫持”HTTPS 连接。该代理的定位是在可承受相当流量的同时保持可定制与可编程（9）。
+- goproxy 为 Go 提供可定制的 HTTP 代理库。它支持常规 HTTP 代理、通过 CONNECT 的 HTTPS、用“中间人”式攻击“劫持”HTTPS 连接。该代理旨在应对合理规模的流量，同时保持可定制与可编程（9）。
 
 - gcvis 实时可视化 Go 程序的 gctrace 数据（10）。
 
 - profile 是 Go 的简单性能分析支持包（11）。
 
-- go-nude 用 Go 进行裸露检测（12）。
+- go-nude 用 Go 做裸露检测（12）。
 
 - xxhash-go 是 C xxhash 的 Go 封装——一种极快的哈希算法，速度接近内存极限（13）。
 
@@ -82,9 +82,9 @@ value := hash_str[6:]
 conn.Do("HSET", key, value, category)
 ```
 
-禁用词与加权词组查找问题：原先它们存储在 Redis 中，在循环中访问既慢又低效。我们用图与 map 改进了这一点。词组列表（禁用、加权等）中存在的每个词都是图的一条边，且在同一类别中应唯一。例如，我们有“sex woman”、“sex man”与“mature sex”这样的禁用词组。Shuultuur 创建四条边——“sex”、“woman”、“man”、“mature”、顶点。出于编程效率的考虑，边及其相关顶点存储在 map 中。Go 提供了实现哈希表的内置 map 类型。此外，我们用 Go 实现的 Boyer Moore 搜索算法替换了基于正则表达式的搜索算法。
+禁用词与加权词组查找问题：原先它们存储在 Redis 中，在循环中访问既慢又低效。我们用图与 map 改进了这一点。词组列表（禁用、加权等）中存在的每个词都是图的一条边，且在同一类别中应唯一。例如，我们有“sex woman”、“sex man”与“mature sex”这样的禁用词组。Shuultuur 创建四条边（“sex”、“woman”、“man”、“mature”）与顶点。出于编程效率的考虑，边及其相关顶点存储在 map 中。Go 提供了实现哈希表的内置 map 类型。此外，我们用 Go 实现的 Boyer-Moore 搜索算法替换了基于正则表达式的搜索算法。
 
-将 HTTP 响应体读入字符串会因大量分配导致堆内存占用膨胀，尤其在每秒连接数较高时。理想情况下，这应使用利用 `io.Reader` 接口的流式解析器来处理。此外，对入站请求限制连接速率也是一种选择。我们通过 CPU 与内存性能分析（19）对其做了优化和改进。具体做法是在 Shuultuur 中启用内存分析，并使用 Go 内置的性能分析器 pprof。下面的报告展示了开发初期阶段的内存分配情况：
+将 HTTP 响应体读入字符串会因大量分配导致堆内存占用膨胀，尤其在每秒连接数较高时。理想情况下，应使用基于 `io.Reader` 接口的流式解析器来处理。此外，对入站请求限制连接速率也是一种选择。我们通过 CPU 与内存性能分析（19）对其做了优化和改进。具体做法是在 Shuultuur 中启用内存分析，并使用 Go 内置的性能分析器 pprof。下面的报告展示了开发初期阶段的内存分配情况：
 
 ```sh
 # go tool pprof --alloc_space ./shuultuur_mem /tmp/profile228392328/mem.pprof
@@ -121,7 +121,7 @@ Total: 2156.3 MB
 596.9 27.7% 27.7% 1066.4 49.5% io.Copy
 406.3 18.8% 46.5% 406.3 18.8% compress/flate.NewReader
 177.3 8.2% 54.7% 177.4 8.2% bytes.makeSlice
-113.5 5.3% 60.0% 115.4 5.4% code.google.com/p/go.net/html. (*Tokenizer).Token
+113.5 5.3% 60.0% 115.4 5.4% code.google.com/p/go.net/html.(*Tokenizer).Token
 78.3 3.6% 63.6% 78.3 3.6% code.google.com/p/go.net/html.(*parser).addText
 68.4 3.2% 66.8% 68.4 3.2% strings.Map
 41.7 1.9% 77.2% 41.7 1.9% concatstring
@@ -132,7 +132,7 @@ Total: 2156.3 MB
 10.7 0.5% 92.9% 595.5 27.6% main.getContentFromHtml
 ```
 
-下面是开发初期展示 CPU 使用情况的 top 报告，使用率非常高。
+下面是开发初期的 top 报告，显示 CPU 使用率非常高。
 
 ```sh
 lastpid: 1189; load averages: 7.30, 2.42, 0.93 up 0+00:30:51 14:57:41
@@ -171,6 +171,16 @@ PID USERNAME THR PRI NICE SIZE RES STATE C TIME WCPU COMMAND
 1196 tsgan 1 20 0 72136K 5904K select 1 0:00 0.00% sshd
 885 squid 1 20 0 70952K 16384K kqread 0 0:00 0.00% squid
 ```
+
+图 1 展示了程序未优化时的内存使用情况，图 2 展示了若干优化后的内存使用情况。
+
+![图 1：优化前的内存使用情况](../png/2015-0506/go-based-content-filtering-software-on-freebsd-1.png)
+
+**图 1：优化前的内存使用情况**
+
+![图 2：优化后的内存使用情况](../png/2015-0506/go-based-content-filtering-software-on-freebsd-2.png)
+
+**图 2：优化后的内存使用情况**
 
 我们实施了若干其他改进，例如学习 URL/域名，从而不必每次都在 HTTP 响应体中检查禁用与加权词组。学习模式特性按以下方式加入：
 
@@ -227,10 +237,11 @@ Server: &http.Server{Addr: ":8080", Handler: proxy},
 }
 log.Fatal(srv.ListenAndServe())
 } else {
-log.Fatal(http.ListenAndServe(":8080", proxy)
+log.Fatal(http.ListenAndServe(":8080", proxy))
+}
 ```
 
-HTTP 响应中慢速的图像过滤暂时禁用，直到我们找到合适的解决方案。
+由于对 HTTP 响应做图像过滤较慢，该功能暂时禁用，直到我们找到合适的解决方案。
 
 最后一个主要问题可能与高负载下大量 goroutine 有关，这会导致 CPU 与内存使用率高。目前我们正在调查该问题（17）。
 
@@ -238,7 +249,7 @@ HTTP 响应中慢速的图像过滤暂时禁用，直到我们找到合适的解
 
 ### 案例 1
 
-为比较我们实现与现有方案的性能，我们使用了 Dansguardian-2.12.0.3，并在同一环境下测试。我们知道 Dansguardian 通常与 squid 配合使用，因此测试中使用了 **3.4.8_2** 版本的 squid。我们的内容过滤软件 Shuultuur 用 Go 1.3.2 编写，运行在 FreeBSD/amd64 上。我们使用同一台服务器进行性能测试对比，互联网链路速度为 5Mbps。服务器的技术规格如下：
+为比较我们实现与现有方案的性能，我们使用了 Dansguardian-2.12.0.3，并在同一环境下测试。我们知道 Dansguardian 通常与 squid 配合使用，因此测试中使用了 3.4.8_2 版本的 squid。我们的内容过滤软件 Shuultuur 是在 FreeBSD/amd64 上用 Go 1.3.2 编写的。我们在同一台服务器上对比性能，互联网链路速度为 5Mbps。服务器的技术规格如下：
 
 - CPU - Intel(R) Xeon(R) X5670 2.93GHz
 - 内存 - 8192MB
@@ -255,7 +266,7 @@ kern.ipc.nmbclusters = 262144
 net.inet.tcp.maxtcptw = 47120
 ```
 
-我们还得在 Redis 配置文件中将 tcp-backlog 设置改为较高值。此外，我们用 `http_load-14aug2014`（并行与速率测试）（18）对 Dansguardian 与 Shuultuur 都做了 HTTP 负载测试。`http_load` 测试中使用了以下 URL：
+我们还得在 Redis 配置文件中将 tcp-backlog 设置改为较高值。此外，我们用 `http_load-14aug2014`（并行与速率测试）（18）对 Dansguardian 与 Shuultuur 都做了 HTTP 负载测试。http_load 测试中使用了以下 URL：
 
 - <http://fxr.watson.org/fxr/source/arm/lpc/lpc_dmac.c>
 - <http://www.news.mn/news.shtml>
@@ -289,7 +300,29 @@ net.inet.tcp.maxtcptw = 47120
 
 第一条命令中的选项 `-parallel` 表示要建立并维持的并发连接数，第二条命令中的选项 `-rate` 控制每秒发出的请求数，选项 `-jitter` 让速率变化约 10%，选项 `-seconds` 表示测试运行的秒数。
 
-基于上述结果，Shuultuur 有其优势与劣势。例如，由于 Shuultuur 仍在开发中，它比 Dansguardian 更频繁地返回 Internal Server Error (500)。另一方面，Shuultuur 返回的成功响应 (200) 多得多。Dansguardian 有一些限制，它返回了 341 次 Service Unavailable (503)，超时也更多。在性能方面，平均而言，两项测试中 Shuultuur 的性能在多数情况下都高于 Dansguardian。
+表 1 展示了 http_load 并行测试与速率测试结果的对比。
+
+表 1：性能测试结果（服务器）
+
+| 项目 | 并行测试 Shuultuur | 并行测试 Dansguardian | 速率测试 Shuultuur | 速率测试 Dansguardian |
+| :--: | :----------------: | :-------------------: | :----------------: | :-------------------: |
+| 请求数 | 17654 | 4298 | 5991 | 5389 |
+| 最大并行 | 10 | 10 | 95 | 606 |
+| 平均每连接字节数 | 79213.8 | 94820.7 | 72666.3 | 27437.2 |
+| 每秒请求数 | 29.4233 | 7.16333 | 9.985 | 8.98166 |
+| 连接耗时（毫秒） | 均值 0.189717，最大 13.855，最小 0.088 | 均值 0.184428，最大 0.485，最小 0.088 | 均值 0.177924，最大 2.037，最小 0.106 | 均值 0.345489，最大 0.782，最小 0.12 |
+| 首响应耗时（毫秒） | 均值 229.182，最大 5114.55，最小 8.049 | 均值 1374.9，最大 40977.9，最小 0.779 | 均值 1189.41，最大 59271.7，最小 11.144 | 均值 26442.1，最大 59925.3，最小 3.322 |
+| 超时次数 | - | - | 107 | 3432 |
+| 错误字节计数 | 6660 | 1415 | 2470 | 3691 |
+| 200 | 12120 | 3595 | 4015 | 1744 |
+| 301 | 714 | 191 | 249 | 105 |
+| 302 | 819 | 171 | 273 | 114 |
+| 403 | 3843 | - | 1325 | - |
+| 404 | 10 | - | - | - |
+| 500 | 148 | - | 70 | - |
+| 503 | - | 341 | - | - |
+
+基于上述结果，Shuultuur 有其优势与劣势。例如，由于 Shuultuur 仍在开发中，它比 Dansguardian 更频繁地返回 Internal Server Error（500）。另一方面，Shuultuur 返回的成功响应（200）多得多。Dansguardian 有一些限制，它返回了 341 次 Service Unavailable（503），超时也更多。在性能方面，平均而言，两项测试中 Shuultuur 的性能在多数情况下都高于 Dansguardian。
 
 ### 案例 2
 
@@ -297,7 +330,7 @@ net.inet.tcp.maxtcptw = 47120
 
 硬件的技术规格如下：
 
-- CPU – AMD G 系列 T40E，1 GHz 双核 Bobcat，支持 64 位，每核 32K 数据 + 32K 指令 + 512K L2 缓存
+- CPU - AMD G 系列 T40E，1 GHz 双核 Bobcat，支持 64 位，每核 32K 数据 + 32K 指令 + 512K L2 缓存
 - 内存 - 4096MB
 
 在 APU 上，我们使用 FreeBSD 10.1-RELEASE，**/etc/sysctl.conf** 包含以下内容：
@@ -311,9 +344,37 @@ kern.ipc.nmbclusters = 20000
 net.inet.tcp.maxtcptw = 4000
 ```
 
-由于硬件较小，我们得在 Redis 配置文件中将 tcp-backlog 设置改为 4096。本案例中，我们也用 `http_load-03feb2015`（并行与速率测试）（18）对 Dansguardian 与 Shuultuur 做了 HTTP 负载测试。
+由于硬件规模较小，我们得在 Redis 配置文件中将 tcp-backlog 设置改为 4096。本案例中，我们也用 `http_load-03feb2015`（并行与速率测试）（18）对 Dansguardian 与 Shuultuur 做了 HTTP 负载测试。
 
-测试结果与在服务器上所做的测试观察相似。与之前的测试一样，两项测试中 Shuultuur 的性能在多数情况下都高于 Dansguardian。图 3 与图 4 分别展示了 Shuultuur 在速率与并行测试中 `http_load` 测试的内存使用情况。
+表 2：性能测试结果（APU）
+
+| 项目 | 并行测试 Shuultuur | 并行测试 Dansguardian | 速率测试 Shuultuur | 速率测试 Dansguardian |
+| :--: | :----------------: | :-------------------: | :----------------: | :-------------------: |
+| 请求数 | 4319 | 2643 | 5877 | 5225 |
+| 最大并行 | 10 | 10 | 392 | 584 |
+| 平均每连接字节数 | 120364 | 134945 | 103568 | 11322.7 |
+| 每秒请求数 | 7.19813 | 4.405 | 9.795 | 8.70832 |
+| 连接耗时（毫秒） | 均值 19.193，最大 3009.89，最小 0.925 | 均值 6.23727，最大 53.385，最小 0.991 | 均值 13.3234，最大 295.472，最小 0.721 | 均值 12.1561，最大 3023.61，最小 0.903 |
+| 首响应耗时（毫秒） | 均值 764.861，最大 59830.3，最小 36.664 | 均值 1337.36，最大 55849.5，最小 16.704 | 均值 8371.04，最大 59971.6，最小 36.453 | 均值 35975.6，最大 59984，最小 56.747 |
+| 超时次数 | 28 | 35 | 329 | 4618 |
+| 错误字节计数 | 1787 | 2160 | 3023 | 4255 |
+| 200 | 3677 | 2397 | 4181 | 542 |
+| 301 | 9 | 191 | 609 | - |
+| 302 | 366 | 217 | 458 | 70 |
+| 403 | 233 | - | 279 | - |
+| 404 | - | - | - | - |
+| 500 | 5 | - | 38 | - |
+| 503 | - | - | - | - |
+
+测试结果与在服务器上测试时观察到的情况相似。与之前的测试一样，两项测试中 Shuultuur 的性能在多数情况下都高于 Dansguardian。图 3 与图 4 分别展示了 Shuultuur 在 http_load 速率测试与并行测试期间的内存使用情况。
+
+![图 3：速率测试](../png/2015-0506/go-based-content-filtering-software-on-freebsd-3.png)
+
+**图 3：速率测试**
+
+![图 4：并行测试](../png/2015-0506/go-based-content-filtering-software-on-freebsd-4.png)
+
+**图 4：并行测试**
 
 测试期间，我们抓取了 Shuultuur 与 Dansguardian 的 top 报告，如下所示。
 
@@ -364,11 +425,11 @@ PID USERNAME THR PRI NICE SIZE RES STATE C TIME WCPU COMMAND
 1053 nobody 1 20 0 43580K 18664K select 0 0:00 0.00% dansguardian
 ```
 
-如你所见，Shuultuur 工作时系统平均负载，尤其是 CPU 使用率较高。
+如你所见，Shuultuur 工作时系统平均负载偏高，CPU 使用率尤其高。
 
 ## 结论与未来工作
 
-用 Go 开发应用，使用其内置数据结构如 map 与 slice，简单且大多直截了当。我们在几天内就做出了首个可工作的原型。GitHub 等在线源代码仓库中有许多用 Go 编写的开源项目，其中许多对我们的开发很有帮助。
+用 Go 开发应用并使用 map、slice 这类内置数据结构，过程简单明了。我们在几天内就做出了首个可工作的原型。GitHub 等在线源代码仓库中有许多用 Go 编写的开源项目，其中许多对我们的开发很有帮助。
 
 测试结果仅针对两个案例。到目前为止，我们多次进行 HTTP 负载测试，结果一致。我们预期达到首个稳定版本时，结果会好得多。
 
@@ -376,7 +437,7 @@ PID USERNAME THR PRI NICE SIZE RES STATE C TIME WCPU COMMAND
 
 **Ganbold Tsagaankhuu** 是一名自由职业者，从事各种与 FreeBSD 相关的项目。他也在蒙古推广类 Unix 操作系统与开源。他是蒙古 Unix 用户组的创始人之一。1994 年毕业于新西伯利亚国立技术大学（俄罗斯），获硕士学位。他将 FreeBSD 手册翻译成蒙古文，并于 2007 年起为 FreeBSD 项目贡献。2009 年 4 月至 2014 年 7 月，他在当地一家移动运营商工作，负责一个开发软件、管理服务器并改进公司安全的 IT 部门。
 
-**Esbold Unurkhaan** 是蒙古科技大学（MUST）信息与通信技术学院（SICT）网络与系统安全讲师，位于乌兰巴托。2005 年获杜伊斯堡-埃森大学（德国）博士学位。2001 至 2004 年，他在杜伊斯堡-埃森大学实验数学研究所任研究员，攻读博士学位，论文题为《Secure End-to-End Transport over SCTP–A new security extension for SCTP》。在德国的研究工作结束后，他回到蒙古，在 MUST 的计算机科学与管理学院工作。
+**Esbold Unurkhaan** 是蒙古科技大学（MUST）信息与通信技术学院（SICT）网络与系统安全讲师，位于乌兰巴托。2005 年获杜伊斯堡-埃森大学（德国）博士学位。2001 至 2004 年，他在杜伊斯堡-埃森大学实验数学研究所任研究员，攻读博士学位，论文题为《Secure End-to-End Transport over SCTP—A new security extension for SCTP》。在德国的研究工作结束后，他回到蒙古，在 MUST 的计算机科学与管理学院工作。
 
 **Erdenebat Gantumur** 是 ESCRYPT Inc. 的安全工程师。2010 年获卡内基梅隆大学信息技术与信息安全理学硕士学位。他在安全领域拥有 10 年以上经验，涵盖网络安全、信息保障、计算机安全与嵌入式数据安全。自 2011 年起，他在 ESCRYPT Inc. 主导并参与多项 V2X、车载与智能电网安全项目。此前，他曾任网络工程师、系统与网络管理员、信息安全管理员。他还共同创立了蒙古首个网络事件响应团队，并担任网络安全分析师。
 
@@ -394,7 +455,7 @@ PID USERNAME THR PRI NICE SIZE RES STATE C TIME WCPU COMMAND
 10. gcvis. (D. Cheney) Retrieved from <https://github.com/davecheney/gcvis>
 11. profile. (D. Cheney) Retrieved from <https://github.com/davecheney/profile>
 12. go-nude. (Koyachi) Retrieved from <https://github.com/koyachi/go-nude>
-13. xxxhash-go. (S. Bunel) Retrieved from <https://bitbucket.org/StephaneBunel/xxhash-go>
+13. xxhash-go. (S. Bunel) Retrieved from <https://bitbucket.org/StephaneBunel/xxhash-go>
 14. powerwalk. (Stretchr) Retrieved from <https://github.com/stretchr/powerwalk>
 15. redigo. (G. Burd) Retrieved from <https://github.com/garyburd/redigo>
 16. Redis. Retrieved from <http://redis.io>

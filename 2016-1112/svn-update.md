@@ -1,6 +1,7 @@
 # SVN 动态
 
-**作者：Steven Kreuzer**
+- 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2016/12/svn-Update.pdf)
+- 作者：**Steven Kreuzer**
 
 FreeBSD 11 发布以来，src 中相当活跃，我猜这是因为开发者有想做的修改但不希望发布周期内提交。如今回归常态，各子系统都出现一波活动。其中较有趣的变化是 cron 与 syslog 都增加了功能，使你更容易用喜欢的配置管理系统推行变更。随着基础设施规模增长、我们走向“牛而非宠物”的服务器管理哲学，不必写复杂逻辑就能快速推送变更，我相信任何系统管理员都会张开双臂欢迎。希望这是基本系统中其他程序也开始跟进的趋势。
 
@@ -30,7 +31,7 @@ cron 任务现在可拆分为单独文件，与修改 **/etc/crontab** 相比，
 
 ## **syslogd(8)**：新增 `include` 关键字
 
-`include` 关键字后所跟目录中所有不以 `#` 开头的 `.conf` 文件都会被包含。默认 `syslogd.conf` 更新为 `include` **/etc/syslog.d** 与 **/usr/local/etc/syslog.d**。
+`include` 关键字后所跟目录中所有不以 `.` 开头的 `.conf` 文件都会被包含。默认 `syslogd.conf` 更新为 `include` **/etc/syslog.d** 与 **/usr/local/etc/syslog.d**。
 
 链接：<https://svnweb.freebsd.org/changeset/base/308160>
 

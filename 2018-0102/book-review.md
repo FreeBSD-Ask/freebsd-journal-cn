@@ -1,10 +1,11 @@
 # 书评：*FreeBSD Mastery: Specialty Filesystems*
 
-作者：**MATT JORAS**
+- 原文：[Book Review](https://freebsdfoundation.org/wp-content/uploads/2018/02/Book-Review.pdf)
+- 作者：**MATT JORAS**
 
 *FreeBSD Mastery: Specialty Filesystems*
 
-- 作者：Michael W Lucas
+- 作者：**Michael W Lucas**
 - 出版社：Tilting Windmill Press（2016）
 - 纸质书定价：$24.99
 - 电子书定价：$9.99
@@ -19,13 +20,13 @@
 
 接下来涵盖的文件系统有 POSIX 消息队列文件系统、union mounts、null mounts 和内存文件系统。**mqueuefs(5)** 这个特性我甚至不知道是 POSIX 的一部分。作为一种进程间通信方式，它似乎失宠（或从未受宠），或许并无充分理由。书中对它的介绍读起来很有趣，但这种处理方式更适合专注于编程而非系统管理的书。union mounts 和 null mounts 部分对那些从未想过文件系统特性可以解决某类问题的人很有用。对两种内存文件系统 **md(4)** 和 **tmpfs(5)** 的介绍，为需要理解二者差异的人提供了概览。
 
-书中接着对老牌的 Network File System（NFS）做了全面概述。觉得各种区别令人困惑的系统管理员会从这一节受益，因为作者澄清状况的能力比谷歌引导你在 Serverfault 或 Stackoverflow 上找到的问答更强。对 Microsoft CIFS 的处理也是如此。
+书中接着对老牌的 Network File System（NFS）做了全面概述。觉得各种区别令人困惑的系统管理员会从这一节受益，因为作者澄清状况的能力强于你在 Serverfault 或 Stackoverflow 上通过谷歌找到的问答。对 Microsoft CIFS 的处理也是如此。
 
-书中对如何使用 iSCSI 和 HAST 特性构建冗余存储网络做了有趣而深入的探讨。这一节几乎可作为想在 FreeBSD 上部署类似特性者的配置指南直接使用。我从中学到不少 FreeBSD“内置”的故障转移和冗余特性。尽管与其他章节相比相对专深，我认为它仍有价值，因为它用到了各种“特殊”特性。
+书中对如何使用 iSCSI 和 HAST 特性构建冗余存储网络做了有趣而深入的探讨。这一节几乎可作为想在 FreeBSD 上部署类似特性的人的配置指南直接使用。我从中学到不少 FreeBSD“内置”的故障转移和冗余特性。尽管与其他章节相比相对专深，我认为它仍有价值，因为它用到了各种“特殊”特性。
 
-对 FUSE 的处理还行，但相比网上关于 fusefs 的现成资料，并未增加什么出彩的内容。FreeBSD 的 FUSE 实现有一些细节确实有用，但我认为 FreeBSD 实现还有更多需要注意的地方未涵盖，本应涉及。
+对 FUSE 的处理还行，但相比网上关于 fusefs 的现成资料，并未增加什么出彩的内容。FreeBSD 的 FUSE 实现有一些细节确实有用，但我认为书中还有更多值得注意的 FreeBSD 实现细节未涵盖。
 
-就个人而言，**automountd(8)** 这一节让我受益匪浅。当初我刚开始把 FreeBSD 当桌面用时，到处看到过这个特性的提及，但始终不太明白它在做什么。坦白说，我以为它只是个“看到外部介质就挂载”的工具。本书很好地展示了它能做的不止于此。这绝对是 FreeBSD 中被低估的特性，而本书比我在官方文档和指南中看到的都讲得更到位。
+就个人而言，**automountd(8)** 这一节让我受益匪浅。当初我刚开始把 FreeBSD 当桌面用时，到处见过有人提到这个特性，但始终不太明白它在做什么。坦白说，我以为它只是个“看到外部介质就挂载”的工具。本书精彩展示了它能做的远不止于此。这绝对是 FreeBSD 中被低估的特性，而本书比我在官方文档和指南中看到的都讲得更到位。
 
 NFSv4 ACL 一节对全书贡献不大。这个话题似乎更适合单独成书，而不是附加到一本本应易读的技术书里。
 

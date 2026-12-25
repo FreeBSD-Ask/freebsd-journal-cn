@@ -1,6 +1,6 @@
 # Ports 报告
 
-- 原文：[Ports Report](https://freebsdfoundation.org/our-work/journal/browser-based-edition/cloudabi/)
+- 原文：[Ports Report](http://issue.freebsdfoundation.org/publication/?m=33057&i=278309&p=34)
 - 作者：**Frederic Culot**
 
 与往年一样，夏季（7–8 月）Ports 领域相对平静。尽管按合入树中的 commit 数量计算活跃度下降了近 25%，但仍取得重大改进。
@@ -16,7 +16,7 @@
 
 ## 重要 Ports 更新
 
-antoine@ 与 mat@ 进行了大量 exp-run（共 15 次），以验证主要 Port 更新的安全性，包括：
+antoine@ 与 mat@ 跑了大量 exp-run（共 15 次），以验证主要 Port 更新的安全性，包括：
 
 - Gnome 升级至 3.16
 - gettext 升级至 0.19.5.1
@@ -38,4 +38,4 @@ antoine@ 与 mat@ 进行了大量 exp-run（共 15 次），以验证主要 Port
 
 **作者简介**
 
-Frederic Culot 在完成物理学计算机建模博士学位后，已在 IT 行业工作 10 年。业余时间他研习商业与管理，并刚取得 MBA 学位。Frederic 于 2010 年以 Ports committer 身份加入 FreeBSD，此后累计提交约 2,000 次 commit，指导过六位新 committer，现承担 portmgr-secretary 的职责。
+**Frederic Culot** 在完成物理学计算机建模博士学位后，已在 IT 行业工作 10 年。业余时间他研习商业与管理，并刚取得 MBA 学位。Frederic 于 2010 年以 Ports committer 身份加入 FreeBSD，此后累计提交约 2,000 次 commit，指导过六位新 committer，现承担 portmgr-secretary 的职责。

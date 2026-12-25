@@ -1,5 +1,8 @@
 # 自动化测试框架
 
+- 原文：[The Automated Testing Framework](https://freebsdfoundation.org/wp-content/uploads/2019/05/The-Automated-Testing-Framework.pdf)
+- 作者：**Kristof Provost**
+
 尽管测试很重要，但测试工作可能枯燥又重复。我们大多数人投身开发，是因为我们更喜欢构建东西而非破坏东西。幸运的是，我们有机器擅长做枯燥、重复的工作，且从不要求加薪或休假。
 
 自动化测试有许多优点。它意味着可重复的测试。它意味着我们确切知道自己在测试什么、不在测试什么，出了问题时通常能轻松复现。很少有事情能让开发者像收到带可复现测试用例的 bug 报告那样开心。
@@ -11,8 +14,6 @@
 和所有伟大的艺术家一样，FreeBSD 开发者从别处“借鉴”了代码。这次的灵感来源是 NetBSD。ATF，即自动化测试框架，最初是一个谷歌编程之夏项目。它于 2007 年首次导入 NetBSD，2012 年导入 FreeBSD。
 
 ATF 是用于编写测试的框架。另一个 NetBSD 项目 Kyua 负责运行测试并汇总结果。运行测试时，你主要与 Kyua 打交道。编写测试时，通常与 ATF 打交道。不用 ATF 也能编写测试让 Kyua 执行，但本文不讨论这种情况。
-
-作者：Kristof Provost
 
 ## 为什么要写测试？
 
@@ -68,7 +69,7 @@ lib/csu/static/fini_test:dso_handle_test -> passed [0.002s]
 
 不言而喻，这只应在闲置的系统上做。测试的本质决定了它们可能暴露 bug，而有些 bug 严重到足以让整个系统崩溃。
 
-此外，由于测试会尝试演练系统的各种功能，它们很可能做出影响系统正常使用的配置变更。
+此外，由于测试会尝试演练系统的各种功能，它们很可能造成影响系统正常使用的配置变更。
 
 未经系统管理员许可，不要运行它们。如果管理员恰好是你自己，“提交一式三份书面申请”这条要求大概可以免除。
 
@@ -78,7 +79,7 @@ lib/csu/static/fini_test:dso_handle_test -> passed [0.002s]
 
 编写自己的测试时，实际上要讨论两个不同的话题：如何编写测试的机制，以及测试什么、如何测试的判断。
 
-我们先简要介绍机制，这部分大多在 **atf(7)** man 页中有文档。测试可以用 shell 脚本或 C（或 C++）代码编写——哪种最好取决于测试的内容。通常 shell 版本（`man 3 atf-sh`）最适合测试整个应用程序，而 C/C++ 版本（`man 3 atf-c`、`man 3 atf-c++`）最适合测试库或（内核）API。
+我们先简要介绍机制，这部分大多在 **atf(7)** 手册页中有文档。测试可以用 shell 脚本或 C（或 C++）代码编写——哪种最好取决于测试的内容。通常 shell 版本（`man 3 atf-sh`）最适合测试整个应用程序，而 C/C++ 版本（`man 3 atf-c`、`man 3 atf-c++`）最适合测试库或（内核）API。
 
 atf-sh 测试由 atf-sh 执行，因此首行需要是 `#!/usr/bin/env atf-sh`。不过这由安装代码处理，我们这里无需操心。它们总是包含 `atf_init_test_cases` 函数，列出测试用例。每个测试用例总有 head 和 body，可能还有 cleanup 函数：
 
@@ -175,7 +176,7 @@ ATF_TESTS_C += c_example
 
 ## 如何调试你的测试
 
-生活中让人难过的事实是，代码从一开始就从不完美（否则我们还需要测试吗？），测试代码也不例外。你的测试很可能不会完全按你预期的那样工作，而 kyua 的输出通常不太有帮助：
+生活中让人难过的事实是，代码从来都不完美（否则我们还需要测试吗？），测试代码也不例外。你的测试很可能不会完全按你预期的那样工作，而 kyua 的输出通常不太有帮助：
 
 ```sh
 # kyua test example
@@ -275,8 +276,8 @@ vnet 将网络栈虚拟化。如果这句术语对你像天书，试试这样理
 
 示例可在 **/usr/src/tests/sys/netpfil/pf** 找到。
 
-其他人也利用这个示例为 IPSec 编写了测试，见 **/usr/src/tests/sys/netipsec**。 •
+其他人也利用这个示例为 IPSec 编写了测试，见 **/usr/src/tests/sys/netipsec**。
 
 ---
 
-**KRISTOF PROVOST** 是一名自由嵌入式软件工程师，专攻网络和视频应用。他是 FreeBSD 提交者、FreeBSD 中 pf 防火墙的维护者、EuroBSDCon 基金会董事会成员。Kristof 不幸总爱踩中 uClibc 的 bug，并对 FTP 怀有刻骨的厌恶。不要跟他提 IPv6 分片。
+**Kristof Provost** 是一名自由嵌入式软件工程师，专攻网络和视频应用。他是 FreeBSD 提交者、FreeBSD 中 pf 防火墙的维护者、EuroBSDCon 基金会董事会成员。Kristof 不幸总爱踩中 uClibc 的 bug，并对 FTP 怀有刻骨的厌恶。不要跟他提 IPv6 分片。

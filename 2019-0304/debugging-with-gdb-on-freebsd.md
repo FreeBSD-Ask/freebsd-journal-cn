@@ -1,5 +1,7 @@
 # 在 FreeBSD 上使用 GDB 调试
 
+- 原文：[Debugging with GDB on FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2019/05/Debugging-with-GDB-on-FreeBSD.pdf)
+
 调试器用于检查系统中进程的状态。对于运行中的进程，调试器可以查看变量的值，也可以控制进程的执行。对于因 bug 而异常终止的进程，调试器可以解析内核生成的进程核心转储，查看崩溃时进程的状态。
 
 大多数调试器都支持一组基础功能，比如查看全局和局部变量的值、生成栈回溯、通过断点中断进程执行、通过单步执行控制进程或线程的执行。本文重点关注现代版本的 GNU 调试器（gdb）在 FreeBSD 上支持的其他一些功能。其中部分功能仅 gdb 的最新版本（撰写本文时为 8.3）支持，另一些功能在旧版本中也可用。
@@ -189,7 +191,7 @@ I'm in the child
 
 除了决定 fork 后跟随哪个进程，GDB 还可以选择如何处理非跟随的进程。默认情况下，GDB 从非跟随进程分离，让它在 fork 后自由运行。可以将 `detach-on-fork` 设置改为 `no` 来改变这一行为。设置为 `no` 时，GDB 保持附加在两个进程上，并在 fork 后让两个进程都暂停。
 
-要管理这两个进程，会使用 GDB 的多进程支持（<https://sourceware.org/gdb/current/onlinedocs/gdb/Inferiors-and-Programs.html#Inferiors-and-Programs>）。在 GDB 术语中，每个进程关联“inferior”。`info inferiors` 命令用于列出活动的 inferior。`inferior` 命令用于在 inferior 之间切换。来自不同进程的线程也会在 `info threads` 命令中显示。切换到不同 inferior 的线程也是切换 inferior 的一种方式。fork 后，跟随进程的 inferior 被设为当前 inferior。
+要管理这两个进程，会使用 GDB 的多进程支持（<https://sourceware.org/gdb/current/onlinedocs/gdb/Inferiors-and-Programs.html#Inferiors-and-Programs>）。在 GDB 术语中，每个进程关联一个“inferior”。`info inferiors` 命令用于列出活动的 inferior。`inferior` 命令用于在 inferior 之间切换。来自不同进程的线程也会在 `info threads` 命令中显示。切换到不同 inferior 的线程也是切换 inferior 的一种方式。fork 后，跟随进程的 inferior 被设为当前 inferior。
 
 示例 7 再次给出测试程序的示例。这次禁用 `detach-on-fork`，让两个进程在 fork 后都保持暂停。使用默认的 fork 跟随模式，因此 fork 后 GDB 仍关注父进程。注意，子进程停在 fork 后的第一条指令处。
 
@@ -317,9 +319,9 @@ $1 = std::vector of length 3 = {4, 5, 6}
 $2 = 5
 ```
 
-## 使用系统根目录进行交叉调试
+## 用系统根目录交叉调试
 
-来自 Ports 的 GDB 软件包默认编译为交叉调试器。这意味着它可以检查其他架构和其他操作系统的二进制文件和核心转储。例如，可以在较快的 x86 主机上用 GDB 进程检查来自嵌入式 FreeBSD ARM 系统的进程核心转储。另一个用例是通过串口连接调试远程机器的内核。
+来自 Ports 的 GDB 软件包默认编译为交叉调试器。这意味着它可以检查其他架构和其他操作系统的二进制文件和核心转储。例如，可以在较快的 x86 主机上用 GDB 检查来自嵌入式 FreeBSD ARM 系统的进程核心转储。另一个用例是通过串口连接调试远程机器的内核。
 
 交叉调试自包含二进制文件（如静态二进制文件或单体内核）时，GDB 能从该二进制文件中找到所需的所有信息。但调试依赖其他二进制文件（如共享库或内核模块）的二进制文件时，GDB 需要能找到这些其他二进制文件。通常 GDB 会在运行它的主机上查找这些二进制文件，这在调试本机进程或核心转储时工作良好。但交叉调试时，GDB 需要能访问这些附加二进制文件。这可以通过系统根目录（system root）解决。
 
@@ -353,4 +355,4 @@ From        To          Syms Read    Shared Object Library
 
 ---
 
-**JOHN BALDWIN** 是系统软件开发者。他直接为 FreeBSD 操作系统提交更改已有十九年，涉及内核的多个部分（包括 x86 平台支持、SMP、各种设备驱动和虚拟内存子系统）、用户态程序。除了写代码，John 还曾任职 FreeBSD 核心团队和发布工程团队。他也为 GDB 调试器和 LLVM 做过贡献。John 与妻子 Kimberly 和三个孩子 Janelle、Evan、Bella 居住在加州康科德。
+**John Baldwin** 是系统软件开发者。他直接为 FreeBSD 操作系统提交更改已有十九年，涉及内核的多个部分（包括 x86 平台支持、SMP、各种设备驱动和虚拟内存子系统）、用户态程序。除了写代码，John 还曾任职 FreeBSD 核心团队和发布工程团队。他也为 GDB 调试器和 LLVM 做过贡献。John 与妻子 Kimberly 和三个孩子 Janelle、Evan、Bella 居住在加州康科德。

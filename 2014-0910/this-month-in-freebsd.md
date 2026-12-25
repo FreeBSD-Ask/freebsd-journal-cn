@@ -1,9 +1,9 @@
 # FreeBSD 本月动态
 
-- 原文标题：This Month in FreeBSD
+- 原文：[This Month in FreeBSD](http://issue.freebsdfoundation.org/publication/?m=33057&i=230897&p=36)
 - 作者：**Dru Lavigne**
 
-FreeBSD 项目每年会发布若干期状态报告，概述近期的工作进展。由于这些状态更新由实际参与工作的开发者撰写，状态报告能让人深入了解正在开发的新功能、工作推进情况以及尚待完成的事项。状态报告还反映了项目的发展方向，体现了项目内工作的数量、质量和多样性。报告由开发者、应用移植者、文档作者与译者，以及基础设施、核心、安全和发布工程团队成员撰写。
+FreeBSD 项目每年会发布若干期状态报告，概述近期的工作进展。这些状态更新出自实际参与工作的开发者之手，因此状态报告能让人深入了解正在开发的新功能、工作推进情况以及尚待完成的事项。状态报告还反映了项目的发展方向，体现了项目内工作的数量、质量和多样性。报告由开发者、应用移植者、文档作者与译者，以及基础设施、核心、安全和发布工程团队成员撰写。
 
 第一份状态报告于 2001 年 6 月发布，其中这样描述其目的：
 
@@ -46,7 +46,7 @@ FreeBSD 项目每年会发布若干期状态报告，概述近期的工作进展
 - Ports 包含超过 21,000 个 Port
 - FreeBSD 8.0 于 2009 年 11 月 26 日发布
 
-当时正在进行的一些项目包括：
+当时进行中的一些项目包括：
 
 - 3G USB 支持
 - clang 工作
@@ -65,17 +65,21 @@ FreeBSD 项目每年会发布若干期状态报告，概述近期的工作进展
 - Ports 包含约 24,500 个 Port
 - FreeBSD 发布工程团队正在完成 10.0-RELEASE 周期
 
-当时正在进行的一些项目包括：
+当时进行中的一些项目包括：
 
 - 在 FreeBSD 集群中测试 Jenkins 和 bhyve，提供持续集成和构建测试
 - 原生 iSCSI 栈
 - UEFI 启动
 - 新的自动挂载器（autofs）
 - newcons（vt）替换虚拟终端模拟器（syscons）
-- 让 FreeBSD 成为 OpenStack 完全支持的宿主机，使用 OpenContrail 虚拟化网络
+- 让 FreeBSD 成为 OpenStack 完全支持的计算宿主机，使用 OpenContrail 虚拟化网络
 - 向 Cubieboard、Freescale i.MX6 处理器、Freescale Vybrid VF6xx 以及更新的 ARM 主板移植
 - Capsicum 和 Casper
 - 用于集中式 panic 报告的 panicmail
 - 测试 Kyua 测试套件和 LLDB 调试器
 
 项目的下一份状态报告将于 2014 年 10 月发布。所有项目状态报告可从 <https://www.freebsd.org/news/status/status.html> 获取。
+
+---
+
+**Dru Lavigne** 是 FreeBSD 基金会董事，BSD 认证小组主席。

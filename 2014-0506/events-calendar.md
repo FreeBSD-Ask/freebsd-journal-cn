@@ -1,9 +1,9 @@
 # 活动日历
 
-- 原文：[Events Calendar](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking/events-calendar/)
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2014/05/Events-Calendar.pdf)
 - 作者：**Dru Lavigne**
 
-2014 年第二季度安排了如下 BSD 相关会议。关于这些活动的更多信息以及本地用户组会议，可访问 <bsdevents.org>。
+2014 年第二季度安排了如下 BSD 相关会议。这些活动和本地用户组会议的更多信息，可在 <bsdevents.org> 找到。
 
 ## LinuxTag
 
@@ -23,7 +23,7 @@ LinuxTag 是欧洲面向开源专业用户和开发者的领先会议与展览�
 
 <http://www.bsdcan.org/2014/>
 
-第十一届年度 BSDCan 将在加拿大渥太华举行。这场广受欢迎的会议吸引了从 BSD 操作系统的入门新手到资深开发者在内的广泛人群。会议包含开发者峰会、供应商峰会、文档冲刺、教程和演讲。BSDA 认证考试将于 5 月 16 日和 17 日的午间休息时段提供，BSDP 实验考试的首场测试版将于 5 月 18 日启动。
+第十一届年度 BSDCan 将在加拿大渥太华举行。这场广受欢迎的会议吸引了从 BSD 操作系统的入门新手到资深开发者在内的广泛人群。会议包含开发者峰会、供应商峰会、文档冲刺、教程和演讲。BSDA 认证考试将于 5 月 16 日和 17 日的午间休息时段提供，BSDP 实验考试的首个测试版将于 5 月 18 日启动。
 
 ## Texas LinuxFest
 
@@ -33,7 +33,7 @@ LinuxTag 是欧洲面向开源专业用户和开发者的领先会议与展览�
 
 <http://texaslinuxfest.org/>
 
-Texas LinuxFest 是得州首个年度性、由社区主办的会议，面向 Linux 与开源软件用户和爱好者，与会者来自孤星之州各地。展览区将设有 BSD 展位，并有数场 BSD 主题演讲。BSDA 认证考试将于 6 月 13 日提供。
+Texas LinuxFest 是得州首个全州范围、每年一度、由社区主办的会议，面向得州各地的 Linux 与开源软件用户和爱好者。展览区将设有 BSD 展位，并有数场 BSD 主题演讲。BSDA 认证考试将于 6 月 13 日提供。
 
 ## SouthEast LinuxFest
 

@@ -1,8 +1,9 @@
 # 活动日历
 
-2017 年夏季
-
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2017/06/Events-Calendar.pdf)
 - 作者：**Dru Lavigne**
+
+2017 年夏季
 
 以下 BSD 相关会议将于 2017 年夏季举行。
 

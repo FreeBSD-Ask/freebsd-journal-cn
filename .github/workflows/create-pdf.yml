@@ -14,7 +14,7 @@ jobs:
       - name: 安装字体
         run: |
           sudo apt-get update
-          sudo apt-get install -y ttf-wqy-microhei ttf-wqy-zenhei fonts-noto-core fonts-noto-cjk
+          sudo apt-get install -y fonts-wqy-microhei fonts-wqy-zenhei fonts-noto-core fonts-noto-cjk
           
       - name: 设置时区    
         run: |
@@ -28,6 +28,7 @@ jobs:
           path: freebsd-journal-cn
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
+          fetch-tags: true
 
       - name: 检出 gitbook-pdf-export 工具
         uses: actions/checkout@v7
@@ -40,12 +41,17 @@ jobs:
         working-directory: freebsd-journal-cn
         run: |
           timedatectl
-          if ! git describe --tags --abbrev=0 2>/dev/null; then
-            echo "创建初始标签 v0.0.0"
-            git config --global user.email "actions@github.com"
-            git config --global user.name "GitHub Actions"
-            git tag v0.0.0
-            git push origin v0.0.0
+          git fetch --tags --force origin || true
+          if ! git rev-parse -q --verify refs/tags/v0.0.0 >/dev/null; then
+            if git ls-remote --tags origin v0.0.0 | grep -q .; then
+              git fetch origin tag v0.0.0 --no-tags
+            else
+              echo "创建初始标签 v0.0.0"
+              git config --global user.email "actions@github.com"
+              git config --global user.name "GitHub Actions"
+              git tag v0.0.0
+              git push origin v0.0.0
+            fi
           fi
 
       # ================= 环境配置部分 =================
@@ -61,7 +67,7 @@ jobs:
             libpango-1.0-0 \
             libpangoft2-1.0-0 \
             libpangocairo-1.0-0
-          pip install weasyprint mistune pygments EbookLib beautifulsoup4
+          pip install weasyprint mistune pygments EbookLib beautifulsoup4 python-docx
 
       # ================= PDF 生成部分 =================
       - name: 生成 PDF 文档
@@ -83,7 +89,10 @@ jobs:
         run: |
           timedatectl
           git fetch --tags --force
-          PREVIOUS_TAG=$(git describe --tags --abbrev=0)
+          PREVIOUS_TAG=$(git describe --tags --abbrev=0 2>/dev/null || true)
+          if [ -z "$PREVIOUS_TAG" ]; then
+            PREVIOUS_TAG=$(git tag --sort=creatordate | head -1)
+          fi
           echo "PREVIOUS_TAG=$PREVIOUS_TAG" >> $GITHUB_ENV
 
       - name: 创建 Git 标签

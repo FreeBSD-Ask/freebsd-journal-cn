@@ -1,5 +1,6 @@
 # 活动日历
 
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2018/06/Events-Calendar.pdf)
 - 作者：**Dru Lavigne**
 
 以下 BSD 相关会议将于 2018 年 5、6 和 7 月举行。
@@ -30,7 +31,7 @@ Seropédica，里约热内卢
 
 美国马萨诸塞州波士顿
 
-<https://www.usemix.org/conference/atc18>
+<https://www.usenix.org/conference/atc18>
 
 2018 年 USENIX 年度技术会议将汇聚领先的系统研究人员，进行前沿系统研究，并提供无限机会获得各种必知主题的洞察。
 

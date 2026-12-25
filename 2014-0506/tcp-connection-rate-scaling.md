@@ -1,11 +1,11 @@
 # TCP 连接速率扩展
 
-- 原文：[TCP Connection Rate Scaling](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking/tcp-connection-rate-scaling/)
+- 原文：[TCP Scaling](https://freebsdfoundation.org/wp-content/uploads/2014/05/TCP-Connection-Rate-Scaling.pdf)
 - 作者：**Michael Bentkofsky 与 Julien Charbon**
 
-当今的商品服务器，单块网卡（NIC）端口带宽达 10+ G、处理器核数达数十，其网络与处理能力足以在最小型服务器上承载最严苛的网络服务。
+当今的商品服务器，单块网卡（NIC）端口带宽达 10+ Gb、处理器核数达数十，其网络与处理能力足以在小型服务器上承载最严苛的网络服务。
 
-随着基于 Web 的服务的流行，人们大量关注扩展这类服务，以应对上一个十年中诸如 C10K 问题（<http://en.wikipedia.org/wiki/C10k_problem>）的挑战——即在单台服务器上同时处理 10,000 条连接。使用非阻塞 I/O 和事件通知（如 `kqueue()`）实现的现代服务器软件可处理数万条并发连接。如今的新挑战瞄准在单台服务器上同时服务多达一百万条连接。当前的 NIC 硬件足以支持，但要把连接数继续推高，剩余的挑战之一便是扩展单台服务器可服务的 TCP 连接速率（<http://blog.whatsapp.com/index.php/2012/01/1-million-is-so-2011/>）。本文考察若干类型的基于 TCP 的服务，其中首要的扩展问题是处理现代服务器硬件上最高速率的 TCP 连接建立。这与向数百万条已建立的 TCP 连接提供内容是不同的挑战。此类服务包括：
+随着基于 Web 的服务的流行，人们大量关注扩展这类服务，以应对上一个十年中诸如 C10K 问题（<http://en.wikipedia.org/wiki/C10k_problem>）的挑战——即在单台服务器上同时处理 10,000 条连接。使用非阻塞 I/O 和事件通知（如 `kqueue()`）实现的现代服务器软件可处理数万条并发连接。如今的新挑战，是在单台服务器上同时服务多达一百万条连接。当前的 NIC 硬件足以支持，但要把连接数继续推高，剩余的挑战之一便是扩展单台服务器可服务的 TCP 连接速率（<http://blog.whatsapp.com/index.php/2012/01/1-million-is-so-2011/>）。本文考察若干类型的基于 TCP 的服务，其中首要的扩展问题是处理现代服务器硬件上最高速率的 TCP 连接建立。这与向数百万条已建立的 TCP 连接提供内容是不同的挑战。此类服务包括：
 
 - 基于 TCP 的 DNS 服务（<http://tools.ietf.org/html/rfc5966>）
 - 单次请求与响应的 HTTP 服务，例如在线证书状态协议（OCSP）服务
@@ -49,7 +49,7 @@
 
 额外的负载、VLAN 标记（802.1Q）、略不同的数据包计数以及额外的 TCP 选项都可能增加累计请求大小，因此若我们假设入站或出站聚合数据包大小在 500 到 1000 字节之间，单块吉比特网卡端口应争取每秒累计服务约 125,000 到 250,000 次这类请求——相当于每秒 625,000 到 125 万个入站数据包，以及每秒 500,000 到 100 万个出站数据包。
 
-我们测量一台多核服务器在应用中不引入任何额外开销的情况下如何处理这一负载。应用是在 FreeBSD 10.0 上运行的简单 TCP 服务器，用户态应用在一个线程中监听套接字，把新连接的文件描述符分配给多个其他线程——称为“工作线程”。所有线程通过 `cpu_set` 绑定到独立核，且用户线程数不超过总核数。工作线程用 `kqueue()` 服务多条连接，用单次 `receive` 读取请求数据，用单次 `send` 生成响应，然后关闭连接。
+我们测量一台多核服务器在应用中不引入任何额外开销的情况下如何处理这一负载。应用是在 FreeBSD 10.0 上运行的简单 TCP 服务器，用户态应用在一个线程中监听套接字，把新连接的文件描述符分配给多个其他线程——称为“工作线程”。所有线程通过 `cpu_set` 绑定到独立核，且用户线程数不超过总核数。工作线程用 `kqueue()` 服务多条连接，用一次接收调用读取请求数据，用一次发送调用生成响应，然后关闭连接。
 
 在客户端，使用大量客户端源 IP 地址和端口从私有网络发起多个请求。虽然客户端容量超出本文范围，但客户端软件的基准测试能每秒创建数十万条连接。
 
@@ -72,7 +72,7 @@ PID USERNAME PRI NICE SIZE RES STATE C TIME WCPU COMMAND
 2636 ... -21 r31 4927M 4886M CPU4 4 3:00 20.26% tcp_server
 ```
 
-启用 RSS 后，NIC 被配置为拥有多个接收硬件队列，MSI 允许来自 NIC 的中断被定向到负载较轻的特定 CPU 核。NIC 基于数据包的哈希函数（通常是源和目的 IP 与端口的哈希）将数据包分发到接收队列。在 FreeBSD 中，此配置部分在设备驱动程序初始化中设置，然后中断处理可通过 `cpuset` 钉到特定核。经过合理配置的驱动以及对处理中断的 CPU 的明智选择，我们应当看到处理负载更多地转移到负载较轻的核上。
+启用 RSS 后，NIC 配置有多个接收硬件队列，MSI 允许将来自 NIC 的中断定向到负载较轻的特定 CPU 核。NIC 基于数据包的哈希函数（通常是源和目的 IP 与端口的哈希）将数据包分发到接收队列。在 FreeBSD 中，这一配置部分在设备驱动程序初始化时设置，随后中断处理可通过 `cpuset` 钉到特定核。经过合理配置的驱动以及对处理中断的 CPU 的明智选择，我们应当看到处理负载更多地转移到负载较轻的核上。
 
 如果所有数据包处理都能并行进行，我们预期容量随接收队列数和专用接收处理 CPU 数线性扩展，直到遇到下一个瓶颈。然而，图 3 所示的测试结果与此不符：每秒 62,000 条连接，或 250 到 500 Mbits/sec 带宽。在该配置中有四个 NIC 队列分别亲和到四个 CPU。由于图 2 提示 CPU 5 负载很高，我们在用户态应用中又加了一个线程处理请求。我们注意到中断处理已经耗尽了四个专用 CPU，并且迹象表明接受新连接的线程和处理请求的两个线程都消耗了大量系统时间。
 
@@ -151,11 +151,11 @@ max wait_max total wait_total count avg wait_avg cnt_hold cnt_lock name
 
 该负载的主要竞争点是 `rw:tcp` 锁。查看该锁的热点调用点，按排名依次为：
 
-1. `sys/netinet/tcp_input.c:1013`：`tcp_input()`
-2. `sys/netinet/tcp_input.c:778`：`tcp_input()`
-3. `sys/netinet/tcp_usrreq.c:635`：`tcp_usr_accept()`
-4. `sys/netinet/tcp_usrreq.c:984`：`tcp_usr_close()`
-5. `sys/netinet/tcp_usrreq.c:728`：`tcp_usr_shutdown()`
+1. **sys/netinet/tcp_input.c:1013**：`tcp_input()`
+2. **sys/netinet/tcp_input.c:778**：`tcp_input()`
+3. **sys/netinet/tcp_usrreq.c:635**：`tcp_usr_accept()`
+4. **sys/netinet/tcp_usrreq.c:984**：`tcp_usr_close()`
+5. **sys/netinet/tcp_usrreq.c:728**：`tcp_usr_shutdown()`
 
 `tcp_input()` 中的前两处锁由内核在每个 TCP 数据包上调用时获取，而后三处调用对应用户态 TCP 服务器的套接字系统调用。逐包获取的锁在以下条件下在 `tcp_input()` 中被获取：
 
@@ -181,7 +181,7 @@ max wait_max total wait_total count avg wait_avg cnt_hold cnt_lock name
 - 用于扫描结构体的全局列表（`struct inpcbinfo.ipi_listhead`）
 - 第 4 层特定的附加结构，包括 TCP 中处于 TIME-WAIT 状态的套接字列表
 
-该锁被定义为读者-写者锁，因此多个读任务可同时搜索，但只有一个任务能更新，同时阻塞所有读者。当 `inpcb` 结构体被添加或移除时，写者锁被持有。在 TCP 上下文中，这发生在以 ACK（3）完成连接建立时，以及连接被完全拆除且 TIME-WAIT 完成时。
+该锁被定义为读者-写者锁，因此多个读任务可同时搜索，但只有一个任务能更新，同时阻塞所有读者。添加或移除 `inpcb` 结构体时，需要持有写者锁。在 TCP 上下文中，这发生在以 ACK（3）完成连接建立时，以及连接被完全拆除且 TIME-WAIT 完成时。
 
 除全局 `rw:tcp` 锁外，每个 `inpcb` 还有一把名为 `rw:tcpinp` 的锁。该锁在更新每条连接的信息时被持有。对长寿命连接而言，每把 `rw:tcpinp` 锁可能被持有和释放多次，但这只会引发每条连接的竞争，而非跨所有连接。虽然短寿命连接很少引发竞争，但多把锁需要一套成熟的加锁顺序以避免死锁。这套成熟的顺序是：当两把锁都要持有时，必须先锁 `rw:tcp`（全局锁），再锁 `rw:tcpinp`（每连接锁）。如前所述，五个接收到的数据包中有四个会导致两把锁同时被持有。
 
@@ -193,9 +193,9 @@ max wait_max total wait_total count avg wait_avg cnt_hold cnt_lock name
 
 作为第一种缓解手段的示例，避免在 `accept()` 系统调用中加 `rw:tcp` 锁的实现已被采纳，将出现在未来版本的 FreeBSD 中（<http://www.freebsd.org/cgi/query-pr.cgi?pr=183659>）。似乎还有其他类似机会。
 
-作为第二种缓解手段的示例，针对公司大规模网络服务上 TIME-WAIT 状态连接的过期处理，一种替代实现也正被采纳（<http://svnweb.freebsd.org/base?view=revision&revision=264321>）。该实现不通过锁 `rw:tcp` 来管理全局 TIME-WAIT 列表，而是创建了一把新锁 `rw:tcptw`。虽然 `rw:tcp` 锁仍被用于最终销毁 `inpcb` 结构体，但它只被短暂持有，且不会在遍历过期列表期间持有。
+作为第二种缓解手段的示例，针对处于 TIME-WAIT 状态的连接过期处理，一种替代实现也正被采纳（<http://svnweb.freebsd.org/base?view=revision&revision=264321>）。该实现不通过锁 `rw:tcp` 来管理全局 TIME-WAIT 列表，而是创建了一把新锁 `rw:tcptw`。虽然 `rw:tcp` 锁仍用于最终销毁 `inpcb` 结构体，但它只短暂持有，且不在遍历过期列表期间持有。
 
-使用上述两个补丁的早期性能结果显示，这些技术有助于扩展连接速率。借助 `accept()` 系统调用避免和 TIME-WAIT 单独细粒度锁，我们看到连接速率从每秒 62,000 条提升到每秒 69,000 条。提升幅度虽不算大，但看来这两种技术还有进一步应用空间。
+使用上述两个补丁的早期性能结果显示，这些技术有助于扩展连接速率。借助避开 `accept()` 系统调用中的加锁，以及为 TIME-WAIT 单独设置的细粒度锁，我们看到连接速率从每秒 62,000 条提升到每秒 69,000 条。提升幅度虽不算大，但看来这两种技术还有进一步应用空间。
 
 ![图 6：rw:tcp 的锁竞争点](../png/2014-0506/tcp-connection-rate-scaling-06.png)
 

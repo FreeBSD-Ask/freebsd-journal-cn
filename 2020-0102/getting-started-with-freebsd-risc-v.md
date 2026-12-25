@@ -1,5 +1,8 @@
 # FreeBSD/RISC-V 入门
 
+- 原文：[Getting Started with FreeSBD/RISC-V](https://freebsdfoundation.org/wp-content/uploads/2020/03/Getting-Started-With-FreeBSD-RISC-V.pdf)
+- 作者：**Mitchell Horne**
+
 介绍 FreeBSD 最新的 CPU 架构：RISC-V。本文将带你快速了解该架构所需的知识，并演示如何使用 QEMU 构建并运行你自己的 FreeBSD/RISC-V 系统。
 
 ## RISC-V 架构简介
@@ -43,7 +46,7 @@ make -j4 CROSS_TOOLCHAIN=riscv64-gcc TARGET=riscv buildworld
 make -j4 CROSS_TOOLCHAIN=riscv64-gcc TARGET=riscv KERNCONF=QEMU buildkernel
 ```
 
-可选地，在编译前编辑 **sys/riscv/conf/QEMU**，将 **ROOTDEVNAME=/dev/vtbd0p1** 行指向此设置的正确根文件系统。
+你也可以在编译前编辑 **sys/riscv/conf/QEMU**，将 **ROOTDEVNAME=/dev/vtbd0p1** 行指向此设置的正确根文件系统。
 
 > **提示**：对于稍有冒险精神的读者，如果你运行 CURRENT，FreeBSD 树内版本的 clang 与 lld 应具备构建 FreeBSD/RISC-V 所需的支持。可尝试 `make -j4 TARGET=riscv buildworld`，但效果可能因情况而异！
 
@@ -201,4 +204,4 @@ umount /dev/md0p1
 
 ---
 
-**MITCHELL HORNE** 是加拿大滑铁卢大学即将完成本科学业的大学生。他是 FreeBSD src committer，并在过去一年中成为 FreeBSD/RISC-V 移植的主要贡献者之一。
+**Mitchell Horne** 是加拿大滑铁卢大学即将完成本科学业的大学生。他是 FreeBSD src committer，并在过去一年中成为 FreeBSD/RISC-V 移植的主要贡献者之一。

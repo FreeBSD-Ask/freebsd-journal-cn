@@ -1,6 +1,7 @@
 # 磁带未死
 
-作者：**KEN MERRY**
+- 原文：[Tape’s Not Dead](https://freebsdfoundation.org/wp-content/uploads/2018/02/Tapes-Not-Dead.pdf)
+- 作者：**KEN MERRY**
 
 对许多评估存储方案、考察 NAS、SAN、对象存储、云存储、磁盘和闪存存储的人来说，磁带或许成了过时之物。磁带从计算诞生之初就存在，但它现在还有一席之地吗？我相信有。我职业生涯中有十多年在两家初创公司工作，它们明确致力于用磁盘（多数情况下基于 FreeBSD）取代磁带。如今我就职于一家既销售大量磁带产品，也销售（基于 FreeBSD 的）连接磁盘和磁带产品的公司。因此，这场辩论的两面我都见过。
 
@@ -11,7 +12,7 @@
 在讨论磁带适合何处之前，先回顾一些近期的磁带机和磁带盒及其能力会有所帮助：
 
 | 驱动器 | 介质类型 | 原始容量 | 压缩容量 | 原始速度 | 压缩速度 |
-| :----- | :------- | :------- | :------- | :------- | :------- |
+| :----: | :------: | :------: | :------: | :------: | :------: |
 | IBM TS1155 | JD | 15TB | 37.5TB | 360MiB/sec | 750MiB/sec |
 | IBM TS1150 | JD | 10TB | 25TB | 360MiB/sec | 750MiB/sec |
 | LTO-8 | LTO-8 | 12TB | 30TB | 360MiB/sec | 750MiB/sec |
@@ -38,7 +39,7 @@ FreeBSD 自 386BSD patchkit 起就支持磁带。最初的 FreeBSD SCSI 层由 J
 
 **sa(4)** 驱动支持从旧式 SCSI-1 9-track 磁带机到最新的 Fibre Channel 连接 IBM TS1155 磁带机等各类磁带机。它包含现代密度支持，使用 **mt(1)** 的 `getdensity` 子命令。你可以用该命令询问现代磁带机它支持哪些磁带盒及哪些格式。这对于 IBM TS（以及现在的 LTO）磁带机非常有用，因为一盒磁带可以有多种不同容量的可用格式。
 
-**sa(4)** 驱动还支持 unmapped I/O。Unmapped I/O 缓冲区是用户态缓冲区，不映射到内核的虚拟地址空间，而是直接翻译为物理页，再传输到 FC/SAS/SCSI 控制器固件进行 DMA。将用户缓冲区映射到内核虚拟地址空间在现代多核机器上会因 TLB（Translation Lookaside Buffer）shootdown 而变慢——更新每个核心的缓存需要 shootdown。Unmapped I/O 允许内核不需要触碰的数据不经映射穿过内核，避免 TLB shootdown。大量 I/O 活动下，避免 TLB shootdown 能显著提升性能。
+**sa(4)** 驱动还支持 unmapped I/O。Unmapped I/O 缓冲区是用户态缓冲区，不映射到内核的虚拟地址空间，而是直接翻译为物理页，再传输到 FC/SAS/SCSI 控制器固件进行 DMA。将用户缓冲区映射到内核虚拟地址空间在现代多核机器上会因 TLB（Translation Lookaside Buffer）shootdown 而变慢——更新每个核心的 TLB 需要 shootdown。Unmapped I/O 允许内核不需要触碰的数据不经映射穿过内核，避免 TLB shootdown。大量 I/O 活动下，避免 TLB shootdown 能显著提升性能。
 
 ## 处理磁带库
 
@@ -91,13 +92,13 @@ OX_ID 和 RX_ID 是 16 位值，会快速回绕。因此，任务重试标识符
 
 ### 未成功传输 IU 的重传
 
-如果到 Fibre Channel 设备的读或写命令耗时过长，此特性为 Fibre Channel 驱动和/或固件提供了一种机制，在不使用超时、中止和重试（或磁带情况下失败）这种大锤的情况下进行链路级错误恢复。
+如果到 Fibre Channel 设备的读或写命令耗时过长，此特性为 Fibre Channel 驱动和/或固件提供了一种机制，在不使用超时、中止和重试（或磁带情况下失败）这种大锤的情况下完成链路级错误恢复。
 
 如果目标方（磁带机）响应命令或数据传输超过 3 或 4 秒，发起方（服务器）可向目标方发送 REC（Read Exchange Concise）ELS（Extended Link Services）Fibre Channel 命令查询命令状态。
 
 如果目标方从未收到命令，发起方现在知道这一点（而非不知道什么被丢弃），可以重传。如果目标方只收到一半数据，发起方现在知道这一点，可在目标方支持 SRR 的情况下使用 SRR（Sequence Retransmission Request）ELS 命令重传数据。
 
-这允许在比典型磁带超时短得多的时间范围内进行链路级错误恢复。**sa(4)** 驱动对读写命令使用 32 分钟超时。这是 IBM LTO-5 推荐的超时值。其他驱动器类似。查看你的磁带机超时值，试试这个：
+这允许在比典型磁带超时短得多的时间范围内完成链路级错误恢复。**sa(4)** 驱动对读写命令使用 32 分钟超时。这是 IBM LTO-5 推荐的超时值。其他驱动器类似。查看你的磁带机超时值，试试这个：
 
 ```sh
 # camcontrol opcodes sa0 -T
@@ -119,7 +120,7 @@ FreeBSD 有三个 Fibre Channel 驱动，其中两个在树中，一个即将入
 
 **ocs_fc(4)** 驱动由 Broadcom（前 Emulex）编写，应很快提交到 FreeBSD。它支持 Broadcom 的 16Gb 和 32Gb Fibre Channel 卡，并支持 FC-Tape。
 
-SAS 包含一项名为 TLR（Transport Layer Retries）的特性，类似于 FC-Tape 特性。它可根据需要重传命令和数据。有关其工作原理的更多细节，可从 t10.org 获取 SPL-4r12（SAS Protocol Layer 4, revision 12）规范并查看第 8.2.1 节。
+SAS 包含一项名为 TLR（Transport Layer Retries）的特性，类似于 FC-Tape 特性。它可根据需要重传命令和数据。其工作原理的更多细节，可从 t10.org 获取 SPL-4r12（SAS Protocol Layer 4, revision 12）规范并查看第 8.2.1 节。
 
 FreeBSD 中的 **mps(4)**（LSI/Broadcom 6Gb SAS）和 **mpr(4)**（LSI/Broadcom 12Gb SAS）驱动支持 TLR 并对磁带机默认开启。
 
@@ -170,7 +171,7 @@ FreeBSD 自带几个原生与磁带交互的工具：
 - **tar(1)** 不仅是分发源代码的工具。它代表 Tape ARchive，tar 变体从 UNIX Version 7 起就存在。如果你需要快速将一组文件发送到磁带，**tar(1)** 能做到，且磁带应可在几乎任何 Unix 系统上读取。
 - **dump(8)** 是备份 UFS 文件系统的系统工具，它也与磁带交互。Dump 会保留文件系统的完整元数据，是完整备份的绝佳工具。你也可以用 **dump(8)** 做增量备份。
 - **dd(1)** 也知道如何与磁带交互。如果你只想从磁带复制块，可以用 **dd(1)**。例如：`dd if=/dev/nsa0 of=my_tape_image bs=128k`。dd 会读取直到遇到文件标记。遇到文件标记后，可再次运行 dd 从磁带拉取块。
-- **camdd(8)** 知道如何与磁带交互。我编写它作为 dd 的更快、多线程版本，并作为使用异步 **pass(4)** 驱动接口的示例。它的特性之一是可以与磁带交互。例如：`camdd -i pass=da5,bs=128k,depth=8 -o file=/dev/nsa0,bs=128k`。这会通过 **pass(4)** 驱动一次向磁盘 da(5) 发出 8 个 128KiB 读取，然后（非常重要！）按顺序将这些块逐一写入磁带。
+- **camdd(8)** 知道如何与磁带交互。我编写它作为 dd 的更快、多线程版本，并作为使用异步 **pass(4)** 驱动接口的示例。它的特性之一是可以与磁带交互。例如：`camdd -i pass=da5,bs=128k,depth=8 -o file=/dev/nsa0,bs=128k`。这会通过 **pass(4)** 驱动一次向磁盘 da5 发出 8 个 128KiB 读取，然后（非常重要！）按顺序将这些块逐一写入磁带。
 
 ## LTFS
 

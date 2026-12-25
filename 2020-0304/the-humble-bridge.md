@@ -1,5 +1,8 @@
 # 朴素的网桥
 
+- 原文：[The Humble Bridge](https://freebsdfoundation.org/wp-content/uploads/2020/07/The-Humble-Bridge.pdf)
+- 作者：**Kristof Provost**
+
 朴素的网桥。连接河流、沟壑、峡谷、山谷两岸的桥梁……等等，我们说的不是这种桥。`if_bridge` 把两条或更多以太网链路（IEEE 802 网络，如果你较真的话）连起来，相当于把你的电脑变成一台交换机，还不用一堆乱糟糟的线缆。
 
 `if_bridge` 的常见用法之一是把多台虚拟机（或 VNET Jail）接到真实网络接口上。
@@ -33,7 +36,7 @@ vmbridge: flags=8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
 
 为了演示问题，我们搭个简单测试环境：两台机器用两条 Chelsio T62100 40Gbps 链路相连。第一台机器从第一个接口发出流量，并期望从第二个接口收到。第二台机器用 `if_bridge` 把两个接口连起来。
 
-Chelsio 驱动支持 **netmap(4)**，意味着我们可以用 pkt-get（pktgen-g2017.08.06_1）生成流量。**netmap(4)** 很快。我不打算证明这一点——你姑且信我。是的，真的。如果你怀疑我说的每一句话，我们走不下去的！
+Chelsio 驱动支持 **netmap(4)**，意味着我们可以用 pkt-gen（pktgen-g2017.08.06_1）生成流量。**netmap(4)** 很快。我不打算证明这一点——你姑且信我。是的，真的。如果你怀疑我说的每一句话，我们走不下去的！
 
 于是，用下面两条命令（第一条接收流量，第二条生成流量），就能跑一次简单的性能测试：
 
@@ -60,7 +63,7 @@ Chelsio 驱动支持 **netmap(4)**，意味着我们可以用 pkt-get（pktgen-g
 
 我们其实看到了两个 `pkt-gen` 进程的输出：一个来自发送进程，一个来自接收进程。我们设法每秒发送 2700 万包（累加起来接近 13 Gbps），但只收到 370 万包。其余的包都丢了。
 
-为这些可怜的丢失包默哀 370 万个短暂瞬间后，我们可以问为什么。如果你只从本文记住一件事，请记住：做基准测试时最重要的提问是“为什么？” “为什么我们看到这个数字？” “为什么不是更高？” “为什么不是更低？”
+为这些可怜的丢失包默哀 370 万个短暂瞬间后，我们可以问为什么。如果你只从本文记住一件事，请记住：做基准测试时最重要的提问是“为什么？”“为什么我们看到这个数字？”“为什么不是更高？”“为什么不是更低？”
 
 我恰好知道——你姑且信我——如果把这些流量路由而非交换，能转发多得多的包。这看起来奇怪，因为路由比交换更费事。
 
@@ -75,9 +78,11 @@ stackcollapse-pmc.pl data.stacks > data.folded
 flamegraph.pl data.folded > data.svg
 ```
 
-`pmcstat` 是 FreeBSD 基本系统的一部分。`stackcollapse-pmc` 和 `flamegraph` 工具出自 Brendan Gregg（<https://github.com/brendangregg/FlameGraph）。>
+`pmcstat` 是 FreeBSD 基本系统的一部分。`stackcollapse-pmc` 和 `flamegraph` 工具出自 Brendan Gregg（<https://github.com/brendangregg/FlameGraph>）。
 
 不管怎样，看图时间到：
+
+![改造前的火焰图](../png/2020-0304/the-humble-bridge-01.png)
 
 这图看起来有点怪，但它展示的最重要信息是系统时间花在哪里。纵轴是调用栈。从下往上读，它告诉我们 `fork_exit()` 调用了 `ithread_loop()`，后者又调用了……
 
@@ -85,7 +90,7 @@ flamegraph.pl data.folded > data.svg
 
 我们来弄清系统本可以转发包时在做什么。找一个似乎耗时不短的函数。最宽的函数——也就是我们花最多时间的地方——是 `bridge_input()`。我们 93% 的时间花在那里。
 
-它看起来和网桥工作有关。为什么我们花这么多时间在里面？我们在 `bridge_input()` 里的大部分时间其实是在执行 `__mtx_lock_sleep()`，而不是像 `bridge_forward()` 那样有用的事。
+它看起来和网桥工作有关。为什么我们花这么多时间在里面？我们在 `bridge_input()` 里的大部分时间其实是在执行 `__mtx_lock_sleep()`，而不是像 `bridge_forward()` 那样看起来是在做有用的事。
 
 我们不该打盹。为什么我们在睡觉？还有，`mtx` 是什么？
 
@@ -123,7 +128,7 @@ CPU2: Store register (r1 = 3) to memory (a = 3)
 CPU2: Release mutex
 ```
 
-**if_bridge(4)** 代码中还有更复杂的流程，但这引出了互斥锁的用途。
+**if_bridge(4)** 代码中的流程还要复杂得多，不过这里只是介绍互斥锁的用途。
 
 互斥锁的问题在于，它们虽然确保内部数据结构同一时刻只能被一个 CPU 核访问，但这也意味着同一时刻只能在一个核上做有用功。
 
@@ -139,11 +144,11 @@ CPU2: Release mutex
 
 ## 做得更好
 
-FreeBSD 13（尚未发布，目前为 CURRENT）带来了处理此类问题的新方式。它叫 **epoch(9)**，由比我聪明得多的人设计和实现。
+FreeBSD 13（尚未发布，目前为 CURRENT）带来了处理此类问题的新方式。它叫 **epoch(9)**，由远比我聪明的人设计和实现。
 
 为本文起见，假设我其实懂它，这样我能解释它做什么。
 
-**epoch(9)** 设施源自 ConcurrencyKit（<http://concurrencykit.org）。配合> ConcurrencyKit 列表（`ck_queue`），我们无需获取锁（互斥锁或读写锁皆可）就能安全使用受保护的数据结构。
+**epoch(9)** 设施源自 ConcurrencyKit（<http://concurrencykit.org>）。配合 ConcurrencyKit 列表（`ck_queue`），我们无需获取锁（互斥锁或读写锁皆可）就能安全使用受保护的数据结构。
 
 对于 **if_bridge(4)**，主要数据结构是列表，典型的修改是向列表添加或从中移除条目。
 
@@ -181,7 +186,9 @@ FreeBSD 13（尚未发布，目前为 CURRENT）带来了处理此类问题的�
 ...
 ```
 
-所以，我们现在每秒转发约 1860 万包，提升 5 倍。也有一张对应的漂亮图（火焰图）：
+所以，我们现在每秒转发约 1860 万包，约为原来的 5 倍。也有一张对应的漂亮图（火焰图）：
+
+![改造后的火焰图](../png/2020-0304/the-humble-bridge-02.png)
 
 这里我们看到，我们不再把全部时间（其实是任何时间）花在 `__mtx_lock_sleep()` 上，而是在做有用功。几乎全部时间都用在直接与“判断包要去哪里并发送出去”相关的工作上。
 
@@ -198,4 +205,4 @@ FreeBSD 13（尚未发布，目前为 CURRENT）带来了处理此类问题的�
 
 ---
 
-**KRISTOF PROVOST** 是一名自由嵌入式软件工程师，专注于网络和视频应用。他是 FreeBSD 提交者、FreeBSD 中 pf 防火墙的维护者，以及 EuroBSDCon 基金会董事会成员。他有个不幸的倾向——会撞上 uClibc 的 bug，并且对 FTP 痛恨至极。别和他谈 IPv6 分片。
+**Kristof Provost** 是一名自由嵌入式软件工程师，专注于网络和视频应用。他是 FreeBSD 提交者、FreeBSD 中 pf 防火墙的维护者，以及 EuroBSDCon 基金会董事会成员。他有个不幸的倾向——会撞上 uClibc 的 bug，并且对 FTP 痛恨至极。别和他谈 IPv6 分片。

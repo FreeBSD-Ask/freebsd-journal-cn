@@ -1,6 +1,7 @@
 # ZPool 检查点
 
-作者：**Serapheim Dimitropoulos**
+- 原文：[ZPool Checkpoint](https://freebsdfoundation.org/wp-content/uploads/2019/01/ZPool-Checkpoint.pdf)
+- 作者：**Serapheim Dimitropoulos**
 
 今年 3 月（2018 年），Alexander Motin（`mav@freebsd.org`）将 OpenZFS 的 Pool Checkpoint 功能从 Illumos 移植到 FreeBSD。pool 检查点可以看作是“池范围快照”，捕获创建检查点时 pool 的整个状态，允许用户将整个 pool 回滚到该状态或丢弃它。一般用例是管理任务，如操作系统升级，涉及更改或销毁 ZFS 状态和元数据的操作。此类操作的示例包括：启用新的 pool 功能、更改数据集属性、销毁快照和文件系统。在执行此类操作之前，管理员可以创建 pool 的检查点，然后应用更改。如果升级出问题，管理员可以回滚到检查点，就像从未采取过这些操作一样。就像快照可以帮助你将用户数据返回到先前状态一样，检查点可以帮助你将 ZFS pool 返回到先前状态。
 
@@ -14,11 +15,11 @@
 
 ## 检查点 Pool 中块的生命周期
 
-当存在检查点时，分配新块的过程保持不变，但释放块的过程不同。我们不能释放属于检查点的块，因为我们希望能够回滚到那个时间点。同时，我们也不能完全停止释放块，因为这会填满 pool。因此，每次我们要释放块时，都会查看其出生 TXG 并将其与保存在 MOS 中的“已检查点”uberblock 的 TXG 进行比较。如果块在已检查点 uberblock 的 TXG 处或之前出生，则意味着该块是检查点的一部分（即被已检查点的 uberblock 引用）。这些“已检查点”块实际上从未被释放。相反，我们将它们的范围添加到磁盘上的列表中，称为检查点 spacemaps（每个 vdev 一个），并将它们的段标记为已分配，以便 pool 不会重用它们。出生 TXG 在检查点 TXG 之后的块不是已检查点状态的一部分，可以正常释放。
+当存在检查点时，分配新块的过程保持不变，但释放块的过程不同。我们不能释放属于检查点的块，因为我们希望能够回滚到那个时间点。同时，我们也不能完全停止释放块，因为这会填满 pool。因此，每次我们要释放块时，都会查看其出生 TXG 并将其与 MOS 中“已检查点”uberblock 的 TXG 比较。如果块在已检查点 uberblock 的 TXG 处或之前出生，则意味着该块是检查点的一部分（即被已检查点的 uberblock 引用）。这些“已检查点”块实际上从未被释放。相反，我们将它们的范围添加到磁盘上的列表中，称为检查点 spacemaps（每个 vdev 一个），并将它们的段标记为已分配，以便 pool 不会重用它们。出生 TXG 在检查点 TXG 之后的块不是已检查点状态的一部分，可以正常释放。
 
 ## 回滚到检查点
 
-如果管理员想回滚到检查点，只需 export 然后使用回滚选项 re-import pool（`zpool import --rewind-to-checkpoint`）。在这种情况下，导入过程照常进行，但有一个额外步骤。ZFS 首先查看当前 uberblock，并从中在 MOS 中找到已检查点的 uberblock。然后使用已检查点的 uberblock 而不是当前 uberblock 进行导入过程，有效地将 pool 回滚到已检查点的状态。导入过程完成后，回滚完成。检查点 spacemaps 不再存在，因为它们是在已检查点 uberblock（现在是当前 uberblock）之后创建的。出于同样原因，MOS 中没有检查点 uberblock。这意味着回滚后没有额外清理，pool 不再有检查点。
+如果管理员想回滚到检查点，只需 export 然后使用回滚选项 re-import pool（`zpool import --rewind-to-checkpoint`）。在这种情况下，导入过程照常进行，但有一个额外步骤。ZFS 首先查看当前 uberblock，并从中在 MOS 中找到已检查点的 uberblock。然后使用已检查点的 uberblock 而不是当前 uberblock 做导入，有效地将 pool 回滚到已检查点的状态。导入过程完成后，回滚完成。检查点 spacemaps 不再存在，因为它们是在已检查点 uberblock（现在是当前 uberblock）之后创建的。出于同样原因，MOS 中没有检查点 uberblock。这意味着回滚后没有额外清理，pool 不再有检查点。
 
 也可以以只读方式导入检查点，以访问检查点创建时存在的 pool 状态，而无需实际撤销自检查点创建以来发生的所有更改。这可以让管理员恢复特定数据或已销毁的文件系统，而无需回滚整个 pool。
 
@@ -26,7 +27,7 @@
 
 如果管理员决定丢弃检查点，他们运行 discard 命令（`zpool checkpoint --discard`）。该命令指示 ZFS 从 MOS 中移除已检查点的 uberblock。此时，pool 被视为不再有检查点，这允许块正常释放，无论其出生 TXG 如何。ZFS 还将释放之前记录在检查点 spacemaps 中的所有范围——这些块是因为被已检查点 uberblock 引用而无法实际释放的块。
 
-这些块的数量可能很大，具体取决于检查点存在的时间和 pool 进行了多少更改。在单个 TXG 中释放它们全部会很昂贵。相反，ZFS 生成一个线程，通过将它们分块预取到内存中并在多个 TXG 中每个 TXG 释放一个块来逐步释放它们。
+这些块的数量可能很大，具体取决于检查点存在的时间和 pool 改动了多少。在单个 TXG 中释放它们全部会很昂贵。相反，ZFS 生成一个线程，通过将它们分块预取到内存中并在多个 TXG 中每个 TXG 释放一个块来逐步释放它们。
 
 ## 致谢
 

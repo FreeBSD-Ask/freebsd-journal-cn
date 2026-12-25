@@ -1,6 +1,6 @@
 # BSD 路由器项目
 
-- 原文：[The BSD Router Project](https://freebsdfoundation.org/our-work/journal/browser-based-edition/migrating-jail-management-from-warden-to-iocage/)
+- 原文：[The BSD Router Project](https://freebsdfoundation.org/wp-content/uploads/2015/11/The-BSD-Router-Project.pdf)
 - 作者：**Olivier Cochard-Labbé**
 
 ## 我的 FreeNAS 经历
@@ -57,13 +57,13 @@ BSDRP 镜像针对 i386 和 amd64 架构发布，nanobsd 脚本经过改进也�
 - `config`——允许保存/回滚/发送/接收系统配置；
 - `system`——允许升级系统并检查其完整性；
 - `tuning`——尝试采集系统数据（CPU 数量、网卡型号等），并推荐能获得最佳转发性能的调优值；
-- `equilibrium`——帮助对 VPN 配置（IPSec、OpenVPN 等）进行基准测试；
+- `equilibrium`——帮助对 VPN 配置（IPSec、OpenVPN 等）跑基准测试；
 - `quagga-bgp-netgen`——使用 quagga 的非常简单的 BGP 路由生成器；
 - 以及一些针对路由器的 tcsh 命令补全。
 
 ## 测试与文档化用例
 
-BSDRP 镜像生成之后，我得搭建一个网络实验室，但要搭建网络就需要多台路由器。我为不同的 hypervisor（bhyve、virtualbox 和 qemu）编写了一些 shell 脚本，可以用一条命令轻松生成多台路由器的全互联网络。我主要的实验用 bhyve 完成，因为虚拟机速度惊人。但 bhyve 提供的 virtIO 网卡不支持 ALTQ，于是我不得不改用 VirtualBox，它能模拟兼容 ALTQ 的虚拟网卡。
+BSDRP 镜像生成之后，我得搭建一个网络实验室，但要搭建网络就需要多台路由器。我为不同的管理程序（bhyve、VirtualBox 和 QEMU）编写了一些 shell 脚本，可以用一条命令轻松生成多台路由器的全互联网络。我主要的实验用 bhyve 完成，因为虚拟机速度惊人。但 bhyve 提供的 virtIO 网卡不支持 ALTQ，于是我不得不改用 VirtualBox，它能模拟兼容 ALTQ 的虚拟网卡。
 
 我的设想是在 BSDRP 网站上发布大量网络实验示例——包括完整的配置——但目前仅有少量示例可用（BGP、OSPF、多播、VRRP、PPP、GRE、GIF、IPsec）。
 
@@ -77,11 +77,11 @@ BSDRP 应当默认调优到能提供最佳的 FreeBSD 转发性能。但如何�
 
 但 RFC 并未给出做基准测试的全部细节。比如 RFC2544 要求多次试验。可是多少次？又该如何处理多次试验的结果？
 
-答案来自阅读 FreeBSD 邮件列表：列表上发表的许多基准测试结果都借助 ministat 工具。ministat 计算试验结果的基本统计属性：最小值、最大值、中位数、平均值和标准差。这给出了“多少次试验？”这一问题的第一个答案：至少三次，但越多越好。在我的基准测试中，由于被测设备（DUT）在每次试验之间都要重启，我受限于通用服务器冗长的 BIOS POST 启动时间。一次 30 秒的小测试，可能要为我的 HP 或 IBM 服务器损失大约 4 分钟的启动时间（而我的测试往往需要 200 次以上重启）。所以对于 BIOS POST 慢的服务器，我把试验次数限制为 5 次；对于 BIOS POST 快的设备（如 PC Engine APU 或 Netgate 的 RCC-VE 设备），则增加到 10 次。
+答案来自阅读 FreeBSD 邮件列表：列表上发表的许多基准测试结果都借助 ministat 工具。ministat 计算试验结果的基本统计属性：最小值、最大值、中位数、平均值和标准差。这给出了“多少次试验？”这一问题的第一个答案：至少三次，但越多越好。在我的基准测试中，由于被测设备（DUT）在每次试验之间都要重启，我受限于通用服务器冗长的 BIOS POST 启动时间。一次 30 秒的小测试，光是启动我的 HP 或 IBM 服务器就可能耗掉大约 4 分钟（而我的测试往往需要 200 次以上重启）。所以对于 BIOS POST 慢的服务器，我把试验次数限制为 5 次；对于 BIOS POST 快的设备（如 PC Engine APU 或 Netgate 的 RCC-VE 设备），则增加到 10 次。
 
-这意味着，如果你在网上看到任何只呈现一个测量值（既无标准差、也无试验次数）的所谓“基准测试”，你大可忽略它。一旦收集齐输入——待测参数、方法、试验次数——我就编写了一个 shell 脚本来自动化基准测试。呈现最终结果并不容易，因为我需要在最终图表上表现误差线概念，更重要的是要拟一个好标题。举个例子，我那张经典的“服务器汇总性能”图表显示三个柱形：一个是 fast-forwarding，第二个是启用 IPFW，最后一个是启用 PF。
+这意味着，如果你在网上看到任何只呈现一个测量值（既无标准差、也无试验次数）的所谓“基准测试”，你大可忽略它。一旦收集齐输入——待测参数、方法、试验次数——我就编写了一个 shell 脚本来自动化基准测试。呈现最终结果并不容易，因为我需要在最终图表上呈现误差线的概念，更重要的是要拟一个好标题。举个例子，我那张经典的“服务器汇总性能”图表显示三个柱形：一个是 fast-forwarding，第二个是启用 IPFW，最后一个是启用 PF。
 
-一些读者误读这些结果，认为 IPFW 的每秒包数（PPS）值更高，所以它比 PF 更好。但这并不正确。基准测试防火墙属于一个截然不同（也更复杂）的世界，而且希望防火墙不应被简化为 PPS 性能。我不得不在图表上用很长的标题来避免这种解读。对于关注以“FreeBSD 11-routing”之名展示的惊人数值的人，那是 Alexander V. Chernikov 在公共 FreeBSD svn 上的 projects/routing。
+一些读者误读这些结果，认为 IPFW 的每秒包数（PPS）值更高，所以它比 PF 更好。但这并不正确。基准测试防火墙属于一个截然不同（也更复杂）的世界，而且希望防火墙不应被简化为 PPS 性能。我不得不在图表上用很长的标题来避免这种解读。对于关注以“FreeBSD 11-routing”之名展示的惊人数值的人，那是 Alexander V. Chernikov 在公共 FreeBSD svn 上的 **projects/routing**。
 
 把结果发布到网上总是充满挑战，因为它会受到质疑，你必须确保其中没有错误。我最不愿意做的就是浪费开发者的时间去处理一个并不存在的问题。好在我早期的错误很快就被社区指出。举例来说，起初我只生成一条 IP 流量，这无法用上网卡的全部多队列特性。第二个错误是没有禁用绘图软件的自动缩放，结果图表人为放大了结果之间的差异。
 
@@ -117,7 +117,7 @@ BSDRP 应当默认调优到能提供最佳的 FreeBSD 转发性能。但如何�
 
 下一个重大变化是测试一种 nanobsd 之外的方案。我目前在用一份高度定制的 nanobsd 脚本，它允许在 nanobsd 镜像生成期间构建、移植或编译 **/usr/src/tools** 中的部分内容。但 FreeBSD 的 Ports 系统变化很大，跟进其演进要花大量时间。最近 poudriere 增加了以 nanobsd 格式生成镜像和固件的能力。采用这一特性，就能把 Ports 系统的所有变化隐藏在强大的 poudriere 背后。
 
-第二个重大变化是对 FreeBSD 的 projects/routing 及其稳定性做更多测试。我最终会从 release 分支切换到这一分支。最后同样重要的是，我急切地想测试新的 netmap-forwarding 软件（在 BSDCon Brasil 2015 上发布）！ •
+第二个重大变化是对 FreeBSD 的 projects/routing 及其稳定性做更多测试。我最终会从 release 分支切换到这一分支。最后同样重要的是，我急切地想测试新的 netmap-forwarding 软件（在 BSDCon Brasil 2015 上发布）！
 
 ---
 

@@ -1,9 +1,9 @@
-# 在你自己的仓库中定制 Poudriere 源
+# 在你自己的仓库中定制 Poudriere 软件包
 
-![image](../png/2023-0910/custom-poudriere-packages-1.png)
+![Poudriere 题图：堆叠的木桶版画](../png/2023-0910/custom-poudriere-packages-1.png)
 
-- 原文链接：<https://freebsdfoundation.org/wp-content/uploads/2023/11/reushling_poudrier.pdf>
-- 作者：BENEDICT REUSCHLING
+- 原文：[Custom Poudriere Packages in Your Own Repository](https://freebsdfoundation.org/our-work/journal/browser-based-edition/13099/custom-poudriere-packages-in-your-own-repository)
+- 作者：**BENEDICT REUSCHLING**
 - 译者：Canvis-Me & ChatGPT
 
 我深深感激那些让 FreeBSD 上的 Ports 和软件包安装变得如此简单的人。其他类 Unix 系统需要手动安装大量库和依赖，更不用说以文本文件形式存在的软件包来源，而 BSD 通常不需要这些。简单的 `pkg install foo` 就能替我完成一切，最终 foo 也就装好了。这些预编译软件包来自官方 FreeBSD 软件包分发系统，配置了适用于大多数默认场景的默认选项。
@@ -113,7 +113,7 @@ EOF
 
 `cache_dir` 和 `base_dir` 定义缓存的位置。这里它们指向我们的数据集。将选项 `hash_dir` 设为 `false` 可以增加缓存命中率，但启用它会增加调试难度。这是我为了更好性能愿意做的权衡。此选项及其他选项的详情请参阅 **ccache(1)**。FreeBSD 论坛的一个帖子也讨论了这个问题：<https://forums.freebsd.org/threads/howto-speeding-up-poudriere-build-times.69431/>
 
-在 ccache 期望找到它的位置为该配置文件创建符号链接。
+在 ccache 期望找到它的位置，为该配置文件创建符号链接。
 
 ```sh
 poudriere# ln -s /var/cache/ccache/ccache.conf /root/.ccache/ccache.conf
@@ -181,7 +181,7 @@ databases/postgresql15-contrib
 
 这些是需要 LDAP 支持的 Ports，记得吗？你可以从简单的开始，比如 games/sl 或 shells/fish，以免等 poudriere 完成编译花太多时间。
 
-更好的办法是让软件包系统生成软件包列表。登录到装好所有这些软件包的系统，运行 `pkg_info`。这会生成一份包括依赖关系的列表。已经是相当长的列表了！如果原本就想删除某个软件包，你可以从列表中删掉。某些软件包也可能太大而不便编译（例如 libreoffice）。
+更好的办法是让软件包系统生成软件包列表。登录到装好所有这些软件包的系统，运行 pkg_info。这会生成一份包括依赖关系的列表。已经是相当长的列表了！如果原本就想删除某个软件包，你可以从列表中删掉。某些软件包也可能太大而不便编译（例如 libreoffice）。
 
 定义要编译哪些 Ports 并不会自动配置它们。我们仍需告诉 poudriere 为每个 Port 设置哪些选项。但只需做一次，后续编译中，poudriere 会保存我们选定的选项并复用，甚至用于软件包的将来版本。这相当于文章开头我们在 Ports 目录中运行的 `make config`。
 
@@ -214,7 +214,7 @@ poudriere# poudriere bulk \
 -f /usr/local/etc/poudriere.d/pkglist.txt
 ```
 
-坐下来享受自动化的软件包编译吧。你可以按下 CTRL-T 键查看编译状态的中间输出。我建议你在 tmux 会话中运行此操作，这样长时间编译时可以离开，稍后返回，而不必退出 shell 时停止整个过程。
+坐下来享受自动化的软件包编译吧。你可以按下 CTRL-T 键查看编译状态的中间输出。我建议你在 tmux 会话中运行此操作，这样长时间编译时可以离开，稍后返回，而不必在退出 shell 时停止整个过程。
 
 编译完成后，poudriere 会告诉你已经创建了包含列表中软件包的存储库。要使用此存储库，我们需要通过定义新的存储库位置告知 FreeBSD 它的存在。
 
@@ -404,7 +404,7 @@ certs/poudriere.cert
 PKG_REPO_SIGNING_KEY=/usr/local/etc/ssl/keys/poudriere.key
 ```
 
-为了额外的可点击链接，我们还要改一行，如下所示：
+为了提供额外的可点击链接，我们还要改一行，如下所示：
 
 ```sh
 URL_BASE=http://my.domain.or.IP
@@ -529,7 +529,7 @@ New packages to be INSTALLED:
         openldap26-client: 2.6.5 [Poudriere]
 ```
 
-请注意，混合这两类软件包可能因彼此交互方式带来一些麻烦。某个软件包期望另一个软件包具有特定选项，但该选项不在另一个存储库的特定软件包中，可能引发编译或安装错误，导致应用程序无法按预期工作。理想情况下，应使用单一存储库源，要么是上游存储库，要么是自己内部的存储库。
+请注意，混合这两类软件包可能因彼此交互方式而带来一些麻烦。某个软件包期望另一个软件包具有特定选项，但该选项不在另一个存储库的特定软件包中，可能引发编译或安装错误，导致应用程序无法按预期工作。理想情况下，应使用单一存储库源，要么是上游存储库，要么是自己内部的存储库。
 
 另外，如果你为 `latest` 分支编译软件包并分发到客户端，要确保这些客户端在 **/etc/pkg/freebsd.conf** 中也使用 `latest`。否则，软件包版本会比季度版更新。我遇到过这种情况：上面的软件包顺利更新和安装，但运行 `pkg autoremove` 时它们又被列为需要删除的软件包。然后我再升级它们，恶性循环就此完成。
 
@@ -566,8 +566,8 @@ poudriere# poudriere bulk \
 
 我每天晚上运行此任务，第二天早上就有新编译的软件包等着我。我可以用 nginx 提供的 poudriere 网站查看编译状态。
 
-Poudriere 为不同架构编译许多不同软件包时，才真正发挥出威力。它用 qemu 为非 amd64 架构（如我的树莓派）编译软件包。一切并行进行，所以我可以更快地编译自己的软件包，其余的可以从默认 FreeBSD 存储库获取——因为我不需要在这些软件包上设置特殊选项。时间一长，你自己的自定义软件包清单肯定会增长。使用你自己的证书存储库的机器数量也会如此。你完全可以控制何时更新哪些软件包，甚至可以用 Poudriere 帮助编译新的 Ports。
+Poudriere 为不同架构编译许多不同软件包时，才真正发挥出威力。它用 qemu 为非 amd64 架构（如我的树莓派）编译软件包。一切并行进行，所以我可以更快地编译自己的软件包，其余的可以从默认 FreeBSD 存储库获取——因为我不需要在这些软件包上设置特殊选项。时间一长，你自己的自定义软件包清单肯定会增长。使用你自己的证书存储库的机器数量也会增加。你完全可以控制何时更新哪些软件包，甚至可以用 Poudriere 帮助编译新的 Ports。
 
 ---
 
-**BENEDICT REUSCHLING** 是 FreeBSD 项目的文档提交者，也是文档工程团队的成员。过去，他曾任两届 FreeBSD 核心团队成员。他在德国达姆施塔特应用科技大学管理一个大数据集群，还为本科生教授“Unix for Developers”课程。Benedict 也是每周 bsdnow.tv 播客的主持人之一。
+**BENEDICT REUSCHLING** 是 FreeBSD 项目的文档提交者，也是文档工程团队的成员。过去，他曾任两届 FreeBSD 核心团队成员。他在德国达姆施塔特应用技术大学管理一个大数据集群，还为本科生教授“Unix for Developers”课程。Benedict 也是每周 bsdnow.tv 播客的主持人之一。

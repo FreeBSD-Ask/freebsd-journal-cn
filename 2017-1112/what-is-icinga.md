@@ -1,6 +1,7 @@
 # 什么是 Icinga？
 
-作者：Lars Engels 和 Benedict Reuschling
+- 原文：[What is Icinga?](https://freebsdfoundation.org/wp-content/uploads/2017/12/What-is-Icinga.pdf)
+- 作者：**Lars Engels 和 Benedict Reuschling**
 
 在网络监控的早期，有一种名为 Netsaint 的监控软件，后因法律原因改名为 Nagios。Nagios 在开源世界非常成功，但来自社区的补丁常常被拒绝或非常缓慢地被采纳。2009 年，Nagios 社区成员创建了一个分支，命名为 Icinga（祖鲁语意为“它审视”）。自 2014 年发布 Icinga 2.0 以来，它已不再是 Nagios 的分支，而是一次彻底重写，加入了分布式监控、HA 集群、REST API 等新功能。Icinga 可重用所有 Nagios 监控插件，同时提供现代 Web 界面和对其核心功能的强大扩展。
 
@@ -10,21 +11,21 @@
 
 假设已有一份 FreeBSD 基本安装并已连接网络、能下载软件包且能通过 ping 和 ssh 访问其他主机。这套设置已在树莓派 3 上测试过，也在普通服务器上测试过，不需要任何特殊硬件或调优参数。
 
-Icinga 文档（<https://docs.icinga.com>）对必要的 Icinga 安装步骤有出色描述，甚至还提供了 FreeBSD 专属说明（例如路径不同时）。FreeBSD port/软件包也可用，并已包含一些在其他 Unix 发行版上用户仍需手动执行的步骤。
+Icinga 文档（<https://docs.icinga.com>）对必要的 Icinga 安装步骤有出色描述，甚至还提供了 FreeBSD 专属说明（例如路径不同时）。FreeBSD Port/软件包也可用，并已包含一些在其他 Unix 发行版上用户仍需手动执行的步骤。
 
 > **注意**
 >
 > 本指南专注于让 Icinga 2 跑起来，不关注性能、SSL 设置和其他安全选项（密码除外）。待你更熟悉 Icinga 2 及其功能后，可自行深入这些主题。
 
-在 FreeBSD 上安装 Icinga 2 最简单的方式是使用软件包 **net-mgmt/icinga2**。本指南在以 `#` 开头的命令前表示应由 root 用户执行，`$` 表示非 root 用户。或者可用 sudo 临时提升权限并以其他用户身份执行命令。
+在 FreeBSD 上安装 Icinga 2 最简单的方式是使用软件包 **net-mgmt/icinga2**。本指南中，以 `#` 开头的命令表示应由 root 用户执行，`$` 表示非 root 用户。或者可用 sudo 临时提升权限并以其他用户身份执行命令。
 
 ## 安装 Icinga 2
 
-我们先安装几个 setup 所需的软件包（见框 1）。Icinga 2 会安装基本监控组件。Icinga Web 2 是可选组件，用于在基于浏览器的仪表盘中显示事件和检查结果。撰写本文时，PostgreSQL 9.5 是所用数据库服务器。
+我们先安装几个搭建所需的软件包（见框 1）。Icinga 2 会安装基本监控组件。Icinga Web 2 是可选组件，用于在基于浏览器的仪表盘中显示事件和检查结果。撰写本文时，PostgreSQL 9.5 是所用数据库服务器。
 
 虽然这里描述的是 NGINX 的设置，但 Apache 2 用户同样能运行 Icinga Web 2。
 
-软件包 ImageMagick-nox11 和 pecl-imagick 需要单独安装，因为默认不会被作为依赖拉入。当我们开始配置 Icinga Web 2 时，如果未安装这些组件它会报警告。这些组件用于在生成报告时创建 PDF 输出中的图形。没有它们，报告 PDF 只会有文字形式的统计和指标。其他依赖（如 Icinga Web 2 使用的 PHP）会由这里列出的软件包自动拉入。
+软件包 ImageMagick-nox11 和 pecl-imagick 需要单独安装，因为默认不会被作为依赖拉入。当我们开始配置 Icinga Web 2 时，如果未安装这些组件，它会报出警告。这些组件用于在生成报告时创建 PDF 输出中的图形。没有它们，报告 PDF 只会有文字形式的统计和指标。其他依赖（如 Icinga Web 2 使用的 PHP）会由这里列出的软件包自动拉入。
 
 **框 1**
 
@@ -89,7 +90,7 @@ host       icinga     icinga          127.0.0.1/32        md5
 host       icinga     icinga          ::1/128             md5
 ```
 
-icinga 数据库需要几张表、几个索引和引用，才能记录来自主机的监控数据。该 schema 由 port/软件包提供，位于 **/usr/local/share/icinga2-ido-pgsql/schema/pgsql.sql**。用 psql 命令解释器直接执行该 SQL 脚本：
+icinga 数据库需要几张表、几个索引和引用，才能记录来自主机的监控数据。该 schema 由 Port/软件包提供，位于 **/usr/local/share/icinga2-ido-pgsql/schema/pgsql.sql**。用 psql 命令解释器直接执行该 SQL 脚本：
 
 **框 7**
 
@@ -197,7 +198,7 @@ PHP 也要配置。所幸 FreeBSD 提供了一份适合生产环境使用的 PHP
 
 复制屏幕上回显的 setup token 并输入到 setup token 字段。点击 Next 继续。下一屏会显示安装检测到的模块。确保至少勾选“Monitoring”，然后点击 Next。为确保 Icinga 安装包含所有必需组件（主要是 PHP 模块），Icinga 会提供一个概览页，显示本地安装中检测到的内容。按本指南操作时，这些字段大多应为绿色，表示该模块存在且可用。“Linux Platform”字段可安全忽略，因为该软件在 FreeBSD 上同样运行良好。再次点击 Next。
 
-这一屏询问用户将如何对 Icinga Web 进行认证。我们使用先前设置的 PostgreSQL 数据库，但 LDAP 在企业环境中同样可用。选择“database”后，继续到下一页输入连接信息。确保数据库类型选“PostgreSQL”；localhost 和端口应已正确。数据库名输入 `icinga`。用户名和口令即 postgresql 设置中提供的。编码输入 `UTF-8`。是否持久连接到数据库可自行决定，频繁使用 Web 界面时通常是好主意。可验证连接以确认一切正常，再继续到下一页。
+这一屏询问用户要怎样认证 Icinga Web。我们使用先前设置的 PostgreSQL 数据库，但 LDAP 在企业环境中同样可用。选择“database”后，继续到下一页输入连接信息。确保数据库类型选“PostgreSQL”；localhost 和端口应已正确。数据库名输入 `icinga`。用户名和口令即设置 PostgreSQL 时提供的那些。编码输入 `UTF-8`。是否持久连接到数据库可自行决定，频繁使用 Web 界面时通常是好主意。可验证连接以确认一切正常，再继续到下一页。
 
 此页询问使用哪个认证后端，应已提供默认条目。更多认证后端可稍后在 Icinga Web 2 中添加，此处直接继续。在下一屏输入 Icinga Web 2 管理员账户的凭据（用户名和口令）。继续前确保记住口令。
 
@@ -222,24 +223,24 @@ object Host "Example" {
 }
 ```
 
-将“Example”和“IP-ADDRESS”分别替换为主机名和 IP 地址。保存并退出文件后，让 Icinga 2 检查其配置（`# service icinga2 configcheck`）并重启 `icinga2` 服务。Icinga Web 2 界面现在应显示一个新的待处理主机，稍后该主机会被 ping 定期检查。如果主机宕机，Icinga 2 会在仪表盘中显示告警，并在主机重新可达时移除告警。
+将“Example”和“IP-ADDRESS”分别替换为主机名和 IP 地址。保存并退出文件后，让 Icinga 2 检查其配置（`# service icinga2 configcheck`）并重启 `icinga2` 服务。Icinga Web 2 界面现在应显示一个新的待处理主机，稍后会定期用 ping 检查该主机。如果主机宕机，Icinga 2 会在仪表盘中显示告警，并在主机重新可达时移除告警。
 
 ## Icinga 还能做更多……
 
-Icinga 可通过更多功能扩展，超越对机器及其服务的监控。例如，在层级式监控大量对象的复杂环境中，业务流程模块能帮助可视化。这样，构成某服务基础的数千台云机器可从一个高层级仪表盘查看。一旦出现告警，该模块允许你下钻到触发告警的具体机器。[https://github.com/Icinga/icingaweb2-module-businessprocess]
+Icinga 可通过更多功能扩展，超越对机器及其服务的监控。例如，在层级式监控大量对象的复杂环境中，业务流程模块能帮助可视化。这样，构成某服务基础的数千台云机器可从一个高层级仪表盘查看。一旦出现告警，该模块允许你下钻到触发告警的具体机器（<https://github.com/Icinga/icingaweb2-module-businessprocess>）。
 
-Icinga Director 让处理 Icinga 2 配置变得轻松。允许用户通过“指点和点击”灵活创建自己的对象，同时完全自动化其数据中心，系统管理员可以确信其监控解决方案会随着基础设施需求增长而扩展。[https://github.com/Icinga/icingaweb2-module-director]
+Icinga Director 让处理 Icinga 2 配置变得轻松。它让用户能够通过点选灵活创建自己的对象，同时完全自动化其数据中心，让系统管理员可以确信其监控解决方案会随着基础设施需求增长而扩展（<https://github.com/Icinga/icingaweb2-module-director>）。
 
-另一个模块为 Icinga 2 添加了通用工单系统（TTS）功能。它允许在 Icinga Web 2 中用工单系统（TTS）的链接替换工单模式。它定义了一个工单钩子，可被核心监控模块等用于确认、停机和评论。[https://github.com/Icinga/icingaweb2-module-generictts]
+另一个模块为 Icinga 2 添加了通用工单系统（TTS）功能。它允许在 Icinga Web 2 中用工单系统（TTS）的链接替换工单模板。它定义了一个工单钩子，可被核心监控模块等用于确认、停机和评论（<https://github.com/Icinga/icingaweb2-module-generictts>）。
 
-最后，处理分布在众多地理位置的系统的系统管理员，可通过 Icinga Web 2 的地图模块获得更好的概览。它使用 OpenStreetMap 数据在地图上显示主机对象及其状态。同一位置的多个主机会聚在一起。有自定义主机操作可在地图上定位特定主机。点击主机标记会弹出显示该主机服务当前状态。[https://github.com/nbuchwitz/icingaweb2-module-map]
+最后，系统分布在众多地理位置时，管理员可通过 Icinga Web 2 的地图模块获得更好的概览。它使用 OpenStreetMap 数据在地图上显示主机对象及其状态。同一位置的多个主机会聚在一起。有自定义主机操作可在地图上定位特定主机。点击主机标记会弹出一个窗口，显示该主机服务的当前状态（<https://github.com/nbuchwitz/icingaweb2-module-map>）。
 
-此外，还有一个模块将 Grafana 图形集成到 Icinga Web 2 中，让你能以美观的方式显示检查的性能数据。[https://github.com/Mikesch-mp/icingaweb2-module-grafana]
+此外，还有一个模块将 Grafana 图形集成到 Icinga Web 2 中，让你能以美观的方式显示检查的性能数据（<https://github.com/Mikesch-mp/icingaweb2-module-grafana>）。
 
-所有这些附加模块都可作为 FreeBSD Ports/软件包提供。务必研究 Icinga 2 文档，以有效方式监控你的主机和服务。•
+所有这些附加模块都可作为 FreeBSD Ports/软件包提供。务必研究 Icinga 2 文档，以便有效监控你的主机和服务。
 
 ---
 
-> **LARS ENGELS** 已是 FreeBSD Ports 提交者 10 年，并松散地参与 Icinga 项目。
->
-> **BENEDICT REUSCHLING** 于 2009 年加入 FreeBSD 项目。2010 年获得完整文档提交权限后，他开始指导他人成为 FreeBSD 提交者。他是 BSD 认证小组的监考人，现任 FreeBSD 基金会副总裁。
+**LARS ENGELS** 担任 FreeBSD Ports 提交者已有 10 年，并以较松散的方式参与 Icinga 项目。
+
+**BENEDICT REUSCHLING** 于 2009 年加入 FreeBSD 项目。2010 年获得完整文档提交权限后，他开始指导他人成为 FreeBSD 提交者。他是 BSD 认证小组的监考人，现任 FreeBSD 基金会副总裁。

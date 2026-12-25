@@ -1,6 +1,7 @@
 # 在 FreeBSD 上组织你的虚拟网络
 
-作者：Michael Gmelin
+- 原文：[Arranging Your Virtual Network on FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2020/01/Arranging-Your-Virtual-Network-on-FreeBSD.pdf)
+- 作者：**Michael Gmelin**
 
 现代 FreeBSD 提供一系列虚拟化选项，从传统的 jail 环境（与宿主操作系统共享网络栈），到 vnet jail（每个 jail 拥有自己的网络栈），再到运行各自内核/操作系统的 bhyve 虚拟机。根据不同需求，配置虚拟网络有不同的方式。jail 和 VM 管理工具通过抽象（至少部分）底层复杂性，可以简化这一过程。
 
@@ -10,13 +11,13 @@
 
 本文基于 FreeBSD 12.1-RELEASE，撰写时为 FreeBSD 最新发行版。假设运行 jail 和 bhyve VM 的宿主机使用 ZFS。
 
-除特别说明外，示例中使用的软件包来自 FreeBSD 2019Q4 季度分支（`https://svnweb.freebsd.org/ports/branches/2019Q4/`）。使用季度软件包仓库是全新安装的 FreeBSD 系统的默认配置。
+除特别说明外，示例中使用的软件包来自 FreeBSD 2019Q4 季度分支（<https://svnweb.freebsd.org/ports/branches/2019Q4/>）。使用季度软件包仓库是全新安装的 FreeBSD 系统的默认配置。
 
 为简化说明，所有示例仅涉及 IPv4。
 
 本文介绍各种 jail 和 VM 管理工具，尽管所有展示的内容都可以直接修改 **/etc/jail.conf** 等系统配置文件手动配置，无需安装任何软件包。
 
-代码和终端交互/输出格式如下。如果你想复制本文中的代码，可以访问 `https://blog.grem.de/ayvn`。
+代码和终端交互/输出格式如下。如果你想复制本文中的代码，可以访问 <https://blog.grem.de/ayvn>。
 
 为清晰起见，示例中有时（并非总是）会展示命令输出。
 
@@ -26,7 +27,7 @@ FreeBSD 软件包引用以反引号显示，使用 Port 的 origin，即 `<分�
 
 ## 许可证
 
-本作品采用知识共享署名 4.0 国际许可协议（CC BY 4.0）（`https://creativecommons.org/licenses/by/4.0/`）。
+本作品采用知识共享署名 4.0 国际许可协议（CC BY 4.0）（<https://creativecommons.org/licenses/by/4.0/>）。
 
 ## 普通 Jail
 
@@ -118,7 +119,7 @@ dns : inherit
 root@jailhost:~ # pot run aliaspot
 ```
 
-你可以在供应过程的不同阶段运行 **ifconfig(8)**，了解 IP 别名（**192.168.0.33/32**）何时被加入/移除到接口。根据用例，将别名永久添加到 jailhost 的 **/etc/rc.conf** 也可能有意义。
+你可以在供应过程的不同阶段运行 **ifconfig(8)**，了解 IP 别名（**192.168.0.33/32**）何时加入接口、何时移除。根据用例，将别名永久添加到 jailhost 的 **/etc/rc.conf** 也可能有意义。
 
 > **注意**：在这种静态单 IP 配置下，jail 的唯一 IP 地址（神奇地）也用作 localhost，这有时会令人困惑，也意味着通常监听 localhost 因此外部无法访问的服务（如上例中的 `sendmail_submit`）突然暴露在外。所以在这种配置下，对 jailhost 上的服务做正确的防火墙（遵循默认阻止所有流量的最佳实践）很重要。可以为 jail 添加独立的回环地址（如 **127.0.0.2/8**），但考虑到额外引入的复杂性，这种做法只在少数用例中值得。
 
@@ -130,26 +131,10 @@ root@aliaspot:~ # service sshd start
 ...
 root@aliaspot:~ # exit
 root@jailhost:~ # sockstat -4lj aliaspot
-LOCAL ADDRESS
-FOREIGN ADDRESS
-root
-sshd
-7324
-tcp4
-192.168.0.3:22
-*:*
-root
-sendmail
-7183
-tcp4
-192.168.0.3:25
-*:*
-root
-syslogd
-7102
-udp4
-192.168.0.3:514
-*:*
+USER     COMMAND    PID  FD PROTO LOCAL ADDRESS    FOREIGN ADDRESS
+root     sshd       7324  3 tcp4 192.168.0.3:22   *:*
+root     sendmail   7183  3 tcp4 192.168.0.3:25   *:*
+root     syslogd    7102  5 udp4 192.168.0.3:514  *:*
 root@jailhost:~ # pot destroy -Fp aliaspot
 ===>
 Destroying pot aliaspot
@@ -197,7 +182,7 @@ root@jailhost:~ #
 
 这假设防火墙和 NAT 在网络中的另一台主机/设备上进行。由于宿主机已配置 IP 地址（**10.1.1.1/24**），将 jail 的 IP 地址作为别名宿主地址（掩码 **/32**）添加正是所需。这也有助于配置，允许在 jail 启动前配置静态路由，并基于接口的网络配置设置防火墙规则。
 
-如果 jail 应使用该接口的主 IP 地址，必须准确按照 VLAN 接口上的配置设置 IP 地址和掩码。上例中即设置 `ip4_addr="em0.101|10.1.1.1/24"`。**iocage(8)** 足够聪明，如果 jail 的 IP 地址在启动 jail 前已配置，则不会从接口移除。
+如果 jail 应使用该接口的主 IP 地址，必须准确按照 VLAN 接口上的配置设置 IP 地址和掩码。上例中即设置 `ip4_addr="em0.101|10.1.1.1/24"`。**iocage(8)** 足够聪明，如果 jail 的 IP 地址在启动 jail 前已配置，则不会把它从接口移除。
 
 > **提示**：像大多数网络接口一样，可以语义化命名 VLAN 接口；详见 **rc.conf(5)**（`man rc.conf`）。
 
@@ -704,6 +689,7 @@ bind-interfaces
 local-service
 dhcp-authoritative
 dhcp-range=10.1.1.10,10.1.1.20
+EOF
 root@jailhost:~ # service dnsmasq enable
 dnsmasq enabled in /etc/rc.conf
 root@jailhost:~ # service dnsmasq start
@@ -749,7 +735,7 @@ root@jailhost:~ #
 
 ```
 
-> **注意**：通过将 `/dev/bpf` 暴露给 VNET jail，可以像此处 VM 那样用 DHCP 配置 jail 的 IP 地址。在 **iocage(8)** 中启用 `dhcp` 属性即可轻松实现。
+> **注意**：通过将 **/dev/bpf** 暴露给 VNET jail，可以像此处 VM 那样用 DHCP 配置 jail 的 IP 地址。在 **iocage(8)** 中启用 `dhcp` 属性即可轻松实现。
 
 ### 阻止 VNET Jail/VM 之间的流量
 
@@ -764,7 +750,7 @@ root@jailhost:~ #
 当前配置中，“vnetcage”可以 ssh 到“guest”：
 
 ```sh
-root@jailhost:~ # vm Stop guest
+root@jailhost:~ # vm stop guest
 Sending ACPI shutdown to guest
 root@jailhost:~ # vm switch private services on
 root@jailhost:~ # vm switch list
@@ -882,7 +868,7 @@ root@jailhost:~ #
 
 ### VNET Jail/VM 内的防火墙
 
-bhyve VM 内的防火墙很直接——只需运行 VM 内操作系统自带的宿主防火墙。
+bhyve VM 内的防火墙很直接——只需运行 VM 内操作系统自带的防火墙。
 
 jail 内运行防火墙稍复杂。**ipfw(8)** 是推荐选项，但 **pf(4)** 此时也应可用。为不在本文引入更多语法，我们这里介绍后者，尽管 `iocage` 文档另有推荐。
 
@@ -915,7 +901,7 @@ root@jailhost:~ #
 
 ```
 
-> **注意**：由于 **iocage(8)** 的一个 bug，每次 jail 停止时配置的 **devfs(8)** 规则会从 **devfs(8)** 中移除。未来版本可能会修复；目前有一个补丁可用（`https://github.com/iocage/iocage/pull/1106`）可解决该问题。
+> **注意**：由于 **iocage(8)** 的一个 bug，每次 jail 停止时配置的 **devfs(8)** 规则会从 **devfs(8)** 中移除。未来版本可能会修复；目前有一个补丁可用（<https://github.com/iocage/iocage/pull/1106>）可解决该问题。
 
 使用最简防火墙配置测试——检查阻止特定 IP 地址是否有效，以及状态是否如预期创建：
 
@@ -1332,7 +1318,7 @@ guest-a FreeBSD-12.1-RELEASE-amd64-bootonly.iso
 root@jailhost-a:~ # vm console guest-a
 ... （将 vtnet1 的 IP 设为 10.0.111.13/24，默认网关设为 10.0.111.1）
 root@jailhost-a:~ # sysrc vm_list+="guest-a"
-root@jailhost-a:~ # vm Stop guest-a
+root@jailhost-a:~ # vm stop guest-a
 ```
 
 启动 VM 并测试连接（注意公共流量如何通过 VXLAN 111 发送并在网关主机 NAT，因为网关主机配置为默认网关）：
@@ -1591,7 +1577,7 @@ guest-b FreeBSD-12.1-RELEASE-amd64-bootonly.iso
 root@jailhost-b:~ # vm console guest-b
 ... （将 vtnet1 的 IP 设为 10.0.222.23/24，默认网关设为 10.0.222.1）
 root@jailhost-b:~ # sysrc vm_list+="guest-b"
-root@jailhost-b:~ # vm Stop guest-b
+root@jailhost-b:~ # vm stop guest-b
 ```
 
 启动 VM 并测试连接（注意公共流量如何通过 VXLAN 222 发送并在网关主机 NAT，因为网关主机配置为默认网关）：
@@ -1729,22 +1715,22 @@ root@jailhost-b:~ # ifconfig vxlan222 vxlanflush
 
 本文意在通过示例展示 FreeBSD 虚拟化特性的各种网络配置方式。有意选择使用 Ports/软件包中的第三方工具，因为许多用户在实践中会尝试这些工具起步。即使特定工具不会进入生产环境，原型阶段使用它们更易实验、感知已配置的内容，再构建更精简的方案。
 
-所示示例绝非穷举，但应有助于读者入门，找出哪种配置可能满足其具体需求。建议进一步阅读以充分理解可用选项及其影响。 •
+所示示例绝非穷举，但应有助于读者入门，找出哪种配置可能满足其具体需求。建议进一步阅读以充分理解可用选项及其影响。
 
 ---
 
-**Michael Gmelin** 在巴伐利亚乡村长大，90 年代在一家乡村的 userfriendly.org 风格 ISP 开始使用 FreeBSD。本世纪头十年大部分时间在开发软件以自动化 ISP 和网络运营商流程，接近十年末开始为项目贡献。后来投身新兴金融科技行业构建支付系统，最终在 2014 年成为 FreeBSD committer。他用多种语言写过软件，最近喜欢上 Rust。业余时间他喜欢玩经典电子游戏和运行 demoscene 作品。离开键盘时，他享受（制作）音乐、骑行、木工和烹饪。Perl 在他心里永远有一席之地。
+**Michael Gmelin** 在巴伐利亚乡村长大，90 年代在一家乡村的 userfriendly.org 风格 ISP 开始使用 FreeBSD。本世纪头十年大部分时间在开发软件以自动化 ISP 和网络运营商流程，接近十年末开始为项目贡献。后来投身新兴金融科技行业构建支付系统，最终在 2014 年成为 FreeBSD 提交者。他用多种语言写过软件，最近喜欢上 Rust。业余时间他喜欢玩经典电子游戏和运行 demoscene 作品。离开键盘时，他享受（制作）音乐、骑行、木工和烹饪。Perl 在他心里永远有一席之地。
 
 ## 一些主题信息的优秀来源
 
-- Michael W Lucas —— FreeBSD Mastery: Jails（`https://mwl.io/nonfiction/os#fmjail`）
-- John Nielsen —— Using VXLAN to network virtual machines, jails, and other fun things on FreeBSD（`https://www.bsdcan.org/2016/schedule/events/715.en.html`）
-  - 幻灯片（`https://www.bsdcan.org/2016/schedule/attachments/341_VXLAN_BSDCan2016.pdf`）
-  - 视频（`https://www.youtube.com/watch?v=_1Ne_TgF3MQ`）
-- iocage: A FreeBSD Jail Manager（`https://iocage.readthedocs.io`）
-- vm-bhyve: Shell based, minimal dependency bhyve manager（`https://github.com/churchers/vm-bhyve`）
-- pot: another container framework for FreeBSD, based on jails, ZFS and pf（`https://github.com/pizzamig/pot`）
-- FreeBSD as a Host with bhyve（`https://www.freebsd.org/doc/handbook/virtualization-host-bhyve.html`），涵盖直接使用局域地址设置 bhyve。
-- FreeBSD ifconfig(8) man page（`https://www.freebsd.org/cgi/man.cgi?query=ifconfig&sektion=8`）
-- FreeBSD bridge(4) man page（`https://www.freebsd.org/cgi/man.cgi?query=bridge&sektion=4`）
-- FreeBSD vxlan(4) man page（`https://www.freebsd.org/cgi/man.cgi?query=vxlan&sektion=4`）
+- Michael W Lucas —— FreeBSD Mastery: Jails（<https://mwl.io/nonfiction/os#fmjail>）
+- John Nielsen —— Using VXLAN to network virtual machines, jails, and other fun things on FreeBSD（<https://www.bsdcan.org/2016/schedule/events/715.en.html>）
+  - 幻灯片（<https://www.bsdcan.org/2016/schedule/attachments/341_VXLAN_BSDCan2016.pdf>）
+  - 视频（<https://www.youtube.com/watch?v=_1Ne_TgF3MQ>）
+- iocage: A FreeBSD Jail Manager（<https://iocage.readthedocs.io>）
+- vm-bhyve: Shell based, minimal dependency bhyve manager（<https://github.com/churchers/vm-bhyve>）
+- pot: another container framework for FreeBSD, based on jails, ZFS and pf（<https://github.com/pizzamig/pot>）
+- FreeBSD as a Host with bhyve（<https://www.freebsd.org/doc/handbook/virtualization-host-bhyve.html>），涵盖直接使用局域网地址设置 bhyve。
+- FreeBSD ifconfig(8) man page（<https://www.freebsd.org/cgi/man.cgi?query=ifconfig&sektion=8>）
+- FreeBSD bridge(4) man page（<https://www.freebsd.org/cgi/man.cgi?query=bridge&sektion=4>）
+- FreeBSD vxlan(4) man page（<https://www.freebsd.org/cgi/man.cgi?query=vxlan&sektion=4>）

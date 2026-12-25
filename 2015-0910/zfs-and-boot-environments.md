@@ -1,11 +1,11 @@
 # ZFS 与启动环境
 
-- 原文：[ZFS and Boot Environments](https://freebsdfoundation.org/our-work/journal/browser-based-edition/cloudabi/)
+- 原文：[ZFS and BOOT Environments](http://issue.freebsdfoundation.org/publication/?m=33057&i=278309&p=12)
 - 作者：**Michael W. Lucas**
 
 升级主机的操作系统或软件包伴随着各种风险。新内核或许会在 NFS 客户端中暴露一个隐蔽 bug，新版 Web 服务器可能无法处理你的 PHP 代码。修复这些问题需要大量经验、周密计划、调试技巧，外加一些运气。升级失败会引出那个最棘手的问题：修复问题，还是回滚？两者都意味着一大堆工作，而且多半发生在你还有别的事要做的时候。
 
-自 FreeBSD 10.1 起，新的 ZFS 安装专门为支持启动环境而设计。启动环境早已是 Solaris 系统的特性，可让你安装多个版本的核心操作系统并选择启动哪一个。若每次改动系统都创建一个启动环境，就拥有了一条整體回滚的捷径。但启动环境也改变了系统管理的其他方面，若盲目部署反而会招致更多麻烦。
+自 FreeBSD 10.1 起，新的 ZFS 安装专门为支持启动环境而设计。启动环境早已是 Solaris 系统的特性，可让你安装多个版本的核心操作系统并选择启动哪一个。若每次改动系统都创建一个启动环境，就拥有了一条整体回滚的捷径。但启动环境也改变了系统管理的其他方面，若盲目部署反而会招致更多麻烦。
 
 ## 数据集布局
 
@@ -29,7 +29,7 @@ zroot/var/mail       128K  188G   128K  /var/mail
 zroot/var/tmp        128K  188G   128K  /var/tmp
 ```
 
-此 ZFS 安装为 **/usr**、**/var**、**/var/log** 与 **/usr/ports** 等子目录创建了独立数据集。但这份列表具有欺骗性。将数据集列表与 `mount(8)` 的输出对比一下：
+此 ZFS 安装为 **/usr**、**/var** 以及 **/var/log**、**/usr/ports** 等子目录分别创建了独立数据集。但这份列表具有欺骗性。将数据集列表与 **mount(8)** 的输出对比一下：
 
 ```sh
 # mount
@@ -60,11 +60,11 @@ ZFS 的一大特性是强大的快照功能。你不仅可以对数据集做快�
 
 这在系统管理上有明显的应用。升级前为系统做快照。若升级失败，回滚到已知可用的版本。要调试一次失败的升级，可把失败升级的快照复制到测试系统上调试，同时让生产系统继续在稍旧的操作系统版本上稳定运行。
 
-“启动环境”是一种将这一切打包得整整齐齐、系上丝带的方法。你并不一定需要启动环境管理器才能使用启动环境，但它让操作更为便捷。Solaris 系统使用 `beadm(8)`（boot environment administration）来管理启动环境。FreeBSD 有一个附加的 beadm 软件包，刻意设计得与 Solaris 程序相似——我们完全可以另造一个 FreeBSD 专属工具，但实在没必要。
+“启动环境”是一种将这一切打包得整整齐齐、系上丝带的方法。你并不一定需要启动环境管理器才能使用启动环境，但它让操作更为便捷。Solaris 系统使用 **beadm(8)**（boot environment administration）来管理启动环境。FreeBSD 有一个附加的 beadm 软件包，刻意设计得与 Solaris 程序相似——我们完全可以另造一个 FreeBSD 专属工具，但实在没必要。
 
 ## 安装 beadm
 
-用 `pkg(8)` 获取 beadm。下面在一台全新的 10.1 机器上安装 beadm。
+用 **pkg(8)** 获取 beadm。下面在一台全新的 10.1 机器上安装 beadm。
 
 ```sh
 # pkg install -y beadm
@@ -78,7 +78,7 @@ BE       Active Mountpoint Space   Created
 default NR     /          494.0M  2015-04-08 07:18
 ```
 
-唯一的启动环境名为 default。Active 列中，N 表示该环境当前处于活动状态。R 表示该环境在重启后仍为活动。因此 default 环境当前活动，且下次重启后仍活动。
+唯一的启动环境名为 default。Active 列中，N 表示该环境当前处于活动状态。R 表示该环境将在重启后成为活动环境。因此 default 环境当前活动，下次重启后也会再次活动。
 
 这完全合理。这台机器只有一个启动环境——我才刚装好它。我需要将这台主机升级到 FreeBSD 10.1 的最新版本 p9。这次升级可能出问题——大概率不会，但有可能。我想为它创建一个新的启动环境，取名为 install，因为这是我刚安装完。
 
@@ -98,10 +98,10 @@ install  -      -          10.7K   2015-04-08 11:43
 ```sh
 # beadm list
 BE        Active Mountpoint  Space   Created
-default   -      -           3.2G    2015-04-28 11:53
+default   NR     /           3.2G    2015-04-28 11:53
 install   -      -           126.0M  2015-04-28 12:19
 10.1-p9   -      -           209.0M  2015-05-14 08:01
-10.1-p10  N      /           166.0M  2015-05-24 11:02
+10.1-p10  -      -           166.0M  2015-05-24 11:02
 ```
 
 ## 回滚
@@ -135,7 +135,7 @@ zroot/ROOT/default    3.21G 26.9G  2.51G  /
 zroot/ROOT/install    8K    26.9G  612M   /
 ```
 
-启动环境在 ZFS 层面做了什么？看一下根之下的数据集。我们如今在 zroot/ROOT 下有若干数据集。若查看它们的 origin（用 `zfs get -r origin zroot/ROOT`），会发现每一个都是 default 数据集在特定日期与时间的克隆。
+启动环境在 ZFS 层面做了什么？看一下根之下的数据集。我们如今在 **zroot/ROOT** 下有若干数据集。若查看它们的 origin（用 `zfs get -r origin zroot/ROOT`），会发现每一个都是 default 数据集在特定日期与时间的克隆。
 
 若想查看旧启动环境中的内容，查看源快照。若想修改一个未使用的启动环境，将其挂载到临时位置。
 
@@ -145,7 +145,7 @@ zroot/ROOT/install    8K    26.9G  612M   /
 
 FreeBSD 的 MySQL 软件包将数据库文件保存在 **/var/db/mysql**。若回滚到较旧的启动环境，将遭遇数据库回退。PostgreSQL 软件包将文件存放在 **/usr/local/pgsql**。切换启动环境会带走数据。许多 Web 服务器程序将文件塞在 **/usr/local/something**。这样的例子还有很多。
 
-数据库与应用确实需要为它们的数据建立独立的 ZFS 数据集。我创建了 zroot/var/mysql、zroot/var/www 等，并告知应用程序使用这些数据集。这些通过 rc.conf 很容易配置。下面这行 rc.conf 配置让 mysql 软件包将数据放在 **/var/mysql**。
+数据库与应用确实需要为它们的数据建立独立的 ZFS 数据集。我创建了 **zroot/var/mysql**、**zroot/var/www** 等，并告知应用程序使用这些数据集。这些通过 rc.conf 很容易配置。下面这行 rc.conf 配置让 mysql 软件包将数据放在 **/var/mysql**。
 
 ```sh
 mysql_dbdir="/var/mysql"
@@ -155,4 +155,4 @@ mysql_dbdir="/var/mysql"
 
 **作者简介**
 
-Michael W. Lucas 是《Absolute FreeBSD》、《Absolute OpenBSD》与《DNSSEC Mastery》等书的作者。他与妻子及一大群老鼠居住在密歇根州底特律。个人网站：<https://www.michaelwlucas.com/>。
+**Michael W. Lucas** 是《Absolute FreeBSD》、《Absolute OpenBSD》与《DNSSEC Mastery》等书的作者。他与妻子及一大群老鼠居住在密歇根州底特律。个人网站：<https://www.michaelwlucas.com/>。

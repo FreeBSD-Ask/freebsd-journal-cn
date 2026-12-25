@@ -1,7 +1,7 @@
 # FreeBSD、Home Assistant 与 rtl_433
 
 - 原文：[FreeBSD, Home Assistant, and rtl_433](https://freebsdfoundation.org/our-work/journal/browser-based-edition/embedded-2/freebsd-home-assistant-and-rtl_433/)
-- 作者：Vanja Cvelbar
+- 作者：**Vanja Cvelbar**
 
 在很久以前，我就开始玩 Home Assistant 了，我对自己做出的几个自动化很自豪。浴室里有个运动传感器，能开灯。如果太阳已经落山，灯会以极暗的橙色亮起；否则，它会最大化亮度并使用白光。还有个自动化，当相对湿度超过预设值时，自动开启除湿机。另外还有个安全措施。不幸的是，我们有一扇地下室窗户，如果从南边下雨，就容易被淹（虽然这种情况比较少见）。我内外各安装了一个湿度传感器；当它们被触发时，我们会在 Telegram 上收到一条消息，并能据此采取措施。整个系统托管在运行于 HAOS 的 bhyve 虚拟机中。
 
@@ -41,7 +41,7 @@ Home Assistant 系统捕获的两个传感器的温度曲线图。
 
 ## EuroBSDCon 来解围
 
-2019 年在挪威举办的 EuroBSDCon 上，Tom Jones 做了题为《使用 FreeBSD 进行硬件黑客入门》的教程。每个参与者都收到了一只小盒子，里面有开关、LED、电缆和其他组件，最重要的是一块 Arm SBC。
+2019 年在挪威举办的 EuroBSDCon 上，Tom Jones 做了题为《使用 FreeBSD 进行硬件黑客入门》的教程。每个参与者都收到了一个小盒子，里面有开关、LED、电缆和其他组件，最重要的是一块 Arm SBC。
 
 那是一块 FriendlyELEC 的 NanoPi NEOLTS。会议结束后，我用了一段时间，但现在它主要闲置在抽屉里。所以，我开始评估它作为运行 rtl_433 并获取无线数据的平台。
 
@@ -49,7 +49,7 @@ Home Assistant 系统捕获的两个传感器的温度曲线图。
 
 一开始一切运行正常，也很有趣，但几天后系统突然停止工作，无法通过 SSH 访问，所以我只好给它断电重启。最好是连接串口控制台来找出问题所在，但当时我没时间去正确排查。
 
-怀疑是与操作系统版本存在某些不兼容，我后来写了个粗糙的 shell 脚本，基于 Tom 的说明来自动化镜像创建。运行了几次之后，我开始把它参数化，以便更快地更换版本，并添加了一些其它实用的小功能。
+由于怀疑与操作系统版本存在某些不兼容，我后来写了个粗糙的 shell 脚本，基于 Tom 的说明来自动化镜像创建。运行了几次之后，我开始把它参数化，以便更快地更换版本，并添加了一些其它实用的小功能。
 
 ![NanoPi 与 USB SDR 接收棒最终实现](../png/2025-789/freebsd-home-assistant-and-rtl_433-03.png)
 
@@ -67,7 +67,7 @@ URL_IMG="https://download.freebsd.org/releases/arm/armv7/ISO-IMAGES/$VERSION/Fre
 URL_CHECKSUM="https://download.freebsd.org/releases/arm/armv7/ISO-IMAGES/$VERSION/CHECKSUM.SHA512-FreeBSD-$RELEASE_VERSION-arm-armv7-GENERICSD"
 ```
 
-接下来，我们定义目标镜像名称、目录树、所需软件包、u-boot 引导加载程序位置、时区、要在目标镜像上安装的软件包，和初始目标镜像大小。
+接下来，我们定义目标镜像名称、目录树、所需软件包、u-boot 引导加载程序位置、时区、要在目标镜像上安装的软件包，以及初始目标镜像大小。
 
 ```sh
 TARGET_IMG="nanopi-rtl-433-FreeBSD-$RELEASE_VERSION.img"
@@ -110,13 +110,13 @@ image_ext="$IMG_RELEASE_DIR/FreeBSD-$RELEASE_VERSION-arm-armv7-GENERICSD.img"
 if ! [ -f $digest_ext ]; then
     echo "Digest=Initial" > $digest_ext
 fi
-# get the release image checksum and check the existing image
+# 获取发布镜像的校验和，检查现有镜像
 echo "Checking compressed image checksum"
 fetch -o "$IMG_RELEASE_DIR" "$URL_CHECKSUM"
 if ! sha512 -q -c $(cut -f2 -d= $digest) $image; then
    echo "Download compressed image"
    fetch -o "$IMG_RELEASE_DIR" "$URL_IMG"
-   # reset extracted image checksum
+   # 重置解压镜像的校验和
    echo "Digest=Refresh" > $digest_ext
    rm -f $image_ext
 else
@@ -163,7 +163,7 @@ echo $mdisk
 # 将解压后的镜像写入内存盘
 echo "Writing the extracted image to the memory disk"
 dd if=$image_ext of=/dev/$mdisk bs=1m
-# write the bootloader to the memory disk
+# 将引导加载程序写入内存盘
 echo "Writing the bootloader to the memory disk"
 
 if [ -f $BOOTLOADER ]; then
@@ -232,12 +232,12 @@ echo "Set the timezone: copy $IMG_MNT_DIR/$TIME_ZONE to $IMG_MNT_DIR/etc/localti
 cp $IMG_MNT_DIR/$TIME_ZONE $IMG_MNT_DIR/etc/localtime
 ```
 
-接下来，会为 FreeBSD 用户设置新密码，并将其复制到主目录中的文件，和镜像文件旁边。最后的清理步骤包括卸载镜像、移除内存磁盘，并向用户提供一些最终的使用说明。
+接下来，会为 FreeBSD 用户设置新密码，并将其复制到主目录中的文件，以及镜像文件旁边。最后的清理步骤包括卸载镜像、移除内存磁盘，并向用户提供一些最终的使用说明。
 
 ```sh
 # 配置用户
 echo "Configuring users on target"
-# change freebsd user password
+# 修改 freebsd 用户密码
 echo "$TARGET_USER_PW" | pw -R $IMG_MNT_DIR mod user freebsd -h 0
 echo "$TARGET_USER_PW" > $IMG_MNT_DIR/"home/freebsd/.pwd"
 

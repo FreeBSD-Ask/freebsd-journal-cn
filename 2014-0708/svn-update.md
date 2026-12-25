@@ -1,6 +1,6 @@
 # SVN 动态
 
-- 原文：[svn update](https://freebsdfoundation.org/our-work/journal/browser-based-edition/virtualization/svn-update/)
+- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2014/07/svn-Update.pdf)
 - 作者：**Glen Barber**
 
 ## FreeBSD 9.3-RELEASE 发布周期
@@ -20,7 +20,7 @@ FreeBSD 9.3-RELEASE 发布周期已接近尾声。FreeBSD 9.3 基于 FreeBSD 9.2
 
 - stable/9@r267243（<http://svnweb.freebsd.org/changeset/base/267243>）
 
-**ttys(5)** 文件新增标志——“onifconsole”。当 tty 是活动的内核控制台时，新标志等同于“on”（启用串行控制台）；否则默认为“off”。这对嵌入式系统特别有用，因为这类系统可能有一条或多条可用串行通道，或者在使用 IPMI SoL（串口 over LAN）连接时，“默认”tty 可能有所不同。此变更最早出现在 head/ 的第 267243 次修订中。
+**ttys(5)** 文件新增标志——“onifconsole”。当 tty 是活动的内核控制台时，新标志等同于“on”（启用串行控制台）；否则默认为“off”。这对嵌入式系统特别有用，因为这类系统可能有一条或多条可用串行通道，或者在使用 IPMI SoL（serial over LAN，串口重定向）连接时，“默认”tty 可能有所不同。此变更最早出现在 head/ 的第 267243 次修订中。
 
 ### 按 Jail 名过滤进程
 
@@ -31,13 +31,14 @@ FreeBSD 9.3-RELEASE 发布周期已接近尾声。FreeBSD 9.3 基于 FreeBSD 9.2
 ### **vt(4)** 现已纳入 GENERIC 内核
 
 - head/@r268045（<http://svnweb.freebsd.org/changeset/base/268045>）
-- stable/9@r266269（<http://svnweb.freebsd.org/changeset/base/266269>）
 
 **vt(4)** 驱动现已纳入 GENERIC 内核配置。**vt(4)** 驱动是与 KMS（内核模式设置）显卡集成的系统控制台驱动程序。在 **vt(4)** 出现之前，Xorg 环境启动后无法切回系统虚拟终端。此变更新增 **loader(8)** 可调参数 `kern.vty`，当其设为 `vt` 时启用 **vt(4)** 虚拟终端驱动。
 
 ### 可加载 Xen 内核模块
 
-在 FreeBSD 10.0-RELEASE 之前，将 FreeBSD 作为虚拟机客户机运行在 Xen 虚拟机监控器上需要对内核配置进行特殊修改。FreeBSD 10.0 原生支持 Xen 环境，无需特殊的内核配置选项。FreeBSD 9.3 也将原生支持作为 Xen 虚拟机运行，方法是随系统附带内核模块 `xenhvm.ko`。
+- stable/9@r266269（<http://svnweb.freebsd.org/changeset/base/266269>）
+
+在 FreeBSD 10.0-RELEASE 之前，将 FreeBSD 作为虚拟机客户机运行在 Xen 管理程序上需要对内核配置进行特殊修改。FreeBSD 10.0 原生支持 Xen 环境，无需特殊的内核配置选项。FreeBSD 9.3 也将原生支持作为 Xen 虚拟机运行，方法是随系统附带内核模块 `xenhvm.ko`。
 
 ---
 

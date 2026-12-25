@@ -1,53 +1,45 @@
 # Ports 报告
 
-- 原文：[Ports Report](https://freebsdfoundation.org/wp-content/uploads/2014/03/ports-report.pdf)
+- 原文：[Ports Report](https://freebsdfoundation.org/wp-content/uploads/2014/03/Ports-Report.pdf)
 - 作者：**Thomas Abthorpe**
 
 Ports 报告是对 Ports 基础设施近期活动、Ports 领域新闻、技巧与窍门的汇总。
 
 ## 新的 Ports 提交者
 
-作为 Ports 树的专注贡献者，其他提交者会注意到你，并提议为你争取提交权限，这样他们就不必再替你做工作了。我们最近加入 Ports 提交者行列的是 Jost Meixner。Jost 的众多兴趣之一是维护 FreeBSD 的 Linux Ports。
+当你做出优秀的工作，并不断用高质量的 PR “骚扰”其他提交者时，你可能会被邀请加入 Ports 提交者行列。最近新增的提交者有：Mikolaj Golub，扩展了自身职责范围的 FreeBSD 源代码提交者；Bruce Mah，资深 FreeBSD 源代码提交者；以及 FreeBSD 发布工程团队的前成员 Alexey Degtyarev、Jonathan Chu、Thomas Zander、Rodrigo Osorio、Michael Gmelin 和 Kurt Jaeger。我们很高兴将这些新人才全部纳入 Ports 提交者队伍。
 
-## portmgr-lurkers 的新成员
+## FreeBSD Ports 管理团队的变动
 
-随着 portmgr-lurker 项目的持续成功，我们启动了第二批 lurker（旁听者）的招募，让他们学习、观察并为 Ports 管理团队贡献。3 月，Alexy (danfe@) Dokuchaev 和 Frederic (culot@) Culot 开始履职。Frederic 还兼任 portmgr-secretary 的影子角色，协助处理该职位的职责。
+2013 年 11 月，团队启动了一个名为 portmgr-lurkers@ 的试点项目。该项目旨在让 porter 有机会了解 portmgr@ 的内部运作，以某种有意义的方式为基础设施贡献，并为日后可能加入团队的候选人池打下基础。作为首次启动的一部分，Mathieu Arnold 和 Antoine Brodin 是最先承担这项任务的候选人。他们迎接了工作的挑战，并于 2014 年 1 月成为团队的正式成员。随着两名新成员的加入，我们向 portmgr@ 的两名成员道别。在多年服务之后，Joe Marcus Clarke 和 Ion-Mihai Tetcu 卸下了职责。Joe 是团队中任职最久的成员。在他众多成就中，包括担任 repocopy 的权威来源、在推动 tinderbox 开发以及维护 portlint 方面发挥了关键作用。Ion-Mihai 最初为我们带来了 Ports QAT，它几乎能即时响应有问题的提交——之后他又用其他测试增强，例如将所有 Port 安装到非标准 DESTDIR。这些共同努力为 Ports 树的更干净的提交铺平了道路。
 
-## Ports 树的第二个分支
+## portmgr@ 提供的增值服务
 
-由于第一个分支——2014Q1——是实验性的，你可能还没有听说过它。2014 年 1 月发布了第一个季度分支，旨在提供一个稳定且高质量的 Ports 树。这些稳定分支是每三个月对 head Ports 树做一次快照，目前支持期为三个月，在此期间会接收安全修复与构建和运行时修复。软件包会定期在该分支上（每周）构建并通过 pkg.FreeBSD.org（/quarterly，而非通常的 /latest）发布。4 月 1 日（不开玩笑），2014Q2 分支创建，首批构建随后不久开始。
+portmgr@ 幕后工作之一叫做 portmgr-feedback@。这最初是 Port 管理器名誉成员 Mark Linimon 的工作，是一种将他 portmgr@ 和 bugmeister@ 职责结合起来的方式。当 Port 过时、陈旧、无法抓取或处于某种失修状态时，维护者会被联系，并抄送 portmgr-feedback@。维护者的任何回复都由 portmgr@ 的各位成员负责设法解决。大多数回复是贡献者的最后努力，他们只是希望自己的 Port 得到更新。近几个月，portmgr-lurkers 的成员在这个岗位上得到了历练。
+
+## 给准 Porter 的建议
+
+为所有 Port 启用 staging 是 Ports 树的未来。在旧的树模型中，你会在临时目录中编译 Port，然后以 root 身份将其安装到目标位置。如果 Port 准备不当，或者安装阶段出了问题，你可能会留下不完整安装的残余。使用 staging 时，你的 Port 在临时目录中构建，然后安装到暂存目录，完成时生成一个 tarball。你的 Port 正是从这个 tarball 安装到最终位置。第一步是从 Port 的 Makefile 中删除 `NO_STAGEDIR=yes`。接下来的步骤因你 Port 的构建系统而异。有时可能只需更改 Makefile 中的某些构建目标，有时则可能需要自定义安装阶段。这正是你作为 porter 需要发挥想象力的地方。好在许多人已经为自己的 Port 启用了 staging，树中已有不少好例子。维护 Port 最单调的任务之一是生成 plist。如果你的 Port 已正确 staging，只需执行命令 `make makeplist`，基础设施就会将列表输出到标准输出，你可以将此输出重定向到 pkg-plist，工作就差不多完成了。（你已经对自己的 Port 做了完整测试，对吧？:-D）如果你的 Port 依赖 cmake 构建，那你的幸运超乎想象。你无需在 Makefile 中为 staging 嵌入任何额外指令，基础设施会自动处理，你只需捕获 plist。更多关于 staging 的信息可阅读 <https://wiki.freebsd.org/ports/StageDir>。
 
 ## 为改善 Ports 树尽一份力
 
-前文提到的 **ports-mgmt/tinderbox** 和 **ports-mgmt/poudriere** 构建系统的配套工具是 **ports-mgmt/porttools**。借助这些工具，你可以创建新的 Port、通过 `send-pr.1` 为更新提交 PR，甚至通过执行 `port test` 命令将其当作简易构建系统使用。更多信息请阅读 <http://www.freebsd.org/doc/en/books/porters-handbook/testing-porttools.html>。
-
-安装这些工具时，你还会获得另一个出色的 porter 工具 `portlint.1`。正如 `lint.1` 帮你剔除 C 程序中的瑕疵，portlint 运用启发式规则帮你发现错误的空白、位置不当的指令，并提供大量其他提示与建议来改进你的 Port。例如，执行：
+在任何时刻，所有 Port 中大约有 20% 到 25% 无人维护。孤儿 Port 也需要更新！如果你系统上安装了其中一个，请考虑收养它。以下 shell 脚本会生成你系统上已安装但没有维护者的 Port 列表：
 
 ```sh
-portlint -C /usr/ports/devel/fakeport # 这只是示例
+cd /usr/ports; grep -F "`for o in \`pkg_info -qao\` ; \ do echo "|/usr/ports/${o}|" ; done`" `make -V INDEXFILE` | \ grep -i \|ports@freebsd.org\| | cut -f 2 -d \|
 ```
 
-可能得到类似这样的输出：
+一旦找出了候选 Port，请做一番研究，看它是否需要更新，并提交问题报告来更新并认领该 Port。更多关于收养 Port 的信息见 <http://www.freebsd.org/doc/en/articles/contributing-ports/adopt-port.html>。Ports 树为你提供了大量提升可用性的软件，但这一切不会自己发生。它是用户驱动的努力，所以请以某种方式参与进来，无论是收养一个 Port，还是为其他 Port 提供补丁。
 
-```sh
-WARN: Makefile: [14]: possible direct use of command "env" found. use ${SETENV} instead.
-WARN: Makefile: only one MASTER_SITE configured. Consider adding additional mirrors.
-WARN: Makefile: "RUN_DEPENDS" has to appear earlier.
-WARN: Consider to set DEVELOPER=yes in /etc/make.conf
-0 fatal errors and 5 warnings found.
-```
+## 未来展望
 
-于是我采纳建议，在 **/etc/make.conf** 中加入 `DEVELOPER=yes`。这本身对 portlint 无益，但会在构建 Port 时给出面向开发者的详细输出，颇为有用。其他警告则需要你这位 porter 仔细审视，判断是否需要采取额外行动。请记住：我们驾驭 portlint，而不是 portlint 驾驭我们。它的警告仅供指导参考。
+pkgng 的支持基础设施已经开发了两年有余，将取代旧的 `pkg_*` 支持。现已决定，所有活跃的 FreeBSD 分支上的旧 `pkg_*` 软件将于 2014 年 9 月 1 日停用（EOL）。建议大家在正式投入使用前，先在自己的测试环境中试用 `pkg(8)`。用不了多久，你就会体会到为 Ports 提供完整二进制更新的好处。即使你更愿意从源码编译，也仍能享受现代打包系统带来的便利。关于 pkgng 的更多信息，可查阅 FreeBSD wiki（<https://wiki.freebsd.org/pkgng>）以及本期相关文章。
 
-Ports 树是 FreeBSD 的增值软件集合。它是全球贡献者协作的成果，每个人都为让它变得更好一点点而尽了一份力。向所有伸出援手的人致以诚挚的“谢谢”。
+- <http://fb.me/portmgr> —— “赞”我们
+- <http://twitter.com/freebsd_portmgr> —— 关注我们
+- <http://blogs.freebsdish.org/portmgr/> —— 我们的博客
+- <https://plus.google.com/u/0/communities/108335846196454338383> —— 在 G+ 上 +1 我们
 
-- <http://fb.me/portmgr> — 为我们点赞
-- <http://twitter.com/freebsd_portmgr> — 关注我们
-- <http://blogs.freebsdish.org/portmgr/> — 我们的博客
-- <https://plus.google.com/u/0/communities/108335846196454338383> — 在谷歌+ 上圈我们
+---
 
-## 给准 Port 开发者的建议
-
-使用（半）自动化的构建系统来测试你的 Port。在上一期中，我们推荐订阅 <http://redports.org> 来测试你的 Port。它对所有人开放，旨在服务公共利益。有些人可能拥有必要的硬件资源来搭建自己的构建系统。如果你是其中之一，那么 Ports 树中有一些工具可以尝试。最初的构建系统是老牌的 Tinderbox，在 Ports 树中以 **ports-mgmt/tinderbox** 找到，或其前沿版本 **ports-mgmt/tinderbox-devel**。可在其网站 <http://tinderbox.marcuscom.com/> 阅读更多信息。近年来出现了一套名为 Poudriere 的更新构建系统（这个名字大致译自法语，意为火药桶）。它可在 Ports 树中找到，名称为 **ports-mgmt/poudriere**，连同其前沿版本 **ports-mgmt/poudriere-devel**。可在其网站 <http://fossil.etoilebsd.net/poudriere> 阅读更多。Poudriere 构建系统现已成为 Ports 管理团队执行 -exp 测试和软件包构建的基础。
-
-选择适合你的构建系统，善用它来测试构建 Port，验证它们能否干净地安装和卸载，甚至搭建你自己的私有软件包系统。
+**Thomas Abthorpe** 是服务器管理员，在行业内拥有逾 20 年经验。他于 2007 年 8 月获得 Ports commit 权限，2010 年 3 月加入 Ports 管理团队，2012 年 7 月当选 FreeBSD 核心团队成员。在忙完 FreeBSD 事务之余，他在“Bicycles for Humanity”担任见习自行车技师。

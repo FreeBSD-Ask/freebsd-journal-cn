@@ -1,10 +1,11 @@
 # SVN 动态
 
-作者：Glen Barber
+- 原文：[svn update](http://issue.freebsdfoundation.org/publication/?m=33057&i=237975&p=40)
+- 作者：**Glen Barber**
 
 SVN 动态栏目通常会介绍即将出现在 FreeBSD 新版本中的特性。
 
-本期与发布时间略有重叠。
+不过，本期与一次发布略有重叠。
 
 因此，FreeBSD 发布工程团队的 Glen Barber 代表整个团队，不再列举即将出现在新版本中的特性，转而向 FreeBSD 社区和所有 FreeBSD 开发者致谢，感谢他们为 FreeBSD 10.1-RELEASE 付出的辛勤工作。
 

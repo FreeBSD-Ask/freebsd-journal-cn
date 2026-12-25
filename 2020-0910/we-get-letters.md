@@ -1,6 +1,6 @@
 # 读者来信
 
-- 原文链接：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2020/11/We-Get-Letters.pdf)
+- 原文：[We Get Letters](https://freebsdfoundation.org/wp-content/uploads/2020/11/We-Get-Letters.pdf)
 - 作者：**Michael W Lucas**
 
 > 噢，勇猛无畏、一无是处的来信专栏君：
@@ -80,4 +80,4 @@
 有问题想问 Michael？
 请发送至 <letters@freebsdjournal.org>
 
-**MICHAEL W LUCAS**（<https://mwl.io>）最新出版的图书是《SNMP Mastery》和《Terrapin Sky Tango》。
+**Michael W Lucas**（<https://mwl.io>）最新出版的图书是《SNMP Mastery》和《Terrapin Sky Tango》。

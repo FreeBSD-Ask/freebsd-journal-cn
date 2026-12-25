@@ -1,6 +1,6 @@
 # 基金会致信
 
-- 原文：[Foundation Letter](https://freebsdfoundation.org/our-work/journal/browser-based-edition/migrating-jail-management-from-warden-to-iocage/)
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2015/11/Letter-From-the-Foundation.pdf)
 - 作者：**George Neville-Neil**
 
 ## 在岁末之际
@@ -11,4 +11,4 @@
 
 **George Neville-Neil**
 
-代表《FreeBSD 期刊》敬上
+代表《FreeBSD 期刊》编辑委员会敬上

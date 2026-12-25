@@ -1,6 +1,7 @@
 # 活动日历
 
-- 作者：**ANNE DICKISON** 与 **DRU LAVIGNE**
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2020/01/Events-Calendar.pdf)
+- 作者：**Anne Dickison** 与 **Dru Lavigne**
 
 以下 BSD 活动将于 2020 年 3 月底前举行。
 
@@ -42,7 +43,7 @@ FreeBSD 基金会联合 simPRO Software，将于 1 月 14 日在 linux.conf.au �
 
 <https://2020.apricot.net/>
 
-作为亚太地区最大的国际互联网会议，亚太地区互联网运营技术区域性会议（APRICOT）汇集来自 50 多个国家的全球顶尖互联网工程师、运营商、研究人员、服务提供商、用户和政策社区，进行教学、展示和人脉拓展。
+作为亚太地区最大的国际互联网会议，亚太地区互联网运营技术区域性会议（APRICOT）汇集来自 50 多个国家的全球顶尖互联网工程师、运营商、研究人员、服务提供商、用户和政策社区，教学、展示、拓展人脉。
 
 ## SCaLE 18x
 

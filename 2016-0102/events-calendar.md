@@ -1,6 +1,6 @@
 # 活动日历
 
-- 原文：[Events Calendar](https://freebsdfoundation.org/our-work/journal/browser-based-edition/performance-tuning/)
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2016/03/Events-Calendar.pdf)
 - 作者：**Dru Lavigne**
 
 截至 2016 年 4 月。以下 BSD 相关会议将于 2016 年 3 月和 4 月举行。这些活动的更多信息，以及本地用户组会议，可在 <www.bsdevents.org> 查询。
@@ -15,7 +15,7 @@
 
 这是面向基于 BSD 的系统用户和开发者的年度 BSD 技术大会。会议为期数天，提供多场研讨会、演讲、开发者峰会，并提供参加 BSDA 认证考试的机会（可选英语或日语）。本次活动需要报名注册。
 
-## Hackathon
+## 黑客马拉松
 
 4 月 22–24 日
 
@@ -23,7 +23,7 @@
 
 <https://wiki.freebsd.org/DevSummit/201604>
 
-第二届年度 Hackathon 与 DevSummit 将在埃森的 LinuxHotel 举行。活动向 FreeBSD 提交者和贡献者开放。食宿收取少量费用。
+第二届黑客马拉松与 DevSummit 将在埃森的 LinuxHotel 举行。活动向 FreeBSD 提交者和贡献者开放。食宿收取少量费用。
 
 ## LinuxFest NorthWest
 

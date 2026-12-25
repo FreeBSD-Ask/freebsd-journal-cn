@@ -1,6 +1,7 @@
 # FreeBSD 新面孔
 
-作者：**DRU LAVIGNE**
+- 原文：[New Faces of FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2019/09/New-Faces-of-FreeBSD.pdf)
+- 作者：**Dru Lavigne**
 
 本专栏旨在聚焦近期获得提交权限的贡献者，并把他们介绍给 FreeBSD 社区。本期聚焦 3 月获得 src 权限的 Mitchell Horne。
 
@@ -36,4 +37,4 @@
 
 ---
 
-**DRU LAVIGNE** 是 FreeBSD 文档提交者，《BSD Hacks》和《The Best of FreeBSD Basics》的作者。
+**Dru Lavigne** 是 FreeBSD 文档提交者，《BSD Hacks》和《The Best of FreeBSD Basics》的作者。

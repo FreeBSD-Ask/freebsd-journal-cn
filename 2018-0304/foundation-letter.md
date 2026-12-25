@@ -1,6 +1,6 @@
 # 基金会来信
 
-**来自董事会的信**
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2018/04/Letter-From-the-Foundation.pdf)
 
 你好，欢迎来到 3/4 月刊，本期我们关注在桌面和笔记本上运行 FreeBSD。本期有四篇主要文章：John Baldwin 谈论让挂起的系统恢复运行有多难，Ken Moore 介绍桌面范式，Allan Jude 全面讲述 OpenZFS 接下来的新内容。我则被拉去写一篇关于在各种现代笔记本上运行 FreeBSD 的文章——这对我而言挺有趣，因为正是笔记本把我带入了 BSD 世界，尤其是 FreeBSD。
 
@@ -10,7 +10,7 @@
 
 1994 年我回到美国时，仍想在笔记本上跑 BSD，那时 FreeBSD 2 已经发布。当时 FreeBSD 是在 Intel 硬件上运行最佳的 BSD，因为 FreeBSD 关注的是商品硬件（也就是 Intel 处理器）上的“如磐石般稳固的性能”。我从一个朋友那里买了一台二手 Winbook 笔记本，装上了 FreeBSD 2.2.2，并从此一直在笔记本上运行 FreeBSD，距离第一次安装 NetBSD 0.8 已近 25 年。
 
-因此，作为一名长期在笔记本上运行 FreeBSD 的老兵，我可以断言：现在是从未有过的在笔记本上运行 FreeBSD 的最佳时机。
+因此，作为一名长期在笔记本上运行 FreeBSD 的老兵，我可以断言：现在是在笔记本上运行 FreeBSD 的最佳时机，前所未有。
 
 **George Neville-Neil**
 

@@ -1,13 +1,11 @@
 # 基金会来信：现在开课
 
-- 原文：[Foundation Letter: Class Is Now in Session](https://freebsdfoundation.org/wp-content/uploads/2016/04/Letter-From-the-Foundation.pdf)
+- 原文：[Foundation Letter](https://freebsdfoundation.org/wp-content/uploads/2016/04/Letter-From-the-Foundation.pdf)
 - 作者：**George Neville-Neil**
 
-代表 FreeBSD 期刊编辑委员会
+FreeBSD 起源于研究社区，在 20 世纪 70 年代和 80 年代曾部分获得 DARPA 资助。正如本期所示，FreeBSD 与研究和教学的紧密合作延续至今。
 
-本期聚焦 FreeBSD 在研究和教学领域漫长而丰硕的历史。FreeBSD 起源于研究社区，在 20 世纪 70 年代和 80 年代曾部分获得 DARPA 资助。正如本期所示，FreeBSD 与研究和教学的紧密合作延续至今。
-
-DTrace 等高级追踪系统是 FreeBSD 的标准特性，借助它们可以重新思考操作系统课程的教学方式。剑桥大学的 Robert Watson 两年来一直在使用追踪和 FreeBSD 教授研究生课程，我也在各种会议和工业场景中为从业者教授过类似版本。我们构建和开设这门课程的经验详见《用 FreeBSD 教学——通过追踪、分析与实验》一文，该课程还以宽松许可证在线发布。
+在 Unix 及类 Unix 系统主导高校的 40 年里，操作系统课程变化不大。变的是流派，教学方式却未变。DTrace 等高级追踪系统是 FreeBSD 的标准特性，借助它们可以重新思考操作系统课程的教学方式。剑桥大学的 Robert Watson 两年来一直在使用追踪和 FreeBSD 教授研究生课程，我也在各种会议和工业场景中为从业者教授过类似版本。我们构建和开设这门课程的经验详见《用 FreeBSD 教授操作系统：跟踪、分析与实验》一文，该课程还以宽松许可证在线发布。
 
 Kirk McKusick 带我们回顾快速文件系统（Fast File System）的历史——它是寿命最长的 Unix 文件系统，从 1979 年至今一直处于持续研究和改进之中。FFS 是服务器、桌面、笔记本和嵌入式系统部署的事实标准。
 
@@ -17,7 +15,7 @@ Kirk McKusick 带我们回顾快速文件系统（Fast File System）的历史�
 
 大多数人认为开源主要发生在网上，但事实证明，面对面交流仍是推动项目顺利前进、向项目引入新人的重要方式。请阅读 Rodrigo Osorio 撰写的 FOSDEM 报道。FOSDEM 是一场大型会议，每年有超过 5000 名与会者。
 
-2016 年已步入正轨，我们已经在日本东京举办了首届重大 BSD 会议 AsiaBSDCon。BSDCan 即将于 6 月举行，EuroBSD 则在秋季。届时会有大量与 FreeBSD 世界面对面交流的机会。如果你无法亲临现场，FreeBSD 期刊会为你带来最新消息。
+2016 年已经过去了不少时间，我们已经在日本东京举办了今年首场大型 BSD 会议 AsiaBSDCon。BSDCan 即将于 6 月举行，EuroBSD 则在秋季举行。届时会有大量与 FreeBSD 世界面对面交流的机会。如果你无法亲临现场，FreeBSD 期刊会为你带来最新消息。
 
 此致，
 

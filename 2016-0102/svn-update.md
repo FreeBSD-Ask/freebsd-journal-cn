@@ -1,10 +1,11 @@
 # SVN 动态
 
+- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2016/03/svn-Update.pdf)
 - 作者：**Steven Kreuzer**
 
 新年伊始，我们已迎来几项令人兴奋的更新，凸显了 FreeBSD 对高性能网络的持续投入。此外，FreeBSD 正迅速成为虚拟化项目中成熟而强大的平台，无论作为裸机上的宿主机，还是云中的客户机。你很快就能将生产机器升级到 10.3-RELEASE，与此同时，也应密切关注 HEAD，因为 2016 年对 11-CURRENT 来说将是令人激动的一年。
 
-## 支持异步 I/O 的新 sendfile(2)
+## 支持异步 I/O 的新 **sendfile(2)**
 
 进入 HEAD 的最令人兴奋的变化，是新增了 **sendfile(2)** 系统调用的实现。这是 NGINX 与 Netflix 持续合作的成果，新的 sendfile 通过支持异步 I/O，显著加速了大型 TCP 数据传输。更妙的是，新 sendfile 可直接替换旧版，因此你无需修改应用即可利用这些改进。在旧版 sendfile 因磁盘 I/O 阻塞的场景下，现在能获得显著更好的性能。（<https://svnweb.freebsd.org/changeset/base/293439>）
 
@@ -14,11 +15,11 @@ bhyve 的开发依然十分活跃，并迅速获得广泛采用。最近的一�
 
 ## EC2 增强型网络默认启用
 
-也称为 SR-IOV（Single Root I/O Virtualization，单根 I/O 虚拟化），这项 PCIe 规范的扩展让网卡等设备对 hypervisor 或客户机操作系统而言呈现为多个独立的物理设备。SR-IOV 使网络流量绕过虚拟化栈，从而获得几乎与非虚拟化环境相同的网络性能。在为 Amazon Web Services 构建 EC2 镜像时，SR-IOV 现已默认启用。（<https://svnweb.freebsd.org/changeset/base/293739>）
+也称为 SR-IOV（Single Root I/O Virtualization，单根 I/O 虚拟化），这项 PCIe 规范的扩展让网卡等设备对管理程序或客户机操作系统而言呈现为多个独立的物理设备。SR-IOV 使网络流量绕过虚拟化栈，从而获得几乎与非虚拟化环境相同的网络性能。在为 Amazon Web Services 构建 EC2 镜像时，SR-IOV 现已默认启用。（<https://svnweb.freebsd.org/changeset/base/293739>）
 
 ## LLDB 在 amd64 和 arm64 上默认启用
 
-LLDB 是下一代高性能调试器，以 BSD 风格许可证发布。大量测试表明其表现与树内 gdb 版本相当，随后它被提升为 amd64 和 arm64 上的默认调试器。LLDB 也对 FreeBSD 的 arm、mips、i386 和 powerpc 提供了一定程度的支持，但尚不能在这些平台上取代 gdb 作为默认调试器。（<https://svnweb.freebsd.org/changeset/base/292350>）
+LLDB 是下一代高性能调试器，以 BSD 风格许可证发布。大量测试表明其表现与树内 gdb 版本相当，随后它升格为 amd64 和 arm64 上的默认调试器。LLDB 也对 FreeBSD 的 arm、mips、i386 和 powerpc 提供了一定程度的支持，但尚不能在这些平台上取代 gdb 作为默认调试器。（<https://svnweb.freebsd.org/changeset/base/292350>）
 
 ## ZFS 启动环境
 

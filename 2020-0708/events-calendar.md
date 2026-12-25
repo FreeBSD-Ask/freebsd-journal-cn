@@ -1,8 +1,9 @@
 # 活动日历
 
-截至 2020 年 10 月的 BSD 活动
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2020/09/Events-Calendar.pdf)
+- 作者：**Anne Dickison**
 
-- 作者：**ANNE DICKISON**
+截至 2020 年 10 月的 BSD 活动
 
 ## FreeBSD Fridays：101 系列课程
 
@@ -45,7 +46,7 @@ Jail 普遍被视为 FreeBSD 的杀手级特性之一，但常被误解。本讲
 
 8 月 7 日：BSD 快速文件系统的历史 —— Dr. Marshall Kirk McKusick
 
-这一期 FreeBSD Friday 略有不同。我们与 USENIX 协会及 Marshall Kirk McKusick 博士合作，为你带来 BSD 快速文件系统的历史。Kirk 以简短介绍开场，随后播放 USENIX FAST ’15 主题演讲：A Brief History of the BSD Filesystem。演讲结束后，Kirk 回到现场进行实时问答。
+这一期 FreeBSD Friday 略有不同。我们与 USENIX 协会及 Marshall Kirk McKusick 博士合作，为你带来 BSD 快速文件系统的历史。Kirk 以简短介绍开场，随后播放 USENIX FAST ’15 主题演讲：A Brief History of the BSD Filesystem。演讲结束后，Kirk 回到现场做实时问答。
 
 8 月 14 日：ZFS 入门 —— Dan Langille
 
@@ -111,4 +112,4 @@ FreeBSD 以稳定与安全著称。许多人知道它自带的防火墙，但 au
 
 延续 2019 年的成功，nerdear.la 将成为一场致力于科技普及与推进的线上活动。基金会团队成员将介绍项目的简短历史、现状以及未来可能的发展。
 
-欢迎投稿！！请联系 Jim Maurer 投递文章选题（<jmaurer@freebsdjournal.com>）
+欢迎投稿！请联系 Jim Maurer 提出文章选题（<jmaurer@freebsdjournal.com>）。

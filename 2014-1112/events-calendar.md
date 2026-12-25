@@ -1,5 +1,6 @@
 # 活动日历
 
+- 原文：[Events Calendar](http://issue.freebsdfoundation.org/publication/?m=33057&i=237975&p=44)
 - 作者：**Dru Lavigne**
 
 以下是 2015 年第一季度计划召开的 BSD 相关会议。更多活动信息和本地用户组会议可访问 bsdevents.org。
@@ -12,7 +13,7 @@
 
 <https://fosdem.org/2015/>
 
-FOSDEM 是一场免费活动，为开源社区提供相聚、交流思想和协作的场所。这一年度活动每年吸引超过 5000 名参与者。今年的活动设有 BSD 开发室、博览会区的 FreeBSD 展位和参加 BSDA 认证考试的机会。
+FOSDEM 是一场免费活动，为开源社区提供相聚、交流思想和协作的场所。这一年度活动每年吸引超过 5,000 名参与者。今年的活动设有 BSD 开发者房间、博览会区的 FreeBSD 展位和参加 BSDA 认证考试的机会。
 
 ## SCALE
 
@@ -22,7 +23,7 @@ FOSDEM 是一场免费活动，为开源社区提供相聚、交流思想和协�
 
 <http://www.socallinuxexpo.org/scale13x/>
 
-第 13 届年度南加州 Linux 博览会再次提供若干 FreeBSD 相关演讲、博览会区的 FreeBSD 展位和参加 BSDA 认证考试的机会。本次活动需付费注册。
+第 13 届年度南加州 Linux 博览会再次提供若干 FreeBSD 相关演讲、博览会区的 FreeBSD 展位和参加 BSDA 认证考试的机会。本次活动需缴纳少量注册费。
 
 ## GREAT WIDE OPEN
 
@@ -42,7 +43,7 @@ FOSDEM 是一场免费活动，为开源社区提供相聚、交流思想和协�
 
 <http://2015.asiabsdcon.org/>
 
-这是面向基于 BSD 系统用户和开发者的年度 BSD 技术大会。活动提供数天的研讨会、演讲、开发者峰会和参加 BSDA 认证考试的机会。本次活动需注册。
+这是面向基于 BSD 系统的用户和开发者的年度 BSD 技术大会。活动提供数天的研讨会、演讲、开发者峰会和参加 BSDA 认证考试的机会。本次活动需注册。
 
 ---
 

@@ -1,6 +1,7 @@
 # SVN 动态
 
-作者：**STEVEN KREUZER**
+- 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2018/02/svn-Update.pdf)
+- 作者：**STEVEN KREUZER**
 
 FreeBSD 相比 Linux 有何优势？这是我常被问到的问题，却难以回答，因为 FreeBSD 有很多方面做得很好。从何说起？你可以滔滔不绝地讲它健壮的网络栈，或 DTrace 和 Capsicum 等前沿技术。然而我认为 FreeBSD 真正出彩的领域是存储。开发者不仅花大量时间确保你写入磁盘的 0 和 1 以正确顺序落盘，还要尽可能快地完成。不仅如此，他们还要确保这些 0 和 1 以正确的顺序、尽可能快地读回。无论你只是在笔记本上归档家庭照片，还是向网络上数千客户端提供多 PB 的 ZFS 卷，FreeBSD 都提供了健壮可靠的平台来满足你的存储需求。
 
@@ -26,7 +27,7 @@ FS 使用屏障写异步初始化 inode，确保 inode 块在对应的 cylinder 
 
 <https://svnweb.freebsd.org/changeset/base/325887>
 
-通常，上层代码会原子性地验证进程未在退出并持有进程。在一种情况下，我们用 `uwrite()` 将探测到的指令复制到每线程的临时空间块，但 `copyout()` 可用于此目的；此变更实质上回退了 r227291。
+通常，上层代码会原子性地验证进程未在退出并持有该进程。在一种情况下，我们用 `uwrite()` 将探测到的指令复制到每线程的临时空间块，但 `copyout()` 可用于此目的；此变更实质上回退了 r227291。
 
 ## 优化 telldir(3)
 
@@ -44,7 +45,7 @@ FS 使用屏障写异步初始化 inode，确保 inode 块在对应的 cylinder 
 
 <https://svnweb.freebsd.org/changeset/base/326544>
 
-manu@ 在 freebsd-current@ 邮件列表报告 `nfsrv_checkgetattr()` 中存在显著性能损失，由状态锁的获取/释放引起，即便没有发出写委托时也是如此。此补丁向 NFSv4 服务器添加了未完成写委托的计数。该计数允许 `nfsrv_checkgetattr()` 在计数为 0 时不获取任何锁即返回，避免了无写委托时的性能损失。
+manu@ 在 freebsd-current@ 邮件列表报告 `nfsrv_checkgetattr()` 中存在显著性能损失，由状态锁的获取/释放引起，即便没有发出写委托也是如此。此补丁向 NFSv4 服务器添加了未完成写委托的计数。该计数允许 `nfsrv_checkgetattr()` 在计数为 0 时不获取任何锁即返回，避免了无写委托时的性能损失。
 
 ## zfsd 应能对消失并返回的 L2ARC 执行 online
 

@@ -1,8 +1,10 @@
 # 用 DTrace 排查 LDAP 连接过剩
 
+- 原文：[Diagnosing Excess LDAP Connections Using DTrace](https://freebsdfoundation.org/wp-content/uploads/2019/05/Excess-LDAP-Connection-Using-DTrace.pdf)
+
 我管理着我们计算机科学系的大数据集群，最近遇到了一个有趣的问题，并用 DTrace 完成了诊断。以下是事情经过。
 
-我为实验练习搭建了几台学生可访问的 FreeBSD 机器。学生通常通过 SSH 与 PAM 组合登录分配给他们的集群机器，并向系里的 LDAP 服务器进行身份认证。LDAP 服务器提供学生所需的全部信息，比如校验密码是否正确、家目录在哪里、用什么 shell。对于某些系统，不允许学生访问。这些节点在 **/etc/ssh/sshd_config** 中有一行 `AllowedUsers`，列出允许登录的账户。这套设置已正常运行多个学期，并集成到安装脚本中，让用户从系统安装之初就能登录。
+我为实验练习搭建了几台学生可访问的 FreeBSD 机器。学生通常通过 SSH 与 PAM 组合登录分配给他们的集群机器，并向系里的 LDAP 服务器认证身份。LDAP 服务器提供学生所需的全部信息，比如校验密码是否正确、家目录在哪里、用什么 shell。对于某些系统，不允许学生访问。这些节点在 **/etc/ssh/sshd_config** 中有一行 `AllowedUsers`，列出允许登录的账户。这套设置已正常运行多个学期，并集成到安装脚本中，让用户从系统安装之初就能登录。
 
 学期中间的某一天，我办公室的电话响了。IT 部门的同事告诉我，他们从大数据集群子网收到了大量打到两台 LDAP 服务器的请求。他给了我几个在日志中出现最频繁的 IP 地址。有些机器每秒发起多次请求——而正常情况下这个数字应该小得多。这显然不正常，不该有这么高的频率。挂断电话后，我把排查范围集中到他提到的几台机器上。一份简短的“问题机器”清单是个不错的起点，给了我聚焦调查的素材，也便于和表现正常的系统做对比。
 
@@ -29,7 +31,7 @@ sudo dtrace -n 'tcp:::send {@[execname, args[2]->ip_daddr == "IP.address.LDAP.se
 
 ssh 和 sudo 都在使用 LDAP 服务器——前者用于让特定用户登录系统，后者用于授予权限执行某些本地特权操作。记得我使用这套配置已有多年，但直到最近才收到 IT 部门关于这些连接的投诉。这次跟踪只显示了一台机器的情况，可以想象这个子网（至少 40 台配置相同的 FreeBSD 和 Linux 节点）总共向 LDAP 服务器发起多少请求。显然，这必须解决，否则这些机器面临被永久封禁网络的风险——在学期中间学生和研究人员正使用这些机器做实验时，这可不是什么好消息。
 
-与 IT 部门商议后，他们建议我启用 **nscd(8)**，即名称服务缓存守护进程。思路是用缓存服务从本地缓存返回结果，而不是每次请求都直接联系 LDAP 服务器。由于 LDAP 服务器返回的信息不会经常变化，本地缓存应该能减轻服务器负载，也会提升本地请求查询的性能。阅读 FreeBSD 上 nscd、nscd.conf 和 nsswitch.conf 的相关 man 页后，我用以下命令启用了 nscd：
+与 IT 部门商议后，他们建议我启用 **nscd(8)**，即名称服务缓存守护进程。思路是用缓存服务从本地缓存返回结果，而不是每次请求都直接联系 LDAP 服务器。由于 LDAP 服务器返回的信息不会经常变化，本地缓存应该能减轻服务器负载，也会提升本地请求查询的性能。阅读 FreeBSD 上 nscd、nscd.conf 和 nsswitch.conf 的相关手册页后，我用以下命令启用了 nscd：
 
 ```sh
 # sysrc nscd_enable=yes
@@ -62,14 +64,14 @@ rpc: files
 
 显然，nscd 并未如预期那样解决问题，我不得不重新分析。在网上搜索其他人可能遇到的类似问题时，我没有找到与我的问题直接相关的内容。不过，我找到了一些关于 pam_ldap 的讨论，这正是我在集群节点上用来连接 LDAP 服务器的客户端。原来，FreeBSD 的这个 Port 自 2016 年 4 月 1 日起就没有收到过任何更新，而且据一些用户反映，这个软件从一开始就设计得很糟糕。有人推荐了由 Arthur de Jong 编写并维护的替代客户端：nss-pam-ldapd（<https://arthurdejong.org/nss-pam-ldapd/>）。
 
-在 **/usr/ports/net/nss-pam-ldapd** 下的 Port 描述（`cat pkg-descr`）中，除其他事项外还列出了”less connections to the LDAP server”。这听起来正是我要找的，于是我在产生大量请求的某台集群节点上做了测试安装。
+在 **/usr/ports/net/nss-pam-ldapd** 下的 Port 描述（`cat pkg-descr`）中，除其他事项外还列出了“less connections to the LDAP server”。这听起来正是我要找的，于是我在产生大量请求的某台集群节点上做了测试安装。
 
 nss-pam-ldapd 软件不仅完全从头设计，并与名为 nslcd 的本地缓存服务集成，而且文档完善。此外，该软件持续维护，FreeBSD Port 的最近一次更新是在 2018 年 11 月——也就是本文撰写之时。这些改动无需重启系统即可实施。一句警告：**/etc/pam.d** 或 **/etc/nsswitch.conf** 中的文件出错可能让你被系统锁在外面，连 root 用户也不例外。发生这种情况时，需要在单用户模式或使用 live CD 修复。
 
-改动落实、nslcd 服务启动后，我再次运行 DTrace 脚本。在第一列中我看到 nslcd 连接 LDAP 服务器的条目（之前我已停用 nscd，因为它没起作用）。现在由这个缓存守护进程发起调用，向本地服务（sudo 和 ssh）提供所需信息。DTrace 输出中到 LDAP 服务器的连接数大幅下降。在服务器一侧，IT 部门也确认流量已恢复正常水平。不必说，我在其他所有机器上都部署了 nss-pam-ldapd 服务和 nslcd。我还更新了安装脚本，在系统安装时使用 nss-pam-ldapd 替代 pam-ldap。注意，还有一个支持 SASL 的版本，名为 nss-pam-ldapd-sasl。
+改动落实、nslcd 服务启动后，我再次运行 DTrace 脚本。在第一列中我看到 nslcd 连接 LDAP 服务器的条目（之前我已停用 nscd，因为它没起作用）。现在由这个缓存守护进程发起调用，向本地服务（sudo 和 ssh）提供所需信息。DTrace 输出中到 LDAP 服务器的连接数大幅下降。在服务器一侧，IT 部门也确认流量已恢复正常水平。不用说，我在其他所有机器上都部署了 nss-pam-ldapd 服务和 nslcd。我还更新了安装脚本，在系统安装时使用 nss-pam-ldapd 替代 pam-ldap。注意，还有一个支持 SASL 的版本，名为 nss-pam-ldapd-sasl。
 
-这次排查令人愉快的一点是，我几乎不用自己费神去写 DTrace 探针。我可以直接从 FreeBSD wiki 上的 DTrace 单行命令库（<https://wiki.freebsd.org/DTrace/One-Liners>）中取用。那里已经有一些现成的、开箱即用的单行命令，覆盖存储、网络、系统调用等多个领域。稍加修改，就能构造出提供所需信息的探针，帮助诊断更棘手的问题。 •
+这次排查令人愉快的一点是，我几乎不用自己费神去写 DTrace 探针。我可以直接从 FreeBSD wiki 上的 DTrace 单行命令库（<https://wiki.freebsd.org/DTrace/One-Liners>）中取用。那里已经有一些现成的、开箱即用的单行命令，覆盖存储、网络、系统调用等多个领域。稍加修改，就能构造出提供所需信息的探针，帮助诊断更棘手的问题。
 
 ---
 
-**BENEDICT REUSCHLING** 于 2009 年加入 FreeBSD 项目。2010 年获得完整文档提交权限后，他积极指导他人成为 FreeBSD 提交者。他于 2015 年加入 FreeBSD 基金会，现任副总裁。Benedict 拥有计算机科学理学硕士学位，在德国达姆施塔特应用技术大学教授面向软件开发者的 UNIX 课程。他与 Allan Jude 共同主持每周的 BSDNow.tv（http://BSDNow.tv）播客。
+**Benedict Reuschling** 于 2009 年加入 FreeBSD 项目。2010 年获得完整文档提交权限后，他积极指导他人成为 FreeBSD 提交者。他于 2015 年加入 FreeBSD 基金会，现任副总裁。Benedict 拥有计算机科学理学硕士学位，在德国达姆施塔特应用技术大学教授面向软件开发者的 UNIX 课程。他与 Allan Jude 共同主持每周的 BSDNow.tv（<http://BSDNow.tv>）播客。

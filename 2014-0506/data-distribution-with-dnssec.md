@@ -1,6 +1,6 @@
 # 用 DNSSEC 分发数据
 
-- 原文：[Data Distribution With DNSSEC](https://freebsdfoundation.org/our-work/journal/browser-based-edition/networking/data-distribution-with-dnssec/)
+- 原文：[Data Distribution with DNSSEC](https://freebsdfoundation.org/wp-content/uploads/2014/05/Data-Distribution-With-DNSSEC.pdf)
 - 作者：**Michael W. Lucas**
 
 在公共网络中，信任身份是棘手问题。你如何确认一台服务器确实如它所声称的那样？在组织内部你可以有多种解决方案，但在公共互联网上，要么信任各种外部实体来验证身份（证书授权机构），要么自己手工搭建一套身份识别网络（OpenPGP 的信任网络）。DNS 安全扩展（DNS Security Extensions，DNSSEC）正在改变这一现状。
@@ -98,7 +98,7 @@ DBB17D0DE507BB4DE09180C6FE12BBEE20B96F2EF764D8A3E28EED45EBCCD6BA )
 
 那么：如果你花功夫配好了这些，客户端会看到什么？
 
-首先在浏览器中安装 DNSSEC/TLSA Validator（<https://www.dnssec-validator.cz/>）插件。希望在本文章付梓之时，它已成为正式的 FreeBSD Port。在此期间，Peter Wemm 已经在 FreeBSD 上构建了该插件的 Firefox 版本，并提供了补丁（<http://people.freebsd.org/~peter/MF-dnssec-tlsa_validator-2.1.1-freebsd-x64.diff.txt>）和 64 位二进制文件（<http://people.freebsd.org/~peter/MF-dnssec-tlsa_validator-2.1.1-freebsd-x64.xpi>）。如果你想为 FreeBSD 出一份力，把它做成 Port 会很有意义。
+首先在浏览器中安装 DNSSEC/TLSA Validator（<https://www.dnssec-validator.cz/>）插件。希望到本文付梓时，它已成为正式的 FreeBSD Port。在此期间，Peter Wemm 已经在 FreeBSD 上构建了该插件的 Firefox 版本，并提供了补丁（<http://people.freebsd.org/~peter/MF-dnssec-tlsa_validator-2.1.1-freebsd-x64.diff.txt>）和 64 位二进制文件（<http://people.freebsd.org/~peter/MF-dnssec-tlsa_validator-2.1.1-freebsd-x64.xpi>）。如果你想为 FreeBSD 出一份力，把它做成 Port 会很有意义。
 
 该插件新增了两个状态图标。如果站点的 DNS 使用了 DNSSEC，第一个图标会变绿；如果未使用，则显示略带红色的灰色小图标。没有 DNSSEC 并不值得大惊小怪。第二个图标在 SSL 证书与 TLSA 记录匹配时变绿，没有 TLSA 记录时变灰，证书与 TLSA 记录不匹配时变红。
 
@@ -114,4 +114,4 @@ DNSSEC 给了你一条替代的信任途径，跳出了传统而昂贵的 CA 模
 
 ---
 
-Michael W. Lucas 是《Absolute FreeBSD》《Absolute OpenBSD》和《DNSSEC Mastery》等书的作者。他与妻子和一大群老鼠住在密歇根州底特律。访问他的网站：<https://www.michaelwlucas.com>。
+**Michael W. Lucas** 是《Absolute FreeBSD》《Absolute OpenBSD》和《DNSSEC Mastery》等书的作者。他与妻子和一大群老鼠住在密歇根州底特律。访问他的网站：<https://www.michaelwlucas.com>。

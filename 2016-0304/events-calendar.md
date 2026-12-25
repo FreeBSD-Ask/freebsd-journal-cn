@@ -3,7 +3,7 @@
 - 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2016/04/Events-Calendar.pdf)
 - 作者：**Dru Lavigne**
 
-至 2016 年 6 月。2016 年 4 月至 6 月将举办以下 BSD 相关会议。这些活动和本地用户组会议的更多信息，请访问 <www.bsdevents.org>。
+本日历截至 2016 年 6 月。2016 年 4 月至 6 月将举办以下 BSD 相关会议。这些活动和本地用户组会议的更多信息，请访问 <www.bsdevents.org>。
 
 ## 黑客松
 
@@ -43,4 +43,4 @@
 
 <http://www.southeastlinuxfest.org/>
 
-第八届年度 SouthEast LinuxFest 是面向所有希望进一步了解开源软件的人士的社区活动。届时将有若干 FreeBSD 相关演讲，并在博览区设有 FreeBSD 展台。
+第八届年度 SouthEast LinuxFest 是面向所有希望进一步了解开源软件的人士的社区活动。届时将有若干 FreeBSD 相关演讲，博览会区也会设有 FreeBSD 展台。

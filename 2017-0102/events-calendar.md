@@ -1,8 +1,9 @@
 # 活动日历
 
-截至 2017 年 3 月
-
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2017/03/Events-Calendar.pdf)
 - 作者：**Dru Lavigne**
+
+截至 2017 年 3 月
 
 以下 BSD 相关会议将于 2017 年 3 月举行。
 

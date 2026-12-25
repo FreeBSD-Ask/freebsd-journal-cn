@@ -1,9 +1,9 @@
 # 活动日历
 
-- 原文：[Events Calendar](https://freebsdfoundation.org/our-work/journal/browser-based-edition/cloudabi/)
+- 原文：[Events Calendar](http://issue.freebsdfoundation.org/publication/?m=33057&i=278309&p=36)
 - 作者：**Dru Lavigne**
 
-截至 2015 年 11 月。11 月将举办以下 BSD 相关会议。这些活动和本地用户组会议的更多信息，请访问 <http://www.bsdevents.org>。
+11 月将举办以下 BSD 相关会议（截至 2015 年 11 月）。这些活动和本地用户组会议的更多信息，请访问 <http://www.bsdevents.org>。
 
 ## OpenRheinRuhr
 

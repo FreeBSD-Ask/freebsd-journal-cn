@@ -1,6 +1,7 @@
 # FreeBSD 12.0 工具链更新
 
-作者：**John Baldwin & Ed Maste**
+- 原文：[FreeBSD 12.0 Toolchain Update](https://freebsdfoundation.org/wp-content/uploads/2019/01/FreeBSD-12.0-Toolchain-Update.pdf)
+- 作者：**John Baldwin & Ed Maste**
 
 FreeBSD 12.0 延续了近期 FreeBSD 版本的趋势，从过时的 GPLv2 许可证工具链组件向现代工具链过渡。在 12.0 开发周期中，这项工作主要集中于两个领域：尽可能使用更多基于 LLVM 的工具链，以及改善对现代 GNU 工具链的支持。因此，开发者在 12.0 开发周期接近尾声时，开始使用现代工具链独有的特性。
 
@@ -8,9 +9,9 @@ FreeBSD 12.0 延续了近期 FreeBSD 版本的趋势，从过时的 GPLv2 许可
 
 FreeBSD 10.0 和 11.0 使用 clang C 和 C++ 编译器作为 x86 和小端 ARM 架构的默认系统编译器。但是，clang 生成的目标文件通过 GNU BFD 链接器链接为二进制文件和可执行文件。对于 x86 和 32 位 ARM，使用基本系统中的旧版 GPLv2 链接器。对于 64 位 ARM，必须从 Ports 安装 GPLv3 链接器。
 
-过去几年，LLVM 开发者对 LLD 链接器进行了大幅改进。FreeBSD 开发者通过补丁以及使用 FreeBSD 的基本系统和 Ports 作为大型测试基础，发现并修复 bug 和缺失功能，为这项工作做出了贡献。因此，FreeBSD 12.0 现在为 64 位 x86、64 位 ARM 和 ARMv7 架构提供 LLD 作为链接器，取代了 GNU BFD 链接器。32 位 x86 系统也将 LLD 作为编译基本系统和内核的链接器。（对于 32 位 x86，少量 Ports 依赖 GNU ld 特有的默认选项或行为，因此它仍安装为 **/usr/bin/ld**。）
+过去几年，LLVM 开发者大幅改进了 LLD 链接器。FreeBSD 开发者通过补丁以及使用 FreeBSD 的基本系统和 Ports 作为大型测试基础，发现并修复 bug 和缺失功能，为这项工作做出了贡献。因此，FreeBSD 12.0 现在为 64 位 x86、64 位 ARM 和 ARMv7 架构提供 LLD 作为链接器，取代了 GNU BFD 链接器。32 位 x86 系统也将 LLD 作为编译基本系统和内核的链接器。（对于 32 位 x86，少量 Ports 依赖 GNU ld 特有的默认选项或行为，因此它仍安装为 **/usr/bin/ld**。）
 
-除了 LLD 的变化，对其他架构的支持在 LLVM 中也有改进。MIPS 和 PowerPC 的支持在 LLVM 中已成熟。其中一些修复由 FreeBSD 开发者提交，另一些来自 LLVM 社区的其他成员。虽然这些架构尚未准备好在 FreeBSD 12.0 中使用基于 LLVM 的工具链，但正在取得进展。例如，64 位 MIPS 在合并后应该能够使用 LLVM 7.0 中的 clang 和 LLD。
+除了 LLD 的变化，对其他架构的支持在 LLVM 中也有改进。MIPS 和 PowerPC 的支持在 LLVM 中已成熟。其中一些修复由 FreeBSD 开发者提交，另一些来自 LLVM 社区的其他成员。虽然这些架构尚未准备好在 FreeBSD 12.0 中使用基于 LLVM 的工具链，但相关工作正在取得进展。例如，64 位 MIPS 在合并后应该能够使用 LLVM 7.0 中的 clang 和 LLD。
 
 ## 外部 GNU 工具链
 

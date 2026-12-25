@@ -1,6 +1,7 @@
 # 活动日历
 
-- 作者：**DRU LAVIGNE** 与 **ANNE DICKISON**
+- 原文：[Events Calendar](https://freebsdfoundation.org/wp-content/uploads/2019/06/Events-Calendar.pdf)
+- 作者：**Dru Lavigne** 与 **Anne Dickison**
 
 以下 BSD 活动将于 2019 年第三季度举行。
 
@@ -42,7 +43,7 @@ vBSDcon 是两年一届的技术大会，汇聚 BSD 社区成员，开展一系�
 
 <http://www.sanog.org/sanog34/>
 
-欢迎与基金会团队成员一起参加第 32 届南亚网络运营商组（SANOG）大会。本次活动将提供宝贵机会，就互联网运营、技术与发展等议题展开讨论。
+欢迎与基金会团队成员一起参加第 34 届南亚网络运营商组（SANOG）大会。本次活动将提供宝贵机会，就互联网运营、技术与发展等议题展开讨论。
 
 ## USENIX ATC
 

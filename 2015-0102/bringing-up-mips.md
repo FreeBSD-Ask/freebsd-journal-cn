@@ -1,6 +1,6 @@
 # 点亮 MIPS
 
-- 原文：[Bringing Up MIPS](https://freebsdfoundation.org/our-work/journal/browser-based-edition/mips-and-arm64/)
+- 原文：[Bringing Up MIPS](http://issue.freebsdfoundation.org/publication/?m=33057&i=247576&p=6)
 - 作者：**Brooks Davis、Robert Norton、Jonathan Woodruff、Robert N. M. Watson**
 
 将 FreeBSD 移植到新 CPU，即便是在此前已支持的家族内，也是一项重要工程。
@@ -17,15 +17,15 @@
 
 ## BERIpad 平台
 
-我们将 BERI 开发为可在硬件-软件接口上进行实验的平台，例如我们在 CHERI CPU 上围绕硬件支持的能力（capability）所开展的持续工作 [6]。我们的主要硬件目标是基于 Terasic DE4 FPGA 板、配 Terasic MTL 触摸屏和内置电池的平板。CPU 源码和平板设计已在 <http://beri-cpu.org> 开源。对 FreeBSD 支持的修改已合并入 FreeBSD。单处理器支持出现在 10.0 版本，多处理器支持将在未来版本中出现。该平板（图 1）和 BERI 的内部架构在《The BERIpad Tablet》[2] 中有详细描述。
+我们将 BERI 开发为可在硬件-软件接口上做实验的平台，例如我们在 CHERI CPU 上围绕硬件支持的能力（capability）所开展的持续工作 [6]。我们的主要硬件目标是基于 Terasic DE4 FPGA 板、配 Terasic MTL 触摸屏和内置电池的平板。CPU 源码和平板设计已在 <http://beri-cpu.org> 开源。对 FreeBSD 支持的修改已合并入 FreeBSD。单处理器支持出现在 10.0 版本，多处理器支持将在未来版本中出现。该平板（图 1）和 BERI 的内部架构在《The BERIpad Tablet》[2] 中有详细描述。
 
 ![图 1：带应用启动器的 BERIpad 平板](../png/2015-0102/bringing-up-mips-01.png)
 
-我们为三个 Altera IP 核开发了设备驱动：JTAG UART（altera_jtag_uart）、三速 MAC（atse）和 SD 卡（altera_sdcard），分别实现底层 console/tty、以太网接口和块存储类。此外，我们为 Avalon 挂接的设备实现了通用驱动（avgen），允许对不带中断源的任意总线挂接设备进行内存映射——例如 DE4 LED 块、BERI 配置 ROM 和 DE4 风扇与温度控制块。
+我们为三个 Altera IP 核开发了设备驱动：JTAG UART（altera_jtag_uart）、三速 MAC（atse）和 SD 卡（altera_sdcard），分别实现底层 console/tty、以太网接口和块存储类。此外，我们为 Avalon 挂接的设备实现了通用驱动（avgen），允许把不带中断源的任意总线设备映射进内存——例如 DE4 LED 块、BERI 配置 ROM 和 DE4 风扇与温度控制块。
 
 ## 扁平设备树
 
-BERI 主板配置的多数方面用扁平设备树（Flat Device Tree，FDT）描述，这在 PowerPC 和基于 ARM 的系统上很常见 [3]。目前，每个 FreeBSD 内核内嵌一个设备树二进制（DTB），描述特定的硬件配置。每个 DTB 由设备树编译器 `dtc.1` 从设备树语法（DTS）文件构建，再嵌入内核。图 2 节选自 **boot/fdt/dts/mips/beripad-de4.dts**——该 DTS 文件——包含 BERI CPU、1GB DRAM、可编程中断控制器（PIC）、硬件串口、JTAG UART、SD 卡读卡器、闪存分区表、千兆以太网和触摸屏。
+BERI 主板配置的多数方面用扁平设备树（Flat Device Tree，FDT）描述，这在 PowerPC 和基于 ARM 的系统上很常见 [3]。目前，每个 FreeBSD 内核内嵌一个设备树二进制（DTB），描述特定的硬件配置。每个 DTB 由设备树编译器 **dtc(1)** 从设备树语法（DTS）文件构建，再嵌入内核。图 2 节选自 **boot/fdt/dts/mips/beripad-de4.dts**——该 DTS 文件——包含 BERI CPU、1GB DRAM、可编程中断控制器（PIC）、硬件串口、JTAG UART、SD 卡读卡器、闪存分区表、千兆以太网和触摸屏。
 
 ```dts
 model  =  "SRI/Cambridge  BeriPad  (DE4)";
@@ -52,33 +52,33 @@ soc  {
     reg  =  <0x7f002100  0x20>;
   };
   serial@7f000000  {
-    sdcard@7f008000  {
-      compatible  =  "altera,sdcard_11_2011";
-      reg  =  <0x7f008000  0x400>;
+    compatible  =  "altera,jtag_uart-11_0";
+    reg  =  <0x7f000000  0x40>;
+  };
+  sdcard@7f008000  {
+    compatible  =  "altera,sdcard_11_2011";
+    reg  =  <0x7f008000  0x400>;
+  };
+  flash@74000000  {
+    partition@20000  {
+      reg  =  <0x20000  0xc00000>;
+      label  =  "fpga0";
     };
-    flash@74000000  {
-      partition@20000  {
-        reg  =  <0x20000  0xc00000>;
-        label  =  "fpga0";
-      };
-      partition@1820000  {
-        reg  =  <0x1820000  0x027c0000>;
-        label  =  "os";
-      };
+    partition@1820000  {
+      reg  =  <0x1820000  0x027c0000>;
+      label  =  "os";
     };
-    ethernet@7f007000  {
-      compatible  =  "altera,atse";
-      reg  =  <0x7f007000  0x400  0x7f007500  0x8
-               0x7f007520  0x20  0x7f007400  0x8
-               0x7f007420  0x20>;
-    };
-    touchscreen@70400000  {
-      compatible  =  "sri-cambridge,mtl";
-      reg  =  <0x70400000  0x1000
-               0x70000000  0x177000  0x70177000  0x2000>;
-      compatible  =  "altera,jtag_uart-11_0";
-      reg  =  <0x7f000000  0x40>;
-    };
+  };
+  ethernet@7f007000  {
+    compatible  =  "altera,atse";
+    reg  =  <0x7f007000  0x400  0x7f007500  0x8
+             0x7f007520  0x20  0x7f007400  0x8
+             0x7f007420  0x20>;
+  };
+  touchscreen@70400000  {
+    compatible  =  "sri-cambridge,mtl";
+    reg  =  <0x70400000  0x1000
+             0x70000000  0x177000  0x70177000  0x2000>;
   };
 };
 ```
@@ -107,17 +107,19 @@ miniboot 进入内核前，会清零大多数寄存器，将 a0 设为 argc，a1
 
 ### boot2
 
-在大多数 FreeBSD 系统上，架构相关启动代码与内核之间还插入了两个启动阶段。第一个是 boot2，即第二阶段引导（`boot.8`）；boot2 具备访问本地存储的机制，并具备对有限文件系统集合（目前为 UFS 或 ZFS）的只读访问代码。它的主要职责是加载加载器并向其传递参数。默认加载 **/boot/loader**，但用户可指定替代的磁盘、分区和路径。boot2 也可直接启动内核。
+在大多数 FreeBSD 系统上，架构相关启动代码与内核之间还插入了两个启动阶段。第一个是 boot2，即第二阶段引导（**boot(8)**）；boot2 具备访问本地存储的机制，并具备对有限文件系统集合（目前为 UFS 或 ZFS）的只读访问代码。它的主要职责是加载加载器并向其传递参数。默认加载 **/boot/loader**，但用户可指定替代的磁盘、分区和路径。boot2 也可直接启动内核。
 
 我们将 boot2 移植到 BERI，创建了三个微驱动——支持 JTAG UART 控制台访问，以及使用 CFI 或 SD 卡加载 **/boot/loader** 或内核。这些微驱动替代了 x86 上由 BIOS 或 SPARC 上由 OpenFirmware 提供的启动设备驱动。它还支持跳转到通过 JTAG 加载的 **/boot/loader** 实例。在当前实现中，boot2 链接到与内核相同的地址，从 CFI 闪存加载，从而可与未修改的 miniboot 配合使用。未来，我们计划将类似的 boot2 版本放在 0x03fe0000，这是为其保留的 128K 区域。这将允许从 0x1820000 起在 CFI 闪存中放置正常文件系统，其中可能包含完整启动加载器、内核等。目前，我们用 boot2 重定位嵌入 CPU 镜像的 FDT，并从 SD 卡加载 **/boot/loader**，这提供了一种更接近传统桌面/服务器平台而非传统嵌入式目标的体验。
 
 ![图 3：DE4 闪存布局](../png/2015-0102/bringing-up-mips-03.png)
 
-存在多个针对不同架构的 boot2 版本。BERI 中的 boot2 派生自 x86 boot2，并（略微）比针对空间更受限的嵌入式架构的版本功能更丰富。目前 boot2 实现的多样性超过了必要程度，主要是移植早期过度复制和修改代码所致。
+图 3：DE4 闪存布局。
+
+存在多个针对不同架构的 boot2 版本。BERI 中的 boot2 派生自 x86 boot2，功能（略微）比针对空间更受限的嵌入式架构的版本更丰富。目前 boot2 实现的多样性超过了必要程度，主要是移植早期过度复制和修改代码所致。
 
 ### loader
 
-第三个常见启动阶段是 `loader.8`。加载器实际上是一个小型内核，其主要职责是为内核准备环境，然后从磁盘或网络加载内核和任何已配置的模块。加载器包含基于 FICL（<http://ficl.sourceforge.net>）的 Forth 解释器。该解释器用于提供图 4 所示的启动菜单；它解析 **/boot/loader.conf** 等配置文件，并实现 `nextboot.8` 等功能。为此，加载器还包含访问平台特定设备的微驱动，以及具备只读和有限写支持的 UFS 和 ZFS 实现。在 x86 系统上意味着 BIOS 或 UEFI 磁盘访问，配合 pxeloader 通过 PXE 进行网络访问。在 BERI 上，目前包含一个用于访问 DE4 上 CFI 闪存的基础微驱动。
+第三个常见启动阶段是 **loader(8)**。加载器实际上是一个小型内核，其主要职责是为内核准备环境，然后从磁盘或网络加载内核和任何已配置的模块。加载器包含基于 FICL（<http://ficl.sourceforge.net>）的 Forth 解释器。该解释器用于提供图 4 所示的启动菜单；它解析 **/boot/loader.conf** 等配置文件，并实现 **nextboot(8)** 等功能。为此，加载器还包含访问平台特定设备的微驱动，以及具备只读和有限写支持的 UFS 和 ZFS 实现。在 x86 系统上意味着 BIOS 或 UEFI 磁盘访问，配合 pxeloader 通过 PXE 访问网络。在 BERI 上，目前包含一个用于访问 DE4 上 CFI 闪存的基础微驱动。
 
 ![图 4：FreeBSD 加载器启动菜单](../png/2015-0102/bringing-up-mips-04.png)
 
@@ -127,7 +129,7 @@ miniboot 进入内核前，会清零大多数寄存器，将 a0 设为 argc，a1
 
 ## bootinfo 结构
 
-为便于在 boot2、**/boot/loader** 和内核之间传递信息，指向 bootinfo 结构的指针允许共享内存大小、启动介质类型和预加载模块位置等信息。当 boot2 检测到时，重定位的嵌入式 FDT 副本在内存中的位置也会出现在 bootinfo 中。
+为便于在 boot2、**/boot/loader** 和内核之间传递信息，指向 bootinfo 结构的指针允许共享内存大小、启动介质类型和预加载模块位置等信息。若存在且被 boot2 检测到，重定位后的内嵌 FDT 副本在内存中的位置也会记录在 bootinfo 中。
 
 ## 通往用户态之路
 
@@ -135,7 +137,7 @@ miniboot 进入内核前，会清零大多数寄存器，将 a0 设为 argc，a1
 
 ### 早期内核启动
 
-FreeBSD MIPS 内核从 **mips/mips/locore.S** 中定义的 `_locore` 函数的 `_start` 进入；`_locore` 执行 MIPS CP0 寄存器的部分早期初始化，建立初始栈，并调用 `platform_start` 中平台特定的启动代码。在 BERI 上，`platform_start` 保存加载器传入的参数列表、环境和指向 `struct bootinfo` 的指针。BERI 内核还支持一种较旧的启动接口，其中内存大小作为第四个参数（直接来自 miniboot）传入。然后它调用通用 MIPS 函数 `mips_postboot_fixup`，为手动加载的内核提供内核模块信息，并在需要时修正 `kernel_kseg0_end`（内核空间中首个可用地址）。接着通过 `mips_pcpu0_init` 为启动 CPU 初始化每 CPU 存储。由于 BERI 使用扁平设备树来配置其他不可发现的设备，`platform_start` 随后定位 DTB 并初始化 FDT。这是 ARM 和 PowerPC 移植的常态，但目前 MIPS 移植上还不常见。我们预计它会随时间推移变得更普遍。`platform_start` 函数随后调用 `mips_timer_early_init` 设置系统定时器常量，目前硬编码为 100MHz——尽管最终会来自 FDT。控制台通过 `cninit` 设置，并打印一些调试信息。实际内存的页数存入全局变量 `realmem`。然后调用 BERI 特定的 `mips_init` 函数，执行剩余的大部分早期设置。
+FreeBSD MIPS 内核从 **mips/mips/locore.S** 中定义的 `_locore` 函数的 `_start` 进入；`_locore` 执行 MIPS CP0 寄存器的部分早期初始化，建立初始栈，并调用 `platform_start` 中平台特定的启动代码。在 BERI 上，`platform_start` 保存加载器传入的参数列表、环境和指向 `struct bootinfo` 的指针。BERI 内核还支持一种较旧的启动接口，其中内存大小作为第四个参数（直接来自 miniboot）传入。然后它调用通用 MIPS 函数 `mips_postboot_fixup`，为手动加载的内核提供内核模块信息，并在需要时修正 `kernel_kseg0_end`（内核空间中首个可用地址）。接着通过 `mips_pcpu0_init` 为启动 CPU 初始化每 CPU 存储。由于 BERI 使用扁平设备树来配置其他不可发现的设备，`platform_start` 随后定位 DTB 并初始化 FDT。这是 ARM 和 PowerPC 移植的常态，但目前 MIPS 移植上还不常见。我们预计它会随时间推移变得更普遍。`platform_start` 函数随后调用 `mips_timer_early_init` 设置系统定时器常量，目前硬编码为 100MHz——尽管最终会来自 FDT。控制台通过 `cninit` 设置，并打印一些调试信息。实际内存的页数存入全局变量 `realmem`[^1]。然后调用 BERI 特定的 `mips_init`[^2] 函数，执行剩余的大部分早期设置。
 
 BERI 的 `mips_init` 相当典型。首先，配置与内存相关的参数，包括规划物理内存范围，并在通用函数 `init_param1` 和 `init_param2` 中设置若干自动调整的参数。MIPS 函数 `mips_cpu_init` 执行一些可选的每平台设置（BERI 上无操作），识别 CPU，配置缓存，清空 TLB。调用 MIPS 版本的 `pmap_bootstrap` 初始化 pmap。线程 0 由 `mips_proc0_init` 实例化，它还为动态每 CPU 变量分配空间。早期互斥锁（包括遗留的 Giant 锁）在 `mutex_init` 中初始化，调试器在 `kdb_init` 中初始化。若如此配置，内核现在可能进入调试器，或更常见地返回并继续启动。
 
@@ -143,29 +145,29 @@ BERI 的 `mips_init` 相当典型。首先，配置与内存相关的参数，�
 
 ### 调用所有 SYSINITS
 
-`mi_startup` 的职责是按正确顺序初始化所有内核子系统。历史上，`mi_startup` 被称为 `main`，初始化顺序硬编码。这显然不可扩展，因此创建了更动态的注册机制 `SYSINIT.9`。任何需要在启动时运行的代码都可以使用宏 `SYSINIT`，让函数在排序后的顺序中被调用以启动或加载模块。sysinit 实现依赖链接器集合特性，内核子系统和模块的构造/析构函数在 ELF 二进制中被标记，以便内核链接器能在启动、模块加载、模块卸载和内核关机时找到它们。
+`mi_startup` 的职责是按正确顺序初始化所有内核子系统。历史上，`mi_startup` 被称为 `main`，初始化顺序硬编码。这显然不可扩展，因此创建了更动态的注册机制 **SYSINIT(9)**。任何需要在启动时运行的代码都可以使用宏 `SYSINIT`，让函数在启动或加载模块时按排序后的顺序被调用。sysinit 实现依赖链接器集合特性，内核子系统和模块的构造/析构函数在 ELF 二进制中被标记，以便内核链接器能在启动、模块加载、模块卸载和内核关机时找到它们。
 
-`mi_startup` 的实现很简单。它对 sysinit 集合排序，然后依次运行每个，完成时标记为已完成。若任何 sysinit 加载了模块，则重新排序整个集合并从头开始，跳过已运行的条目。`mi_startup` 末尾包含调用 `swapper` 的代码，但永远不会到达——因为最后一个 sysinit 永不返回。`mi_startup` 中一个值得注意的实现细节是使用冒泡排序对 sysinit 排序，因为分配器是通过 sysinit 初始化的，此时还不可用。
+`mi_startup` 的实现很简单。它对 sysinit 集合排序，然后依次运行每个，每运行完一个便标记为已完成。若任何 sysinit 加载了模块，则重新排序整个集合并从头开始，跳过已运行的条目。`mi_startup` 末尾包含调用 `swapper` 的代码，但永远不会到达——因为最后一个 sysinit 永不返回。`mi_startup` 中一个值得注意的实现细节是使用冒泡排序对 sysinit 排序，因为分配器是通过 sysinit 初始化的，此时还不可用。
 
 图 5 展示了一个简单的 sysinit 示例。此示例中，`announce` 是单个 sysinit 的名称，`SI_SUB_COPYRIGHT` 是子系统，`SI_ORDER_FIRST` 是子系统内的顺序，`print_caddr_t` 是要调用的函数，`copyright` 是传给函数的参数。完整的子系统和子系统内顺序列表见 **sys/kernel.h**。截至本文撰写时已有 80 多个。大多数没有或几乎没有架构特定功能，因此不在本文范围内。我们重点介绍有显著移植特定内容的 sysinit。
 
 ![图 5：FreeBSD 启动时版权信息打印的实现](../png/2015-0102/bringing-up-mips-05.png)
 
-第一个值得关注的 sysinit 是 `SI_SUB_COPYRIGHT`。它本身不需要移植，但到达它并看到输出意味着架构移植接近完成，因为这意味着底层控制台工作，且上述初始启动完成。MIPS 移植在启动早期有一些调试输出，但在成熟平台上版权信息是内核的首条输出。图 6 展示了在 `SI_SUB_COPYRIGHT` 打印的三条消息。
+第一个值得关注的 sysinit 是 `SI_SUB_COPYRIGHT`。它本身不需要移植，但到达它并看到输出意味着架构移植接近完成，因为这意味着底层控制台能够工作，且上述初始启动完成。MIPS 移植在启动早期有一些调试输出，但在成熟平台上版权信息是内核的首条输出。图 6 展示了在 `SI_SUB_COPYRIGHT` 打印的三条消息。
 
 ![图 6：FreeBSD 10 中的版权与商标信息](../png/2015-0102/bringing-up-mips-06.png)
 
-移植者下一个关注的 sysinit 是 `SI_SUB_VM`。MIPS `bus_dma.9` 实现以一组静态分配的映射起始，以允许在启动早期使用。函数 `mips_dmamap_freelist_init` 在 `SI_SUB_VM` 将静态映射加入空闲列表。ARM 平台做类似工作，但确实需要 malloc，因此在 `SI_SUB_KMEM` 运行 `busdma_init`。
+移植者下一个关注的 sysinit 是 `SI_SUB_VM`。MIPS **bus_dma(9)** 实现以一组静态分配的映射起始，以允许在启动早期使用。函数 `mips_dmamap_freelist_init` 在 `SI_SUB_VM` 将静态映射加入空闲列表。ARM 平台做类似工作，但确实需要 malloc，因此在 `SI_SUB_KMEM` 运行 `busdma_init`。
 
-进一步的 `bus_dma.9` 初始化在 `SI_SUB_LOCK` 阶段的平台特定但通常相同的 `init_bounce_pages` 函数中进行。它初始化一些计数器、列表和 bounce-page 锁。
+进一步的 **bus_dma(9)** 初始化在 `SI_SUB_LOCK` 阶段的平台特定但通常相同的 `init_bounce_pages` 函数中进行。它初始化一些计数器、列表和 bounce-page 锁。
 
-所有移植在 `SI_SUB_CPU` 调用平台特定的 `cpu_startup` 函数，设置内核地址空间，并执行一些初始缓冲区设置。许多移植还执行主板、SoC 或 CPU 特定的设置，如初始化集成 USB 控制器。移植通常打印物理和虚拟内存详情，用 `vm_ksubmap_init` 初始化内核虚拟地址空间，用 `bufinit` 初始化 VFS 缓冲系统，用 `vm_pager_bufferinit` 初始化交换缓冲列表。在 MIPS 上，还会调用平台特定的 `cpu_init_interrupts` 初始化中断计数器。大多数平台有自己的 `sf_buf_init` 例程，用于分配 `sendfile.2` 缓冲并初始化相关锁。这些实现大多相同。
+所有移植在 `SI_SUB_CPU` 调用平台特定的 `cpu_startup` 函数，设置内核地址空间，并执行一些初始缓冲区设置。许多移植还执行主板、SoC 或 CPU 特定的设置，如初始化集成 USB 控制器。移植通常打印物理和虚拟内存详情，用 `vm_ksubmap_init` 初始化内核虚拟地址空间，用 `bufinit` 初始化 VFS 缓冲系统，用 `vm_pager_bufferinit` 初始化交换缓冲列表。在 MIPS 上，还会调用平台特定的 `cpu_init_interrupts` 初始化中断计数器。大多数平台有自己的 `sf_buf_init` 例程，用于分配 **sendfile(2)** 缓冲并初始化相关锁。这些实现大多相同。
 
-总线层级建立和设备探测在 `SI_SUB_CONFIGURE` 阶段（又称自动配置）进行。此阶段的平台特定部分包括：在 `SI_ORDER_FIRST` 调用的 `configure_first` 函数，将 nexus 总线附接到设备树根；在 `SI_ORDER_THIRD` 运行的 `configure`，调用 `root_bus_configure` 探测并附接所有设备；以及在 `SI_ORDER_ANY` 运行的 `configure_final`，用 `cninit_finish` 完成控制台设置并清除标志 `cold`。在 MIPS 和其他一些平台上，`configure` 还调用 `intr_enable` 启用中断。许多控制台驱动在 `SI_SUB_CONFIGURE` 通过显式 sysinit 完成设置，许多子系统（如 CAM 和 `acpi.4`）在此进行初始化。
+总线层级建立和设备探测在 `SI_SUB_CONFIGURE` 阶段（又称自动配置）进行。此阶段的平台特定部分包括：在 `SI_ORDER_FIRST` 调用的 `configure_first` 函数，将 nexus 总线附接到设备树根；在 `SI_ORDER_THIRD` 运行的 `configure`，调用 `root_bus_configure` 探测并附接所有设备；以及在 `SI_ORDER_ANY` 运行的 `configure_final`，用 `cninit_finish` 完成控制台设置并清除标志 `cold`。在 MIPS 和其他一些平台上，`configure` 还调用 `intr_enable` 启用中断。许多控制台驱动在 `SI_SUB_CONFIGURE` 通过显式 sysinit 完成设置，许多子系统（如 CAM 和 **acpi(4)**）在此完成初始化。
 
 每个平台在 `SI_SUB_EXEC` 注册其支持的二进制类型。这主要包括注册预期的 ELF 头值。在单处理器 MIPS 上，这是最后一个平台特定的 sysinit。
 
-最后一个 sysinit 是在 `SI_SUB_RUN_SCHEDULER` 调用调度器函数，尝试换入进程。由于 `init.8` 此前由 `SI_SUB_CREATE_INIT` 的 `create_init` 创建，并由 `SI_SUB_KTHREAD_INIT` 的 `kick_init` 设为可运行，启动调度器后即进入用户态。
+最后一个 sysinit 是在 `SI_SUB_RUN_SCHEDULER` 调用调度器函数，尝试换入进程。由于 **init(8)** 此前由 `SI_SUB_CREATE_INIT` 的 `create_init` 创建，并由 `SI_SUB_KTHREAD_INIT` 的 `kick_init` 设为可运行，启动调度器后即进入用户态。
 
 ## 多处理器支持
 
@@ -183,13 +185,13 @@ MIPS 的 `mpentry` 实现是 **mips/mips/mpboot.S** 中的汇编。它禁用中�
 
 MIPS 特定的 `smp_init_secondary` 函数初始化 TLB，设置缓存，初始化每 CPU 区域，然后递增 `mp_naps` 让 `start_ap` 知道它已完成初始化。然后它自旋等待标志 `aps_ready` 递增，表示引导 CPU 已到达下文所述的 `SI_SUB_SMP`。在 BERI 上，它随后调用 `platform_init_secondary` 将 IPI 路由到 AP 并设置 IPI 处理程序。AP 然后将其线程设为每 CPU 空闲线程，递增 `smp_cpus`，在控制台宣布自身，若是最后一个启动的 AP，则设置 `smp_started` 通知 `release_aps` 所有 AP 已启动，并设置标志 `smp_active` 通知几个子系统正在多 CPU 上运行。除非它是最后一个启动的 AP，否则它会自旋等待 `smp_started`，然后启动每 CPU 事件定时器并进入调度器。
 
-最后一个平台特定的 sysinit 子系统是 `SI_SUB_SMP`，平台特定的 `release_aps` 函数被调用，以在引导 CPU 上启用 IPI，通知此前已初始化的 AP 可以开始运行，并如上所述自旋直到它们开始运行。在 MIPS 情况下，这意味着原子地将标志 `aps_ready` 设为 1，并自旋直到 `smp_started` 非零。
+最后一个平台特定的 sysinit 子系统是 `SI_SUB_SMP`，此时会调用平台特定的 `release_aps` 函数，在引导 CPU 上启用 IPI，通知此前已初始化的 AP 可以开始运行，并如上所述自旋直到它们开始运行。在 MIPS 情况下，这意味着原子地将标志 `aps_ready` 设为 1，并自旋直到 `smp_started` 非零。
 
 ## 关于 IPI 的话
 
-在多处理器（MP）系统中，CPU 通过处理器间中断（IPI）相互发信号。存在多种 IPI 机制，FreeBSD MIPS 使用最简单的模型——每 CPU 的待处理 IPI 整数位掩码，以及移植特定的发送中断机制（几乎总是发到硬件中断 4）。这由 `ipi_send` 实现，公共函数 `ips_all_but_self`、`ipi_selected` 和 `ipi_cpu` 使用它。MIPS IPI 由 `mips_ipi_handler` 处理，它调用 `platform_ipi_clear` 清除中断，读取待处理 IPI 集合，并逐个处理。
+在多处理器（MP）系统中，CPU 通过处理器间中断（IPI）相互发信号。存在多种 IPI 机制，FreeBSD MIPS 使用最简单的模型——每 CPU 的待处理 IPI 整数位掩码，以及移植特定的发送中断机制（几乎总是发到硬件中断 4）。这由 `ipi_send` 实现，公共函数 `ipi_all_but_self`、`ipi_selected` 和 `ipi_cpu` 使用它。MIPS IPI 由 `mips_ipi_handler` 处理，它调用 `platform_ipi_clear` 清除中断，读取待处理 IPI 集合，并逐个处理。
 
-在 BERI 上，IPI 使用 BERI PIC 的软中断源实现。IPI 由 `beripic_setup_ipi` 路由，由 `beripic_send_ipi` 发送，由 `beripic_clear_ipi` 清除。这些函数通过 `kobj.9` 经 **dev/fdt/fdt_ic_if.m** 中定义的 FDT_IC 接口访问。BERI PIC 的内部细节见《BERI Hardware Reference》[4]。
+在 BERI 上，IPI 使用 BERI PIC 的软中断源实现。IPI 由 `beripic_setup_ipi` 路由，由 `beripic_send_ipi` 发送，由 `beripic_clear_ipi` 清除。这些函数通过 **kobj(9)** 经 **dev/fdt/fdt_ic_if.m** 中定义的 FDT_IC 接口访问。BERI PIC 的内部细节见《BERI Hardware Reference》[4]。
 
 ## 致谢
 
@@ -213,6 +215,10 @@ MIPS 特定的 `smp_init_secondary` 函数初始化 TLB，设置缓存，初始�
 
 [7] McKusick, M. K.; Neville-Neil, G. V.; Watson, R. N. M. The Design and Implementation of the FreeBSD Operating System, Second Edition, Boston, Massachusetts: Pearson Education. (September 2014)
 
+[^1]: `btoc` 宏将字节转换为 click，在 FreeBSD 中一个 click 就是一页。Mach 允许将多个页作为虚拟页管理。
+
+[^2]: 大多数移植都有这样一个函数，但命名似乎并不恰当，因为它并非 MIPS 通用代码。
+
 ---
 
 **BROOKS DAVIS** 是 SRI International 计算机科学实验室的高级软件工程师，剑桥大学计算机实验室客座研究员。他自 1994 年起使用 FreeBSD，2001 年起成为 FreeBSD 提交者，2006 至 2012 年间是核心团队成员。他的计算兴趣涵盖安全、操作系统、网络、高性能计算，当然还包括寻找在所有这些领域使用 FreeBSD 的方式。
@@ -221,4 +227,4 @@ MIPS 特定的 `smp_init_secondary` 函数初始化 TLB，设置缓存，初始�
 
 **JONATHAN WOODRUFF** 是剑桥大学研究员。他是 BERI/CHERI 开源 CPU 的核心开发者，协助开发了用于内存安全和隔离的 CHERI ISA，以便实际硬件实现。他还从事 FPGA 上的大型处理器架构仿真。他支持 FPGA 支持的开源处理器研究，以实现可重现、全系统且延伸至定制硬件的研究。
 
-**ROBERT N. M. WATSON** 博士是剑桥大学计算机实验室系统、安全与架构方向的大学讲师；FreeBSD 开发者和核心团队成员；FreeBSD 基金会理事会成员。他领导多个跨层研究项目，跨越计算机架构、编译器、程序分析、程序转换、操作系统、网络和安全。近期工作包括 Capsicum 安全模型、用于 Junos 和 Apple iOS 等系统沙箱的 MAC Framework，以及 FreeBSD 网络栈中的多线程。他是《FreeBSD 操作系统设计与实现》（第二版）的合著者。
+**ROBERT N. M. WATSON** 博士是剑桥大学计算机实验室系统、安全与架构方向的大学讲师；FreeBSD 开发者和核心团队成员；FreeBSD 基金会董事会成员。他领导多个跨层研究项目，跨越计算机架构、编译器、程序分析、程序转换、操作系统、网络和安全。近期工作包括 Capsicum 安全模型、用于 Junos 和 Apple iOS 等系统沙箱的 MAC Framework，以及 FreeBSD 网络栈中的多线程。他是《FreeBSD 操作系统设计与实现》（第二版）的合著者。

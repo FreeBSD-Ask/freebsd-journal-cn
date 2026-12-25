@@ -1,8 +1,10 @@
 # 书评
 
+- 原文：[Book Review](https://freebsdfoundation.org/wp-content/uploads/2017/03/Book-Review.pdf)
+
 ## 《算法图解——给程序员和其他好奇者的图解指南》
 
-作者：Steven Kreuzer
+作者：**Steven Kreuzer**
 
 - **书名：** 《算法图解——给程序员和其他好奇者的图解指南》
 - **作者：** Aditya Y. Bhargava
@@ -25,26 +27,3 @@
 ---
 
 **Steven Kreuzer** 是 FreeBSD 开发者和 Unix 系统管理员，对复古计算和风冷大众汽车情有独钟。他与妻子、女儿和一只狗住在纽约皇后区。
-
-## ZFS 专家打造的服务器
-
-作者：Brooks Davis、Robert Norton、Jonathan Woodruff 与 Robert N. M. Watson
-
-现在你也可以做到。入手一本……
-
-可选电子版、印刷版或套装。你将学到：
-
-- 使用启动环境，让最高风险的系统管理任务变得平淡无奇。
-- 将文件系统权限委派给用户。
-- 用 Jail 对 ZFS 数据集进行容器化。
-- 在机器之间快速、高效地复制数据。
-- 从镜像中切分出层。
-- 优化 ZFS 块存储。
-- 处理大型存储阵列。
-- 选择缓存策略以提升性能。
-- 管理新一代存储硬件。
-- 识别并消除瓶颈。
-- 打造极速数据库存储。
-- 深入探索池、metaslab 等更多内容！
-
-无论你管理的是单台小型服务器还是跨国数据中心，借助 *FreeBSD Mastery: Advanced ZFS* 简化你的存储。即刻入手！

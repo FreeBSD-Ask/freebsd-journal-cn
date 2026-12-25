@@ -1,6 +1,7 @@
 # 活动日历
 
-- 原文：[Events Calendar](https://freebsdfoundation.org/our-work/journal/browser-based-edition/measure-twice-code-once/)
+- 原文：[Events Calendar](http://issue.freebsdfoundation.org/publication/?m=33057&i=263272&p=66)
+- 作者：**Dru Lavigne**
 
 未来 4 个月内将举办以下 BSD 相关会议。关于这些活动与本地用户组聚会的更多信息，请访问 <http://www.bsdevents.org>。
 
@@ -42,7 +43,7 @@ TLF 将在圣马科斯会议中心举办，设有 FreeBSD 展位。BSDNow 团队
 
 <http://womencourage.acm.org/>
 
-本会议旨在为计算机科学及相关学科领域的女性提供交流与探索职业发展的机会。男女均可参加。FreeBSD 项目的数名成员将参与一场关于开源益处的座谈，其中一位还会主持一场开源入门工作坊。招聘会上也将设有 FreeBSD 展位。本活动需注册参加。
+本会议旨在为计算机科学及相关学科领域的女性提供交流与探索职业发展的机会。男女均可参加。FreeBSD 项目的数名成员将参与一场关于开源益处的小组讨论，其中一位还会主持一场开源入门工作坊。招聘会上也将设有 FreeBSD 展位。本活动需注册参加。
 
 ## EuroBSDCon
 

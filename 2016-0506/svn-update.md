@@ -1,13 +1,13 @@
 # SVN 动态
 
-- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2016/06/svn-update.pdf)
+- 原文：[svn update](https://freebsdfoundation.org/wp-content/uploads/2016/06/svn-Update.pdf)
 - 作者：**Steven Kreuzer**
 
 过去几年，我们看到对 ARM 这一系列精简指令集计算（RISC）处理器的兴趣与日俱增。其爆炸式流行部分归功于 BeagleBone 和树莓派等廉价单板计算机，它们为人们提供了简单而强大的实验平台。在生产环境中，IT 专业人员也把目光投向 ARM，以扩展基础设施，同时尝试降低功耗和散热成本。
 
-我们看到 ARM 驱动的设备从手机、平板到高性能计算环境无所不包，随着物联网让沙发能发推文、冰箱在 Facebook 上加你的搅拌机为好友，我预计其版图还会继续扩张。
+我们看到 ARM 驱动的设备从手机、平板到高性能计算环境无所不包，随着互联网让沙发能发推文、冰箱在 Facebook 上加你的搅拌机为好友，我预计其版图还会继续扩张。
 
-虽然 ARM 仍非 Tier 1 平台，但每天我们都看到大量工作投入 ARM64 支持的改进，参与者既有业余开发者，也有意在以 FreeBSD 为核心构建 ARM 设备的商业公司。除此之外，提交了全新的 IO 调度器，还有几项变更提升了 ZFS 性能，并让你能更好地控制用户或进程对存储池的访问强度。如果对 Haswell 的支持还不够，最近又引入了 GPU 支持，使 FreeBSD 能在多种笔记本配置上提供改进的图形和更长的电池续航。
+虽然 ARM 仍非 Tier 1 平台，但每天我们都看到大量工作投入 ARM64 支持的改进，参与者既有业余开发者，也有意在以 FreeBSD 为核心构建 ARM 设备的商业公司。除此之外，提交了全新的 IO 调度器，还有几项变更提升了 ZFS 性能，并让你能更好地控制用户或进程对存储池的访问强度。在 Haswell 支持之外，最近还引入了 GPU 支持，使 FreeBSD 能在多种笔记本配置上提供改进的图形和更长的电池续航。
 
 ## 全新 CAM I/O 调度器
 
@@ -19,7 +19,7 @@
 
 <https://svnweb.freebsd.org/changeset/base/297633>
 
-我们的新资源——`readbps`、`readiops`、`writebps` 和 `writeiops`——已加入 `rctl`，现在允许你为进程、用户、登录类别或 Jail 设置磁盘 I/O 限制。这对任何需要与 IOP 密集型应用或用户共享机器的系统管理员来说，都是受欢迎的新增功能。
+四项新资源——`readbps`、`readiops`、`writebps` 和 `writeiops`——已加入 rctl，现在允许你为进程、用户、登录类别或 Jail 设置磁盘 I/O 限制。这对任何需要与 IOP 密集型应用或用户共享机器的系统管理员来说，都是受欢迎的新增功能。
 
 ## 改进的 ZFS 间接块推测性预取
 

@@ -1,10 +1,11 @@
 # SVN 动态
 
-作者：**Steven Kreuzer**
+- 原文：[svn Update](https://freebsdfoundation.org/wp-content/uploads/2019/06/svn-Update.pdf)
+- 作者：**Steven Kreuzer**
 
 每隔两个月，我就坐到电脑前翻阅数千条提交信息，寻找最激动人心、最有趣的变更，再花几个小时把它们整理成名为 SVN 动态的专栏。随着女儿长大、工作责任加重，挤出那几个小时变得越来越难。
 
-我终于可以对自己承认，是时候停下这些随笔了。希望你们像我撰写它们时那样喜欢阅读这些专栏。我从心底感谢大家。晚安，祝好运。
+我终于可以对自己承认，是时候停下这个专栏了。希望你们像我撰写它们时那样喜欢阅读这些专栏。我从心底感谢大家。晚安，祝好运。
 
 ## 通过 sysctl 暴露内核的 build-ID
 
@@ -26,13 +27,13 @@
 
 Chacha20 不要求消息为块大小的整数倍，因此可以在非块大小的消息上使用该加密算法，无需 AES-CBC 所需的显式填充。因此允许与转储压缩同时使用。（继续禁止 AES-CBC EKCD 与压缩同时使用。）
 
-**dumpon(8)** 增加标志 `-C cipher`，在 chacha 和 aes-cbc 之间选择。未提供选项 `-C` 时默认为 chacha。man 页面记录了该行为。
+**dumpon(8)** 增加标志 `-C cipher`，在 chacha 和 aes-cbc 之间选择。未提供选项 `-C` 时默认为 chacha。手册页记录了该行为。
 
 ## 添加 RFC8086 定义的 GRE-in-UDP 封装支持
 
 <https://svnweb.freebsd.org/changeset/base/346630>
 
-这种 GRE-in-UDP 封装允许将 UDP 源端口字段用作熵字段，用于在传输网络中对 GRE 流量进行负载均衡。此外，大多数多队列网卡能将入站 UDP 数据报分发到不同 NIC 队列，而能对 GRE 数据包做到这点的网卡很少。
+这种 GRE-in-UDP 封装允许将 UDP 源端口字段用作熵字段，用于在传输网络里对 GRE 流量做负载均衡。此外，大多数多队列网卡能将入站 UDP 数据报分发到不同 NIC 队列，而能对 GRE 数据包做到这点的网卡很少。
 
 ## 为 bsnmp 添加 IPv6 传输
 
@@ -50,10 +51,10 @@ Chacha20 不要求消息为块大小的整数倍，因此可以在非块大小�
 
 <https://svnweb.freebsd.org/changeset/base/314669>
 
-Intel 于 2007 年 9 月停止 486 生产。从 GENERIC 内核中移除 486 配置选项可略微提升性能。
+Intel 于 2007 年 9 月停止了 486 的生产。从 GENERIC 内核中移除 486 配置选项可略微提升性能。
 
 移除 `I486_CPU` 此刻是合理的：我们不支持任何不带 FPU 的处理器，而频繁使用 i486 CPU 的 PC-98 架构也已不复存在，因此我们不再测试此类平台。
 
 ---
 
-**STEVEN KREUZER** 是 FreeBSD 开发者和 Unix 系统管理员，对复古计算和风冷大众汽车感兴趣。他与妻子、女儿和狗住在纽约皇后区。
+**Steven Kreuzer** 是 FreeBSD 开发者和 Unix 系统管理员，对复古计算和风冷大众汽车感兴趣。他与妻子、女儿和狗住在纽约皇后区。
